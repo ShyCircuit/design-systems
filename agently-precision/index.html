@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agently Optical Crispness &amp; Component Laboratory · System 02 (agently-precision)</title>
+  <meta name="description" content="Interactive 7-Pillar Crispness Deconstructor, 4-Look Appearance Engine, OKLab Squircle Palettes, Variable Inter Optical Typography, and Bespoke Component Laboratory from the forensic teardown of agently.dev.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M8 22L18.5 9.5L16.5 22L24 13.5' stroke='%23F5F5F4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/kit.css">
+</head>
+<body class="ag-lab">
+
+  <!-- =====================================================================
+       Shared Cross-Page Suite Switcher + Live 4-Look Appearance Switcher
+       ===================================================================== -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Agently Precision Design System Home">
+          <span class="suite-switcher__mark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18L15 6l-1.8 12L20 10"/>
+            </svg>
+          </span>
+          <span>Agently Precision</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Agently System Pages">
+        <a href="./index.html" class="suite-switcher__link active is-active" aria-current="page">01 · Crispness &amp; Component Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Agently Stage &amp; Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Desktop App &amp; 4 Looks</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Reference Boards</a>
+      </nav>
+
+      <div class="look-switcher" role="group" aria-label="Live Appearance Look Switcher">
+        <button type="button" class="look-switcher__btn" data-set-look="graphite" aria-pressed="true">
+          <span class="look-switcher__dot" style="background: #1A1A1A;" aria-hidden="true"></span>
+          <span>Graphite</span>
+        </button>
+        <button type="button" class="look-switcher__btn" data-set-look="harbor" aria-pressed="false">
+          <span class="look-switcher__dot" style="background: #3E90E0;" aria-hidden="true"></span>
+          <span>Harbor</span>
+        </button>
+        <button type="button" class="look-switcher__btn" data-set-look="umber" aria-pressed="false">
+          <span class="look-switcher__dot" style="background: #E8BA8A;" aria-hidden="true"></span>
+          <span>Umber</span>
+        </button>
+        <button type="button" class="look-switcher__btn" data-set-look="light" aria-pressed="false">
+          <span class="look-switcher__dot" style="background: #FAFAF8;" aria-hidden="true"></span>
+          <span>Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Theatrical Stage Hero, MacBook Hardware Notch & Stack Verdict Banner
+       ===================================================================== -->
+  <section id="stage-hero" class="stage-hero" data-lamp="tungsten" aria-labelledby="hero-title">
+    <div class="stage-hero__cone" aria-hidden="true"></div>
+    <div class="stage-hero__grain" aria-hidden="true"></div>
+
+    <!-- Centered #000000 MacBook Hardware Notch (300px x 38px) & Live Drop-Pill -->
+    <div class="notch-anchor-wrap">
+      <div class="hw-notch" aria-label="MacBook Hardware Notch Stage Light Source">
+        <div class="hw-notch__left">
+          <span class="hw-notch__eyes" aria-hidden="true">
+            <span class="hw-notch__eye"></span>
+            <span class="hw-notch__eye"></span>
+          </span>
+          <span style="font-size: 0.72rem; font-weight: 510; color: rgba(245, 245, 244, 0.72);">Linus</span>
+        </div>
+        <div class="hw-notch__right">
+          <span class="hw-notch__aurora-dots" aria-hidden="true">
+            <span class="hw-notch__dot" style="background: #2DFFAB;"></span>
+            <span class="hw-notch__dot" style="background: #7EC4FF;"></span>
+            <span class="hw-notch__dot" style="background: #FF7AB6;"></span>
+          </span>
+          <span id="notch-live-count" class="hw-notch__count tabular-nums">3</span>
+        </div>
+      </div>
+
+      <!-- Dropping Live Approval Pill -->
+      <div class="notch-drop-pill" role="region" aria-label="Live Notch Agent Approval Queue">
+        <span class="squircle-tile squircle-tile--ember" style="width: 1.75rem; height: 1.75rem; border-radius: 7px;" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
+        <span id="notch-live-agent" class="notch-drop-pill__agent">Linus</span>
+        <span id="notch-live-task" class="notch-drop-pill__task">Send Rosa Bell the Larkspur quote</span>
+        <button type="button" id="btn-notch-approve" class="sf-btn sf-btn--primary sf-btn--sm" style="height: 2.2rem; padding: 0 0.95rem;">Approve</button>
+      </div>
+
+      <!-- Overhead Conic Stage Lamp Mode Toggle -->
+      <div class="lamp-mode-bar" role="group" aria-label="Notch Conic Lamp Spectrum">
+        <button type="button" class="lamp-mode-btn" data-lamp-mode="tungsten" aria-pressed="true">Tungsten Warm Cone</button>
+        <button type="button" class="lamp-mode-btn" data-lamp-mode="voice" aria-pressed="false">Voice Mint-Rose Cone</button>
+      </div>
+    </div>
+
+    <div class="ag-wrap">
+      <div class="stage-hero__center">
+        <span class="ag-eyebrow">System 02 · agently-precision · Live Forensic Teardown of agently.dev</span>
+
+        <h1 id="hero-title" class="hero-h1">
+          <span class="hero-h1__line1">Optical Crispness &amp;</span>
+          <span class="hero-h1__line2">Component Laboratory.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Dissecting why Agently’s surfaces, fractional <strong>Inter</strong> typography,
+          <span class="inline-glyph-brain" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"/></svg>
+          </span>
+          <strong>inset hairline rings</strong>, and
+          <span class="inline-notch-eq" aria-hidden="true">
+            <span style="height: 45%; background: #2DFFAB;"></span>
+            <span style="height: 75%; background: #F5F5F4;"></span>
+            <span style="height: 55%; background: #FF7AB6;"></span>
+          </span>
+          <strong>hardware-notch lighting</strong> achieve native macOS sharpness with zero third-party UI libraries.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="sf-btn sf-btn--primary" data-export-root-css>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy :root CSS Tokens</span>
+          </button>
+
+          <button type="button" id="btn-export-w3c-json" class="sf-btn sf-btn--sys">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Copy W3C Token JSON</span>
+          </button>
+
+          <a href="./inspiration-landing.html" class="sf-btn sf-btn--sys">
+            <span>Open Live Stage Showcase</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Forensic Stack Verdict Card -->
+      <article class="verdict-card" aria-labelledby="verdict-heading">
+        <div class="verdict-card__top">
+          <h2 id="verdict-heading" class="verdict-card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2DFFAB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Forensic Stack Verdict — 0% Third-Party UI Libraries · 100% Bespoke Semantic CSS Modules</span>
+          </h2>
+          <span class="ag-step-pill">Verified across 20 CSS + 16 JS chunks</span>
+        </div>
+
+        <div class="verdict-grid">
+          <div class="verdict-stat">
+            <span class="verdict-stat__num tabular-nums">0% UI Kits</span>
+            <span class="verdict-stat__label">No shadcn/ui, Radix, Base UI, or cva</span>
+            <span class="verdict-stat__proof">0 hits: data-slot, data-radix-*, --ring</span>
+          </div>
+          <div class="verdict-stat">
+            <span class="verdict-stat__num">Native HTML</span>
+            <span class="verdict-stat__label">&lt;details&gt; + ::details-content &amp; &lt;dialog&gt;</span>
+            <span class="verdict-stat__proof">Zero headless accordion/modal JS bloat</span>
+          </div>
+          <div class="verdict-stat">
+            <span class="verdict-stat__num tabular-nums">510 / 590</span>
+            <span class="verdict-stat__label">Fractional Variable Inter + Geist Mono</span>
+            <span class="verdict-stat__proof">opsz 14..32 + antialiased anti-halation</span>
+          </div>
+          <div class="verdict-stat">
+            <span class="verdict-stat__num tabular-nums">1.75px / 1.8px</span>
+            <span class="verdict-stat__label">Raw Inlined 24×24 Lucide Paths</span>
+            <span class="verdict-stat__proof">.ag-i 1.75px · app svg.i 1.8px · 0 runtime</span>
+          </div>
+        </div>
+
+        <details class="verdict-compare">
+          <summary>
+            <span>Compare Agently Bespoke Engineering vs Stock shadcn/ui + Radix + Tailwind Defaults</span>
+            <span class="ag-kbd">Expand Matrix ▾</span>
+          </summary>
+          <div class="verdict-table-wrap">
+            <table class="verdict-table">
+              <thead>
+                <tr>
+                  <th>Optical Dimension</th>
+                  <th>Stock Dark-Mode Kit (shadcn/ui + Tailwind)</th>
+                  <th>Agently Bespoke Precision (agently.dev)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ink vs Canvas</strong></td>
+                  <td>Harsh <code>#FFFFFF</code> on near-black <code>#09090B</code> causing OLED astigmatic halation</td>
+                  <td>Warm stone chalk <code>#F5F5F4</code> on neutral <code>#1A1A1A</code> (<code>15.1:1</code> AAA); pure <code>#000000</code> reserved strictly for hardware notch</td>
+                </tr>
+                <tr>
+                  <td><strong>Card Hairlines</strong></td>
+                  <td><code>border: 1px solid hsl(...)</code> creating corner background-bleed seams</td>
+                  <td><code>box-shadow: inset 0 0 0 1px rgba(255,255,255,0.075)</code> + Retina <code>0.5px</code> frosted rings</td>
+                </tr>
+                <tr>
+                  <td><strong>Font Weights</strong></td>
+                  <td>Integer steps <code>400 / 500 / 600 / 700</code> (600+ bloats on dark surfaces)</td>
+                  <td>Fractional variable <code>510</code> (13–14px UI), <code>590</code> (subheads), <code>500</code> @ <code>-0.045em</code> (89px H1)</td>
+                </tr>
+                <tr>
+                  <td><strong>Nested Radii</strong></td>
+                  <td>Uniform <code>rounded-lg</code> inside <code>rounded-xl</code> causing pinched corners</td>
+                  <td>Strict concentric formula <code>R_inner = R_outer - Padding</code> (<code>22 - 6 = 16px</code>, <code>12 - 4 = 8px</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary CTAs</strong></td>
+                  <td>Saturated brand purple/indigo buttons competing with status badges</td>
+                  <td>Monochrome warm ivory <code>#F5F5F4</code> pills; color reserved strictly for amber <code>#E8BA8A</code> human signals &amp; agent identity</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Sticky Quick-Jump Section Pills & Copy Mode Toggle
+       ===================================================================== -->
+  <div class="lab-subnav-wrap">
+    <div class="lab-subnav">
+      <nav class="lab-subnav__pills" aria-label="Laboratory Sections">
+        <a href="#crispness" class="lab-jump-pill is-active">01 · 7-Pillar Crispness</a>
+        <a href="#palette" class="lab-jump-pill">02 · Surfaces &amp; Squircles</a>
+        <a href="#typography" class="lab-jump-pill">03 · Optical Typography</a>
+        <a href="#components" class="lab-jump-pill">04 · Buttons &amp; Tray</a>
+        <a href="#bento-primitives" class="lab-jump-pill">05 · Quota &amp; Gen-UI</a>
+        <a href="#disclosures" class="lab-jump-pill">06 · Native Disclosures</a>
+      </nav>
+
+      <div class="ag-segs" role="group" aria-label="Swatch Copy Format">
+        <button type="button" class="ag-segs__btn is-active" data-copy-format="var" aria-pressed="true">CSS var()</button>
+        <button type="button" class="ag-segs__btn" data-copy-format="raw" aria-pressed="false">Raw HEX</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ===================================================================
+         01 · Interactive 7-Pillar "Crispness Deconstructor"
+         =================================================================== -->
+    <section id="crispness" class="ag-section" aria-labelledby="title-crispness">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">01</span>
+              <span class="ag-eyebrow">Live Optical A/B Experiments</span>
+            </div>
+            <h2 id="title-crispness" class="ag-h2">The 7-Pillar Crispness Deconstructor.</h2>
+            <p class="ag-sub">
+              Toggle each optical engineering rule OFF and ON in real time to witness why stock dark-mode interfaces look blurry while Agently’s surfaces snap into focus.
+            </p>
+          </div>
+        </div>
+
+        <div class="decon-grid">
+          <!-- Toggle 1: Anti-Halation Contrast -->
+          <article class="decon-card">
+            <div class="decon-card__top">
+              <div>
+                <span class="decon-card__pillar">PILLAR 01 &amp; 02 · LUMINANCE CALIBRATION</span>
+                <h3 class="decon-card__title">Anti-Halation Warm Chalk on Charcoal</h3>
+                <p class="decon-card__desc">Replaces harsh <code>#FFFFFF</code> on <code>#000000</code> glare with warm stone chalk <code>#F5F5F4</code> on <code>#1A1A1A</code> (<code>15.1:1</code> AAA).</p>
+              </div>
+              <button
+                type="button"
+                class="crisp-toggle-btn"
+                aria-pressed="true"
+                data-crisp-toggle="stage-halation"
+                data-crisp-readout="readout-halation"
+                data-formula-on="Active: color: #F5F5F4 on background: #1A1A1A (15.1:1 AAA · Zero astigmatic halation)"
+                data-formula-off="Degraded: color: #FFFFFF on background: #000000 (21:1 OLED pixel bloom & halation)">
+                <span class="crisp-toggle-dot" aria-hidden="true"></span>
+                <span class="js-crisp-state">Agently Crisp ON</span>
+              </button>
+            </div>
+
+            <div id="stage-halation" class="decon-stage decon-stage--halation">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+                <strong style="font-size: 1.05rem; letter-spacing: -0.015em;">Good afternoon, Maya. Board call at 3.</strong>
+                <span class="hw-notch__count tabular-nums">6 need you</span>
+              </div>
+              <p class="decon-subcopy" style="margin: 0; font-size: 0.84rem; color: #DADAD7; line-height: 1.55;">
+                Pure <code>#000000</code> is reserved strictly for the MacBook hardware notch silhouette so the viewport feels lit by ambient tungsten rather than glowing neon pixels.
+              </p>
+            </div>
+
+            <div id="readout-halation" class="decon-formula-bar">
+              Active: color: #F5F5F4 on background: #1A1A1A (15.1:1 AAA · Zero astigmatic halation)
+            </div>
+          </article>
+
+          <!-- Toggle 2: Subpixel Inset Hairline Rings -->
+          <article class="decon-card">
+            <div class="decon-card__top">
+              <div>
+                <span class="decon-card__pillar">PILLAR 03 · HAIRLINE PHYSICS</span>
+                <h3 class="decon-card__title">Subpixel Inset Rings &amp; Top Specular Rim</h3>
+                <p class="decon-card__desc">Eliminates external CSS <code>border</code> corner seams using <code>inset 0 0 0 1px</code> alpha rings + overhead top light rim.</p>
+              </div>
+              <button
+                type="button"
+                class="crisp-toggle-btn"
+                aria-pressed="true"
+                data-crisp-toggle="stage-hairline"
+                data-crisp-readout="readout-hairline"
+                data-formula-on="Active: box-shadow: inset 0 0 0 1px rgba(255,255,255,.075), inset 0 1px 0 rgba(255,255,255,.22)"
+                data-formula-off="Degraded: border: 2px solid #3A3A3A (flat unlit top edge & outer corner bleed)">
+                <span class="crisp-toggle-dot" aria-hidden="true"></span>
+                <span class="js-crisp-state">Agently Crisp ON</span>
+              </button>
+            </div>
+
+            <div id="stage-hairline" class="decon-stage decon-stage--hairline">
+              <div class="hairline-specimen-box">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <span style="font-size: 0.88rem; font-weight: 590;">Recessed Card with Overhead Specular Catch</span>
+                  <span class="ag-kbd">0.075 α</span>
+                </div>
+                <p style="margin: 0.35rem 0 0; font-size: 0.78rem; color: #9F9F9C;">
+                  Notice the warm 1px specular sheen along the top edge catching the MacBook notch lamp above.
+                </p>
+              </div>
+            </div>
+
+            <div id="readout-hairline" class="decon-formula-bar">
+              Active: box-shadow: inset 0 0 0 1px rgba(255,255,255,.075), inset 0 1px 0 rgba(255,255,255,.22)
+            </div>
+          </article>
+
+          <!-- Toggle 3: Concentric Radius Geometry Visualizer -->
+          <article class="decon-card">
+            <div class="decon-card__top">
+              <div>
+                <span class="decon-card__pillar">PILLAR 04 · CONCENTRIC GEOMETRY</span>
+                <h3 class="decon-card__title">Concentric Radius Visualizer (R_inner = R_outer − P)</h3>
+                <p class="decon-card__desc">Drag outer radius &amp; padding sliders or break concentricity to see why nested curves pinch when uncalibrated.</p>
+              </div>
+              <button type="button" id="btn-concentric-lock" class="crisp-toggle-btn" aria-pressed="true">
+                <span class="crisp-toggle-dot" aria-hidden="true"></span>
+                <span class="js-crisp-state">Formula Locked ON</span>
+              </button>
+            </div>
+
+            <div class="decon-stage">
+              <div class="concentric-controls">
+                <div class="slider-field">
+                  <label for="slider-r-outer"><span>Outer Radius (R_outer)</span><strong id="val-r-outer" class="tabular-nums">22px</strong></label>
+                  <input id="slider-r-outer" type="range" min="10" max="32" value="22">
+                </div>
+                <div class="slider-field">
+                  <label for="slider-pad"><span>Container Padding (P)</span><strong id="val-pad" class="tabular-nums">6px</strong></label>
+                  <input id="slider-pad" type="range" min="2" max="16" value="6">
+                </div>
+              </div>
+
+              <div id="concentric-outer-box" class="concentric-outer-demo">
+                <div id="concentric-inner-box" class="concentric-inner-demo">
+                  <div>
+                    <strong style="display: block; font-size: 0.84rem;">Copperleaf renewal quote</strong>
+                    <span style="font-size: 0.74rem; color: #9F9F9C;">Uniform parallel corner wall thickness</span>
+                  </div>
+                  <span class="sf-btn sf-btn--primary sf-btn--xs">Approve</span>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem;">
+                <button type="button" class="ag-app-btn" style="height: 1.65rem; font-size: 0.7rem;" data-concentric-preset="22,6">Tray 22→16</button>
+                <button type="button" class="ag-app-btn" style="height: 1.65rem; font-size: 0.7rem;" data-concentric-preset="18,6">Popover 18→12</button>
+                <button type="button" class="ag-app-btn" style="height: 1.65rem; font-size: 0.7rem;" data-concentric-preset="12,4">BYOK 12→8</button>
+                <button type="button" class="ag-app-btn" style="height: 1.65rem; font-size: 0.7rem;" data-concentric-preset="10,2">Segs 10→8</button>
+              </div>
+            </div>
+
+            <div id="concentric-formula-readout" class="decon-formula-bar">
+              Concentric Locked: R_outer (22px) − Padding (6px) = R_inner (16px)
+            </div>
+          </article>
+
+          <!-- Toggle 4: Fractional Optical Typography -->
+          <article class="decon-card">
+            <div class="decon-card__top">
+              <div>
+                <span class="decon-card__pillar">PILLAR 01 &amp; 07 · OPTICAL VARIABLE AXES</span>
+                <h3 class="decon-card__title">Fractional Weights (500 / 510 / 590) &amp; Negative Tracking</h3>
+                <p class="decon-card__desc">Prevents dark-mode counter clogging at display sizes while adding +10 stem density to 13px app labels.</p>
+              </div>
+              <button
+                type="button"
+                class="crisp-toggle-btn"
+                aria-pressed="true"
+                data-crisp-toggle="stage-type-crisp"
+                data-crisp-readout="readout-type-crisp"
+                data-formula-on="Active: Inter wght 500 (-0.045em display) + wght 510 (-0.01em UI) + antialiased"
+                data-formula-off="Degraded: Integer font-weight: 700 + 0em tracking (bloated stems & clogged counters)">
+                <span class="crisp-toggle-dot" aria-hidden="true"></span>
+                <span class="js-crisp-state">Agently Crisp ON</span>
+              </button>
+            </div>
+
+            <div id="stage-type-crisp" class="decon-stage decon-stage--type">
+              <p class="decon-type-headline">Agents scale. Now you do too.</p>
+              <div class="decon-type-ui-row tabular-nums">
+                13px App Control Row · 510 Optical Stem Weight · 88% 5h · $1,060,000 ARR
+              </div>
+            </div>
+
+            <div id="readout-type-crisp" class="decon-formula-bar">
+              Active: Inter wght 500 (-0.045em display) + wght 510 (-0.01em UI) + antialiased
+            </div>
+          </article>
+        </div>
+
+        <!-- Pillars 5, 6, 7 Supporting Architectural Trio -->
+        <div class="pillars-trio">
+          <div class="pillar-mini-card">
+            <span class="decon-card__pillar">PILLAR 05 · SINGLE LIGHT ORIGIN</span>
+            <h4>Notch Conic Lamp + 0.055 SVG Grain</h4>
+            <p>All stage illumination radiates from the top <code>300×38px</code> MacBook notch cone overlaid with <code>feTurbulence</code> noise to eliminate 8-bit dark gradient banding.</p>
+          </div>
+          <div class="pillar-mini-card">
+            <span class="decon-card__pillar">PILLAR 06 · ALPHA EDGE FEATHERING</span>
+            <h4>mask-image Dissolves (Zero Hard Crops)</h4>
+            <p>Recessed Bento wells and sticky glass headers dissolve smoothly via <code>mask-image: linear-gradient(180deg, #000 calc(100% - 110px), transparent)</code>.</p>
+          </div>
+          <div class="pillar-mini-card">
+            <span class="decon-card__pillar">PILLAR 07 · NUMERIC LOCK</span>
+            <h4>Universal tabular-nums Alignment</h4>
+            <p>Every live approval counter, quota gauge percentage (<code>88% 5h</code>), and <code>112px</code> pricing numeral enforces fixed-width digit metrics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · Multi-Theme Surface Architecture & OKLab Squircle Palettes
+         =================================================================== -->
+    <section id="palette" class="ag-section" aria-labelledby="title-palette">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">02</span>
+              <span class="ag-eyebrow">Click Any Swatch to Copy</span>
+            </div>
+            <h2 id="title-palette" class="ag-h2">Surface Architecture &amp; OKLab Squircles.</h2>
+            <p class="ag-sub">
+              Monochrome warm ivory handles primary actions so chromatic color always carries real signal: champagne-amber for human decisions, aurora accents for live telemetry, and 4-radial OKLab squircles for apps.
+            </p>
+          </div>
+        </div>
+
+        <!-- Elevation Steps (#000000 -> #303030) -->
+        <div class="palette-block">
+          <div class="palette-block__head">
+            <h3 class="palette-block__title">7-Step Obsidian &amp; Charcoal Elevation Ladder</h3>
+            <span class="palette-block__note">+6 to +9 RGB increments per elevation tier · Switch Look in top bar to inspect live re-theming</span>
+          </div>
+          <div class="surfaces-grid">
+            <button type="button" class="ag-swatch" data-copy-var="var(--g-notch)" data-copy-raw="#000000" data-token-name="Hardware Notch">
+              <span class="ag-swatch__chip" style="background: #000000;"><span class="ag-swatch__tag">Notch</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">MacBook Notch</span><span class="ag-swatch__hex">#000000</span><span class="ag-swatch__var">--g-notch</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-wall)" data-copy-raw="#09090C" data-token-name="Theater Wall">
+              <span class="ag-swatch__chip" style="background: #09090C;"><span class="ag-swatch__tag">Wall</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Stage Wall</span><span class="ag-swatch__hex">#09090C</span><span class="ag-swatch__var">--f-wall</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-frame)" data-copy-raw="#111111" data-token-name="Recessed Well / Frame">
+              <span class="ag-swatch__chip" style="background: #111111;"><span class="ag-swatch__tag">Well</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Recessed Frame</span><span class="ag-swatch__hex">#111111</span><span class="ag-swatch__var">--f-frame</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-ground)" data-copy-raw="#1A1A1A" data-token-name="Page Ground">
+              <span class="ag-swatch__chip" style="background: #1A1A1A;"><span class="ag-swatch__tag">Canvas ★</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Charcoal Ground</span><span class="ag-swatch__hex">#1A1A1A</span><span class="ag-swatch__var">--f-ground</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--sgm-surface)" data-copy-raw="#1C1C1C" data-token-name="Mega-Menu Surface">
+              <span class="ag-swatch__chip" style="background: #1C1C1C;"><span class="ag-swatch__tag">Menu</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Popover Surface</span><span class="ag-swatch__hex">#1C1C1C</span><span class="ag-swatch__var">--sgm-surface</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-card)" data-copy-raw="#202020" data-token-name="Primary Bento Card">
+              <span class="ag-swatch__chip" style="background: #202020;"><span class="ag-swatch__tag">Card</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Bento Card</span><span class="ag-swatch__hex">#202020</span><span class="ag-swatch__var">--f-card</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-raise)" data-copy-raw="#272727" data-token-name="Elevated Raise">
+              <span class="ag-swatch__chip" style="background: #272727;"><span class="ag-swatch__tag">Raise</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Nested Panel</span><span class="ag-swatch__hex">#272727</span><span class="ag-swatch__var">--f-raise</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-raise3)" data-copy-raw="#303030" data-token-name="Highest Solid Tier">
+              <span class="ag-swatch__chip" style="background: #303030;"><span class="ag-swatch__tag">Raise 3</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Active Tab / Hover</span><span class="ag-swatch__hex">#303030</span><span class="ag-swatch__var">--f-raise3</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Warm Chalk Ink Ramp & Champagne-Amber / Aurora Signals -->
+        <div class="palette-block">
+          <div class="palette-block__head">
+            <h3 class="palette-block__title">Warm Chalk Ink Ramp, Champagne-Amber Signal &amp; Aurora Spectrum</h3>
+            <span class="palette-block__note">AAA/AA calibrated foregrounds + semantic light tokens</span>
+          </div>
+          <div class="surfaces-grid">
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-tx)" data-copy-raw="#F5F5F4" data-token-name="Primary Warm Chalk Ink">
+              <span class="ag-swatch__chip" style="background: #F5F5F4;"><span class="ag-swatch__tag ag-swatch__tag--light">15.1:1 AAA</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Warm Chalk Ink</span><span class="ag-swatch__hex">#F5F5F4</span><span class="ag-swatch__var">--f-tx</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-tx2)" data-copy-raw="#DADAD7" data-token-name="Secondary Silver Ink">
+              <span class="ag-swatch__chip" style="background: #DADAD7;"><span class="ag-swatch__tag ag-swatch__tag--light">11.8:1 AAA</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Secondary Ink</span><span class="ag-swatch__hex">#DADAD7</span><span class="ag-swatch__var">--f-tx2</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-tx3)" data-copy-raw="#9F9F9C" data-token-name="Muted Lead Ink">
+              <span class="ag-swatch__chip" style="background: #9F9F9C;"><span class="ag-swatch__tag ag-swatch__tag--light">6.3:1 AA</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Muted Metadata</span><span class="ag-swatch__hex">#9F9F9C</span><span class="ag-swatch__var">--f-tx3</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-tx4)" data-copy-raw="#7C7C78" data-token-name="Subtle Timestamp Ink">
+              <span class="ag-swatch__chip" style="background: #7C7C78;"><span class="ag-swatch__tag">3.9:1</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Subtle Hint</span><span class="ag-swatch__hex">#7C7C78</span><span class="ag-swatch__var">--f-tx4</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--f-ask)" data-copy-raw="#E8BA8A" data-token-name="Needs-You Champagne Amber">
+              <span class="ag-swatch__chip" style="background: #E8BA8A;"><span class="ag-swatch__tag ag-swatch__tag--light">Human Signal</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Needs-You Amber</span><span class="ag-swatch__hex">#E8BA8A</span><span class="ag-swatch__var">--f-ask</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--sgm-mint)" data-copy-raw="#2DFFAB" data-token-name="Aurora Electric Mint">
+              <span class="ag-swatch__chip" style="background: #2DFFAB;"><span class="ag-swatch__tag ag-swatch__tag--light">Aurora 1</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Aurora Mint</span><span class="ag-swatch__hex">#2DFFAB</span><span class="ag-swatch__var">--sgm-mint</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--sgm-sky)" data-copy-raw="#7EC4FF" data-token-name="Aurora Sky Cyan">
+              <span class="ag-swatch__chip" style="background: #7EC4FF;"><span class="ag-swatch__tag ag-swatch__tag--light">Aurora 2</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Aurora Sky</span><span class="ag-swatch__hex">#7EC4FF</span><span class="ag-swatch__var">--sgm-sky</span></span>
+            </button>
+            <button type="button" class="ag-swatch" data-copy-var="var(--sgm-pink)" data-copy-raw="#FF7AB6" data-token-name="Aurora Rose Pink">
+              <span class="ag-swatch__chip" style="background: #FF7AB6;"><span class="ag-swatch__tag ag-swatch__tag--light">Aurora 3</span></span>
+              <span class="ag-swatch__meta"><span class="ag-swatch__name">Aurora Rose</span><span class="ag-swatch__hex">#FF7AB6</span><span class="ag-swatch__var">--sgm-pink</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7 OKLab 4-Radial App Squircle Icon Tiles -->
+        <div class="palette-block">
+          <div class="palette-block__head">
+            <h3 class="palette-block__title">7 OKLab 4-Radial App Squircle Icon Tiles (.t-*)</h3>
+            <span class="palette-block__note">3 corner radial gradients + 155° base linear gradient + 1px 16% white inset ring</span>
+          </div>
+          <div class="squircles-grid">
+            <button type="button" class="squircle-card" data-copy-var="var(--sgm-mint)" data-copy-raw="#22C98E" data-token-name="OKLab Squircle t-mint">
+              <span class="squircle-tile squircle-tile--mint" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Mint Drive</span><span class="squircle-card__cls">.t-mint · #22C98E</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--sgm-sky)" data-copy-raw="#4BA3FF" data-token-name="OKLab Squircle t-sky">
+              <span class="squircle-tile squircle-tile--sky" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Sky Calendar</span><span class="squircle-card__cls">.t-sky · #4BA3FF</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--sgm-pink)" data-copy-raw="#FF6FAE" data-token-name="OKLab Squircle t-pink">
+              <span class="squircle-tile squircle-tile--pink" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Pink Rooms</span><span class="squircle-card__cls">.t-pink · #FF6FAE</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--sgm-ember)" data-copy-raw="#FF8340" data-token-name="OKLab Squircle t-ember">
+              <span class="squircle-tile squircle-tile--ember" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Ember Mail</span><span class="squircle-card__cls">.t-ember · #FF8340</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--f-ask)" data-copy-raw="#EBA86E" data-token-name="OKLab Squircle t-warm">
+              <span class="squircle-tile squircle-tile--warm" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Warm Brief</span><span class="squircle-card__cls">.t-warm · #EBA86E</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--f-lim-mid)" data-copy-raw="#E3B93A" data-token-name="OKLab Squircle t-gold">
+              <span class="squircle-tile squircle-tile--gold" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Gold Vault</span><span class="squircle-card__cls">.t-gold · #E3B93A</span></span>
+            </button>
+
+            <button type="button" class="squircle-card" data-copy-var="var(--f-tx3)" data-copy-raw="#6B7280" data-token-name="OKLab Squircle t-slate">
+              <span class="squircle-tile squircle-tile--slate" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Slate Repo</span><span class="squircle-card__cls">.t-slate · #6B7280</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Agent Persona Cast Badges -->
+        <div class="palette-block">
+          <div class="palette-block__head">
+            <h3 class="palette-block__title">Agent Persona Identity Tokens &amp; External Claude MCP</h3>
+            <span class="palette-block__note">Powers animated 48×48 agent orbs, multiplayer cursors, and timeline lanes</span>
+          </div>
+          <div class="personas-row">
+            <button type="button" class="persona-chip" data-copy-var="var(--agent-prospector)" data-copy-raw="#3E90E0" data-token-name="Agent Prospector">
+              <span class="persona-orb" style="background: #3E90E0;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Prospector</span><span class="squircle-card__cls">#3E90E0 · --agent-prospector</span></span>
+            </button>
+
+            <button type="button" class="persona-chip" data-copy-var="var(--agent-writer)" data-copy-raw="#EA7FB4" data-token-name="Agent Writer">
+              <span class="persona-orb" style="background: #EA7FB4;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Writer</span><span class="squircle-card__cls">#EA7FB4 · --agent-writer</span></span>
+            </button>
+
+            <button type="button" class="persona-chip" data-copy-var="var(--agent-ledger)" data-copy-raw="#0EC6E1" data-token-name="Agent Ledger">
+              <span class="persona-orb" style="background: #0EC6E1;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Ledger</span><span class="squircle-card__cls">#0EC6E1 · --agent-ledger</span></span>
+            </button>
+
+            <button type="button" class="persona-chip" data-copy-var="var(--agent-analyst)" data-copy-raw="#0FC1B2" data-token-name="Agent Analyst">
+              <span class="persona-orb" style="background: #0FC1B2;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Analyst</span><span class="squircle-card__cls">#0FC1B2 · --agent-analyst</span></span>
+            </button>
+
+            <button type="button" class="persona-chip" data-copy-var="var(--agent-claude)" data-copy-raw="#D97757" data-token-name="External Claude MCP">
+              <span class="persona-orb" style="background: #D97757; color: #FFFFFF;" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
+              </span>
+              <span class="squircle-card__text"><span class="squircle-card__name">Claude MCP</span><span class="squircle-card__cls">#D97757 · --agent-claude</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · Variable Inter + Geist Mono Optical Scale Playground
+         =================================================================== -->
+    <section id="typography" class="ag-section" aria-labelledby="title-typography">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">03</span>
+              <span class="ag-eyebrow">Variable Inter (100..900) + Geist Mono</span>
+            </div>
+            <h2 id="title-typography" class="ag-h2">Optical Scale Playground.</h2>
+            <p class="ag-sub">
+              Test every live Agently typographic role—from <code>112px</code> <code>-0.05em</code> pricing numerals and <code>89px</code> display headlines down to <code>510</code>-weight app UI and <code>Geist Mono</code> terminal tokens.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Editable Optical Playground -->
+        <div class="type-lab" aria-label="Interactive Optical Typography Playground">
+          <div class="type-lab__toolbar">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <div class="ag-segs" role="group" aria-label="Select Typographic Preset">
+                <button type="button" class="ag-segs__btn" data-optical-preset="numeral" aria-pressed="false">112px Numeral</button>
+                <button type="button" class="ag-segs__btn is-active" data-optical-preset="h1" aria-pressed="true">89px Hero H1</button>
+                <button type="button" class="ag-segs__btn" data-optical-preset="h2" aria-pressed="false">64px Section H2</button>
+                <button type="button" class="ag-segs__btn" data-optical-preset="quote" aria-pressed="false">30px Pull-Quote</button>
+                <button type="button" class="ag-segs__btn" data-optical-preset="appui" aria-pressed="false">14px 510 UI</button>
+                <button type="button" class="ag-segs__btn" data-optical-preset="mono" aria-pressed="false">Geist Mono</button>
+              </div>
+
+              <div class="ag-segs" role="group" aria-label="Fractional Variable Weight">
+                <button type="button" class="ag-segs__btn" data-optical-weight="400" aria-pressed="false">400</button>
+                <button type="button" class="ag-segs__btn" data-optical-weight="420" aria-pressed="false">420</button>
+                <button type="button" class="ag-segs__btn is-active" data-optical-weight="500" aria-pressed="true">500</button>
+                <button type="button" class="ag-segs__btn" data-optical-weight="510" aria-pressed="false">510</button>
+                <button type="button" class="ag-segs__btn" data-optical-weight="590" aria-pressed="false">590</button>
+                <button type="button" class="ag-segs__btn" data-optical-weight="600" aria-pressed="false">600</button>
+              </div>
+            </div>
+
+            <button type="button" id="btn-copy-optical-css" class="ag-app-btn">Copy CSS Rule</button>
+          </div>
+
+          <div id="type-lab-stage" class="type-lab__stage">
+            <p
+              id="type-lab-editable"
+              class="type-lab__editable"
+              contenteditable="true"
+              spellcheck="false"
+              role="textbox"
+              aria-label="Editable live Inter and Geist Mono specimen">Agents scale. Now you do too.</p>
+
+            <div class="type-lab__meta-bar">
+              <span>Click text above to edit live</span>
+              <span id="type-lab-readout">89.28px Display H1 · weight 500 · tracking -0.045em · leading 1.05 · opsz auto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Computed Typography Specimen Table -->
+        <div class="type-matrix">
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">Pricing Giant Numeral</span>
+              <span class="type-matrix__token">var(--f-t-num)</span>
+              <span class="type-matrix__metrics">112px · wght 500 · -0.05em · lh 1.0 · tnum</span>
+            </div>
+            <div>
+              <p class="sample-num-112 tabular-nums"><sup>$</sup>24</p>
+            </div>
+          </div>
+
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">Two-Tone Display H1</span>
+              <span class="type-matrix__token">var(--f-t-h1)</span>
+              <span class="type-matrix__metrics">89.28px · wght 500 · -0.045em · lh 1.05</span>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: var(--f-t-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em;">
+                <span style="color: var(--f-tx);">Agents scale.</span>
+                <span style="color: var(--f-tx-dim-hero);">Now you do too.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">Section Display H2</span>
+              <span class="type-matrix__token">var(--f-t-h2)</span>
+              <span class="type-matrix__metrics">64px · wght 500 · -0.04em · lh 1.05</span>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: var(--f-t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em;">You only see what needs a person.</p>
+            </div>
+          </div>
+
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">Inverted Pull-Quote</span>
+              <span class="type-matrix__token">var(--f-t-quote)</span>
+              <span class="type-matrix__metrics">30px · wght 500 · -0.025em · #F5F5F4 card</span>
+            </div>
+            <div style="background: var(--f-inv); color: var(--f-on-inv); padding: 1.15rem 1.35rem; border-radius: var(--f-r-win);">
+              <p style="margin: 0; font-size: var(--f-t-quote); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em;">
+                “Linus prepped every renewal deck overnight; I approved three quotes over coffee.”
+              </p>
+            </div>
+          </div>
+
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">Bento Same-Size Pair</span>
+              <span class="type-matrix__token">var(--f-t-body)</span>
+              <span class="type-matrix__metrics">16px/600 #F5F5F4 H3 + 16px/400 #DADAD7 P</span>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: var(--f-t-body); font-weight: 600; letter-spacing: -0.01em; color: var(--f-tx);">Bring your own subscription</p>
+              <p style="margin: 0; font-size: var(--f-t-body); font-weight: 400; color: var(--f-tx2);">Agents on your Mac run on the Claude, ChatGPT, Gemini, or Grok plan you already pay for.</p>
+            </div>
+          </div>
+
+          <div class="type-matrix__row">
+            <div class="type-matrix__spec">
+              <span class="type-matrix__role">510 App UI + Geist Mono</span>
+              <span class="type-matrix__token">var(--f-t-ui) · --font-mono</span>
+              <span class="type-matrix__metrics">14px · wght 510 + 6px &lt;kbd&gt; badges</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+              <span style="font-size: var(--f-t-ui); font-weight: 510; letter-spacing: -0.01em;">Search or ask Linus</span>
+              <kbd class="ag-kbd">⌘K</kbd>
+              <kbd class="ag-kbd">⌥Space</kbd>
+              <code style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--f-ask); background: var(--f-frame); padding: 0.22rem 0.55rem; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--f-line);">mcp://hubspot/renewals</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · Complete Agently Component Specimens (Buttons, Notch & Frosted Tray)
+         =================================================================== -->
+    <section id="components" class="ag-section" aria-labelledby="title-components">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">04</span>
+              <span class="ag-eyebrow">Copyable HTML &amp; CSS Drawers</span>
+            </div>
+            <h2 id="title-components" class="ag-h2">Bespoke Component Specimens.</h2>
+            <p class="ag-sub">
+              Every signature primitive from <code>agently.dev</code>—built with recessed <code>#111111</code> stage wells inside <code>28px</code> <code>#202020</code> cards and copy-ready HTML/CSS drawers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 4A: Buttons & Hardware Notch Live Pill -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">Monochrome Pill CTAs, Amber Approval Actions &amp; Native 510 App Buttons</h3>
+              <span class="comp-panel__badge">.sf-btn + .ag-app-btn</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" class="ag-app-btn" data-copy-code="code-ag-buttons" data-code-label="Agently Buttons HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-ag-buttons" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+              <button type="button" class="sf-btn sf-btn--primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83"/><path d="M15.96 6.3c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+                <span>Download for Mac</span>
+              </button>
+              <button type="button" class="sf-btn sf-btn--sys">Talk to us</button>
+              <button type="button" class="sf-btn sf-btn--primary sf-btn--sm">Approve</button>
+              <button type="button" class="sf-btn sf-btn--amber sf-btn--sm">● Needs you · 2</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; padding-top: 1rem; border-top: 1px solid var(--f-line);">
+              <span style="font-size: var(--f-t-micro); color: var(--f-tx3); margin-right: 0.35rem;">Desktop App 8px Controls (wght 510):</span>
+              <button type="button" class="ag-app-btn ag-app-btn--primary">Save layout</button>
+              <button type="button" class="ag-app-btn">Customize</button>
+              <button type="button" class="ag-app-btn ag-app-btn--quiet">Dismiss</button>
+              <button type="button" class="ag-app-btn ag-app-btn--danger">Revoke token</button>
+            </div>
+          </div>
+
+          <div id="drawer-ag-buttons" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Agently Monochrome Pill &amp; Desktop App 510 Button Markup</span>
+              <span>tokens.css + kit.css</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-ag-buttons">&lt;!-- Marketing Inverted Monochrome Pill (#F5F5F4 bg / #121212 ink, 48px) --&gt;
+&lt;button type="button" class="sf-btn sf-btn--primary"&gt;Download for Mac&lt;/button&gt;
+
+&lt;!-- Apple System Translucent Secondary Pill (rgba(118,118,128,.24)) --&gt;
+&lt;button type="button" class="sf-btn sf-btn--sys"&gt;Talk to us&lt;/button&gt;
+
+&lt;!-- Champagne-Amber Human-in-the-Loop Action (#E8BA8A) --&gt;
+&lt;button type="button" class="sf-btn sf-btn--amber sf-btn--sm"&gt;Needs you · 2&lt;/button&gt;
+
+&lt;!-- Native Desktop App 8px-Radius 510-Weight Controls --&gt;
+&lt;button type="button" class="ag-app-btn ag-app-btn--primary"&gt;Save layout&lt;/button&gt;
+&lt;button type="button" class="ag-app-btn"&gt;Customize&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel 4B: Frosted "Needs you" Approval Tray & Multiplayer Agent Cursors -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">Frosted “Needs you” Approval Tray (blur 26px) &amp; Multiplayer Agent Cursors</h3>
+              <span class="comp-panel__badge">22px → 6px → 14px Concentric</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" id="btn-reset-tray" class="ag-app-btn">Reset Queue</button>
+              <button type="button" class="ag-app-btn" data-copy-code="code-ag-tray" data-code-label="Needs You Tray HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-ag-tray" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well">
+            <div class="needs-you-stage">
+              <!-- Frosted Approval Tray -->
+              <div class="nl-tray" role="region" aria-label="Needs You One-Press Approval Tray">
+                <div class="nl-tray__head">
+                  <span class="nl-tray__title">
+                    <span>Needs you</span>
+                    <span id="tray-pending-count" class="hw-notch__count tabular-nums">3</span>
+                  </span>
+                  <span class="nl-tray__hint">One press each</span>
+                </div>
+
+                <div class="nl-row nl-row--lit">
+                  <div class="nl-row__left">
+                    <span class="squircle-tile squircle-tile--ember" style="width: 2.25rem; height: 2.25rem;" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 6v7m10-10h-7M9 12H2"/></svg>
+                    </span>
+                    <div class="nl-row__text">
+                      <span class="nl-row__title">Copperleaf wants 10% to renew</span>
+                      <span class="nl-row__sub">HubSpot · Deal desk · $15,120/yr</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sf-btn sf-btn--primary sf-btn--xs" data-approve-row>Approve</button>
+                </div>
+
+                <div class="nl-row">
+                  <div class="nl-row__left">
+                    <span class="squircle-tile squircle-tile--sky" style="width: 2.25rem; height: 2.25rem;" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/></svg>
+                    </span>
+                    <div class="nl-row__text">
+                      <span class="nl-row__title">Post the launch note at 4 pm?</span>
+                      <span class="nl-row__sub">Social · Slack #announcements</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sf-btn sf-btn--sys sf-btn--xs" data-approve-row>Approve</button>
+                </div>
+
+                <div class="nl-row" style="margin-bottom: 0;">
+                  <div class="nl-row__left">
+                    <span class="squircle-tile squircle-tile--warm" style="width: 2.25rem; height: 2.25rem;" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <div class="nl-row__text">
+                      <span class="nl-row__title">Send Rosa Bell the Larkspur quote?</span>
+                      <span class="nl-row__sub">Linus · Gmail Draft #1042</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sf-btn sf-btn--sys sf-btn--xs" data-approve-row>Approve</button>
+                </div>
+
+                <div class="nl-tray__foot">
+                  <span id="tray-done-count" class="tabular-nums">4 working · 188 done on their own</span>
+                  <span style="color: #8FBF9F;">● Live</span>
+                </div>
+              </div>
+
+              <!-- Multiplayer Named Agent Cursor Pills -->
+              <div class="cursors-showcase" aria-label="Multiplayer Named Agent Cursors">
+                <span style="font-size: var(--f-t-micro); color: var(--f-tx3);">Named Multiplayer Agent Cursors (.xgc-cur + .xgc-tag):</span>
+
+                <div class="agent-cursor-item">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#3E90E0" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 3l16 7-7 2-2 7L4 3z"/></svg>
+                  <span class="agent-cursor-pill" style="background: #3E90E0;"><strong>Deal desk</strong> <span>Copperleaf needs you</span></span>
+                </div>
+
+                <div class="agent-cursor-item">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#EA7FB4" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 3l16 7-7 2-2 7L4 3z"/></svg>
+                  <span class="agent-cursor-pill" style="background: #EA7FB4;"><strong>Writer</strong> <span>Handed to you</span></span>
+                </div>
+
+                <div class="agent-cursor-item">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#0EC6E1" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 3l16 7-7 2-2 7L4 3z"/></svg>
+                  <span class="agent-cursor-pill" style="background: #0EC6E1;"><strong>Ledger</strong> <span>Matching payouts</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-ag-tray" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Frosted Needs-You Tray &amp; Agent Cursor Markup</span>
+              <span>backdrop-filter: blur(26px) saturate(1.4)</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-ag-tray">&lt;div class="nl-tray"&gt;
+  &lt;div class="nl-tray__head"&gt;
+    &lt;span class="nl-tray__title"&gt;Needs you &lt;span class="hw-notch__count"&gt;3&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="nl-tray__hint"&gt;One press each&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="nl-row nl-row--lit"&gt;
+    &lt;span class="nl-row__title"&gt;Copperleaf wants 10% to renew&lt;/span&gt;
+    &lt;button type="button" class="sf-btn sf-btn--primary sf-btn--xs"&gt;Approve&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 · BYOK Quota Gauges, Generative UI Dot-Matrix & Mega-Menu Squircles
+         =================================================================== -->
+    <section id="bento-primitives" class="ag-section" aria-labelledby="title-bento">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">05</span>
+              <span class="ag-eyebrow">Bento Sub-Widgets &amp; Popovers</span>
+            </div>
+            <h2 id="title-bento" class="ag-h2">BYOK Quota Arcs, Generative UI &amp; Squircles.</h2>
+            <p class="ag-sub">
+              Interactive specimens of Agently’s dual-circle SVG subscription gauges, quarterly renewal dot-matrix chart (<code>$1.06M</code>), and 18px OKLab Mega-Menu popover.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 5A: BYOK Circular SVG Quota Gauges + Opus 5.5 Composer -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">BYOK Circular SVG Quota Gauges (88% Healthy vs 12% Amber Warning) &amp; Opus 5.5 Composer</h3>
+              <span class="comp-panel__badge">12px → 4px → 8px Menu</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" class="ag-app-btn" data-copy-code="code-ag-byok" data-code-label="BYOK Quota Gauges HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-ag-byok" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well">
+            <div class="byok-split">
+              <!-- BYOK Plan Selector Menu -->
+              <div class="sd-menu" role="listbox" aria-label="Your own AI plans">
+                <div class="sd-menu__head">
+                  <span>Your own plans</span>
+                  <span>No Agently credits</span>
+                </div>
+
+                <!-- Claude Max 88% -->
+                <button type="button" class="sd-opt is-selected" data-byok-model="Opus 5.5">
+                  <span class="sd-opt__left">
+                    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="58 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                      <circle cx="13" cy="13" r="6.8" fill="none" stroke="#6FCF97" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="26 43" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <span>Claude Max</span>
+                  </span>
+                  <span class="sd-opt__quota tabular-nums">88% 5h · 62% week ✓</span>
+                </button>
+
+                <!-- ChatGPT Pro 96% -->
+                <button type="button" class="sd-opt" data-byok-model="GPT-5 Pro">
+                  <span class="sd-opt__left">
+                    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="63 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                      <circle cx="13" cy="13" r="6.8" fill="none" stroke="#6FCF97" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="34 43" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <span>ChatGPT Pro</span>
+                  </span>
+                  <span class="sd-opt__quota tabular-nums">96% 5h · 81% week</span>
+                </button>
+
+                <!-- SuperGrok 54% -->
+                <button type="button" class="sd-opt" data-byok-model="Grok 4">
+                  <span class="sd-opt__left">
+                    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#E9C46A" stroke-width="2.1" stroke-dasharray="36 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <span>SuperGrok</span>
+                  </span>
+                  <span class="sd-opt__quota tabular-nums">54% 5h · 37% week</span>
+                </button>
+
+                <!-- Cursor Pro 12% Amber Warning -->
+                <button type="button" class="sd-opt" data-byok-model="Cursor Fast">
+                  <span class="sd-opt__left">
+                    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#E8BA8A" stroke-width="2.2" stroke-dasharray="9 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <span>Cursor Pro</span>
+                  </span>
+                  <span class="sd-opt__quota tabular-nums"><strong style="color: #E8BA8A; font-weight: 600;">12%</strong> 5h · 28% week</span>
+                </button>
+              </div>
+
+              <!-- Ask Linus Composer Bar -->
+              <div>
+                <p style="margin: 0 0 0.65rem; font-size: var(--f-t-meta); color: var(--f-tx2);">
+                  Select any subscription plan on the left to bind the active model chip inside Agently’s concentric composer bar:
+                </p>
+                <form id="byok-composer-form" class="sd-composer">
+                  <label for="byok-composer-input" class="sr-only">Ask Linus</label>
+                  <input id="byok-composer-input" type="text" class="sd-composer__input" placeholder="Ask Linus...">
+                  <span class="sd-composer__chip">
+                    <span style="width: 7px; height: 7px; border-radius: 99px; background: #6FCF97;" aria-hidden="true"></span>
+                    <span id="composer-model-label">Opus 5.5</span>
+                  </span>
+                  <button type="submit" class="sd-composer__send" aria-label="Send prompt to Linus">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-ag-byok" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Circular SVG Quota Gauge &amp; Ask Linus Composer Markup</span>
+              <span>stroke-dasharray quota arcs</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-ag-byok">&lt;button type="button" class="sd-opt is-selected"&gt;
+  &lt;svg width="26" height="26" viewBox="0 0 26 26"&gt;
+    &lt;circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2.1"/&gt;
+    &lt;circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="58 66" stroke-linecap="round" transform="rotate(-90 13 13)"/&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Claude Max&lt;/span&gt;
+  &lt;span class="tabular-nums"&gt;88% 5h · 62% week&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel 5B: Generative UI Dot-Matrix ($1.06M) & Mega-Menu Squircle Popover -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">Generative UI Dot-Matrix Card ($1.06M) &amp; Mega-Menu OKLab Popover</h3>
+              <span class="comp-panel__badge">Click any week column to inspect</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" class="ag-app-btn" data-copy-code="code-ag-genui" data-code-label="Generative UI &amp; Mega-Menu HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-ag-genui" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well">
+            <div class="byok-split">
+              <!-- Generative UI Dot-Matrix Metric Card -->
+              <div class="gen-ui-card" aria-label="Generative UI Quarterly Renewals Card">
+                <div class="gen-ui-card__head">
+                  <div style="display: flex; align-items: center; gap: 0.6rem;">
+                    <span class="squircle-tile squircle-tile--ember" style="width: 2rem; height: 2rem; border-radius: 8px;" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 6v7m10-10h-7M9 12H2"/></svg>
+                    </span>
+                    <div>
+                      <strong style="display: block; font-size: var(--f-t-ui);">Every renewal this quarter</strong>
+                      <span style="font-size: var(--f-t-micro); color: #9F9F9C;">HubSpot · before January 15</span>
+                    </div>
+                  </div>
+                  <span style="font-size: var(--f-t-micro); color: #8FBF9F; font-weight: 590;">✓ Started</span>
+                </div>
+
+                <div class="gen-ui-kpis tabular-nums">
+                  <div>
+                    <span class="gen-ui-kpi__val">31</span>
+                    <span class="gen-ui-kpi__lbl">renewals</span>
+                  </div>
+                  <div>
+                    <span class="gen-ui-kpi__val">$1.06M</span>
+                    <span class="gen-ui-kpi__lbl">a year</span>
+                  </div>
+                  <div>
+                    <span class="gen-ui-kpi__val">31</span>
+                    <span class="gen-ui-kpi__lbl">started</span>
+                  </div>
+                </div>
+
+                <div class="dot-matrix-chart" role="group" aria-label="Weekly Renewal Dot Matrix">
+                  <button type="button" class="dot-col-btn" data-dot-week="Nov 23" data-dot-summary="Week of Nov 23 · 3 renewals ($94,000 ARR) · All outreach started">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node dot-node--mint"></span>
+                    <span class="dot-col-lbl">Nov 23</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Nov 30" data-dot-summary="Week of Nov 30 · 5 renewals ($182,400 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Nov 30</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Dec 7" data-dot-summary="Week of Dec 7 · 4 renewals ($140,000 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Dec 7</span>
+                  </button>
+                  <button type="button" class="dot-col-btn is-active" data-dot-week="Dec 14" data-dot-summary="Peak Week Dec 14 · 6 renewals ($248,500 ARR) · Copperleaf 10% ask">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Dec 14</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Dec 21" data-dot-summary="Week of Dec 21 · 3 renewals ($112,000 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Dec 21</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Dec 28" data-dot-summary="Week of Dec 28 · 2 renewals ($68,000 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Dec 28</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Jan 4" data-dot-summary="Week of Jan 4 · 5 renewals ($136,100 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Jan 4</span>
+                  </button>
+                  <button type="button" class="dot-col-btn" data-dot-week="Jan 11" data-dot-summary="Week of Jan 11 · 3 renewals ($79,000 ARR)">
+                    <span class="dot-node"></span><span class="dot-node"></span><span class="dot-node"></span>
+                    <span class="dot-col-lbl">Jan 11</span>
+                  </button>
+                </div>
+
+                <div id="dot-matrix-readout" class="tabular-nums" style="margin-top: 0.65rem; font-size: var(--f-t-micro); color: #DADAD7;">
+                  Peak Week Dec 14 · 6 renewals ($248,500 ARR) · Copperleaf 10% ask
+                </div>
+              </div>
+
+              <!-- Mega-Menu OKLab Squircle Popover -->
+              <div class="mega-popover-specimen" aria-label="Integrations Mega-Menu Popover Specimen">
+                <div class="mega-popover-grid">
+                  <a href="#bento-primitives" class="mega-row">
+                    <span class="squircle-tile squircle-tile--ember" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <span><span class="mega-row__title">Gmail</span><span class="mega-row__sub">Sends the email you approve</span></span>
+                  </a>
+                  <a href="#bento-primitives" class="mega-row">
+                    <span class="squircle-tile squircle-tile--mint" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+                    </span>
+                    <span><span class="mega-row__title">Google Drive</span><span class="mega-row__sub">Imports only the files you pick</span></span>
+                  </a>
+                  <a href="#bento-primitives" class="mega-row">
+                    <span class="squircle-tile squircle-tile--sky" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span><span class="mega-row__title">Google Calendar</span><span class="mega-row__sub">Creates and manages events</span></span>
+                  </a>
+                  <a href="#bento-primitives" class="mega-row">
+                    <span class="squircle-tile squircle-tile--slate" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    <span><span class="mega-row__title">GitHub</span><span class="mega-row__sub">Works in the repos you choose</span></span>
+                  </a>
+                </div>
+                <div class="mega-popover-foot">
+                  <span>Agently works in 83 apps, plus any remote MCP server.</span>
+                  <strong style="color: var(--f-tx);">All integrations →</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-ag-genui" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Generative UI Dot-Matrix &amp; Mega-Menu Squircle Popover Markup</span>
+              <span>18px outer → 8px pad → 12px row → 10px squircle</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-ag-genui">&lt;div class="gen-ui-card"&gt;
+  &lt;div class="gen-ui-kpis tabular-nums"&gt;
+    &lt;div&gt;&lt;span class="gen-ui-kpi__val"&gt;31&lt;/span&gt;&lt;span class="gen-ui-kpi__lbl"&gt;renewals&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span class="gen-ui-kpi__val"&gt;$1.06M&lt;/span&gt;&lt;span class="gen-ui-kpi__lbl"&gt;a year&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06 · Concentric Newsletter Pill, Native <details> FAQ & Native <dialog>
+         =================================================================== -->
+    <section id="disclosures" class="ag-section" style="box-shadow: none;" aria-labelledby="title-disclosures">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">06</span>
+              <span class="ag-eyebrow">Zero-Runtime Platform HTML</span>
+            </div>
+            <h2 id="title-disclosures" class="ag-h2">Concentric Forms &amp; Native Disclosures.</h2>
+            <p class="ag-sub">
+              Agently replaces heavy Radix Accordion and Dialog bundles with semantic HTML <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, and a <code>44px → 36px</code> concentric newsletter pill.
+            </p>
+          </div>
+        </div>
+
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">Concentric Newsletter Pill (44px → 36px), Native &lt;details&gt; FAQ &amp; Native &lt;dialog&gt;</h3>
+              <span class="comp-panel__badge">Zero JS Accordion Runtime</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" id="btn-open-native-dialog" class="sf-btn sf-btn--primary sf-btn--xs">Open Native &lt;dialog&gt;</button>
+              <button type="button" class="ag-app-btn" data-copy-code="code-ag-native" data-code-label="Native Details &amp; Dialog HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-ag-native" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well">
+            <!-- Concentric Newsletter Input Pill -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem; margin-bottom: 1rem;">
+              <div>
+                <strong style="display: block; font-size: var(--f-t-body); margin-bottom: 0.2rem;">The Brief · Concentric Input Pill</strong>
+                <span style="font-size: var(--f-t-meta); color: var(--f-tx3);">44px outer pill − 36px inner Subscribe pill = uniform 4px concentric inset</span>
+              </div>
+
+              <form id="brief-newsletter-form" class="concentric-pill-form">
+                <label for="brief-newsletter-email" class="sr-only">Work email</label>
+                <input id="brief-newsletter-email" type="email" placeholder="maya@brightfield.co" required>
+                <button type="submit" id="brief-newsletter-btn" class="sf-btn sf-btn--primary sf-btn--sm">Subscribe</button>
+              </form>
+            </div>
+
+            <!-- Native <details> FAQ Accordion -->
+            <div class="se-faq-list">
+              <details class="se-q" open>
+                <summary>
+                  <span>Why does Agently avoid shadcn/ui and Radix UI on flagship surfaces?</span>
+                  <span class="se-pm" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <line class="se-pm__v" x1="12" y1="5" x2="12" y2="19"/>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="se-q__body">
+                  Native <code>&lt;details&gt;</code> and <code>&lt;dialog&gt;</code> ship zero hydration payload, support find-in-page and Escape dismissal natively, and pair cleanly with inset subpixel hairline rings without fighting utility border resets.
+                </div>
+              </details>
+
+              <details class="se-q">
+                <summary>
+                  <span>How do the 4 desktop Looks (Graphite, Harbor, Umber, Light) stay crisp?</span>
+                  <span class="se-pm" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <line class="se-pm__v" x1="12" y1="5" x2="12" y2="19"/>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="se-q__body">
+                  Each <code>[data-look]</code> block recalibrates both the surface luminance steps and hairline alpha opacity together—switching to warm alabaster <code>#FAFAF8</code> / <code>#FFFFFF</code> with <code>rgba(24,24,23,0.09)</code> ink hairlines in Light mode.
+                </div>
+              </details>
+
+              <details class="se-q">
+                <summary>
+                  <span>Can I bridge Agently’s crispness tokens into an existing Tailwind or shadcn project?</span>
+                  <span class="se-pm" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <line class="se-pm__v" x1="12" y1="5" x2="12" y2="19"/>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="se-q__body">
+                  Yes—import <code>./tokens/tokens.css</code> alongside <code>./tokens/shadcn-bridge.css</code> or <code>./tokens/tailwind-v4-theme.css</code> to map Agently’s anti-halation chalk palette and concentric radii directly onto existing utility workflows.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div id="drawer-ag-native" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Concentric Newsletter Pill, Native &lt;details&gt; &amp; &lt;dialog&gt; Markup</span>
+              <span>Zero-dependency platform HTML</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-ag-native">&lt;!-- 44px Outer Pill + 4px Padding + 36px Inner Button --&gt;
+&lt;form class="concentric-pill-form"&gt;
+  &lt;input type="email" placeholder="maya@brightfield.co"&gt;
+  &lt;button type="submit" class="sf-btn sf-btn--primary sf-btn--sm"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Native &lt;details&gt; Accordion with Morphing +/- Circle --&gt;
+&lt;details class="se-q"&gt;
+  &lt;summary&gt;Question title &lt;span class="se-pm"&gt;+&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class="se-q__body"&gt;Answer content...&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Dual-Corner Rose-to-Mint Closing Banner -->
+        <div class="aurora-closing" style="margin-top: 3rem;">
+          <div style="max-width: 34rem;">
+            <span class="ag-eyebrow" style="margin-bottom: 0.85rem;">Continue Across the Suite</span>
+            <h2 style="margin: 0 0 0.5rem; font-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.08;">
+              See every primitive running on stage.
+            </h2>
+            <p style="margin: 0; font-size: var(--f-t-body); color: #DADAD7;">
+              Explore the full theatrical MacBook-notch landing showcase, the 4-Look macOS triage &amp; docs workspace, and all 8 Retina forensic boards.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <a href="./inspiration-landing.html" class="sf-btn sf-btn--primary">02 · Agently Stage ↗</a>
+            <a href="./inspiration-dashboard.html" class="sf-btn sf-btn--sys">03 · Desktop App &amp; 4 Looks ↗</a>
+            <a href="./inspiration-gallery.html" class="sf-btn sf-btn--sys">04 · Forensic Boards ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer (#111111 --f-frame)
+       ===================================================================== -->
+  <footer class="ag-footer">
+    <div class="ag-wrap ag-footer__inner">
+      <span>System 02 · Agently Optical Crispness (agently-precision) · Forensic Reference Suite</span>
+      <div class="ag-footer__links">
+        <a href="../index.html">← All Systems Hub</a>
+        <a href="./index.html">01 · Crispness Lab</a>
+        <a href="./inspiration-landing.html">02 · Stage &amp; Landing</a>
+        <a href="./inspiration-dashboard.html">03 · App &amp; 4 Looks</a>
+        <a href="./inspiration-gallery.html">04 · Forensic Boards</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Native HTML <dialog> Modal Specimen
+       ===================================================================== -->
+  <dialog id="ag-native-dialog" class="ag-dialog" aria-labelledby="dialog-title">
+    <div class="ag-dialog__inner">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
+        <span class="ag-eyebrow">Native &lt;dialog&gt; Primitive</span>
+        <button type="button" class="ag-app-btn" data-close-dialog>Esc · Close</button>
+      </div>
+      <h3 id="dialog-title" style="margin: 0 0 0.45rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em;">Approve Larkspur Renewal Quote</h3>
+      <p style="margin: 0 0 1.1rem; font-size: var(--f-t-meta); color: var(--f-tx2); line-height: 1.55;">
+        Rendered with native browser top-layer focus management, <code>::backdrop</code> blur scrim, and <code>inset 0 0 0 1px</code> hairline geometry—zero Radix Dialog bundle required.
+      </p>
+      <div style="background: var(--f-frame); padding: 0.85rem 1rem; border-radius: var(--f-r-s); box-shadow: inset 0 0 0 1px var(--f-line); margin-bottom: 1.15rem; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong style="display: block; font-size: var(--f-t-meta);">Rosa Bell · Larkspur Clinics</strong>
+          <span style="font-size: var(--f-t-micro); color: var(--f-tx3);">12-month renewal · Deal desk verified</span>
+        </div>
+        <strong class="tabular-nums" style="color: var(--f-ask);">$15,120/yr</strong>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button type="button" class="ag-app-btn" data-close-dialog>Edit draft</button>
+        <button type="button" class="sf-btn sf-btn--primary sf-btn--sm" data-close-dialog>Approve &amp; Send</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Floating Confirmation Toast
+       ===================================================================== -->
+  <div id="ag-toast" class="ag-toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2DFFAB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="ag-toast-msg">Copied token</span>
+    <span id="ag-toast-code" class="ag-toast__code">var(--f-tx)</span>
+  </div>
+
+  <script src="./assets/kit.js"></script>
+</body>
+</html>

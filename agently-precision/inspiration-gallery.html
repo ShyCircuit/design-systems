@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>04 · Forensic &amp; Reference Boards — Agently Design System ("agently-precision")</title>
+  <meta name="description" content="Interactive Retina reference archive of all 8 live agently.dev forensic captures — dissecting subpixel inset rings, anti-halation warm chalk contrast, concentric radii, MacBook notch lighting, and bespoke CSS modules.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111111'/%3E%3Cpath d='M8 22L16 8l8 14h-4.6L16 15.8 12.6 22H8z' fill='%23F5F5F4'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%232DFFAB'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
+</head>
+<body class="ag-gallery-page">
+
+  <!-- Shared Cross-Page Suite Switcher -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Agently Design System Home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#202020"/>
+            <path d="M6.5 17.5L12 6.5l5.5 11h-3.2L12 12.7l-2.3 4.8H6.5z" fill="#F5F5F4"/>
+          </svg>
+          <span>Agently Precision</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Agently Design Suite Pages">
+        <a href="./index.html" class="suite-switcher__link">01 · Crispness &amp; Component Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Agently Stage &amp; Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Desktop App &amp; 4 Looks</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link active is-active" aria-current="page">04 · Forensic &amp; Reference Boards</a>
+      </nav>
+
+      <div class="suite-switcher__look-group" role="group" aria-label="Switch Agently Theme Look">
+        <button type="button" class="look-pill-btn is-active" data-set-look="graphite" aria-pressed="true">Graphite</button>
+        <button type="button" class="look-pill-btn" data-set-look="harbor" aria-pressed="false">Harbor</button>
+        <button type="button" class="look-pill-btn" data-set-look="umber" aria-pressed="false">Umber</button>
+        <button type="button" class="look-pill-btn" data-set-look="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overhead MacBook Hardware Notch & Conic Tungsten Stage Hero -->
+  <section class="ag-stage-hero" aria-labelledby="forensic-hero-title">
+    <div class="ag-notch-mount" aria-hidden="true">
+      <div class="ag-notch">
+        <span class="ag-notch__eyes">
+          <span class="ag-notch__eye"></span>
+          <span class="ag-notch__eye"></span>
+        </span>
+        <span class="ag-notch__right">
+          <span class="ag-notch__count tabular-nums">8 Retina</span>
+          <span class="ag-notch__dots">
+            <span style="background:#2DFFAB;"></span>
+            <span style="background:#7EC4FF;"></span>
+            <span style="background:#FF7AB6;"></span>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <div class="ag-wrap ag-hero-grid">
+      <div class="ag-hero-copy">
+        <div class="ag-verdict-pill">
+          <span class="ag-verdict-pill__dot" aria-hidden="true"></span>
+          <span>0% shadcn/ui · 0% Radix · 100% Bespoke CSS Modules · @2x / @3x Captures</span>
+        </div>
+        <h1 id="forensic-hero-title" class="ag-hero-title">
+          Forensic captures. <span class="ag-hero-title__dim">Every pixel accounted for.</span>
+        </h1>
+        <p class="ag-hero-sub">
+          Eight live Retina reference boards from <code>agently.dev</code> documenting how anti-halation warm chalk (<code>#F5F5F4</code> on <code>#1A1A1A</code>), subpixel <code>inset 0 0 0 1px</code> rings, concentric radii, and fractional Variable <code>Inter</code> achieve native macOS optical crispness.
+        </p>
+      </div>
+
+      <div class="ag-hero-actions">
+        <a href="./FORENSIC_ANALYSIS.md" class="ag-pill-btn ag-pill-btn--primary">Read FORENSIC_ANALYSIS.md ↗</a>
+        <a href="./DESIGN.md" class="ag-pill-btn ag-pill-btn--sys">DESIGN.md Spec</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Filter Pills & Concentric Segmented Layout Toggle -->
+  <div class="ag-toolbar-bar">
+    <div class="ag-wrap ag-toolbar">
+      <div class="ag-filter-group" role="group" aria-label="Filter Forensic Reference Boards">
+        <button type="button" class="ag-filter-pill is-active" data-filter="all" aria-pressed="true">All 8 Captures</button>
+        <button type="button" class="ag-filter-pill" data-filter="stage" aria-pressed="false">Stage &amp; Lighting</button>
+        <button type="button" class="ag-filter-pill" data-filter="bento" aria-pressed="false">Bento &amp; Quota UI</button>
+        <button type="button" class="ag-filter-pill" data-filter="pricing-docs" aria-pressed="false">Pricing &amp; Docs</button>
+        <button type="button" class="ag-filter-pill" data-filter="themes-mobile" aria-pressed="false">4-Look Themes &amp; Mobile</button>
+      </div>
+
+      <div class="ag-segs" role="group" aria-label="Gallery Column Density">
+        <button type="button" class="ag-seg-btn is-active" data-view-mode="grid" aria-pressed="true">2-Col Bento</button>
+        <button type="button" class="ag-seg-btn" data-view-mode="single" aria-pressed="false">1-Col Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 8-Board Forensic Archive -->
+  <main class="ag-main">
+    <div class="ag-wrap">
+      <div class="ag-boards-grid" id="ag-boards-grid">
+
+        <!-- 01 · Hero Stage, Hardware Notch Lamp & Embedded macOS Window -->
+        <article class="ag-board-card" data-board-card data-category="stage themes-mobile">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 01: Hero Stage, MacBook Notch Lamp, and Embedded macOS Window in full Retina resolution">
+            <img
+              src="./inspiration/01-hero-and-navigation.png"
+              alt="01 — Agently Hero Stage, Fixed MacBook Notch with Live Approval Drop-Pill, Overhead Conic Lamp, Two-Tone 89.28px Display H1, and Embedded Brightfield macOS Window"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">01</span>
+                <span class="ag-board-cat">Stage &amp; Notch Lighting</span>
+              </span>
+              <code class="ag-board-file">01-hero-and-navigation.png</code>
+            </div>
+            <h2 class="ag-board-title">Hardware Notch Lamp, Two-Tone H1 &amp; Specular macOS Window</h2>
+            <p class="ag-board-desc">
+              Reserves pure <code>#000000</code> exclusively for the <code>300×38px</code> MacBook notch silhouette while casting a conic tungsten beam + <code>0.055</code> SVG grain onto the <code>1px</code> top specular rim of the embedded <code>#111111</code> desktop window.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Crispness Pillar 2 &amp; 5:</strong> Anti-halation <code>#F5F5F4</code> + 60% chalk fade on <code>#1A1A1A</code> (<code>15.1:1</code> AAA) at <code>89.28px / 500 / -0.045em</code> prevents OLED stroke bloom.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--g-notch)">
+                <span class="ag-token-dot" style="background:#000000;"></span>
+                --g-notch #000
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-tx)">
+                <span class="ag-token-dot" style="background:#F5F5F4;"></span>
+                --f-tx #F5F5F4
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-ground)">
+                <span class="ag-token-dot" style="background:#1A1A1A;"></span>
+                --f-ground #1A1A1A
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./inspiration-landing.html" class="ag-board-jump">Live in 02 · Stage &amp; Landing →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 · Mega-Menu OKLab 4-Radial Squircles & App Workspace -->
+        <article class="ag-board-card" data-board-card data-category="stage bento">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 02: Integrations Mega-Menu Popover with OKLab 4-Radial Squircles in full Retina resolution">
+            <img
+              src="./inspiration/02-mega-menu-and-app-workspace.png"
+              alt="02 — Open 2-Column Integrations Mega-Menu Popover on #1C1C1C with 18px Radius and 40x40 OKLab 4-Radial App Squircles"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">02</span>
+                <span class="ag-board-cat">OKLab Squircles &amp; Chrome</span>
+              </span>
+              <code class="ag-board-file">02-mega-menu-and-app-workspace.png</code>
+            </div>
+            <h2 class="ag-board-title">Mega-Menu Popover (<code>#1C1C1C</code>) &amp; OKLab 4-Radial App Squircles</h2>
+            <p class="ag-board-desc">
+              Two-column <code>18px</code>-radius floating popover (<code>padding: 8px</code> → <code>10px</code> inner rows) pairing <code>40×40px</code> multi-radial OKLab squircle icons with <code>14px/500</code> titles and <code>12.5px</code> muted captions.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Crispness Pillar 3 &amp; 4:</strong> Each squircle composites 3 corner radials in <code>oklab</code> color space sealed inside <code>inset 0 0 0 1px rgba(255,255,255,0.16)</code>.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-surface)">
+                <span class="ag-token-dot" style="background:#1C1C1C;"></span>
+                --sgm-surface #1C1C1C
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-mint)">
+                <span class="ag-token-dot" style="background:#2DFFAB;"></span>
+                #2DFFAB
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-ember)">
+                <span class="ag-token-dot" style="background:#FF6A2B;"></span>
+                #FF6A2B
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./index.html" class="ag-board-jump">Inspect Squircles in 01 · Lab →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 · "Needs You" Depth-of-Field Stage & Frosted Approval Tray -->
+        <article class="ag-board-card" data-board-card data-category="stage bento">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 03: Needs You Depth-of-Field Work Stage and Frosted Approval Tray in full Retina resolution">
+            <img
+              src="./inspiration/03-needs-you-focus-stage.png"
+              alt="03 — You Only See What Needs a Person 5-Plane Optical Blur Field, Named Agent Cursors, and Frosted Needs You Approval Tray"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">03</span>
+                <span class="ag-board-cat">Depth-of-Field &amp; Triage</span>
+              </span>
+              <code class="ag-board-file">03-needs-you-focus-stage.png</code>
+            </div>
+            <h2 class="ag-board-title">5-Plane Optical Blur Matrix, Agent Cursors &amp; Frosted Approval Tray</h2>
+            <p class="ag-board-desc">
+              Autonomous company work recedes into a GPU-friendly 5-plane optical blur while named agent cursors (<code>Prospector</code>, <code>Deal desk</code>, <code>Writer</code>, <code>Ledger</code>) hand decisions into a razor-sharp <code>blur(26px)</code> foreground tray.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Concentric Tray Math:</strong> Outer tray <code>22px</code> radius − <code>6px</code> padding = <code>14px..16px</code> inner decision rows with champagne-amber <code>#E8BA8A</code> human-signal glow.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-ask)">
+                <span class="ag-token-dot" style="background:#E8BA8A;"></span>
+                --f-ask #E8BA8A
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--agent-prospector)">
+                <span class="ag-token-dot" style="background:#3E90E0;"></span>
+                Prospector #3E90E0
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--agent-writer)">
+                <span class="ag-token-dot" style="background:#EA7FB4;"></span>
+                Writer #EA7FB4
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./inspiration-dashboard.html" class="ag-board-jump">Triage Live in 03 · App →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 · 3D Company Memory Graph & Conic Active MCP Agent Ring -->
+        <article class="ag-board-card" data-board-card data-category="stage pricing-docs">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 04: 3D Company Memory Timeline Graph and MCP Agent Citations in full Retina resolution">
+            <img
+              src="./inspiration/04-company-memory-3d-graph.png"
+              alt="04 — One Memory of Your Whole Company 3D Perspective Timeline Room, Cited Fact Chips, and Spinning Conic Claude MCP Ring"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">04</span>
+                <span class="ag-board-cat">3D CSS Perspective &amp; MCP</span>
+              </span>
+              <code class="ag-board-file">04-company-memory-3d-graph.png</code>
+            </div>
+            <h2 class="ag-board-title">3D Company Memory Timeline Room &amp; Houdini Conic MCP Ring</h2>
+            <p class="ag-board-desc">
+              Pure CSS <code>perspective: 1400px</code> architectural room linking left-rail connectors (Gmail, Slack, Notion, Stripe) to cited fact chips (<code>Champion · Dana Park</code>) and external MCP clients (<code>Claude</code>, <code>Cursor</code>).
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Houdini <code>@property</code> Ring:</strong> Active <code>Claude</code> row rotates a hollow <code>1.5px</code> conic gradient border via <code>mask-composite: exclude</code> — zero WebGL or JS canvas overhead.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--agent-claude)">
+                <span class="ag-token-dot" style="background:#D97757;"></span>
+                Claude #D97757
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-line2)">
+                <span class="ag-token-dot" style="background:rgba(255,255,255,0.28);"></span>
+                --f-line2 12%
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./inspiration-landing.html" class="ag-board-jump">Explore Memory Stage →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 · 12-Column Recessed-Well Bento Grid & BYOK Quota Gauges -->
+        <article class="ag-board-card" data-board-card data-category="bento">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 05: 12-Column Asymmetric Bento Grid with Generative UI and BYOK Quota Gauges in full Retina resolution">
+            <img
+              src="./inspiration/05-bento-capabilities-grid.png"
+              alt="05 — Asymmetric 7+5 and 5+7 Bento Cards on #202020 with #111111 Recessed Wells, Generative UI Renewal Dot-Matrix, and BYOK Circular SVG Quota Gauges"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">05</span>
+                <span class="ag-board-cat">12-Col Bento &amp; Quota UI</span>
+              </span>
+              <code class="ag-board-file">05-bento-capabilities-grid.png</code>
+            </div>
+            <h2 class="ag-board-title">Recessed-Well Bento Cards, Generative UI &amp; BYOK SVG Quota Arcs</h2>
+            <p class="ag-board-desc">
+              Asymmetric <code>7 + 5</code> and <code>5 + 7</code> grid pairing <code>28px</code> <code>#202020</code> outer cards with <code>20px 20px 0 0</code> <code>#111111</code> inner wells feathered at the base via <code>mask-image</code>, housing <code>$1.06M</code> dot-matrix telemetry and <code>26×26px</code> BYOK quota gauges.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Weight-Only Editorial Hierarchy:</strong> Bento <code>&lt;h3&gt;</code> and <code>&lt;p&gt;</code> share the exact same <code>16px / 24px</code> size — separated purely by <code>600 #F5F5F4</code> vs <code>400 #DADAD7</code>.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-card)">
+                <span class="ag-token-dot" style="background:#202020;"></span>
+                --f-card #202020
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-frame)">
+                <span class="ag-token-dot" style="background:#111111;"></span>
+                --f-frame #111111
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-lim-good)">
+                <span class="ag-token-dot" style="background:#6FCF97;"></span>
+                Quota #6FCF97
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./index.html" class="ag-board-jump">Test Quota Gauges in 01 · Lab →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 · 4-Column Top-Hairline Changelog & Inverted Warm-Ivory Pull-Quote -->
+        <article class="ag-board-card" data-board-card data-category="pricing-docs">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 06: 4-Column Top-Hairline Changelog and Inverted Warm-Ivory Founder Pull-Quote in full Retina resolution">
+            <img
+              src="./inspiration/06-changelog-and-inverted-quote.png"
+              alt="06 — Borderless 4-Column Top-Hairline Changelog Rail and #F5F5F4 Inverted Warm-Ivory Pull-Quote Card"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">06</span>
+                <span class="ag-board-cat">Editorial Cadence &amp; Docs</span>
+              </span>
+              <code class="ag-board-file">06-changelog-and-inverted-quote.png</code>
+            </div>
+            <h2 class="ag-board-title">4-Column Hairline Changelog &amp; Inverted <code>#F5F5F4</code> Pull-Quote</h2>
+            <p class="ag-board-desc">
+              Eliminates redundant card boxes in the 4-column changelog using single <code>1px rgba(255,255,255,0.12)</code> top rules, then Punctuates scroll depth with a full-bleed <code>#F5F5F4</code> warm-ivory quote card (<code>#121212</code> ink at <code>30px / -0.025em</code>).
+            </p>
+            <div class="ag-crisp-note">
+              <strong> Docs &amp; Pricing Subgrid DNA:</strong> Pairs with Agently's custom 3-column <code>272px + 60ch + 232px</code> docs shell and <code>112px / -0.05em</code> CSS <code>subgrid</code> pricing plans.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-inv)">
+                <span class="ag-token-dot" style="background:#F5F5F4;"></span>
+                --f-inv #F5F5F4
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-on-inv)">
+                <span class="ag-token-dot" style="background:#121212;"></span>
+                --f-on-inv #121212
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./inspiration-dashboard.html" class="ag-board-jump">3-Col Docs in 03 · App →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 · Aurora Rose-Cyan-Mint Closing CTA & Native <details> FAQ -->
+        <article class="ag-board-card" data-board-card data-category="stage pricing-docs">
+          <div class="ag-board-well" role="button" tabindex="0" aria-label="Inspect Board 07: Rose-Cyan-Mint Aurora Closing CTA and Split 2-Column Native Details FAQ in full Retina resolution">
+            <img
+              src="./inspiration/07-aurora-cta-and-faq-accordion.png"
+              alt="07 — Voice-Mode Notch Spectrum, Rose-Cyan-Mint Blurred Aurora Closing CTA, and Split 2-Column Native Details FAQ Accordion"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 2880×1800</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">07</span>
+                <span class="ag-board-cat">Aurora Spectrum &amp; Native HTML</span>
+              </span>
+              <code class="ag-board-file">07-aurora-cta-and-faq-accordion.png</code>
+            </div>
+            <h2 class="ag-board-title">Rose-Cyan-Mint Aurora Closing Stage &amp; Native <code>&lt;details&gt;</code> FAQ</h2>
+            <p class="ag-board-desc">
+              Illuminates <em>“Free on your Mac.”</em> with three <code>blur(44px)</code> radial aurora orbs (<code>#FF7AB6</code>, ice-cyan, <code>#2DFFAB</code>) feathered vertically via <code>mask-image</code>, followed by zero-JS native <code>&lt;details&gt;</code> disclosures using <code>::details-content</code>.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>Zero Radix Accordion Needed:</strong> Smooth height disclosure runs natively in CSS with a <code>32×32px</code> <code>rgba(255,255,255,0.065)</code> circle morphing <code>+</code> to <code>−</code>.
+            </div>
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-pink)">
+                <span class="ag-token-dot" style="background:#FF7AB6;"></span>
+                #FF7AB6
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-sky)">
+                <span class="ag-token-dot" style="background:#7EC4FF;"></span>
+                #7EC4FF
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--sgm-mint)">
+                <span class="ag-token-dot" style="background:#2DFFAB;"></span>
+                #2DFFAB
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">2880 × 1800 (@2x Retina)</span>
+              <a href="./inspiration-landing.html" class="ag-board-jump">Live Aurora &amp; FAQ →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 · Mobile @3x Responsive Notch & 4-Look Multi-Theme Architecture (Full-Width Split Card) -->
+        <article class="ag-board-card ag-board-card--split" data-board-card data-category="themes-mobile">
+          <div class="ag-board-well ag-board-well--mobile" role="button" tabindex="0" aria-label="Inspect Board 08: 390x844 @3x Mobile Responsive Viewport and Compact Hardware Notch in full Retina resolution">
+            <img
+              src="./inspiration/08-mobile-responsive-hero.png"
+              alt="08 — Mobile 390x844 @3x Responsive Hero with Compact 200x38px Hardware Notch, 2-Bar Morphing Menu Trigger, 51.9px Balanced H1, and Live Brightfield Canvas"
+              width="1170"
+              height="2532"
+              loading="eager"
+              decoding="sync"
+              class="ag-board-img"
+            >
+            <span class="ag-zoom-badge">⤢ Inspect 1170×2532 (@3x)</span>
+          </div>
+          <div class="ag-board-body">
+            <div class="ag-board-meta">
+              <span class="ag-board-id">
+                <span class="ag-board-num tabular-nums">08</span>
+                <span class="ag-board-cat">4-Look Themes &amp; Mobile (@3x)</span>
+              </span>
+              <code class="ag-board-file">08-mobile-responsive-hero.png</code>
+            </div>
+            <h2 class="ag-board-title">Mobile Responsive Notch (<code>200×38px</code>) &amp; 4-Look Theme Architecture</h2>
+            <p class="ag-board-desc">
+              At <code>390×844 (@3x = 1170×2532)</code>, the hardware notch condenses to <code>200×38px</code> (housing Linus's blinking orb + 3 aurora status dots) flanked by the Agently mark and a 2-bar morphing drawer trigger, while display typography scales cleanly via <code>min(52px, (100vw - 32px) * 0.145)</code>.
+            </p>
+            <div class="ag-crisp-note">
+              <strong>4 Native Product “Looks” (Click any Look below to live-theme this gallery):</strong> Agently's desktop app ships 4 calibrated luminance themes — <em>Graphite</em>, <em>Harbor</em>, <em>Umber</em>, and warm alabaster <em>Light</em> (<code>#FAFAF8</code> sheet / <code>#1D1D1C</code> ink).
+            </div>
+
+            <div class="ag-looks-matrix" role="group" aria-label="Preview Agently 4 Product Looks">
+              <button type="button" class="ag-look-card" data-set-look="graphite" style="background:#1A1A1A;color:#F5F5F4;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);">
+                <span class="ag-look-card__name">1. Graphite</span>
+                <span class="ag-look-card__hex">#1A1A1A · #F5F5F4</span>
+              </button>
+              <button type="button" class="ag-look-card" data-set-look="harbor" style="background:#161A21;color:#F2F5F9;box-shadow:inset 0 0 0 1px rgba(156,195,240,0.28);">
+                <span class="ag-look-card__name">2. Harbor</span>
+                <span class="ag-look-card__hex">#161A21 · #9CC3F0</span>
+              </button>
+              <button type="button" class="ag-look-card" data-set-look="umber" style="background:#1B1815;color:#F6F3EE;box-shadow:inset 0 0 0 1px rgba(234,223,207,0.24);">
+                <span class="ag-look-card__name">3. Umber</span>
+                <span class="ag-look-card__hex">#1B1815 · #EADFCF</span>
+              </button>
+              <button type="button" class="ag-look-card" data-set-look="light" style="background:#FAFAF8;color:#1D1D1C;box-shadow:inset 0 0 0 1px rgba(24,24,23,0.14);">
+                <span class="ag-look-card__name">4. Light</span>
+                <span class="ag-look-card__hex">#FAFAF8 · #1D1D1C</span>
+              </button>
+            </div>
+
+            <div class="ag-token-strip">
+              <button type="button" class="ag-token-chip" data-copy-token="var(--fw-app-med)">
+                <span class="ag-token-dot" style="background:#F5F5F4;"></span>
+                --fw-app-med: 510
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--fw-app-semi)">
+                <span class="ag-token-dot" style="background:#DADAD7;"></span>
+                --fw-app-semi: 590
+              </button>
+              <button type="button" class="ag-token-chip" data-copy-token="var(--f-tint)">
+                <span class="ag-token-dot" style="background:#9CC3F0;"></span>
+                Harbor #9CC3F0
+              </button>
+            </div>
+            <div class="ag-board-foot">
+              <span class="ag-board-res tabular-nums">1170 × 2532 (@3x Mobile Retina)</span>
+              <a href="./inspiration-dashboard.html" class="ag-board-jump">Open Appearance Studio in 03 · App →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="ag-footer">
+    <div class="ag-wrap ag-footer__inner">
+      <span>Agently Optical Crispness System (<code>agently-precision</code>) · 8 Retina Reference Captures &amp; Forensic Teardown</span>
+      <div class="ag-footer__links">
+        <a href="../index.html">← All Design Systems</a>
+        <a href="./index.html">01 · Crispness Lab</a>
+        <a href="./inspiration-landing.html">02 · Stage &amp; Landing</a>
+        <a href="./inspiration-dashboard.html">03 · App &amp; 4 Looks</a>
+        <a href="./FORENSIC_ANALYSIS.md">FORENSIC_ANALYSIS.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Full-Resolution Lightbox Inspector -->
+  <dialog id="forensic-lightbox" class="ag-lightbox" aria-labelledby="lb-title">
+    <div class="ag-lightbox__inner">
+      <div class="ag-lightbox__bar">
+        <div class="ag-lightbox__head">
+          <span id="lb-num" class="ag-board-num tabular-nums">01 / 08</span>
+          <h3 id="lb-title" class="ag-lightbox__title">Hardware Notch Lamp &amp; Specular macOS Window</h3>
+        </div>
+        <div class="ag-lightbox__actions">
+          <button type="button" id="lb-prev" class="ag-lb-btn" aria-label="Previous capture">← Prev</button>
+          <button type="button" id="lb-next" class="ag-lb-btn" aria-label="Next capture">Next →</button>
+          <button type="button" id="lb-zoom" class="ag-lb-btn">1:1 Retina</button>
+          <button type="button" id="lb-close" class="ag-lb-btn" aria-label="Close dialog">✕ Close</button>
+        </div>
+      </div>
+      <div class="ag-lightbox__stage">
+        <img id="lb-img" src="./inspiration/01-hero-and-navigation.png" alt="" class="ag-lightbox__img">
+      </div>
+      <div class="ag-lightbox__foot">
+        <span id="lb-desc"></span>
+        <code id="lb-file" class="ag-board-file">01-hero-and-navigation.png</code>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Signature Agently Bottom-Center Pill Toast -->
+  <div id="ag-toast" class="ag-toast" role="status" aria-live="polite" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2DFFAB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+    <span id="ag-toast-text">Copied token</span>
+  </div>
+
+  <script src="./assets/gallery.js"></script>
+</body>
+</html>

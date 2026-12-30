@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design Systems Registry · ShyCircuit/design-systems</title>
-  <meta name="description" content="Multi-design-system monorepo registry and interactive launcher for ShyCircuit/design-systems — portable DESIGN.md specifications, W3C &amp; Tailwind tokens, AI prompt kits, live showcases, and archived inspiration boards.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23FFFFFF'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%235FB85F'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%238AB9FF'/%3E%3C/svg%3E">
+  <meta name="description" content="Multi-design-system monorepo registry and interactive launcher for ShyCircuit/design-systems — portable DESIGN.md specifications, forensic UI teardowns, W3C &amp; Tailwind tokens, AI prompt kits, live showcases, and archived reference boards.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23F5F5F4'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%232DFFAB'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23E8BA8A'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg-canvas: #F7F9FC;
@@ -23,7 +23,7 @@
       --success: #5FB85F;
       --danger: #F83129;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
-      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-mono: "SF Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --shadow-sm: 0 2px 8px -2px rgba(15, 45, 110, 0.06), 0 1px 3px rgba(1, 5, 20, 0.03);
       --shadow-card: 0 14px 38px -10px rgba(15, 45, 110, 0.09), 0 3px 10px -2px rgba(1, 5, 20, 0.04);
       --shadow-cta: 0 10px 24px -6px rgba(32, 118, 250, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.5);
@@ -159,7 +159,7 @@
       font-family: inherit;
       font-size: 0.78rem;
       color: var(--ink-primary);
-      width: 10.5rem;
+      width: 11.5rem;
     }
 
     .hub-cmd-chip {
@@ -232,7 +232,7 @@
 
     .hub-hero__subtitle {
       margin: 0;
-      max-width: 43rem;
+      max-width: 44rem;
       font-size: 0.96rem;
       line-height: 1.55;
       color: var(--ink-muted);
@@ -266,7 +266,7 @@
       color: #FFFFFF;
     }
 
-    /* ---------- Featured System Card (01 · Startive) ---------- */
+    /* ---------- System Showcase Cards ---------- */
     .registry-list {
       display: flex;
       flex-direction: column;
@@ -282,6 +282,15 @@
       box-shadow: var(--shadow-card);
     }
 
+    .system-card--agently {
+      background: #1A1A1A;
+      border-color: transparent;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.085),
+        0 20px 50px -16px rgba(1, 5, 20, 0.28);
+      color: #F5F5F4;
+    }
+
     .system-card__layout {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -289,7 +298,7 @@
       align-items: stretch;
     }
 
-    /* Left Visual Preview Stage + 7-Board Filmstrip */
+    /* Left Visual Preview Stage + Filmstrip */
     .preview-stage {
       display: flex;
       flex-direction: column;
@@ -300,6 +309,12 @@
       padding: 0.75rem;
     }
 
+    .preview-stage--dark {
+      background: #111111;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075);
+    }
+
     .preview-stage__main {
       position: relative;
       display: block;
@@ -307,8 +322,14 @@
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      aspect-ratio: 16 / 11.4;
+      aspect-ratio: 16 / 11.2;
       text-decoration: none;
+    }
+
+    .preview-stage--dark .preview-stage__main {
+      background: #09090C;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .preview-stage__img {
@@ -318,6 +339,11 @@
       object-fit: cover;
       object-position: top center;
       transition: transform 280ms var(--ease-spring);
+    }
+
+    .preview-stage__img.is-contain-mobile {
+      object-fit: contain;
+      object-position: center;
     }
 
     .preview-stage__main:hover .preview-stage__img {
@@ -347,6 +373,11 @@
       gap: 0.4rem;
     }
 
+    .preview-filmstrip--8 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
     .filmstrip-thumb {
       padding: 2px;
       border-radius: 8px;
@@ -358,9 +389,17 @@
       transition: border-color 140ms ease, transform 120ms ease;
     }
 
+    .preview-stage--dark .filmstrip-thumb {
+      background: #202020;
+    }
+
     .filmstrip-thumb:hover {
       transform: translateY(-1px);
       border-color: #93C5FD;
+    }
+
+    .preview-stage--dark .filmstrip-thumb:hover {
+      border-color: rgba(245, 245, 244, 0.45);
     }
 
     .filmstrip-thumb.is-active {
@@ -368,11 +407,17 @@
       box-shadow: 0 0 0 2px rgba(32, 118, 250, 0.18);
     }
 
+    .preview-stage--dark .filmstrip-thumb.is-active {
+      border-color: #E8BA8A;
+      box-shadow: 0 0 0 2px rgba(232, 186, 138, 0.22);
+    }
+
     .filmstrip-thumb img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       border-radius: 5px;
     }
 
@@ -412,6 +457,12 @@
       text-transform: uppercase;
     }
 
+    .system-index-badge--agently {
+      background: rgba(232, 186, 138, 0.15);
+      color: #E8BA8A;
+      box-shadow: inset 0 0 0 1px rgba(232, 186, 138, 0.26);
+    }
+
     .system-slug {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -422,6 +473,13 @@
       border: 1px solid var(--border-subtle);
     }
 
+    .system-card--agently .system-slug {
+      background: #111111;
+      color: #9F9F9C;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
     .system-title {
       margin: 0;
       font-size: clamp(1.45rem, 2.2vw, 1.85rem);
@@ -430,11 +488,21 @@
       line-height: 1.15;
     }
 
+    .system-card--agently .system-title {
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: #F5F5F4;
+    }
+
     .system-desc {
       margin: 0;
       font-size: 0.89rem;
       line-height: 1.55;
       color: var(--ink-secondary);
+    }
+
+    .system-card--agently .system-desc {
+      color: #DADAD7;
     }
 
     .system-tags {
@@ -454,6 +522,20 @@
       color: var(--ink-secondary);
     }
 
+    .system-card--agently .system-tag {
+      background: #272727;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #DADAD7;
+      font-weight: 500;
+    }
+
+    .system-card--agently .system-tag--mint {
+      background: rgba(45, 255, 171, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(45, 255, 171, 0.24);
+      color: #2DFFAB;
+    }
+
     /* Live Click-to-Copy Palette Chips */
     .palette-block {
       display: flex;
@@ -467,6 +549,10 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ink-muted);
+    }
+
+    .system-card--agently .block-label {
+      color: #9F9F9C;
     }
 
     .palette-strip {
@@ -490,7 +576,7 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: border-color 140ms ease, transform 100ms ease;
+      transition: border-color 140ms ease, transform 100ms ease, background-color 140ms ease;
     }
 
     .swatch-btn:hover {
@@ -501,12 +587,28 @@
       transform: scale(0.96);
     }
 
+    .system-card--agently .swatch-btn {
+      background: #272727;
+      color: #F5F5F4;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+
+    .system-card--agently .swatch-btn:hover {
+      background: #303030;
+      box-shadow: inset 0 0 0 1px rgba(232, 186, 138, 0.45);
+    }
+
     .swatch-dot {
       width: 14px;
       height: 14px;
       border-radius: 999px;
       border: 1px solid rgba(1, 5, 20, 0.14);
       flex-shrink: 0;
+    }
+
+    .system-card--agently .swatch-dot {
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     /* 4 Direct Interactive Launch Buttons */
@@ -569,14 +671,55 @@
       border-color: var(--brand-blue);
     }
 
+    /* Agently Monochrome Chalk & Translucent Pill/Card Buttons */
+    .launch-btn--ag-chalk {
+      background: #F5F5F4;
+      color: #121212;
+      border-radius: 999px;
+      padding-inline: 1rem;
+    }
+
+    .launch-btn--ag-chalk:hover {
+      background: #FFFFFF;
+    }
+
+    .launch-btn--ag-amber {
+      background: rgba(232, 186, 138, 0.14);
+      color: #E8BA8A;
+      border-radius: 999px;
+      padding-inline: 1rem;
+      box-shadow: inset 0 0 0 1px rgba(232, 186, 138, 0.32);
+    }
+
+    .launch-btn--ag-amber:hover {
+      background: rgba(232, 186, 138, 0.22);
+    }
+
+    .launch-btn--ag-sys {
+      background: #272727;
+      color: #F5F5F4;
+      border-radius: 999px;
+      padding-inline: 1rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+
+    .launch-btn--ag-sys:hover {
+      background: #303030;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
     /* Artifact & Token File Strip */
     .artifact-links {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.4rem 0.75rem;
+      gap: 0.4rem 0.7rem;
       padding-top: 0.65rem;
       border-top: 1px solid var(--border-subtle);
+    }
+
+    .system-card--agently .artifact-links {
+      border-top-color: rgba(255, 255, 255, 0.085);
     }
 
     .artifact-link {
@@ -597,7 +740,19 @@
       background: var(--brand-tint);
     }
 
-    /* ---------- 02 · Blueprint Card (_template) ---------- */
+    .system-card--agently .artifact-link {
+      background: #111111;
+      color: #DADAD7;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .system-card--agently .artifact-link:hover {
+      color: #2DFFAB;
+      box-shadow: inset 0 0 0 1px rgba(45, 255, 171, 0.35);
+    }
+
+    /* ---------- 03 · Blueprint Card (_template) ---------- */
     .blueprint-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #F3F7FD 100%);
       border: 1.5px dashed #BBD0EA;
@@ -727,6 +882,10 @@
       .launch-grid {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      .preview-filmstrip--8 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -738,14 +897,14 @@
       <a href="./index.html" class="hub-repo-brand" aria-label="ShyCircuit/design-systems Registry Home">
         <span class="hub-repo-mark" aria-hidden="true">
           <span style="background:#2076FA;"></span>
-          <span style="background:#FFFFFF;"></span>
-          <span style="background:#5FB85F;"></span>
-          <span style="background:#8AB9FF;"></span>
+          <span style="background:#F5F5F4;"></span>
+          <span style="background:#2DFFAB;"></span>
+          <span style="background:#E8BA8A;"></span>
         </span>
         <span class="hub-repo-path">
           ShyCircuit<span class="hub-repo-slash">/</span><strong>design-systems</strong>
         </span>
-        <span class="hub-count-pill tabular-nums">01 Active · _template Ready</span>
+        <span class="hub-count-pill tabular-nums">02 Active · _template Ready</span>
       </a>
 
       <div class="hub-topbar__actions">
@@ -754,7 +913,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
-          <input type="search" id="hub-search-input" placeholder="Filter systems or tokens…" autocomplete="off">
+          <input type="search" id="hub-search-input" placeholder="Filter systems, tokens, stack…" autocomplete="off">
         </label>
 
         <button type="button" class="hub-cmd-chip" data-copy-cmd="python3 -m http.server 8080" title="Copy local preview server command">
@@ -774,13 +933,13 @@
         </span>
         <h1 id="hub-heading" class="hub-hero__title">Design Systems Registry</h1>
         <p class="hub-hero__subtitle">
-          Self-contained design languages pairing LLM-ready <code>DESIGN.md</code> specifications, AI coding-agent prompt kits, W3C &amp; Tailwind CSS tokens, zero-build HTML component laboratories, and original reference boards.
+          Self-contained design languages pairing forensic UI teardowns, LLM-ready <code>DESIGN.md</code> specifications, AI coding-agent prompt kits, W3C &amp; Tailwind CSS tokens, zero-build HTML component laboratories, and archived Retina reference boards.
         </p>
       </div>
 
       <div class="hub-filter-pills" role="group" aria-label="Filter Registry Entries">
-        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (2)</button>
-        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (1)</button>
+        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (3)</button>
+        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (2)</button>
         <button type="button" class="hub-filter-pill" data-hub-filter="blueprint">Starter Blueprint (1)</button>
       </div>
     </div>
@@ -792,14 +951,14 @@
     <!-- ===================================================================
          01 · Startive — Luminous Precision
          =================================================================== -->
-    <article class="system-card" data-entry-type="system" data-search-text="startive luminous precision oripio fintech saas light sky blue sf pro display 2076fa 010514 5fb85f f83129 f1f6fd finlo flash">
+    <article class="system-card" data-entry-type="system" data-search-text="01 startive luminous precision oripio fintech saas light sky blue sf pro display 2076fa 010514 5fb85f f83129 f1f6fd ffffff finlo flash frosted glass">
       <div class="system-card__layout">
 
         <!-- Left Column: Live Visual Stage + All 7 Original Inspiration Thumbnails -->
-        <div class="preview-stage">
-          <a href="./startive-luminous-precision/index.html" class="preview-stage__main" id="startive-main-link" aria-label="Launch Startive Design System &amp; UI Kit">
+        <div class="preview-stage" data-filmstrip-stage>
+          <a href="./startive-luminous-precision/index.html" class="preview-stage__main" aria-label="Launch Startive Design System &amp; UI Kit">
             <img
-              id="startive-active-preview"
+              data-stage-preview
               src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg"
               alt="Startive — Luminous Precision Full SaaS Landing Page &amp; Finlo Flash Workspace Overview"
               width="2000"
@@ -808,7 +967,7 @@
               decoding="sync"
               class="preview-stage__img"
             >
-            <span class="preview-stage__badge" id="startive-active-caption">01 / 07 · Full Landing &amp; Bento Overview</span>
+            <span class="preview-stage__badge" data-stage-caption>01 / 07 · Full Landing &amp; Bento Overview</span>
           </a>
 
           <!-- Interactive 7-Board Reference Filmstrip (renders all 7 local .jpg screenshots) -->
@@ -818,56 +977,56 @@
               class="filmstrip-thumb is-active"
               data-preview-src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg"
               data-preview-caption="01 / 07 · Full Landing &amp; Bento Overview"
-              aria-label="Preview Board 01: Full Landing Overview">
-              <img src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg" alt="Board 01 thumbnail" width="2000" height="1525" loading="eager">
+              aria-label="Preview Startive Board 01: Full Landing Overview">
+              <img src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg" alt="Startive Board 01 thumbnail" width="2000" height="1525" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/02-angled-collage-ux-problem.jpg"
               data-preview-caption="02 / 07 · Angled Section Collage &amp; UX Problem Thesis"
-              aria-label="Preview Board 02: Angled Collage and UX Problem">
-              <img src="./startive-luminous-precision/inspiration/02-angled-collage-ux-problem.jpg" alt="Board 02 thumbnail" width="2000" height="1367" loading="eager">
+              aria-label="Preview Startive Board 02: Angled Collage and UX Problem">
+              <img src="./startive-luminous-precision/inspiration/02-angled-collage-ux-problem.jpg" alt="Startive Board 02 thumbnail" width="2000" height="1367" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/03-desktop-mobile-responsive.jpg"
               data-preview-caption="03 / 07 · Desktop (1200px) &amp; Mobile (390px) Responsive"
-              aria-label="Preview Board 03: Desktop and Mobile Responsive">
-              <img src="./startive-luminous-precision/inspiration/03-desktop-mobile-responsive.jpg" alt="Board 03 thumbnail" width="2000" height="1520" loading="eager">
+              aria-label="Preview Startive Board 03: Desktop and Mobile Responsive">
+              <img src="./startive-luminous-precision/inspiration/03-desktop-mobile-responsive.jpg" alt="Startive Board 03 thumbnail" width="2000" height="1520" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/04-hardware-presentation.jpg"
               data-preview-caption="04 / 07 · Hardware Presentation &amp; Frosted Glass Bezel"
-              aria-label="Preview Board 04: Hardware Presentation">
-              <img src="./startive-luminous-precision/inspiration/04-hardware-presentation.jpg" alt="Board 04 thumbnail" width="2000" height="1557" loading="eager">
+              aria-label="Preview Startive Board 04: Hardware Presentation">
+              <img src="./startive-luminous-precision/inspiration/04-hardware-presentation.jpg" alt="Startive Board 04 thumbnail" width="2000" height="1557" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/05-bento-testimonials-faq-detail.jpg"
               data-preview-caption="05 / 07 · Finlo Flash KPIs, Bento Funnel, Quotes &amp; FAQ"
-              aria-label="Preview Board 05: Bento, Testimonials and FAQ">
-              <img src="./startive-luminous-precision/inspiration/05-bento-testimonials-faq-detail.jpg" alt="Board 05 thumbnail" width="1946" height="1694" loading="eager">
+              aria-label="Preview Startive Board 05: Bento, Testimonials and FAQ">
+              <img src="./startive-luminous-precision/inspiration/05-bento-testimonials-faq-detail.jpg" alt="Startive Board 05 thumbnail" width="1946" height="1694" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/06-oripio-official-style-guide.jpg"
               data-preview-caption="06 / 07 · Official Oripio Style-Guide (#2076FA · SF Pro Display)"
-              aria-label="Preview Board 06: Official Oripio Style-Guide">
-              <img src="./startive-luminous-precision/inspiration/06-oripio-official-style-guide.jpg" alt="Board 06 thumbnail" width="1934" height="1476" loading="eager">
+              aria-label="Preview Startive Board 06: Official Oripio Style-Guide">
+              <img src="./startive-luminous-precision/inspiration/06-oripio-official-style-guide.jpg" alt="Startive Board 06 thumbnail" width="1934" height="1476" loading="eager">
             </button>
             <button
               type="button"
               class="filmstrip-thumb"
               data-preview-src="./startive-luminous-precision/inspiration/07-editorial-closing-cta.jpg"
               data-preview-caption="07 / 07 · Solve Well / Grow Fast Editorial Closing CTA"
-              aria-label="Preview Board 07: Editorial Closing CTA">
-              <img src="./startive-luminous-precision/inspiration/07-editorial-closing-cta.jpg" alt="Board 07 thumbnail" width="2000" height="827" loading="eager">
+              aria-label="Preview Startive Board 07: Editorial Closing CTA">
+              <img src="./startive-luminous-precision/inspiration/07-editorial-closing-cta.jpg" alt="Startive Board 07 thumbnail" width="2000" height="827" loading="eager">
             </button>
           </div>
         </div>
@@ -885,7 +1044,7 @@
               Light-first SaaS &amp; FinTech design language inspired by Startive / Oripio: atmospheric sky-blue beams, pure white &amp; cool ice surface layering, translucent frosted-glass product bezels, razor-sharp obsidian anchors, and tabular financial telemetry.
             </p>
 
-            <div class="system-tags" aria-label="System Characteristics">
+            <div class="system-tags" aria-label="Startive Characteristics">
               <span class="system-tag">SF Pro Display</span>
               <span class="system-tag">Light-First SaaS &amp; FinTech</span>
               <span class="system-tag tabular-nums">20.4:1 AAA Obsidian Ink</span>
@@ -948,7 +1107,7 @@
           </div>
 
           <!-- Direct Artifact & Token Exports -->
-          <div class="artifact-links" aria-label="Specification and Token Files">
+          <div class="artifact-links" aria-label="Startive Specification and Token Files">
             <a href="./startive-luminous-precision/DESIGN.md" class="artifact-link">DESIGN.md</a>
             <a href="./startive-luminous-precision/AI_PROMPT_KIT.md" class="artifact-link">AI_PROMPT_KIT.md</a>
             <a href="./startive-luminous-precision/tokens/tokens.css" class="artifact-link">tokens/tokens.css</a>
@@ -962,11 +1121,193 @@
     </article>
 
     <!-- ===================================================================
-         02 · Next Design System Starter Blueprint (_template)
+         02 · Agently — Optical Crispness & Notch Stage
+         =================================================================== -->
+    <article class="system-card system-card--agently" data-entry-type="system" data-search-text="02 agently precision optical crispness notch stage dark obsidian charcoal warm chalk f5f5f4 1a1a1a 202020 111111 e8ba8a 2dffab ff7ab6 7ec4ff inter variable geist mono bespoke css modules zero shadcn radix forensic linus graphite harbor umber light">
+      <div class="system-card__layout">
+
+        <!-- Left Column: Recessed #111111 Dark Stage + All 8 Forensic Retina Thumbnails -->
+        <div class="preview-stage preview-stage--dark" data-filmstrip-stage>
+          <a href="./agently-precision/index.html" class="preview-stage__main" aria-label="Launch Agently Optical Crispness &amp; Component Laboratory">
+            <img
+              data-stage-preview
+              src="./agently-precision/inspiration/01-hero-and-navigation.png"
+              alt="Agently — Hardware-Notch Conic Lamp Stage, Two-Tone 89.28px Display H1, and Embedded Brightfield macOS Workspace"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="preview-stage__img"
+            >
+            <span class="preview-stage__badge" data-stage-caption>01 / 08 · MacBook Notch Lamp &amp; Live macOS Canvas</span>
+          </a>
+
+          <!-- Interactive 8-Board Forensic Retina Filmstrip (renders all 8 local .png captures) -->
+          <div class="preview-filmstrip preview-filmstrip--8" role="group" aria-label="Preview all 8 Agently forensic Retina captures">
+            <button
+              type="button"
+              class="filmstrip-thumb is-active"
+              data-preview-src="./agently-precision/inspiration/01-hero-and-navigation.png"
+              data-preview-caption="01 / 08 · MacBook Notch Lamp &amp; Live macOS Canvas"
+              aria-label="Preview Agently Capture 01: Hero and Navigation">
+              <img src="./agently-precision/inspiration/01-hero-and-navigation.png" alt="Agently Capture 01 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/02-mega-menu-and-app-workspace.png"
+              data-preview-caption="02 / 08 · Integrations Mega-Menu &amp; OKLab 4-Radial Squircles"
+              aria-label="Preview Agently Capture 02: Mega-Menu and OKLab Squircles">
+              <img src="./agently-precision/inspiration/02-mega-menu-and-app-workspace.png" alt="Agently Capture 02 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/03-needs-you-focus-stage.png"
+              data-preview-caption="03 / 08 · 5-Plane Optical Blur &amp; Frosted Needs-You Tray"
+              aria-label="Preview Agently Capture 03: Needs You Focus Stage">
+              <img src="./agently-precision/inspiration/03-needs-you-focus-stage.png" alt="Agently Capture 03 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/04-company-memory-3d-graph.png"
+              data-preview-caption="04 / 08 · 3D Company Memory Graph &amp; Conic Claude MCP Ring"
+              aria-label="Preview Agently Capture 04: Company Memory 3D Graph">
+              <img src="./agently-precision/inspiration/04-company-memory-3d-graph.png" alt="Agently Capture 04 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/05-bento-capabilities-grid.png"
+              data-preview-caption="05 / 08 · 12-Col Recessed-Well Bento &amp; BYOK SVG Quota Arcs"
+              aria-label="Preview Agently Capture 05: Bento Capabilities Grid">
+              <img src="./agently-precision/inspiration/05-bento-capabilities-grid.png" alt="Agently Capture 05 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/06-changelog-and-inverted-quote.png"
+              data-preview-caption="06 / 08 · 4-Col Hairline Changelog &amp; Inverted #F5F5F4 Quote"
+              aria-label="Preview Agently Capture 06: Changelog and Inverted Quote">
+              <img src="./agently-precision/inspiration/06-changelog-and-inverted-quote.png" alt="Agently Capture 06 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/07-aurora-cta-and-faq-accordion.png"
+              data-preview-caption="07 / 08 · Rose-Cyan-Mint Aurora Stage &amp; Native Details FAQ"
+              aria-label="Preview Agently Capture 07: Aurora CTA and FAQ">
+              <img src="./agently-precision/inspiration/07-aurora-cta-and-faq-accordion.png" alt="Agently Capture 07 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./agently-precision/inspiration/08-mobile-responsive-hero.png"
+              data-preview-caption="08 / 08 · Mobile @3x (390×844) Compact Hardware Notch"
+              data-preview-fit="contain"
+              aria-label="Preview Agently Capture 08: Mobile Responsive Hero">
+              <img src="./agently-precision/inspiration/08-mobile-responsive-hero.png" alt="Agently Capture 08 thumbnail" width="1170" height="2532" loading="eager">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Forensic Metadata, Swatches, 4 Direct Launchers & Specs -->
+        <div class="system-info">
+          <div class="system-info__top">
+            <div class="system-header-row">
+              <span class="system-index-badge system-index-badge--agently">02 · Forensic Design System</span>
+              <code class="system-slug">./agently-precision/</code>
+            </div>
+
+            <h2 class="system-title">Agently — Optical Crispness &amp; Notch Stage</h2>
+            <p class="system-desc">
+              Pixel-level forensic codification of <code>agently.dev</code>: anti-halation warm chalk (<code>#F5F5F4</code>) on <code>#1A1A1A</code> charcoal, subpixel <code>inset 0 0 0 1px</code> &amp; Retina <code>0.5px</code> rings, concentric radius wells, MacBook hardware-notch conic stage lighting, fractional Variable <code>Inter</code> (<code>510</code>/<code>590</code>), and 4 desktop Looks.
+            </p>
+
+            <div class="system-tags" aria-label="Agently Stack and Crispness Characteristics">
+              <span class="system-tag system-tag--mint">0% UI Libs · Bespoke CSS Modules</span>
+              <span class="system-tag">Inter Variable + Geist Mono</span>
+              <span class="system-tag tabular-nums">15.1:1 Warm Chalk</span>
+              <span class="system-tag tabular-nums">4 Looks · 8 Retina Captures</span>
+            </div>
+          </div>
+
+          <!-- Click-to-Copy Palette Strip -->
+          <div class="palette-block">
+            <span class="block-label">Canonical Primitives &amp; Signals (Click to Copy HEX)</span>
+            <div class="palette-strip">
+              <button type="button" class="swatch-btn" data-copy-cmd="#1A1A1A" title="Copy Ground Charcoal #1A1A1A">
+                <span class="swatch-dot" style="background:#1A1A1A;"></span>
+                <span>#1A1A1A</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#F5F5F4" title="Copy Anti-Halation Warm Chalk #F5F5F4">
+                <span class="swatch-dot" style="background:#F5F5F4;"></span>
+                <span>#F5F5F4</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#202020" title="Copy Bento Card Surface #202020">
+                <span class="swatch-dot" style="background:#202020;"></span>
+                <span>#202020</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#E8BA8A" title="Copy Needs-You Champagne Amber #E8BA8A">
+                <span class="swatch-dot" style="background:#E8BA8A;"></span>
+                <span>#E8BA8A</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#2DFFAB" title="Copy Aurora Mint #2DFFAB">
+                <span class="swatch-dot" style="background:#2DFFAB;"></span>
+                <span>#2DFFAB</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#FF7AB6" title="Copy Aurora Rose #FF7AB6">
+                <span class="swatch-dot" style="background:#FF7AB6;"></span>
+                <span>#FF7AB6</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Direct Interactive Suite Launch Buttons -->
+          <div class="palette-block">
+            <span class="block-label">Interactive Browser Surfaces</span>
+            <div class="launch-grid">
+              <a href="./agently-precision/index.html" class="launch-btn launch-btn--ag-chalk">
+                <span>01 · Crispness &amp; Component Lab</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./agently-precision/inspiration-landing.html" class="launch-btn launch-btn--ag-amber">
+                <span>02 · Agently Stage &amp; Landing</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./agently-precision/inspiration-dashboard.html" class="launch-btn launch-btn--ag-sys">
+                <span>03 · Desktop App &amp; 4 Looks</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./agently-precision/inspiration-gallery.html" class="launch-btn launch-btn--ag-sys">
+                <span>04 · Forensic &amp; Reference (8)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Forensic, Spec & Token Exports -->
+          <div class="artifact-links" aria-label="Agently Forensic, Specification, and Token Files">
+            <a href="./agently-precision/FORENSIC_ANALYSIS.md" class="artifact-link">FORENSIC_ANALYSIS.md</a>
+            <a href="./agently-precision/DESIGN.md" class="artifact-link">DESIGN.md</a>
+            <a href="./agently-precision/AI_PROMPT_KIT.md" class="artifact-link">AI_PROMPT_KIT.md</a>
+            <a href="./agently-precision/tokens/tokens.css" class="artifact-link">tokens/tokens.css</a>
+            <a href="./agently-precision/tokens/design-tokens.json" class="artifact-link">design-tokens.json</a>
+            <a href="./agently-precision/tokens/shadcn-bridge.css" class="artifact-link">shadcn-bridge.css</a>
+            <a href="./agently-precision/inspiration/README.md" class="artifact-link">inspiration/README.md</a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================
+         03 · Next Design System Starter Blueprint (_template)
          =================================================================== -->
     <article class="blueprint-card" data-entry-type="blueprint" data-search-text="template starter blueprint next design system scaffold onboarding checklist w3c tailwind">
       <div>
-        <span class="blueprint-badge">02 · Extensible Monorepo Blueprint</span>
+        <span class="blueprint-badge">03 · Extensible Monorepo Blueprint</span>
         <h2 class="blueprint-title">Next Design System (<code>./_template/</code>)</h2>
         <p class="blueprint-desc">
           Ready-to-clone architectural contract for adding future design systems to <code>ShyCircuit/design-systems</code>. Standardized around portable <code>DESIGN.md</code> specs, AI coding prompts, W3C &amp; Tailwind token exports, interactive offline HTML previews, and numbered source reference boards.
@@ -1000,7 +1341,7 @@
       <div class="hub-footer__links">
         <a href="./README.md">Monorepo README.md</a>
         <a href="./startive-luminous-precision/index.html">01 · Startive Suite</a>
-        <a href="./startive-luminous-precision/inspiration-gallery.html">7 Original Inspiration Boards</a>
+        <a href="./agently-precision/index.html">02 · Agently Precision</a>
         <a href="./_template/README.md">_template Guide</a>
       </div>
     </div>
@@ -1047,18 +1388,24 @@
         });
       });
 
-      // 2. Interactive 7-Board Filmstrip Switcher on Startive Card
-      const mainPreview = document.getElementById('startive-active-preview');
-      const mainCaption = document.getElementById('startive-active-caption');
-      const thumbs = Array.from(document.querySelectorAll('.filmstrip-thumb'));
+      // 2. Scoped Multi-System Filmstrip Switcher (Startive 7-Board & Agently 8-Board)
+      document.querySelectorAll('[data-filmstrip-stage]').forEach((stage) => {
+        const previewImg = stage.querySelector('[data-stage-preview]');
+        const captionEl = stage.querySelector('[data-stage-caption]');
+        const stageThumbs = Array.from(stage.querySelectorAll('.filmstrip-thumb'));
 
-      thumbs.forEach((thumb) => {
-        thumb.addEventListener('click', () => {
-          const src = thumb.getAttribute('data-preview-src');
-          const cap = thumb.getAttribute('data-preview-caption');
-          if (mainPreview && src) mainPreview.src = src;
-          if (mainCaption && cap) mainCaption.textContent = cap;
-          thumbs.forEach((t) => t.classList.toggle('is-active', t === thumb));
+        stageThumbs.forEach((thumb) => {
+          thumb.addEventListener('click', () => {
+            const src = thumb.getAttribute('data-preview-src');
+            const cap = thumb.getAttribute('data-preview-caption');
+            const fit = thumb.getAttribute('data-preview-fit');
+            if (previewImg && src) {
+              previewImg.src = src;
+              previewImg.classList.toggle('is-contain-mobile', fit === 'contain');
+            }
+            if (captionEl && cap) captionEl.textContent = cap;
+            stageThumbs.forEach((t) => t.classList.toggle('is-active', t === thumb));
+          });
         });
       });
 

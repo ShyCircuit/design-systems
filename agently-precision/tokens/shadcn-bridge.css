@@ -1,0 +1,274 @@
+/**
+ * Agently Design System ("agently-precision") — Drop-In shadcn/ui Optical Crispness Bridge
+ *
+ * Forensic Note:
+ *   `agently.dev` itself uses 0% `shadcn/ui` or Radix primitives. However, for teams building
+ *   React / Next.js applications with `shadcn/ui` (`data-slot="..."`, Tailwind v3 or v4) who want
+ *   their stock `shadcn/ui` components to immediately acquire Agently's warm chalk-on-charcoal
+ *   anti-halation contrast, borderless 1px inset hairline rings, fractional 510/590 optical
+ *   weights, and strict concentric radii, import this stylesheet after `tokens.css` (or Tailwind):
+ *
+ *     @import "tailwindcss";
+ *     @import "./tokens/tokens.css";
+ *     @import "./tokens/shadcn-bridge.css";
+ */
+
+/* ============================================================================
+   1. Default Light Mode (:root / [data-look="light"]) — Warm Alabaster Paper
+   ============================================================================ */
+:root,
+[data-look="light"] {
+  --background: #FAFAF8;
+  --foreground: #1D1D1C;
+
+  --card: #FFFFFF;
+  --card-foreground: #1D1D1C;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #1D1D1C;
+
+  --primary: #1F1F1E;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: rgba(24, 24, 23, 0.06);
+  --secondary-foreground: #1D1D1C;
+
+  --muted: #EFEFEC;
+  --muted-foreground: #686865;
+
+  --accent: rgba(24, 24, 23, 0.055);
+  --accent-foreground: #1D1D1C;
+
+  --destructive: #C2412D;
+  --destructive-foreground: #FFFFFF;
+
+  --border: rgba(24, 24, 23, 0.09);
+  --input: rgba(24, 24, 23, 0.14);
+  --ring: #2F6FEB;
+
+  --radius: 0.75rem; /* 12px inner sheet/menu base; cards scale to 28px */
+
+  /* Agently Semantic Chart & Quota Spectrum */
+  --chart-1: #1F8A4C;
+  --chart-2: #3E90E0;
+  --chart-3: #8A5420;
+  --chart-4: #C765A3;
+  --chart-5: #0FC1B2;
+
+  /* macOS Frame Sidebar Chrome */
+  --sidebar: #ECECE9;
+  --sidebar-foreground: #1D1D1C;
+  --sidebar-primary: #1F1F1E;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(24, 24, 23, 0.055);
+  --sidebar-accent-foreground: #1D1D1C;
+  --sidebar-border: rgba(24, 24, 23, 0.09);
+  --sidebar-ring: #2F6FEB;
+}
+
+/* ============================================================================
+   2. Canonical Agently Dark Mode (.dark / [data-look="graphite"])
+   Warm #F5F5F4 Chalk on #1A1A1A Charcoal — Eliminates Pure #FFF/#000 Halation
+   ============================================================================ */
+.dark,
+[data-look="graphite"] {
+  --background: #1A1A1A;
+  --foreground: #F5F5F4;
+
+  --card: #202020;
+  --card-foreground: #F5F5F4;
+
+  --popover: #1C1C1C;
+  --popover-foreground: #F5F5F4;
+
+  /* Agently Inverted Warm-Ivory Monochrome Primary CTA */
+  --primary: #F5F5F4;
+  --primary-foreground: #121212;
+
+  /* macOS System Translucent Secondary Pill */
+  --secondary: rgba(118, 118, 128, 0.24);
+  --secondary-foreground: #F5F5F4;
+
+  --muted: #272727;
+  --muted-foreground: #9F9F9C;
+
+  --accent: rgba(255, 255, 255, 0.065);
+  --accent-foreground: #F5F5F4;
+
+  --destructive: #D8886A;
+  --destructive-foreground: #121212;
+
+  --border: rgba(255, 255, 255, 0.075);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #2F6FEB;
+
+  /* Aurora & Agent Persona Chart Series */
+  --chart-1: #2DFFAB;
+  --chart-2: #7EC4FF;
+  --chart-3: #E8BA8A;
+  --chart-4: #FF7AB6;
+  --chart-5: #3E90E0;
+
+  /* Recessed #111111 macOS App Bezel Sidebar */
+  --sidebar: #111111;
+  --sidebar-foreground: #F5F5F4;
+  --sidebar-primary: #F5F5F4;
+  --sidebar-primary-foreground: #121212;
+  --sidebar-accent: rgba(255, 255, 255, 0.065);
+  --sidebar-accent-foreground: #F5F5F4;
+  --sidebar-border: rgba(255, 255, 255, 0.075);
+  --sidebar-ring: #2F6FEB;
+}
+
+/* Harbor Cool Maritime Dark Variant */
+[data-look="harbor"] {
+  --background: #161A21;
+  --foreground: #F2F5F9;
+  --card: #1C2129;
+  --card-foreground: #F2F5F9;
+  --popover: #1A1F27;
+  --popover-foreground: #F2F5F9;
+  --primary: #F2F5F9;
+  --primary-foreground: #0F1218;
+  --muted: #222832;
+  --muted-foreground: #9DA5B1;
+  --accent: rgba(220, 232, 255, 0.068);
+  --accent-foreground: #F2F5F9;
+  --border: rgba(220, 232, 255, 0.075);
+  --input: rgba(220, 232, 255, 0.125);
+  --sidebar: #0F1218;
+}
+
+/* Umber Warm Espresso Dark Variant */
+[data-look="umber"] {
+  --background: #1B1815;
+  --foreground: #F6F3EE;
+  --card: #211E1A;
+  --card-foreground: #F6F3EE;
+  --popover: #1F1C18;
+  --popover-foreground: #F6F3EE;
+  --primary: #F6F3EE;
+  --primary-foreground: #14110F;
+  --muted: #282420;
+  --muted-foreground: #A39D92;
+  --accent: rgba(255, 244, 230, 0.068);
+  --accent-foreground: #F6F3EE;
+  --border: rgba(255, 244, 230, 0.075);
+  --input: rgba(255, 244, 230, 0.125);
+  --sidebar: #14110F;
+}
+
+/* ============================================================================
+   3. Optical Crispness Upgrades for shadcn/ui [data-slot="*"] Primitives
+   Replaces blurry 1px borders & 600-weight halation with inset hairline rings,
+   510/590 fractional Inter variable weights, and concentric radii.
+   ============================================================================ */
+
+/* Cards: Borderless 1px inset ring + 20px..28px concentric curvature */
+:where([data-slot="card"]) {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 0 !important;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+:where([data-slot="card-title"]) {
+  font-weight: 590;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+/* Buttons: 510 optical medium weight, crisp press feedback, no halation */
+:where([data-slot="button"]) {
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 90ms ease;
+}
+
+:where([data-slot="button"]:active:not(:disabled)) {
+  transform: scale(0.98);
+}
+
+/* Inputs & Textareas: Recessed subtle fill + 1px inset ring */
+:where([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 0 !important;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--input);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+[data-look="light"] :where([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  background-color: rgba(24, 24, 23, 0.03);
+}
+
+:where([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--ring),
+    0 0 0 2px color-mix(in srgb, var(--ring) 32%, transparent);
+}
+
+/* Popovers, Dropdowns & Command Dialogs: #1C1C1C 18px Mega-Menu Physics */
+:where([data-slot="popover-content"], [data-slot="dropdown-menu-content"], [data-slot="dialog-content"]) {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 0 !important;
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 8px 16px -8px rgba(0, 0, 0, 0.50),
+    0 28px 56px -16px rgba(0, 0, 0, 0.64);
+}
+
+/* Segmented Tabs: Strict R_inner = R_outer - P (10px outer - 2px pad = 8px tab) */
+:where([data-slot="tabs-list"]) {
+  background-color: rgba(255, 255, 255, 0.035);
+  border-radius: 10px;
+  padding: 2px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+:where([data-slot="tabs-trigger"]) {
+  border-radius: 8px;
+  font-weight: 510;
+  letter-spacing: -0.008em;
+}
+
+:where([data-slot="tabs-trigger"][data-state="active"]) {
+  background-color: #303030;
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+[data-look="light"] :where([data-slot="tabs-trigger"][data-state="active"]) {
+  background-color: #FFFFFF;
+}
+
+/* Badges: 450/510 fractional weight + champagne-amber Needs-You variant */
+:where([data-slot="badge"]) {
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  border-radius: 999px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+:where([data-slot="badge"][data-variant="needs-you"]) {
+  background-color: rgba(232, 186, 138, 0.14);
+  color: #E8BA8A;
+  box-shadow: inset 0 0 0 1px rgba(232, 186, 138, 0.28);
+}
+
+/* Tables & Metrics: Universal Tabular Numerals */
+:where([data-slot="table"], [data-slot="table-cell"]) {
+  font-variant-numeric: tabular-nums lining-nums;
+}

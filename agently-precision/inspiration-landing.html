@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en" data-light="tungsten">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agently — Agents scale. Now you do too. | Stage &amp; Landing Showcase</title>
+  <meta name="description" content="Flagship Agently theatrical marketing stage and UI showcase featuring the hardware MacBook notch, conic stage lighting, depth-of-field approval tray, 3D company memory room, and 12-column recessed-well Bento architecture.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M23.5 8.5L8.5 14.8l6.2 2.5 2.5 6.2 6.3-15z' fill='%23F5F5F4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/landing.css">
+</head>
+<body class="ag-landing">
+
+  <!-- Shared Multi-System & 4-Page Suite Switcher -->
+  <nav class="suite-switcher" aria-label="Design Systems Suite Switcher">
+    <div class="suite-switcher__inner">
+      <a href="../index.html" class="suite-switcher__back">← All Systems</a>
+      <div class="suite-switcher__links" role="list">
+        <a href="./index.html" class="suite-switcher__link" role="listitem">01 · Crispness &amp; Component Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link is-active" aria-current="page" role="listitem">02 · Agently Stage &amp; Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link" role="listitem">03 · Desktop App &amp; 4 Looks</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link" role="listitem">04 · Forensic &amp; Reference Boards</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sticky Stage Chrome: Hardware MacBook Notch + Live Drop Pill + Blur-Masked Navbar -->
+  <div class="ag-chrome" id="ag-chrome" data-glass="true">
+    <!-- Blur-Masked Progressive Glass Backdrop -->
+    <div class="ag-chrome__glass" aria-hidden="true"></div>
+
+    <!-- Center #000000 MacBook Hardware Notch (300px x 38px) -->
+    <div class="ag-notch-wrap">
+      <div class="ag-notch" role="region" aria-label="MacBook Hardware Notch Live Activity">
+        <svg class="ag-notch__ear ag-notch__ear--left" width="24" height="38" viewBox="0 0 24 38" fill="none" aria-hidden="true">
+          <path d="M24 0H0C10.5 0 15 5.2 15 17.5C15 29.8 19.2 38 24 38V0Z" fill="#000000"/>
+          <path d="M0 0.5C10.5 0.5 15 5.5 15 17.5C15 29.5 19.2 37.5 24 37.5" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+        </svg>
+
+        <div class="ag-notch__body">
+          <!-- Left Active App Emblem or Blinking Linus Eyes -->
+          <span class="ag-notch__app" id="notch-app-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+              <path d="M2.5 5.5L10 11.2L17.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V5.5z" fill="#EA4335"/>
+              <path d="M2.5 5.5L10 11.2L17.5 5.5" stroke="#FBBC05" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 5.5V15h3V8.2L2.5 5.5z" fill="#4285F4"/>
+              <path d="M17.5 5.5V15h-3V8.2l3-2.7z" fill="#34A853"/>
+            </svg>
+          </span>
+
+          <!-- Center Camera Lens Specular Dot -->
+          <span class="ag-notch__cam" aria-hidden="true"></span>
+
+          <!-- Right Champagne-Amber Count Badge & Aurora Dots -->
+          <div class="ag-notch__right">
+            <span class="ag-notch__count tabular-nums" id="notch-queue-count" title="Pending human approvals">3</span>
+            <span class="ag-notch__aurora" id="notch-aurora-dots" hidden aria-hidden="true">
+              <i class="dot-mint"></i>
+              <i class="dot-sky"></i>
+              <i class="dot-pink"></i>
+            </span>
+          </div>
+        </div>
+
+        <svg class="ag-notch__ear ag-notch__ear--right" width="24" height="38" viewBox="0 0 24 38" fill="none" aria-hidden="true">
+          <path d="M0 0H24C13.5 0 9 5.2 9 17.5C9 29.8 4.8 38 0 38V0Z" fill="#000000"/>
+          <path d="M24 0.5C13.5 0.5 9 5.5 9 17.5C9 29.5 4.8 37.5 0 37.5" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Dropping Floating Live Approval Pill -->
+      <div class="ag-notch-drop" id="notch-drop-pill" aria-live="polite">
+        <span class="ag-notch-drop__icon" id="notch-pill-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <rect width="20" height="20" rx="5" fill="#272727"/>
+            <path d="M4 6.5L10 11L16 6.5V14.5H4V6.5Z" fill="#EA4335"/>
+            <path d="M4 6.5V14.5H6.4V8.5L4 6.5Z" fill="#4285F4"/>
+            <path d="M16 6.5V14.5H13.6V8.5L16 6.5Z" fill="#34A853"/>
+          </svg>
+        </span>
+        <span class="ag-notch-drop__agent" id="notch-pill-agent">Linus</span>
+        <span class="ag-notch-drop__task" id="notch-pill-task">Send Rosa Bell the Larkspur quote</span>
+        <button type="button" class="ag-btn ag-btn--primary ag-btn--sm" id="notch-approve-btn">Approve</button>
+      </div>
+    </div>
+
+    <!-- Sticky Navbar Split Left & Right Around the 300px Hardware Notch -->
+    <div class="ag-nav-inner">
+      <div class="ag-nav-left">
+        <a href="#hero-stage" class="ag-brand" aria-label="Agently Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 3.5L3.5 10.6l7.1 2.8 2.8 7.1 7.1-17z" fill="currentColor"/>
+          </svg>
+          <span>Agently</span>
+        </a>
+
+        <div class="ag-nav-links">
+          <a href="#needs-you-stage" class="ag-nav-link">About</a>
+          <a href="#memory-stage" class="ag-nav-link">Guides</a>
+          <button
+            type="button"
+            class="ag-nav-link ag-nav-trigger"
+            id="trigger-resources"
+            data-mega="resources"
+            aria-expanded="false"
+            aria-controls="mega-resources"
+          >
+            <span>Resources</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" class="ag-chevron">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ag-nav-right">
+        <div class="ag-nav-links">
+          <button
+            type="button"
+            class="ag-nav-link ag-nav-trigger"
+            id="trigger-integrations"
+            data-mega="integrations"
+            aria-expanded="false"
+            aria-controls="mega-integrations"
+          >
+            <span>Integrations</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" class="ag-chevron">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <a href="#pricing" class="ag-nav-link">Pricing</a>
+          <a href="./inspiration-dashboard.html" class="ag-nav-link">Docs</a>
+        </div>
+
+        <a href="#closing-aurora" class="ag-btn ag-btn--primary ag-btn--sm ag-download-cta">
+          <svg width="13" height="15" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true">
+            <path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3zM9.6 3.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+          </svg>
+          <span>Download</span>
+        </a>
+
+        <!-- Mobile Two-Bar Morphing Hamburger Button (<=999px) -->
+        <button
+          type="button"
+          class="ag-mobile-toggle"
+          id="ag-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="ag-mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="ag-mobile-bar ag-mobile-bar--top"></span>
+          <span class="ag-mobile-bar ag-mobile-bar--bot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mega-Menu Popover 1: Integrations (7 OKLab 4-Radial Squircle Palettes) -->
+    <div class="ag-mega ag-mega--integrations" id="mega-integrations" role="region" aria-label="Integrations Directory" hidden>
+      <div class="ag-mega__grid">
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--ember" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Gmail</strong>
+            <span>Sends the email you approve</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--mint" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 18h17L12 3Z"/><path d="M7.5 18 12 10l4.5 8"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Google Drive</strong>
+            <span>Imports only the files you pick</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--sky" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Google Calendar</strong>
+            <span>Creates and manages events</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--warm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="m14.2 10.2 3.3-2.7M9.8 13.8l-3.3 2.7"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>HubSpot</strong>
+            <span>Manages your deals &amp; renewals</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--pink" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Slack</strong>
+            <span>Searches, reads and posts in rooms</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--slate" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>GitHub</strong>
+            <span>Works in the repos you choose</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--slate" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v8l6-8v8"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Notion</strong>
+            <span>Reads your pages, syncs into memory</span>
+          </span>
+        </a>
+
+        <a href="#memory-stage" class="ag-mega-row">
+          <span class="sq-tile sq-tile--gold" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <span class="ag-mega-meta">
+            <strong>Stripe &amp; Ledger</strong>
+            <span>Matches payouts, seats and invoices</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="ag-mega__foot">
+        <span>Agently works in 83 apps, plus any remote MCP server.</span>
+        <a href="#memory-stage" class="ag-mega__all">All integrations →</a>
+      </div>
+    </div>
+
+    <!-- Mega-Menu Popover 2: Resources (List + Rose-to-Mint Featured Card) -->
+    <div class="ag-mega ag-mega--resources" id="mega-resources" role="region" aria-label="Resources Menu" hidden>
+      <div class="ag-mega-res">
+        <div class="ag-mega-res__list">
+          <a href="./inspiration-dashboard.html" class="ag-mega-row">
+            <span class="sq-tile sq-tile--sky" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="ag-mega-meta">
+              <strong>3-Column Documentation</strong>
+              <span>Architecture, MCP config &amp; CLI reference</span>
+            </span>
+          </a>
+          <a href="./index.html" class="ag-mega-row">
+            <span class="sq-tile sq-tile--mint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </span>
+            <span class="ag-mega-meta">
+              <strong>7-Pillar Crispness Lab</strong>
+              <span>Fractional weights, inset hairlines &amp; 4 Looks</span>
+            </span>
+          </a>
+          <a href="#changelog-section" class="ag-mega-row">
+            <span class="sq-tile sq-tile--pink" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <span class="ag-mega-meta">
+              <strong>Changelog</strong>
+              <span>Weekly macOS &amp; MCP server releases</span>
+            </span>
+          </a>
+        </div>
+
+        <a href="#changelog-section" class="ag-mega-featured">
+          <span class="ag-mega-featured__tag">LATEST</span>
+          <strong>MCP servers on your Mac</strong>
+          <p>Connect localhost MCP tools directly to Claude Code, Cursor, and your team rooms.</p>
+          <span class="ag-mega-featured__cta">Read release notes →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Navigation Drawer (<=999px) -->
+    <div class="ag-mobile-drawer" id="ag-mobile-drawer" hidden>
+      <div class="ag-mobile-drawer__links">
+        <a href="#needs-you-stage" class="ag-mobile-link">About &amp; Triage</a>
+        <a href="#memory-stage" class="ag-mobile-link">Company Memory</a>
+        <a href="#bento-capabilities" class="ag-mobile-link">Capabilities &amp; BYOK</a>
+        <a href="#pricing" class="ag-mobile-link">Pricing</a>
+        <a href="./inspiration-dashboard.html" class="ag-mobile-link">Desktop App &amp; Docs</a>
+        <a href="#faq" class="ag-mobile-link">Questions</a>
+      </div>
+      <div class="ag-mobile-drawer__actions">
+        <a href="#closing-aurora" class="ag-btn ag-btn--primary">Download for Mac</a>
+        <a href="./index.html" class="ag-btn ag-btn--secondary">Inspect Design Tokens</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1 & 2. Hero Theatrical Stage: Overhead Conic Notch Lamp + 0.055 Grain + Specular-Rim macOS Window -->
+  <header class="hero-stage" id="hero-stage">
+    <!-- Overhead Conic Lamp Beam & Subtle 0.055 SVG Fractal Noise Grain -->
+    <div class="stage-lamp" aria-hidden="true">
+      <div class="stage-lamp__cone"></div>
+      <div class="stage-lamp__core"></div>
+      <div class="stage-lamp__lip"></div>
+      <svg class="stage-lamp__grain" width="100%" height="100%">
+        <filter id="agentlyFilmGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#agentlyFilmGrain)"/>
+      </svg>
+    </div>
+
+    <div class="ag-wrap">
+      <!-- Interactive Overhead Lamp Mode Switch (Tungsten Warm vs Voice Iridescent Mint-Rose) -->
+      <div class="lamp-control-bar">
+        <div class="lamp-switch" role="group" aria-label="Overhead Notch Stage Lamp Mode">
+          <span class="lamp-switch__label">Stage Lamp</span>
+          <button type="button" class="lamp-switch__btn is-active" data-lamp-mode="tungsten" aria-pressed="true">
+            <span class="lamp-dot lamp-dot--tungsten" aria-hidden="true"></span>
+            <span>Tungsten Warm</span>
+          </button>
+          <button type="button" class="lamp-switch__btn" data-lamp-mode="voice" aria-pressed="false">
+            <span class="lamp-dot lamp-dot--voice" aria-hidden="true"></span>
+            <span>Voice Iridescent</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Handwritten Callout + Rolling Platform Announcement Capsule -->
+      <div class="hero-eyebrow-row">
+        <span class="handwritten-note handwritten-note--top" aria-hidden="true">
+          <span>Not on a Mac?</span>
+          <svg width="34" height="18" viewBox="0 0 34 18" fill="none">
+            <path d="M2 13.5C11 15 21 12.5 30.5 5.5M30.5 5.5L25 4.8M30.5 5.5L29.2 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+
+        <button type="button" class="platform-pill" id="platform-pill" aria-label="Coming soon to Windows, Linux, iOS, and Android">
+          <span class="platform-pill__track">
+            <span class="platform-pill__front">
+              <span class="platform-pill__muted">Coming soon to</span>
+              <span class="platform-pill__os">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4.4" height="4.4"/><rect x="6.4" y="1" width="4.6" height="4.4"/><rect x="1" y="6.4" width="4.4" height="4.6"/><rect x="6.4" y="6.4" width="4.6" height="4.6"/></svg>
+                Windows
+              </span>
+              <span class="platform-pill__dot">·</span>
+              <span class="platform-pill__os">Linux</span>
+              <span class="platform-pill__dot">·</span>
+              <span class="platform-pill__os">iOS</span>
+              <span class="platform-pill__dot">·</span>
+              <span class="platform-pill__os">Android</span>
+              <span aria-hidden="true">→</span>
+            </span>
+            <span class="platform-pill__back">Get notified when Windows &amp; iOS ship →</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Two-Tone Display H1 (89.28px @ 1440, weight 500, -0.045em tracking) -->
+      <h1 class="hero-h1">
+        <span class="hero-h1__primary">Agents scale.</span>
+        <span class="hero-h1__dim">Now you do too.</span>
+      </h1>
+
+      <!-- Lead Copy with Inline Glowing #2DFFAB Brain & Dark Waveform Notch Glyph Badges -->
+      <p class="hero-lead">
+        AI agents for your team that run your
+        <span class="inline-brain-glyph" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DFFAB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/>
+            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/>
+          </svg>
+        </span>
+        <strong class="hero-lead__strong">company.</strong><br class="hero-lead__br">
+        Only the
+        <span class="inline-notch-glyph" aria-hidden="true">
+          <i class="eq-bar eq-bar--mint"></i>
+          <i class="eq-bar eq-bar--chalk"></i>
+          <i class="eq-bar eq-bar--pink"></i>
+        </span>
+        <strong class="hero-lead__strong">decisions</strong> come to you.
+      </p>
+
+      <!-- Dual Pill CTAs + Flush Micro-Trust Bar -->
+      <div class="hero-cta-cluster">
+        <div class="hero-cta-buttons">
+          <a href="#closing-aurora" class="ag-btn ag-btn--primary">
+            <svg width="14" height="16" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true">
+              <path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3zM9.6 3.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+            </svg>
+            <span>Download for Mac</span>
+          </a>
+          <a href="./inspiration-dashboard.html" class="ag-btn ag-btn--secondary">Talk to us</a>
+        </div>
+
+        <div class="hero-trust-row" aria-label="Security and privacy guarantees">
+          <span class="hero-trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>GDPR</span>
+          </span>
+          <span class="hero-trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Encrypted</span>
+          </span>
+          <span class="hero-trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>
+            <span>No AI training</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Handwritten "Try it ⤵" Callout + Specular-Rim Embedded macOS Window -->
+      <div class="mac-window-stage">
+        <div class="handwritten-try" aria-hidden="true">
+          <span>Try it</span>
+          <svg width="26" height="32" viewBox="0 0 26 32" fill="none">
+            <path d="M2 3C15 3.5 20.5 11.5 20.5 28.5M20.5 28.5L15.8 23.5M20.5 28.5L24.5 23.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="mac-window" role="region" aria-label="Embedded Brightfield macOS Workspace">
+          <!-- 1px Top Specular Light Rim Catching the Overhead Notch Lamp -->
+          <div class="mac-window__rim" aria-hidden="true"></div>
+
+          <!-- 40px macOS Titlebar -->
+          <div class="mac-titlebar">
+            <div class="mac-titlebar__left">
+              <div class="mac-lights" aria-hidden="true">
+                <span class="mac-light mac-light--close"></span>
+                <span class="mac-light mac-light--min"></span>
+                <span class="mac-light mac-light--max"></span>
+              </div>
+              <span class="mac-ws-pill">
+                <span class="mac-ws-badge">B</span>
+                <span>Brightfield</span>
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+
+            <label class="mac-omnibar" for="mac-omnibar-input">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="mac-omnibar-input" placeholder="Search or ask Linus" autocomplete="off">
+              <kbd>⌘K</kbd>
+            </label>
+
+            <div class="mac-titlebar__right">
+              <span class="mac-layout-label">Layout <strong>Overview</strong> ▾</span>
+              <a href="./inspiration-dashboard.html" class="mac-customize-btn">Customize</a>
+            </div>
+          </div>
+
+          <!-- macOS Workspace Body: 54px Icon Rail + Recessed #1A1A1A Sheet -->
+          <div class="mac-body">
+            <aside class="mac-rail" aria-label="Workspace Views">
+              <button type="button" class="mac-rail-btn" aria-label="Ask Linus" data-toast="Linus Chief of Staff is online">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="13" rx="4"/><circle cx="9.5" cy="12.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.2" fill="currentColor"/><path d="M12 3v3"/></svg>
+              </button>
+              <button type="button" class="mac-rail-btn is-active" aria-label="Canvas Overview">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+              </button>
+              <button type="button" class="mac-rail-btn" aria-label="Company Memory" data-toast="2,418 indexed company facts across 7 connectors">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
+              </button>
+              <button type="button" class="mac-rail-btn" aria-label="Team Rooms" data-toast="4 active rooms · Sales, Finance, Product, Exec">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><circle cx="6.5" cy="16.5" r="2.8"/><circle cx="17.5" cy="16.5" r="2.8"/></svg>
+              </button>
+              <a href="./inspiration-dashboard.html" class="mac-rail-btn" aria-label="Open Full Desktop App Showcase" title="Open Full Desktop App">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </a>
+            </aside>
+
+            <div class="mac-sheet">
+              <div class="mac-sheet__top">
+                <span class="mac-crumb">Canvas</span>
+              </div>
+
+              <div class="mac-greeting">
+                <h2><strong>Good afternoon, Maya.</strong> <span>Board call at 3.</span></h2>
+                <div class="mac-status-line tabular-nums">
+                  <span class="mac-stat mac-stat--ask"><i></i> <strong id="mac-needs-count">6</strong> need you</span>
+                  <span class="mac-stat mac-stat--work"><i></i> <strong>3</strong> working</span>
+                  <span class="mac-stat"><strong id="mac-handled-count">31</strong> handled today</span>
+                </div>
+              </div>
+
+              <!-- Live Interactive 3-Column Triage Preview -->
+              <div class="mac-triage-grid" id="mac-triage-grid">
+
+                <!-- Column 1: Needs you 6 -->
+                <section class="triage-col" aria-label="Needs you queue">
+                  <header class="triage-col__head">
+                    <h3>Needs you</h3>
+                    <span class="triage-col__num tabular-nums" id="col-needs-num">6</span>
+                  </header>
+
+                  <div class="triage-card triage-card--action" data-triage-item="larkspur" data-search-text="send rosa bell the larkspur quote deal desk">
+                    <div class="triage-card__row">
+                      <span class="agent-orb agent-orb--prospector" aria-hidden="true">
+                        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                          <rect x="6" y="4" width="36" height="40" rx="11" fill="#3E90E0"/>
+                          <path d="M30 4l12 12H33a3 3 0 0 1-3-3V4z" fill="#95BFED"/>
+                          <ellipse class="orb-eye" cx="19" cy="24" rx="2.3" ry="2.8" fill="#F7F5FF"/>
+                          <ellipse class="orb-eye" cx="29" cy="24" rx="2.3" ry="2.8" fill="#F7F5FF"/>
+                          <circle cx="15" cy="27.5" r="2" fill="#E8BA8A" fill-opacity="0.55"/>
+                          <circle cx="33" cy="27.5" r="2" fill="#E8BA8A" fill-opacity="0.55"/>
+                        </svg>
+                      </span>
+                      <div class="triage-card__meta">
+                        <strong>Send Rosa Bell the Larkspur quote</strong>
+                        <span>Deal desk · Larkspur Clinics · $15,120 a year</span>
+                      </div>
+                      <time class="triage-time tabular-nums">2h</time>
+                    </div>
+                    <div class="triage-card__btns">
+                      <button type="button" class="mac-pill-btn mac-pill-btn--primary js-mac-approve" data-task-title="Sent Larkspur quote ($15,120/yr)">Approve and send</button>
+                      <button type="button" class="mac-pill-btn" data-toast="Draft PDF attached · 12 seats @ $105/mo">Review</button>
+                    </div>
+                  </div>
+
+                  <div class="triage-card triage-card--action" data-triage-item="weekly" data-search-text="approve weekly investor metrics writer">
+                    <div class="triage-card__row">
+                      <span class="agent-orb agent-orb--writer" aria-hidden="true">
+                        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                          <circle cx="24" cy="24" r="19" fill="#EA7FB4"/>
+                          <ellipse class="orb-eye" cx="19" cy="23" rx="2.2" ry="2.7" fill="#121212"/>
+                          <ellipse class="orb-eye" cx="29" cy="23" rx="2.2" ry="2.7" fill="#121212"/>
+                        </svg>
+                      </span>
+                      <div class="triage-card__meta">
+                        <strong>Approve the weekly board update</strong>
+                        <span>Writer · Notion &amp; #exec-brief</span>
+                      </div>
+                      <time class="triage-time tabular-nums">41m</time>
+                    </div>
+                    <div class="triage-card__btns">
+                      <button type="button" class="mac-pill-btn mac-pill-btn--primary js-mac-approve" data-task-title="Published weekly board update">Approve</button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Column 2: Working now 3 -->
+                <section class="triage-col" aria-label="Working now">
+                  <header class="triage-col__head">
+                    <h3>Working now</h3>
+                    <span class="triage-col__num tabular-nums">3</span>
+                  </header>
+
+                  <div class="triage-card" data-search-text="linus moving jordan call to friday">
+                    <div class="triage-card__row">
+                      <span class="agent-orb agent-orb--linus" aria-hidden="true">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                          <defs>
+                            <radialGradient id="linusOrbHero" cx="35%" cy="28%" r="70%">
+                              <stop offset="0%" stop-color="#5CE1FF"/>
+                              <stop offset="45%" stop-color="#4F7BFF"/>
+                              <stop offset="100%" stop-color="#191922"/>
+                            </radialGradient>
+                          </defs>
+                          <circle cx="24" cy="24" r="19" fill="url(#linusOrbHero)"/>
+                          <ellipse class="orb-eye" cx="19.5" cy="24" rx="2.2" ry="2.5" fill="#F7F5FF"/>
+                          <ellipse class="orb-eye" cx="28.5" cy="24" rx="2.2" ry="2.5" fill="#F7F5FF"/>
+                        </svg>
+                      </span>
+                      <div class="triage-card__meta">
+                        <strong>Linus</strong>
+                        <span>Moving Jordan’s call to Friday</span>
+                      </div>
+                      <span class="work-meter" aria-hidden="true"><i></i></span>
+                    </div>
+                  </div>
+
+                  <div class="triage-card" data-search-text="ledger matching stripe payouts">
+                    <div class="triage-card__row">
+                      <span class="agent-orb" aria-hidden="true">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                          <rect x="8" y="6" width="32" height="36" rx="9" fill="#0EC6E1"/>
+                          <ellipse class="orb-eye" cx="19.5" cy="23" rx="2.1" ry="2.5" fill="#062830"/>
+                          <ellipse class="orb-eye" cx="28.5" cy="23" rx="2.1" ry="2.5" fill="#062830"/>
+                        </svg>
+                      </span>
+                      <div class="triage-card__meta">
+                        <strong>Ledger</strong>
+                        <span>Reconciling 14 Stripe payouts</span>
+                      </div>
+                      <span class="work-meter" aria-hidden="true"><i></i></span>
+                    </div>
+                  </div>
+
+                  <div class="triage-card" data-search-text="prospector enriching toronto clinics">
+                    <div class="triage-card__row">
+                      <span class="agent-orb" aria-hidden="true">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                          <circle cx="24" cy="24" r="18" fill="#0FC1B2"/>
+                          <ellipse class="orb-eye" cx="19.5" cy="23.5" rx="2.1" ry="2.5" fill="#062623"/>
+                          <ellipse class="orb-eye" cx="28.5" cy="23.5" rx="2.1" ry="2.5" fill="#062623"/>
+                        </svg>
+                      </span>
+                      <div class="triage-card__meta">
+                        <strong>Analyst</strong>
+                        <span>Refreshing Q4 net retention cohort</span>
+                      </div>
+                      <span class="work-meter" aria-hidden="true"><i></i></span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Column 3: Handled 31 -->
+                <section class="triage-col" aria-label="Handled today">
+                  <header class="triage-col__head">
+                    <h3>Handled <span class="triage-col__num tabular-nums" id="col-handled-num">31</span></h3>
+                    <span class="triage-col__all">All</span>
+                  </header>
+
+                  <div class="handled-list" id="mac-handled-list">
+                    <div class="triage-card triage-card--done" data-search-text="chased 3 overdue invoices ledger">
+                      <div class="triage-card__row">
+                        <span class="handled-badge handled-badge--cyan" aria-hidden="true">✓</span>
+                        <div class="triage-card__meta">
+                          <strong>Chased 3 overdue invoices</strong>
+                          <span>Ledger · 9:10 am</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="triage-card triage-card--done" data-search-text="filed signed nda harbour physio">
+                      <div class="triage-card__row">
+                        <span class="handled-badge handled-badge--plum" aria-hidden="true">✓</span>
+                        <div class="triage-card__meta">
+                          <strong>Filed signed NDA from Harbour Physio</strong>
+                          <span>Inbox · 8:42 am</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="triage-card triage-card--done" data-search-text="synced 19 hubspot renewal dates">
+                      <div class="triage-card__row">
+                        <span class="handled-badge handled-badge--blue" aria-hidden="true">✓</span>
+                        <div class="triage-card__meta">
+                          <strong>Synced 19 HubSpot renewal dates</strong>
+                          <span>Deal desk · 8:15 am</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main-stage">
+
+    <!-- 3. "You only see what needs a person." Theatrical Depth-of-Field Work-Field Stage -->
+    <section class="workfield-section" id="needs-you-stage" aria-labelledby="workfield-h2">
+      <div class="ag-wrap">
+        <div class="stage-heading-block">
+          <h2 class="stage-h2" id="workfield-h2">You only see what needs a person.</h2>
+          <p class="stage-sub">Your agents handle the rest. You approve with one press.</p>
+        </div>
+
+        <div class="workfield-theater">
+          <!-- Recessed Blurred Ambient Matrix of 12 Autonomous Background Task Cards -->
+          <div class="ambient-matrix" aria-hidden="true">
+            <div class="amb-card amb-card--far">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--mint"></span><span>Sheets</span><time>11:30 AM</time></div>
+              <strong>Renewals due in December</strong>
+              <p>Fresh Thyme · Dec 14 · $18,400</p>
+            </div>
+            <div class="amb-card amb-card--far">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--sky"></span><span>Calendar</span><time>9:15 AM</time></div>
+              <strong>Moved QBR prep with Maya</strong>
+              <p>Cleared 30m conflict on Thursday</p>
+            </div>
+            <div class="amb-card amb-card--mid">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--mint"></span><span>Sheets</span><time>11:40 AM</time></div>
+              <strong>Toronto clinics</strong>
+              <p>Lakeshore Dental · 4 sites · Harbour Physio · 2 sites</p>
+            </div>
+            <div class="amb-card amb-card--near">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--ember"></span><span>Gmail</span><time>3:30 PM</time></div>
+              <strong>Reminder for Globex</strong>
+              <p>Invoice #1042, three weeks late. Waiting in Drafts.</p>
+            </div>
+            <div class="amb-card amb-card--far">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--pink"></span><span>Slack</span><time>1:05 PM</time></div>
+              <strong>#customer-wins digest</strong>
+              <p>Logged 6 enterprise call quotes</p>
+            </div>
+            <div class="amb-card amb-card--near">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--ember"></span><span>HubSpot</span><time>10:20 AM</time></div>
+              <strong>Kingsway Dental added</strong>
+              <p>2 clinics in Etobicoke · Owner enriched</p>
+            </div>
+            <div class="amb-card amb-card--near">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--sky"></span><span>Calendar</span><time>3:05 PM</time></div>
+              <strong>Demo with Harbour Physio</strong>
+              <p>Friday, 11:00 to 11:30 AM</p>
+            </div>
+            <div class="amb-card amb-card--mid">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--ember"></span><span>HubSpot</span><time>1:10 PM</time></div>
+              <strong>Mimico Physio added</strong>
+              <p>1 clinic in Etobicoke · Sequence queued</p>
+            </div>
+            <div class="amb-card amb-card--far">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--mint"></span><span>Stripe</span><time>12:20 PM</time></div>
+              <strong>Payout batch #884</strong>
+              <p>$22,400.00 matched to ledger</p>
+            </div>
+            <div class="amb-card amb-card--mid">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--chalk"></span><span>Notion</span><time>9:45 AM</time></div>
+              <strong>Connect Notion in three steps</strong>
+              <p>Help article screens updated for v1.8</p>
+            </div>
+            <div class="amb-card amb-card--lit">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--ask"></span><span>HubSpot</span><time>NOW</time></div>
+              <strong>Copperleaf 40-seat custom quote</strong>
+              <p>Non-standard net-60 clause flagged</p>
+            </div>
+            <div class="amb-card amb-card--near">
+              <div class="amb-card__head"><span class="amb-dot amb-dot--chalk"></span><span>Notion</span><time>11:00 AM</time></div>
+              <strong>Release notes 0.1.43</strong>
+              <p>Faster sync, and two new Sheets actions.</p>
+            </div>
+          </div>
+
+          <!-- Drifting Multiplayer Agent Cursors -->
+          <div class="agent-cursor agent-cursor--prospector" aria-hidden="true">
+            <svg class="agent-cursor__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 3L20 10.2L12.4 13.1L9.5 20.8L4 3Z" fill="#3E90E0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="agent-cursor__pill agent-cursor__pill--prospector"><strong>Prospector</strong> Adding Lakeshore Dental</span>
+          </div>
+
+          <div class="agent-cursor agent-cursor--writer" aria-hidden="true">
+            <svg class="agent-cursor__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 3L20 10.2L12.4 13.1L9.5 20.8L4 3Z" fill="#EA7FB4" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="agent-cursor__pill agent-cursor__pill--writer"><strong>Writer</strong> Answering in #help</span>
+          </div>
+
+          <div class="agent-cursor agent-cursor--ledger" aria-hidden="true">
+            <svg class="agent-cursor__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 3L20 10.2L12.4 13.1L9.5 20.8L4 3Z" fill="#0EC6E1" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="agent-cursor__pill agent-cursor__pill--ledger"><strong>Ledger</strong> Matching payouts</span>
+          </div>
+
+          <div class="agent-cursor agent-cursor--deal" aria-hidden="true">
+            <svg class="agent-cursor__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 3L20 10.2L12.4 13.1L9.5 20.8L4 3Z" fill="#3E90E0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="agent-cursor__pill agent-cursor__pill--prospector"><strong>Deal desk</strong> Copperleaf needs you</span>
+          </div>
+
+          <!-- Razor-Sharp Foreground blur(26px) Frosted Approval Tray (22px outer -> 14px inner rows) -->
+          <div class="approval-tray" role="region" aria-label="Needs you frosted approval tray">
+            <div class="approval-tray__head">
+              <div class="approval-tray__title">
+                <span>Needs you</span>
+                <span class="ask-count-pill tabular-nums" id="tray-pending-count">3</span>
+              </div>
+              <span class="approval-tray__hint" id="tray-hint-text">One press each</span>
+            </div>
+
+            <div class="approval-tray__list" id="approval-tray-list">
+              <!-- Row 1 -->
+              <div class="approval-row" data-tray-row="0">
+                <span class="sq-tile sq-tile--pink sq-tile--36" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                </span>
+                <div class="approval-row__meta">
+                  <strong>Post the launch note at 4 pm?</strong>
+                  <span>Social · Slack</span>
+                </div>
+                <button type="button" class="tray-approve-btn is-primary" data-tray-approve="0">Approve</button>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="approval-row" data-tray-row="1">
+                <span class="sq-tile sq-tile--ember sq-tile--36" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <div class="approval-row__meta">
+                  <strong>Send Rosa the Larkspur quote?</strong>
+                  <span>Linus · Gmail</span>
+                </div>
+                <button type="button" class="tray-approve-btn" data-tray-approve="1">Approve</button>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="approval-row" data-tray-row="2">
+                <span class="sq-tile sq-tile--warm sq-tile--36" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="m14.2 10.2 3.3-2.7M9.8 13.8l-3.3 2.7"/></svg>
+                </span>
+                <div class="approval-row__meta">
+                  <strong>Grant net-60 terms for Copperleaf?</strong>
+                  <span>Deal desk · HubSpot</span>
+                </div>
+                <button type="button" class="tray-approve-btn" data-tray-approve="2">Approve</button>
+              </div>
+            </div>
+
+            <div class="approval-tray__foot">
+              <div class="tray-cast">
+                <span class="mini-cast-dot mini-cast-dot--blue"></span>
+                <span class="mini-cast-dot mini-cast-dot--pink"></span>
+                <span class="mini-cast-dot mini-cast-dot--cyan"></span>
+                <span class="tabular-nums">4 working</span>
+              </div>
+              <div class="tray-done-wrap">
+                <span class="tabular-nums" id="tray-auto-done">188 done on their own</span>
+                <button type="button" class="tray-reset-btn" id="tray-reset-btn" hidden>Reset ↻</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. 3D Company Memory & MCP Citations Stage -->
+    <section class="memory-section" id="memory-stage" aria-labelledby="memory-h2">
+      <div class="ag-wrap">
+        <div class="stage-heading-block stage-heading-block--left">
+          <h2 class="stage-h2" id="memory-h2">One memory of your whole company.</h2>
+          <p class="stage-sub">Every agent works from it, and every fact shows its source.</p>
+        </div>
+
+        <div class="memory-theater">
+          <!-- Left Sources Rail -->
+          <aside class="memory-rail" aria-label="Memory Connectors">
+            <span class="memory-rail__label">Sources</span>
+            <button type="button" class="memory-node" data-mem-source="gmail" data-mem-title="Gmail · 14m ago" data-mem-fact="Dana Park confirmed Q3 security sign-off" data-mem-detail="Thread: Re: Acme MSA redlines · 4 attachments indexed.">
+              <span class="memory-node__dot memory-node__dot--ember"></span>
+              <span class="memory-node__text"><strong>Gmail</strong><span>Email</span></span>
+            </button>
+            <button type="button" class="memory-node" data-mem-source="slack" data-mem-title="Slack · #deals-acme" data-mem-fact="Seat expansion approved by VP Engineering" data-mem-detail="12 channels synced · Cited by Deal desk &amp; Claude.">
+              <span class="memory-node__dot memory-node__dot--pink"></span>
+              <span class="memory-node__text"><strong>Slack</strong><span>12 channels</span></span>
+            </button>
+            <button type="button" class="memory-node" data-mem-source="notion" data-mem-title="Notion · Pricing Wiki" data-mem-fact="Enterprise tier requires SOC 2 addendum" data-mem-detail="Docs and wikis · Updated May 4 by Maya.">
+              <span class="memory-node__dot memory-node__dot--chalk"></span>
+              <span class="memory-node__text"><strong>Notion</strong><span>Docs and wikis</span></span>
+            </button>
+            <button type="button" class="memory-node" data-mem-source="drive" data-mem-title="Google Drive · QBR Deck" data-mem-fact="Net dollar retention reached 128% in Q2" data-mem-detail="Docs and sheets · Verified against Stripe MRR.">
+              <span class="memory-node__dot memory-node__dot--mint"></span>
+              <span class="memory-node__text"><strong>Google Drive</strong><span>Docs and sheets</span></span>
+            </button>
+            <button type="button" class="memory-node" data-mem-source="hubspot" data-mem-title="HubSpot · Deal #4091" data-mem-fact="Champion · Dana Park ($12,800 ARR)" data-mem-detail="Customers and deals · Renewal window opens in 21d.">
+              <span class="memory-node__dot memory-node__dot--warm"></span>
+              <span class="memory-node__text"><strong>HubSpot</strong><span>Customers and deals</span></span>
+            </button>
+            <button type="button" class="memory-node is-selected" data-mem-source="stripe" data-mem-title="Stripe · now" data-mem-fact="Subscription updated" data-mem-detail="Acme, Team plan, 40 seats · $12,800 a year.">
+              <span class="memory-node__dot memory-node__dot--sky"></span>
+              <span class="memory-node__text"><strong>Stripe</strong><span>Billing</span></span>
+            </button>
+            <span class="memory-rail__more">+ 76 more connectors</span>
+          </aside>
+
+          <!-- Center 3D Perspective Isometric Memory Room -->
+          <div class="memory-room-viewport">
+            <div class="memory-room-3d">
+              <div class="memory-floor-grid" aria-hidden="true"></div>
+
+              <!-- Cited Fact Floating Chips -->
+              <div class="memory-fact-chip memory-fact-chip--top">
+                <span class="fact-dot"></span>
+                <span>Price <strong class="tabular-nums">$12,800 a year</strong></span>
+              </div>
+
+              <div class="memory-fact-chip memory-fact-chip--mid">
+                <span class="fact-dot fact-dot--amber"></span>
+                <span>Champion <strong>Dana Park</strong></span>
+              </div>
+
+              <div class="memory-fact-chip memory-fact-chip--right">
+                <span class="fact-dot"></span>
+                <span>Owner <strong>Priya Shah</strong></span>
+              </div>
+
+              <!-- Suspended 3D Source Cards -->
+              <div class="memory-doc-plane memory-doc-plane--1">
+                <span>HubSpot · Nov 3</span>
+                <strong>Acme notes</strong>
+                <p>Moving from 24 to 40 seats before Q3 kickoff.</p>
+              </div>
+
+              <div class="memory-doc-plane memory-doc-plane--2">
+                <span>Stripe · INV-2041</span>
+                <strong class="tabular-nums">$2,400.00</strong>
+                <p>Paid automatically · Matched by Ledger.</p>
+              </div>
+
+              <div class="memory-doc-plane memory-doc-plane--3">
+                <span>Gmail · Apr 18</span>
+                <strong>Arc kickoff</strong>
+                <p>Priya confirmed SSO metadata &amp; SCIM group sync.</p>
+              </div>
+
+              <!-- Active Foreground Spotlight Citation Card -->
+              <div class="memory-spotlight-card" id="memory-spotlight-card" aria-live="polite">
+                <div class="memory-spotlight__head">
+                  <span class="memory-spotlight__src" id="mem-card-src">Stripe</span>
+                  <span class="memory-spotlight__time">now</span>
+                </div>
+                <strong class="memory-spotlight__title" id="mem-card-fact">Subscription updated</strong>
+                <p class="memory-spotlight__desc" id="mem-card-detail">Acme, Team plan, 40 seats · $12,800 a year.</p>
+              </div>
+
+              <div class="memory-timeline-marker">
+                <span class="now-dot"></span>
+                <span><strong>Now</strong> · May 7</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Agents & External MCP Clients Rail -->
+          <aside class="memory-rail memory-rail--right" aria-label="Connected Agents and MCP Clients">
+            <span class="memory-rail__label">Agents</span>
+            <div class="memory-agent-row">
+              <span class="agent-badge agent-badge--blue">••</span>
+              <span class="memory-node__text"><strong>Deal desk</strong><span>Quotes and renewals</span></span>
+            </div>
+            <div class="memory-agent-row">
+              <span class="agent-badge agent-badge--cyan">••</span>
+              <span class="memory-node__text"><strong>Ledger</strong><span>Invoices and seats</span></span>
+            </div>
+
+            <span class="memory-rail__label memory-rail__label--spaced">Outside agents</span>
+            <button type="button" class="memory-agent-row is-mcp-lit" data-mem-source="claude" data-mem-title="Claude · via Local MCP" data-mem-fact="Reading Acme renewal history" data-mem-detail="Zero-copy read permission · Scoped to Acme &amp; Pricing Wiki.">
+              <span class="agent-badge agent-badge--claude" aria-hidden="true">✳</span>
+              <span class="memory-node__text"><strong>Claude</strong><span>Reading Acme</span></span>
+            </button>
+            <button type="button" class="memory-agent-row" data-mem-source="chatgpt" data-mem-title="ChatGPT · Through MCP" data-mem-fact="Cited Q2 Net Retention (128%)" data-mem-detail="Verified source link attached to executive thread.">
+              <span class="agent-badge agent-badge--neutral" aria-hidden="true">◎</span>
+              <span class="memory-node__text"><strong>ChatGPT</strong><span>Through MCP</span></span>
+            </button>
+            <button type="button" class="memory-agent-row" data-mem-source="cursor" data-mem-title="Cursor · Through MCP" data-mem-fact="Inspecting billing webhook schema" data-mem-detail="Localhost MCP bridge active on macOS.">
+              <span class="agent-badge agent-badge--neutral" aria-hidden="true">▸</span>
+              <span class="memory-node__text"><strong>Cursor</strong><span>Through MCP</span></span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. 12-Column (7+5 / 5+7) Recessed-Well Bento Capabilities Grid -->
+    <section class="bento-section" id="bento-capabilities" aria-label="Agently Core Architecture Bento Grid">
+      <div class="ag-wrap">
+        <div class="ag-bento-grid">
+
+          <!-- Bento Card 1 (span 7): Generative UI -->
+          <article class="ag-bento-card ag-bento-card--7">
+            <div class="ag-bento-copy">
+              <h3>Generative UI</h3>
+              <p>Ask Linus and the answer arrives as a chart, a figure or a draft, with its source.</p>
+            </div>
+
+            <div class="ag-bento-well ag-bento-well--wallpaper">
+              <div class="mini-mac-notch" aria-hidden="true">
+                <span class="mini-mac-wave"><i></i><i></i><i></i></span>
+                <span class="tabular-nums">0:09</span>
+              </div>
+
+              <div class="mini-notch-toast">
+                <span>Thirty-one renewals. Starting now.</span>
+                <span class="mini-notch-toast__open">Open</span>
+                <span class="mini-notch-toast__end">End</span>
+              </div>
+
+              <div class="gen-ui-panel">
+                <div class="gen-ui-panel__head">
+                  <span class="sq-tile sq-tile--warm sq-tile--32" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="m14.2 10.2 3.3-2.7M9.8 13.8l-3.3 2.7"/></svg>
+                  </span>
+                  <div class="gen-ui-panel__titles">
+                    <strong>Every renewal this quarter</strong>
+                    <span id="renewal-sub-readout">HubSpot · before January 15</span>
+                  </div>
+                  <span class="gen-ui-started">✓ Started</span>
+                </div>
+
+                <div class="gen-ui-kpis tabular-nums">
+                  <div>
+                    <strong id="renewal-kpi-count">31</strong>
+                    <span>renewals</span>
+                  </div>
+                  <div>
+                    <strong id="renewal-kpi-arr">$1.06M</strong>
+                    <span>a year</span>
+                  </div>
+                  <div>
+                    <strong>31</strong>
+                    <span>started</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Dot-Matrix Renewal Chart -->
+                <div class="dot-matrix-chart" role="group" aria-label="Quarterly renewals dot matrix by week">
+                  <button type="button" class="dot-col is-selected" data-week="Nov 23 · 3 renewals ($94k)" aria-label="Nov 23: 3 renewals">
+                    <span class="dot-stack"><i></i><i></i><i class="is-mint"></i></span>
+                    <span class="dot-label">Nov 23</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Nov 30 · 4 renewals ($142k)" aria-label="Nov 30: 4 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i><i></i></span>
+                    <span class="dot-label">Nov 30</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Dec 7 · 4 renewals ($128k)" aria-label="Dec 7: 4 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i><i></i></span>
+                    <span class="dot-label">Dec 7</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Dec 14 · 6 renewals ($248k)" aria-label="Dec 14: 6 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="dot-label">Dec 14</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Dec 21 · 3 renewals ($88k)" aria-label="Dec 21: 3 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i></span>
+                    <span class="dot-label">Dec 21</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Dec 28 · 2 renewals ($64k)" aria-label="Dec 28: 2 renewals">
+                    <span class="dot-stack"><i></i><i></i></span>
+                    <span class="dot-label">Dec 28</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Jan 4 · 5 renewals ($184k)" aria-label="Jan 4: 5 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="dot-label">Jan 4</span>
+                  </button>
+                  <button type="button" class="dot-col" data-week="Jan 11 · 4 renewals ($112k)" aria-label="Jan 11: 4 renewals">
+                    <span class="dot-stack"><i></i><i></i><i></i><i></i></span>
+                    <span class="dot-label">Jan 11</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 2 (span 5): Bring your own subscription (Concentric 12px -> 8px BYOK Quota Selector) -->
+          <article class="ag-bento-card ag-bento-card--5">
+            <div class="ag-bento-copy">
+              <h3>Bring your own subscription</h3>
+              <p>Agents on your Mac run on the Claude, ChatGPT, Gemini or Grok plan you already pay for.</p>
+            </div>
+
+            <div class="ag-bento-well">
+              <div class="byok-menu" role="listbox" aria-label="Connected AI Subscriptions">
+                <div class="byok-menu__head">
+                  <span>Your own plans</span>
+                  <span>No Agently credits</span>
+                </div>
+
+                <!-- Option 1: Claude Max 88% -->
+                <button type="button" role="option" aria-selected="true" class="byok-opt is-active" data-model-chip="Opus 5.5" data-plan-name="Claude Max">
+                  <span class="quota-gauge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="58 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <i class="quota-glyph quota-glyph--claude">✳</i>
+                  </span>
+                  <span class="byok-opt__name">Claude Max</span>
+                  <span class="byok-opt__stats tabular-nums">88% 5h · 62% week</span>
+                  <span class="byok-opt__check" aria-hidden="true">✓</span>
+                </button>
+
+                <!-- Option 2: ChatGPT Pro 96% -->
+                <button type="button" role="option" aria-selected="false" class="byok-opt" data-model-chip="GPT-5.4 Pro" data-plan-name="ChatGPT Pro">
+                  <span class="quota-gauge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="63 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <i class="quota-glyph">◎</i>
+                  </span>
+                  <span class="byok-opt__name">ChatGPT Pro</span>
+                  <span class="byok-opt__stats tabular-nums">96% 5h · 81% week</span>
+                  <span class="byok-opt__check" aria-hidden="true">✓</span>
+                </button>
+
+                <!-- Option 3: Google AI Ultra 100% -->
+                <button type="button" role="option" aria-selected="false" class="byok-opt" data-model-chip="Gemini 3 Ultra" data-plan-name="Google AI Ultra">
+                  <span class="quota-gauge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="66 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <i class="quota-glyph quota-glyph--sky">✦</i>
+                  </span>
+                  <span class="byok-opt__name">Google AI Ultra</span>
+                  <span class="byok-opt__stats tabular-nums">100% 5h · 93% week</span>
+                  <span class="byok-opt__check" aria-hidden="true">✓</span>
+                </button>
+
+                <!-- Option 4: SuperGrok 54% -->
+                <button type="button" role="option" aria-selected="false" class="byok-opt" data-model-chip="Grok 4" data-plan-name="SuperGrok">
+                  <span class="quota-gauge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#E9C46A" stroke-width="2.1" stroke-dasharray="36 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <i class="quota-glyph">⊘</i>
+                  </span>
+                  <span class="byok-opt__name">SuperGrok</span>
+                  <span class="byok-opt__stats tabular-nums">54% 5h · 37% week</span>
+                  <span class="byok-opt__check" aria-hidden="true">✓</span>
+                </button>
+
+                <!-- Option 5: Cursor Pro 12% (#E8BA8A Champagne-Amber Warning) -->
+                <button type="button" role="option" aria-selected="false" class="byok-opt" data-model-chip="Cursor Sonnet" data-plan-name="Cursor Pro">
+                  <span class="quota-gauge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.1"/>
+                      <circle cx="13" cy="13" r="10.5" fill="none" stroke="#E8BA8A" stroke-width="2.1" stroke-dasharray="9 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                    </svg>
+                    <i class="quota-glyph quota-glyph--ask">▸</i>
+                  </span>
+                  <span class="byok-opt__name">Cursor Pro</span>
+                  <span class="byok-opt__stats tabular-nums"><em class="ask-warn">12%</em> 5h · 28% week</span>
+                  <span class="byok-opt__check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+
+              <!-- Ask Linus Composer Bar -->
+              <div class="byok-composer">
+                <span class="byok-composer__placeholder">Ask Linus</span>
+                <span class="byok-composer__chip">
+                  <i class="chip-gauge-dot" aria-hidden="true"></i>
+                  <span id="byok-active-model">Opus 5.5</span>
+                  <span aria-hidden="true">▾</span>
+                </span>
+                <button type="button" class="byok-composer__send" id="byok-send-btn" aria-label="Send prompt with selected subscription">↑</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 3 (span 5): Rooms for your people and agents -->
+          <article class="ag-bento-card ag-bento-card--5">
+            <div class="ag-bento-copy">
+              <h3>Rooms for your people and agents</h3>
+              <p>Put teammates, agents and outside agents like Claude in one thread, and ask Linus in Slack too.</p>
+            </div>
+
+            <div class="ag-bento-well">
+              <div class="room-thread" id="bento-room-thread">
+                <div class="room-msg">
+                  <span class="room-avatar room-avatar--human" aria-hidden="true">T</span>
+                  <div class="room-msg__body">
+                    <div class="room-msg__meta">
+                      <strong>Theo Park</strong>
+                      <time class="tabular-nums">1:52</time>
+                      <span class="room-tag">Sales room</span>
+                    </div>
+                    <div class="room-bubble">
+                      <span class="mention-pill">@Prospector</span> who should we call before 3?
+                    </div>
+                  </div>
+                </div>
+
+                <div class="room-msg">
+                  <span class="room-avatar room-avatar--prospector" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="24" r="22" fill="#3E90E0"/>
+                      <ellipse class="orb-eye" cx="19" cy="24" rx="2.4" ry="3" fill="#09192C"/>
+                      <ellipse class="orb-eye" cx="29" cy="24" rx="2.4" ry="3" fill="#09192C"/>
+                    </svg>
+                  </span>
+                  <div class="room-msg__body">
+                    <div class="room-msg__meta">
+                      <strong>Prospector</strong>
+                      <time class="tabular-nums">1:53</time>
+                    </div>
+                    <div class="room-bubble">
+                      <strong>Dev Anand.</strong> He runs four clinics in Etobicoke and opened our pricing deck twice today.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="room-msg">
+                  <span class="room-avatar room-avatar--claude" aria-hidden="true">✳</span>
+                  <div class="room-msg__body">
+                    <div class="room-msg__meta">
+                      <strong>Claude</strong>
+                      <span class="mcp-ext-badge">MCP</span>
+                      <time class="tabular-nums">1:53</time>
+                    </div>
+                    <div class="room-bubble room-bubble--mcp">
+                      Cited <strong>HubSpot #4091</strong> &amp; drafted 4-site rollout quote ($19,200/yr).
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 4 (span 7): Works on your Mac & Company Memory -->
+          <article class="ag-bento-card ag-bento-card--7">
+            <div class="ag-bento-copy">
+              <h3>Works on your Mac &amp; Company Memory</h3>
+              <p>Linus uses the apps on your Mac with a cursor of his own, and your mouse and keyboard stay yours.</p>
+            </div>
+
+            <div class="ag-bento-well ag-bento-well--wallpaper">
+              <div class="mini-mac-notch" aria-hidden="true">
+                <span class="mini-sheets-icon">▮▮▮</span>
+                <span class="mini-spin-ring"></span>
+              </div>
+
+              <div class="mac-invoice-stage">
+                <div class="mac-numbers-win">
+                  <div class="mac-numbers-win__bar">
+                    <span class="mac-lights" aria-hidden="true">
+                      <i class="mac-light mac-light--close"></i>
+                      <i class="mac-light mac-light--min"></i>
+                      <i class="mac-light mac-light--max"></i>
+                    </span>
+                    <strong>Q3 invoices</strong>
+                    <span class="mac-numbers-cite">Memory synced</span>
+                  </div>
+
+                  <table class="mac-invoice-table tabular-nums">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Paid on</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Larkspur Clinics</td>
+                        <td>$15,120.00</td>
+                        <td>Pending quote</td>
+                      </tr>
+                      <tr class="is-agent-inspecting">
+                        <td>Acme Corp (40 seats)</td>
+                        <td>$12,800.00</td>
+                        <td>May 7 · Verified</td>
+                      </tr>
+                      <tr>
+                        <td>Harbour Physio</td>
+                        <td>$8,400.00</td>
+                        <td>May 4 · Stripe</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <!-- Independent Agent Cursor Over Spreadsheet -->
+                  <div class="bento-isolated-cursor" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 3L20 10.2L12.4 13.1L9.5 20.8L4 3Z" fill="#0EC6E1" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Ledger · Cross-checking memory</span>
+                  </div>
+                </div>
+
+                <!-- Linked Company Memory Citation Card -->
+                <div class="memory-cite-card">
+                  <span class="memory-cite-card__eyebrow">COMPANY MEMORY GRAPH</span>
+                  <strong>Acme Corp ↔ Stripe #INV-2041</strong>
+                  <p>40 seats verified across Stripe, HubSpot &amp; signed MSA PDF.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5A. Rose-to-Mint Dual-Corner Mesh Banner + CSS Subgrid Pricing Cards -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-banner-h2">
+      <div class="ag-wrap">
+
+        <!-- Dual-Corner #FF7AB6 / #2DFFAB Mesh Header Banner -->
+        <div class="pricing-mesh-banner">
+          <div class="pricing-mesh-banner__body">
+            <span class="pricing-eyebrow">Pricing</span>
+            <h2 class="pricing-banner-h2" id="pricing-banner-h2">
+              <span>A chief of staff,</span>
+              <span class="is-dim">priced like software.</span>
+            </h2>
+            <p class="pricing-banner-lead">
+              <strong>Start free,</strong> no card. Team &amp; Enterprise add shared company memory, cloud computers and apps synced across your organization.
+            </p>
+          </div>
+          <div class="pricing-mesh-banner__foot">
+            <span>A human chief of staff runs about <strong class="tabular-nums">$9,000</strong> a month.</span>
+            <div class="pricing-cycle-switch" role="group" aria-label="Pricing billing interval">
+              <button type="button" class="cycle-btn is-active" data-cycle="annual" aria-pressed="true">Annual · Save 20%</button>
+              <button type="button" class="cycle-btn" data-cycle="monthly" aria-pressed="false">Monthly</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 CSS Subgrid Plan Cards with 112px -0.05em Tabular Numerals -->
+        <div class="pricing-subgrid">
+          <!-- Plan 1: Free ($0) -->
+          <article class="plan-card">
+            <div class="plan-card__head">
+              <h3>Free</h3>
+              <p>Free agents run on your Mac</p>
+            </div>
+
+            <div class="plan-card__price tabular-nums">
+              <sup class="plan-currency">$</sup><span class="plan-numeral">0</span>
+            </div>
+
+            <p class="plan-card__cadence">Forever · Uses your existing Claude or ChatGPT plan</p>
+
+            <div class="plan-card__cta">
+              <a href="#closing-aurora" class="ag-btn ag-btn--secondary ag-btn--full">Download for Mac</a>
+            </div>
+
+            <ul class="plan-features">
+              <li>Linus Chief of Staff + MacBook notch approvals</li>
+              <li>Bring your own Claude, ChatGPT, Gemini or Grok plan</li>
+              <li>Local Mac cursor isolation &amp; localhost MCP servers</li>
+              <li>On-device private memory index</li>
+            </ul>
+          </article>
+
+          <!-- Plan 2: Team ($24) -->
+          <article class="plan-card plan-card--featured">
+            <div class="plan-card__head">
+              <div class="plan-title-row">
+                <h3>Team</h3>
+                <span class="plan-badge">Most teams</span>
+              </div>
+              <p>For operators &amp; teams running real company work</p>
+            </div>
+
+            <div class="plan-card__price tabular-nums">
+              <sup class="plan-currency">$</sup><span class="plan-numeral" id="team-price-num" data-annual="24" data-monthly="30">24</span>
+            </div>
+
+            <p class="plan-card__cadence" id="team-price-note">per teammate / month · billed annually</p>
+
+            <div class="plan-card__cta">
+              <a href="#closing-aurora" class="ag-btn ag-btn--primary ag-btn--full">Start 14-day free trial</a>
+            </div>
+
+            <ul class="plan-features">
+              <li>Shared 3D Company Memory with source-level citations</li>
+              <li>24/7 cloud computer so agents keep working offline</li>
+              <li>Multiplayer rooms with teammates, Slack &amp; remote MCP</li>
+              <li>83 native app connectors (HubSpot, Stripe, Gmail, Notion)</li>
+            </ul>
+          </article>
+
+          <!-- Plan 3: Enterprise (Custom) -->
+          <article class="plan-card">
+            <div class="plan-card__head">
+              <h3>Enterprise</h3>
+              <p>Dedicated residency, SSO &amp; custom MCP governance</p>
+            </div>
+
+            <div class="plan-card__price tabular-nums">
+              <span class="plan-numeral plan-numeral--word">Custom</span>
+            </div>
+
+            <p class="plan-card__cadence">Annual agreement · Unlimited read-only reviewers</p>
+
+            <div class="plan-card__cta">
+              <a href="./inspiration-dashboard.html" class="ag-btn ag-btn--secondary ag-btn--full">Talk to us</a>
+            </div>
+
+            <ul class="plan-features">
+              <li>Single-tenant VPC memory deployment &amp; BYO KMS keys</li>
+              <li>SAML SSO, SCIM provisioning &amp; tool-level approval policies</li>
+              <li>Zero-retention model routing &amp; exportable audit ledger</li>
+              <li>Dedicated forward-deployed agent engineer</li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5B. 4-Column Editorial Changelog & Inverted #F5F5F4 Pull-Quote Card -->
+    <section class="changelog-quote-section" id="changelog-section" aria-labelledby="changelog-h2">
+      <div class="ag-wrap">
+        <div class="changelog-header">
+          <h2 class="stage-h2" id="changelog-h2">Changelog</h2>
+          <a href="./inspiration-dashboard.html" class="changelog-all-link">View all releases →</a>
+        </div>
+
+        <div class="changelog-rail">
+          <article class="changelog-entry">
+            <h3>Let agents work with your files</h3>
+            <p>Turn Agently on once in macOS Full Disk Access and agents on this Mac can open files you name. Keychain passwords stay out.</p>
+            <time class="tabular-nums">Nov 25, 2026</time>
+          </article>
+          <article class="changelog-entry">
+            <h3>MCP servers on your Mac</h3>
+            <p>Add an MCP server running on localhost for your own chats with Claude Code, Cursor, and OpenCode agents.</p>
+            <time class="tabular-nums">Nov 25, 2026</time>
+          </article>
+          <article class="changelog-entry">
+            <h3>See why macOS stopped an agent</h3>
+            <p>When macOS refuses an agent, a line under the reply names the permission and opens the exact pane in System Settings.</p>
+            <time class="tabular-nums">Nov 25, 2026</time>
+          </article>
+          <article class="changelog-entry">
+            <h3>Unreviewed tools ask first</h3>
+            <p>With external MCP clients, any tool Agently hasn’t reviewed asks you first in the notch and is refused everywhere else.</p>
+            <time class="tabular-nums">Nov 23, 2026</time>
+          </article>
+        </div>
+
+        <!-- Inverted #F5F5F4 (#121212 Ink) 28px Editorial Pull-Quote Card -->
+        <figure class="inverted-quote-card">
+          <blockquote>
+            “We ran over three thousand conversations with users before we remodeled anything. The brain is the thing that made them worth it.”
+          </blockquote>
+          <figcaption class="inverted-quote-card__author">
+            <span class="founder-portrait" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="20" fill="#202020"/>
+                <circle cx="20" cy="15.5" r="6.2" fill="#D5A384"/>
+                <path d="M13.8 14.5c.6-4 3.3-6 6.4-6 3.2 0 5.7 2 6 5.5-1.8-1.1-3.9-1.6-6.2-1.6-2.3 0-4.4.7-6.2 2.1z" fill="#121212"/>
+                <path d="M8.5 36c2-6.2 6.4-9.4 11.5-9.4s9.5 3.2 11.5 9.4" fill="#383838"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Omar Ghandour</strong>
+              <span>Founder, Agently</span>
+            </div>
+          </figcaption>
+        </figure>
+        <p class="dogfood-caption">We run Agently itself on Agently: the code, the deploys and the day-to-day.</p>
+      </div>
+    </section>
+
+    <!-- 5C. Split 2-Column Native <details> FAQ Accordion -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-h2">
+      <div class="ag-wrap">
+        <div class="faq-split">
+          <div class="faq-split__left">
+            <h2 class="stage-h2" id="faq-h2">Questions</h2>
+            <p class="faq-ask-label">Short answers, or ask about Agently on</p>
+            <div class="ask-ai-launchers" role="group" aria-label="Ask external AI assistants about Agently">
+              <button type="button" class="ai-squircle-btn" data-toast="Copied Agently architectural summary prompt for ChatGPT" aria-label="Ask ChatGPT">◎</button>
+              <button type="button" class="ai-squircle-btn" data-toast="Copied Agently MCP &amp; memory evaluation prompt for Claude" aria-label="Ask Claude">✳</button>
+              <button type="button" class="ai-squircle-btn" data-toast="Copied Agently security audit prompt for Perplexity" aria-label="Ask Perplexity">❖</button>
+              <button type="button" class="ai-squircle-btn" data-toast="Copied Agently BYOK comparison prompt for Gemini" aria-label="Ask Gemini">✦</button>
+              <button type="button" class="ai-squircle-btn" data-toast="Copied Agently team workflow prompt for Grok" aria-label="Ask Grok">⊘</button>
+            </div>
+          </div>
+
+          <div class="faq-split__right">
+            <details class="ag-faq-item" open>
+              <summary>
+                <h3>What is Agently, and how does human approval work?</h3>
+                <span class="faq-plus-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ag-faq-item__body">
+                Agently gives everyone on your team AI agents that run your company from one shared memory and inside the apps you already use. Routine research, drafting, and reconciliation happen autonomously; any external send, spend, or permission change pauses in your MacBook notch and frosted Needs-You tray for one-press human approval.
+              </div>
+            </details>
+
+            <details class="ag-faq-item">
+              <summary>
+                <h3>Can my whole team use it, and who sees what?</h3>
+                <span class="faq-plus-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ag-faq-item__body">
+                Yes. Shared rooms let teammates, Agently specialists, and outside MCP clients collaborate in one thread while respecting source-level ACLs—an agent only cites a Google Doc, Slack channel, or Stripe customer to teammates who have permission to view that source.
+              </div>
+            </details>
+
+            <details class="ag-faq-item">
+              <summary>
+                <h3>Which AI models does it use?</h3>
+                <span class="faq-plus-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ag-faq-item__body">
+                Sign in with the Claude Max, ChatGPT Pro, Google AI Ultra, SuperGrok, or Cursor subscription you already pay for—zero markup or Agently token credits required on your Mac, with live 5-hour and weekly quota gauges built directly into the composer.
+              </div>
+            </details>
+
+            <details class="ag-faq-item">
+              <summary>
+                <h3>Is my data used to train AI?</h3>
+                <span class="faq-plus-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ag-faq-item__body">
+                Never. Company memory is encrypted at rest and in transit, zero customer prompts or documents are ever used to train foundation models, and Enterprise workspaces support single-tenant VPC hosting with customer-managed KMS keys.
+              </div>
+            </details>
+
+            <details class="ag-faq-item">
+              <summary>
+                <h3>Can I stop an agent or undo an action?</h3>
+                <span class="faq-plus-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ag-faq-item__body">
+                Instantly. Every active agent task displays a live progress control in the notch and Canvas—press End to halt execution immediately, inspect every tool call in the audit timeline, or roll back staged drafts in a single click.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5D. Rose-Cyan-Mint filter:blur(44px) Closing Aurora Stage -->
+    <section class="aurora-cta-section" id="closing-aurora" aria-labelledby="aurora-cta-h2">
+      <div class="aurora-orbs" aria-hidden="true">
+        <span class="aurora-orb aurora-orb--rose"></span>
+        <span class="aurora-orb aurora-orb--cyan"></span>
+        <span class="aurora-orb aurora-orb--mint"></span>
+      </div>
+
+      <div class="ag-wrap aurora-cta__content">
+        <h2 class="stage-h2" id="aurora-cta-h2">Free on your Mac.</h2>
+        <p class="aurora-cta__sub">On the ChatGPT or Claude plan you already pay for.</p>
+        <div class="hero-cta-buttons">
+          <a href="./inspiration-dashboard.html" class="ag-btn ag-btn--primary">
+            <svg width="14" height="16" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true">
+              <path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3zM9.6 3.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+            </svg>
+            <span>Download for Mac</span>
+          </a>
+          <a href="./index.html" class="ag-btn ag-btn--dark-glass">Talk to us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- #111111 Precision Footer with Concentric Newsletter Pill (padding: 4px -> 36px inner Subscribe pill) -->
+  <footer class="ag-footer">
+    <div class="ag-wrap">
+      <!-- Top Newsletter Bar: The Brief -->
+      <div class="footer-brief">
+        <div class="footer-brief__copy">
+          <strong>The Brief</strong>
+          <span>Field notes from a company that runs itself. Every other week.</span>
+        </div>
+
+        <form class="newsletter-pill" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Work email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@company.com" required autocomplete="email">
+          <button type="submit" class="newsletter-pill__btn" id="newsletter-submit">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- 4-Column Sitemap -->
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#hero-stage" class="ag-brand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.5 3.5L3.5 10.6l7.1 2.8 2.8 7.1 7.1-17z" fill="currentColor"/>
+            </svg>
+            <span>Agently</span>
+          </a>
+          <p class="footer-tagline">
+            <strong>Multiplayer AI agents for teams.</strong> Everyone on your team gets agents that run your company and work in your apps.
+          </p>
+          <div class="footer-socials">
+            <a href="#hero-stage" class="social-tile" aria-label="X / Twitter">𝕏</a>
+            <a href="#bento-capabilities" class="social-tile" aria-label="Slack Community">#</a>
+            <a href="#memory-stage" class="social-tile" aria-label="GitHub MCP">⌘</a>
+            <a href="./inspiration-gallery.html" class="social-tile" aria-label="Forensic Reference Boards">◉</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#hero-stage">Download</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#changelog-section">Changelog</a></li>
+            <li><a href="#memory-stage">MCP server</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Design System</h4>
+          <ul>
+            <li><a href="../index.html">← All Systems Registry</a></li>
+            <li><a href="./index.html">01 · Crispness &amp; Component Lab</a></li>
+            <li><a href="./inspiration-dashboard.html">03 · Desktop App &amp; 4 Looks</a></li>
+            <li><a href="./inspiration-gallery.html">04 · Forensic &amp; Reference Boards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="./inspiration-dashboard.html">Documentation</a></li>
+            <li><a href="#faq">Security &amp; GDPR</a></li>
+            <li><a href="#faq">Zero AI Training</a></li>
+            <li><a href="#closing-aurora">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <div class="footer-legal__left">
+          <span>© 2026 Agently, Inc.</span>
+          <a href="#faq">DPA</a>
+          <a href="#faq">Subprocessors</a>
+          <a href="#faq">Privacy</a>
+        </div>
+        <span class="footer-legal__sample">Brightfield is a sample company.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tactile Obsidian Status Toast -->
+  <div class="ag-toast" id="ag-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1209 @@
+/**
+ * Agently Design System ("agently-precision") — Canonical CSS Custom Properties & Optical Crispness Engine
+ * Aesthetic Thesis: "Hardware-Notch Obsidian & Theatrical Optical Precision"
+ * Forensic Source: https://agently.dev (/, /pricing, /docs/welcome, /brand, /app-demo/index.html)
+ *
+ * Shared foundation imported by:
+ *   - index.html                 (01 · Crispness & Component Lab)
+ *   - inspiration-landing.html   (02 · Agently Stage & Landing)
+ *   - inspiration-dashboard.html (03 · Desktop App & 4 Looks)
+ *   - inspiration-gallery.html   (04 · Forensic & Reference Boards)
+ */
+
+@property --mx-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root,
+[data-look="graphite"] {
+  color-scheme: dark;
+
+  /* ==========================================================================
+     1. Variable Inter + Geist Mono Typography Stack & Fractional Optical Weights
+     ========================================================================== */
+  --f-font: "Inter", "Inter Variable", "Inter Fallback", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --f-font-d: "Inter", "Inter Variable", "Inter Fallback", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-inter-i: "Inter", "Inter Variable", "Inter Fallback", system-ui, sans-serif;
+  --app-sans: "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: var(--f-font);
+  --font-display: var(--f-font-d);
+  --font-mono: "Geist Mono", "Geist Mono Fallback", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fractional Variable Weights (prevents dark-mode halation bloat at 13px–16px) */
+  --fw-regular: 400;
+  --fw-italic: 420;
+  --fw-chip: 450;
+  --fw-ui: 500;
+  --fw-app-med: 510;
+  --fw-app-semi: 590;
+  --fw-strong: 600;
+  --fw-hero-bold: 640;
+
+  --f-w-body: 400;
+  --f-w-ui: 500;
+  --f-w-head: 500;
+  --f-w-strong: 600;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ==========================================================================
+     2. Authentic Graphite Dark Surfaces (Warm Charcoal — Zero Pure #000 Canvas)
+     Pure #000000 is reserved strictly for the MacBook hardware notch (--g-notch)
+     ========================================================================== */
+  --g-notch: #000000;
+  --f-wall: #09090C;
+  --xg-stage-top: #0B0B0C;
+  --g-hero: #0F0F10;
+  --f-frame: #111111;
+  --f-ground: #1A1A1A;
+  --nf-card: #19191B;
+  --sgm-surface: #1C1C1C;
+  --f-card: #202020;
+  --f-raise: #272727;
+  --f-raise2: #2B2B2B;
+  --f-raise3: #303030;
+
+  /* Translucent Surface Fills */
+  --f-fill: rgba(255, 255, 255, 0.035);
+  --f-pane: rgba(255, 255, 255, 0.045);
+  --sgm-hover: rgba(255, 255, 255, 0.05);
+  --f-fill2: rgba(255, 255, 255, 0.065);
+  --f-fill3: rgba(255, 255, 255, 0.10);
+  --f-sys: rgba(118, 118, 128, 0.24);
+  --f-shade: rgba(0, 0, 0, 0.45);
+
+  /* Calibrated 5-Step Subpixel & 1px Alpha Hairlines */
+  --f-line0: rgba(255, 255, 255, 0.05);
+  --nf-line: rgba(255, 255, 255, 0.07);
+  --f-line: rgba(255, 255, 255, 0.075);
+  --f-sep: rgba(255, 255, 255, 0.09);
+  --f-line2: rgba(255, 255, 255, 0.12);
+  --g-nt-edge: rgba(255, 255, 255, 0.20);
+
+  /* Anti-Halation Warm Chalk Ink Hierarchy (15.1:1 AAA on #1A1A1A) */
+  --f-tx: #F5F5F4;
+  --f-tx-dim-hero: rgba(245, 245, 244, 0.60);
+  --f-tx2: #DADAD7;
+  --f-tx3: #9F9F9C;
+  --f-tx4: #7C7C78;
+  --f-inv: #F5F5F4;
+  --f-inv-hover: #FFFFFF;
+  --f-on-inv: #121212;
+  --f-on-inv2: #6B6A66;
+
+  /* Header / Stage Chrome Scoped Aliases */
+  --h-g: var(--f-ground);
+  --h-tx: var(--f-tx);
+  --h-tx2: var(--f-tx3);
+  --h-fill: var(--f-fill2);
+  --h-line: var(--f-line2);
+  --h-inv: var(--f-inv);
+  --h-on-inv: var(--f-on-inv);
+  --h-acc: #FF6A2B;
+
+  /* ==========================================================================
+     3. Semantic Signals, Aurora Spectrum & Agent Persona Cast
+     ========================================================================== */
+  --f-ask: #E8BA8A;
+  --f-ask-tint: rgba(232, 186, 138, 0.14);
+
+  --sgm-mint: #2DFFAB;
+  --sgm-sky: #7EC4FF;
+  --sgm-pink: #FF7AB6;
+  --sgm-ember: #FF6A2B;
+  --g-sel: #2F6FEB;
+
+  --f-tint: #9CC3F0;
+  --f-on-tint: #0F1218;
+  --f-on-tint2: #2A3747;
+  --f-on-tint3: #33435A;
+
+  --ok: #8FBF9F;
+  --f-ok: #8FBF9F;
+  --f-lim-good: #6FCF97;
+  --f-lim-mid: #E9C46A;
+  --f-lim-bad: #F0715A;
+  --danger: #D8886A;
+  --f-danger: #D8886A;
+
+  --f-me: #BAAB9C;
+  --f-on-me: #201C18;
+  --f-eye: #F7F5FF;
+
+  /* macOS Window Traffic Lights & Linus 3D Orb Gradient Stops */
+  --f-light-1: #FF5F57;
+  --f-light-2: #FEBC2E;
+  --f-light-3: #4A4A4F;
+  --f-light-green: #28C840;
+
+  --f-orb-1: #5CE1FF;
+  --f-orb-2: #4F7BFF;
+  --f-orb-3: #A45CFF;
+  --f-orb-4: #FF5FA8;
+
+  /* User Selectable Appearance Accents */
+  --look-accent: #F5F5F4;
+  --accent-monochrome: #F5F5F4;
+  --accent-sky: #8CC2FF;
+  --accent-lagoon: #72CCE8;
+  --accent-rose: #F2A6C2;
+  --accent-steel: #AEBDD6;
+
+  /* Agent Persona Identity Palette */
+  --agent-prospector: #3E90E0;
+  --agent-prospector-shade: #135490;
+  --agent-prospector-tint: #95BFED;
+  --agent-deal-desk: #3E90E0;
+
+  --agent-writer: #EA7FB4;
+  --agent-writer-shade: #9C4D75;
+  --agent-writer-tint: #FDC5DE;
+
+  --agent-ledger: #0EC6E1;
+  --agent-ledger-shade: #048395;
+  --agent-ledger-tint: #A9EFFD;
+
+  --agent-analyst: #0FC1B2;
+  --agent-analyst-shade: #0E7C73;
+  --agent-analyst-tint: #9BE9DE;
+
+  --agent-inbox: #C765A3;
+  --agent-inbox-shade: #7C3463;
+  --agent-inbox-tint: #E0A7C8;
+
+  --agent-claude: #D97757;
+  --agent-claude-tint: rgba(217, 119, 87, 0.16);
+
+  /* Desktop App Short-Name Variable Parity (/app-demo/index.html) */
+  --frame: var(--f-frame);
+  --sheet: var(--f-ground);
+  --raise: var(--f-card);
+  --raise2: var(--f-raise);
+  --raise3: var(--f-raise3);
+  --tx: var(--f-tx);
+  --tx2: var(--f-tx2);
+  --tx3: var(--f-tx3);
+  --tx4: var(--f-tx4);
+  --inv: var(--f-inv);
+  --on-inv: var(--f-on-inv);
+  --line0: var(--f-line0);
+  --line: var(--f-line);
+  --line2: var(--f-line2);
+  --fill: var(--f-fill);
+  --fill2: var(--f-fill2);
+  --fill3: var(--f-fill3);
+  --ask: var(--f-ask);
+  --ask-tint: var(--f-ask-tint);
+  --lim-good: var(--f-lim-good);
+  --lim-mid: var(--f-lim-mid);
+  --lim-bad: var(--f-lim-bad);
+  --hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ring: 0 0 0 3px rgba(47, 111, 235, 0.28);
+  --float: var(--f-float);
+
+  /* ==========================================================================
+     4. Computed Optical Typography Scale, Negative Tracking & Leading
+     ========================================================================== */
+  --f-t-num: clamp(5.5rem, 7.8vw, 7rem);         /* 88px -> 112px pricing giant numeral */
+  --f-t-h1: clamp(3.25rem, 6.2vw, 5.58rem);      /* 52px -> 89.28px (@1440px) hero display H1 */
+  --f-t-h2: clamp(2.5rem, 4.5vw, 4rem);          /* 40px -> 64px section display H2 */
+  --f-t-banner: clamp(2.125rem, 3.4vw, 3rem);    /* 34px -> 48px docs banner H1 */
+  --f-t-quote: clamp(1.375rem, 2.1vw, 1.875rem); /* 22px -> 30px inverted pull-quote */
+  --f-t-sec: clamp(1.375rem, 1.8vw, 1.625rem);   /* 22px -> 26px docs prose section H2 */
+  --f-t-title: 1.5rem;                           /* 24px card & plan title */
+  --f-t-lead: clamp(1.125rem, 1.4vw, 1.25rem);   /* 18px -> 20px hero & section lead */
+  --f-t-faq: 1.25rem;                            /* 20px FAQ summary H3 */
+  --f-t-caption: 1.1875rem;                      /* 19px film karaoke caption pill */
+  --f-t-body: 1rem;                              /* 16px Bento H3/P & prose */
+  --f-t-ui: 0.875rem;                            /* 14px nav, compact buttons, app base */
+  --f-t-meta: 0.8125rem;                         /* 13px announcement pill, badges, timestamps */
+  --f-t-micro: 0.75rem;                          /* 12px trust bar & compact hints */
+  --f-t-tag: 0.625rem;                           /* 10px uppercase feature tag */
+
+  /* Size-Proportional Negative Tracking */
+  --tracking-num: -0.05em;
+  --tracking-h1: -0.045em;
+  --tracking-h2: -0.04em;
+  --tracking-banner: -0.04em;
+  --tracking-quote: -0.025em;
+  --tracking-title: -0.025em;
+  --tracking-ui: -0.01em;
+  --tracking-app: -0.003em;
+  --tracking-prose: 0em;
+  --tracking-tag: 0.06em;
+
+  /* Calibrated Leading Ratios */
+  --leading-num: 1;
+  --leading-display: 1.05;
+  --leading-quote: 1.2;
+  --leading-title: 1.25;
+  --leading-meta: 1.385;
+  --leading-app: 1.4285;
+  --leading-body: 1.5;
+  --leading-lead: 1.55;
+  --leading-ui: 1.5715;
+  --leading-prose: 1.75;
+
+  /* ==========================================================================
+     5. Strict Concentric Radii (R_inner = R_outer - Padding)
+     ========================================================================== */
+  --f-r-card: 28px;     /* Outer Bento cards, Pricing cards, 16:9 film, Pull-quote, Banners */
+  --f-r-tray: 22px;     /* Needs-You frosted tray (22px - 6px pad = 14px..16px row) */
+  --f-r-win: 20px;      /* macOS window & Bento recessed stage well (20px 20px 0 0) */
+  --sgm-panel-r: 18px;  /* Desktop Mega-Menu popover (18px - 8px pad -> 12px row) */
+  --f-r-drawer: 16px;   /* App right slide-over drawer & brand tiles */
+  --f-r-row: 14px;      /* Inner approval row inside 22px tray */
+  --f-r-s: 12px;        /* Inner app sheet, code <pre>, BYOK menu (12px - 4px pad = 8px opt) */
+  --sgm-tile-r: 10px;   /* 36x36 / 40x40 OKLab squircles & segmented wrap (10px - 2px = 8px) */
+  --sm-r-tile: 8px;     /* App buttons (.btn), inputs, BYOK options, segmented items */
+  --f-r-kbd: 6px;       /* Inline <code> and <kbd> shortcut badges */
+  --f-r-pill: 999px;    /* Marketing CTAs, nav links, composer bar, announcement & status pills */
+
+  /* Semantic Radius Aliases */
+  --radius-card: var(--f-r-card);
+  --radius-tray: var(--f-r-tray);
+  --radius-win: var(--f-r-win);
+  --radius-panel: var(--sgm-panel-r);
+  --radius-drawer: var(--f-r-drawer);
+  --radius-row: var(--f-r-row);
+  --radius-md: var(--f-r-s);
+  --radius-tile: var(--sgm-tile-r);
+  --radius-sm: var(--sm-r-tile);
+  --radius-xs: var(--f-r-kbd);
+  --radius-pill: var(--f-r-pill);
+
+  /* ==========================================================================
+     6. Inset Hairline Rings, Elevation Physics & Glass Materials
+     ========================================================================== */
+  --ring-subtle: inset 0 0 0 1px var(--f-line0);
+  --ring-card: inset 0 0 0 1px var(--f-line);
+  --ring-sep: inset 0 1px 0 var(--f-sep);
+  --ring-strong: inset 0 0 0 1px var(--f-line2);
+  --ring-retinal-half: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  --ring-squircle: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --ring-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --f-float:
+    0 0 0 1px var(--f-line2),
+    0 24px 64px -16px rgba(0, 0, 0, 0.70),
+    0 8px 20px -8px rgba(0, 0, 0, 0.50);
+  --sgm-lift:
+    0 0 0 1px var(--nf-line),
+    0 8px 16px -8px rgba(0, 0, 0, 0.50),
+    0 28px 56px -16px rgba(0, 0, 0, 0.64);
+  --shadow-mac-window:
+    0 0 0 1px rgba(255, 255, 255, 0.10),
+    0 -1px 0 0 rgba(255, 240, 222, 0.14),
+    0 50px 110px -30px #000000;
+  --shadow-approval-tray:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 -24px 80px -20px rgba(240, 250, 248, 0.22),
+    0 40px 90px -34px rgba(0, 0, 0, 0.95);
+  --shadow-amber-lit:
+    inset 0 0 0 1px color-mix(in srgb, var(--f-ask) 55%, transparent),
+    0 0 48px -8px color-mix(in srgb, var(--f-ask) 34%, transparent);
+  --shadow-sheet:
+    inset 0 0 0 1px var(--f-line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 48px rgba(0, 0, 0, 0.30);
+  --shadow-focus: 0 0 0 2px var(--g-sel);
+
+  --blur-nav: blur(14px) saturate(1.15);
+  --blur-caption: blur(20px) saturate(1.4);
+  --blur-tray: blur(26px) saturate(1.4);
+  --blur-aurora: blur(44px);
+
+  /* ==========================================================================
+     7. Theatrical Notch Stage Lighting, Aurora & OKLab Squircle Palettes
+     ========================================================================== */
+  --l-w: 236 220 200;
+  --l-c: 246 238 228;
+  --l-h: 252 250 247;
+  --l-dust: 255 241 224;
+
+  --gradient-specular-rim: linear-gradient(
+    90deg,
+    rgb(255 230 200 / 0) 0%,
+    rgb(255 232 204 / 0.40) 20%,
+    rgb(255 248 240 / 0.95) 50%,
+    rgb(255 232 204 / 0.40) 80%,
+    rgb(255 230 200 / 0) 100%
+  );
+
+  --gradient-tungsten-cone: conic-gradient(
+    from 0deg at 50% -95px,
+    rgb(236 220 200 / 0) 136deg,
+    rgb(236 220 200 / 0.065) 146deg,
+    rgb(246 238 228 / 0.138) 162deg,
+    rgb(252 250 247 / 0.205) 180deg,
+    rgb(246 238 228 / 0.138) 198deg,
+    rgb(236 220 200 / 0.065) 214deg,
+    rgb(236 220 200 / 0) 224deg
+  );
+
+  --gradient-voice-cone: conic-gradient(
+    from 0deg at 50% -95px,
+    rgb(45 255 171 / 0) 136deg,
+    rgb(45 255 171 / 0.068) 143deg,
+    rgb(70 236 200 / 0.108) 152deg,
+    rgb(110 220 236 / 0.148) 162deg,
+    rgb(214 244 248 / 0.188) 172deg,
+    rgb(255 252 250 / 0.215) 180deg,
+    rgb(255 226 236 / 0.188) 188deg,
+    rgb(255 150 196 / 0.135) 198deg,
+    rgb(255 122 182 / 0.075) 210deg,
+    rgb(255 122 182 / 0) 224deg
+  );
+
+  --gradient-dual-banner:
+    radial-gradient(62% 220% at 0% 100%, rgba(255, 122, 182, 0.42) 0%, rgba(255, 122, 182, 0.16) 44%, rgba(255, 122, 182, 0) 78%),
+    radial-gradient(62% 220% at 100% 0%, rgba(45, 255, 171, 0.36) 0%, rgba(45, 255, 171, 0.14) 42%, rgba(45, 255, 171, 0) 76%),
+    #111111;
+
+  --gradient-stage-sky: linear-gradient(180deg, var(--xg-stage-top) 0%, var(--xg-stage-top) 38%, var(--f-ground) 100%);
+  --gradient-linus-orb: radial-gradient(85% 85% at 24% 20%, #5CE1FF 0%, #4F7BFF 36%, #A45CFF 68%, #FF5FA8 100%);
+  --gradient-tray-fallback: linear-gradient(180deg, #313234 0%, #28292B 100%);
+
+  --gradient-aurora-left: radial-gradient(closest-side, #FF7AB6 0%, rgba(255, 122, 182, 0.78) 42%, transparent 100%);
+  --gradient-aurora-center: radial-gradient(closest-side, rgba(196, 238, 240, 0.66) 0%, rgba(160, 224, 236, 0.46) 40%, transparent 100%);
+  --gradient-aurora-right: radial-gradient(closest-side, #2DFFAB 0%, rgba(45, 255, 171, 0.70) 38%, rgba(126, 196, 255, 0.45) 66%, transparent 100%);
+
+  /* 7 Pre-computed OKLab 4-Radial App Squircle Gradients */
+  --squircle-mint:
+    radial-gradient(75% 75% at 92% 6%, #BDF6DF 0, color-mix(in oklab, #BDF6DF 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #36C5F0 0, color-mix(in oklab, #36C5F0 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #0C8577 0, color-mix(in oklab, #0C8577 0%, transparent) 78%),
+    linear-gradient(155deg, #22C98E 0, #22C98E 28%, color-mix(in oklab, #22C98E, #0C8577) 100%);
+
+  --squircle-sky:
+    radial-gradient(75% 75% at 92% 6%, #C2E4FF 0, color-mix(in oklab, #C2E4FF 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #2FD0EE 0, color-mix(in oklab, #2FD0EE 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #1B58C8 0, color-mix(in oklab, #1B58C8 0%, transparent) 78%),
+    linear-gradient(155deg, #4BA3FF 0, #4BA3FF 28%, color-mix(in oklab, #4BA3FF, #1B58C8) 100%);
+
+  --squircle-pink:
+    radial-gradient(75% 75% at 92% 6%, #FFCFE2 0, color-mix(in oklab, #FFCFE2 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #FF9A6B 0, color-mix(in oklab, #FF9A6B 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #E0356F 0, color-mix(in oklab, #E0356F 0%, transparent) 78%),
+    linear-gradient(155deg, #FF6FAE 0, #FF6FAE 28%, color-mix(in oklab, #FF6FAE, #E0356F) 100%);
+
+  --squircle-ember:
+    radial-gradient(75% 75% at 92% 6%, #FFD3A6 0, color-mix(in oklab, #FFD3A6 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #FF5F6D 0, color-mix(in oklab, #FF5F6D 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #E2402A 0, color-mix(in oklab, #E2402A 0%, transparent) 78%),
+    linear-gradient(155deg, #FF8340 0, #FF8340 28%, color-mix(in oklab, #FF8340, #E2402A) 100%);
+
+  --squircle-warm:
+    radial-gradient(75% 75% at 92% 6%, #FFE4C6 0, color-mix(in oklab, #FFE4C6 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #FFB566 0, color-mix(in oklab, #FFB566 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #B86A3E 0, color-mix(in oklab, #B86A3E 0%, transparent) 78%),
+    linear-gradient(155deg, #EBA86E 0, #EBA86E 28%, color-mix(in oklab, #EBA86E, #B86A3E) 100%);
+
+  --squircle-gold:
+    radial-gradient(75% 75% at 92% 6%, #FFF0B3 0, color-mix(in oklab, #FFF0B3 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #FFD24D 0, color-mix(in oklab, #FFD24D 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #A9780C 0, color-mix(in oklab, #A9780C 0%, transparent) 78%),
+    linear-gradient(155deg, #E3B93A 0, #E3B93A 28%, color-mix(in oklab, #E3B93A, #A9780C) 100%);
+
+  --squircle-slate:
+    radial-gradient(75% 75% at 92% 6%, #CDD2DA 0, color-mix(in oklab, #CDD2DA 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, #8D99AB 0, color-mix(in oklab, #8D99AB 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, #262B33 0, color-mix(in oklab, #262B33 0%, transparent) 78%),
+    linear-gradient(155deg, #6B7280 0, #6B7280 28%, color-mix(in oklab, #6B7280, #262B33) 100%);
+
+  /* Inline SVG feTurbulence Film Grain (prevents 8-bit dark gradient banding) */
+  --grain-opacity: 0.055;
+  --noise-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+
+  /* ==========================================================================
+     8. Spacing Cadence, Layout Wrappers, Control Heights, Motion & Z-Index
+     ========================================================================== */
+  --f-1: 4px;
+  --f-2: 8px;
+  --f-3: 12px;
+  --f-4: 16px;
+  --f-5: 20px;
+  --f-6: 24px;
+  --f-7: 32px;
+  --f-8: 40px;
+  --f-9: 48px;
+  --f-10: 64px;
+  --f-11: 96px;
+  --f-12: 144px;
+  --f-13: 200px;
+
+  /* Modular --space-* Aliases for Cross-System Developer Ergonomics */
+  --space-0: 0px;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Containers & Columns */
+  --f-wrap: 1184px;
+  --container-max: 1184px;
+  --f-gut: 32px;
+  --f-measure: 720px;
+  --f-measure-s: 560px;
+  --g-frame: 1440px;
+  --f-list-w: 272px;
+  --f-toc-w: 232px;
+  --sd-fade: 110px;
+
+  /* Hardware Notch & Control Heights */
+  --suite-topbar-height: 44px;
+  --g-bar-h: 64px;
+  --g-nt-h: 38px;
+  --g-nt-w: 300px;
+  --f-h-btn: 48px;
+  --f-h-row: 44px;
+  --f-top-h: 40px;
+  --f-h-btn-s: 36px;
+  --f-h-pill: 32px;
+  --f-h-compact: 30px;
+  --f-h-badge: 24px;
+
+  /* Icon Optical Stroke Widths */
+  --stroke-lucide-ui: 1.75;
+  --stroke-lucide-app: 1.8;
+  --stroke-lucide-squircle: 2;
+  --stroke-lucide-tick: 2.3;
+  --stroke-lucide-micro: 1.5;
+
+  /* Motion Curves & Timings */
+  --f-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --xg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --g-lower: cubic-bezier(0.32, 0.08, 0.2, 1);
+  --app-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --app-knob-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-instant: 90ms;
+  --duration-micro: 150ms;
+  --duration-fast: 150ms;
+  --duration-normal: 260ms;
+  --f-t-arrive: 420ms;
+  --duration-slow: 420ms;
+  --duration-notch: 560ms;
+  --press-scale: 0.98;
+
+  /* Z-Index Architecture */
+  --z-behind: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-lamp: 20;
+  --z-dropdown: 60;
+  --z-bar: 80;
+  --z-notch: 90;
+  --z-topbar: 120;
+  --z-drawer: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --f-gut: 16px;
+    --g-nt-w: 200px;
+  }
+}
+
+/* ============================================================================
+   Semantic Multi-Theme Architecture ("Looks")
+   Switch via data-look="graphite|harbor|umber|light|bone|ember" on html, body, or shell
+   ============================================================================ */
+
+/* Look 2 · Harbor — Cool Maritime Slate Dark */
+[data-look="harbor"] {
+  color-scheme: dark;
+  --f-wall: #090C11;
+  --xg-stage-top: #0B0E14;
+  --g-hero: #0D1016;
+  --f-frame: #0F1218;
+  --f-ground: #161A21;
+  --nf-card: #181C24;
+  --sgm-surface: #1A1F27;
+  --f-card: #1C2129;
+  --f-raise: #222832;
+  --f-raise2: #262D38;
+  --f-raise3: #2B333E;
+
+  --f-tx: #F2F5F9;
+  --f-tx-dim-hero: rgba(242, 245, 249, 0.60);
+  --f-tx2: #CBD2DC;
+  --f-tx3: #9DA5B1;
+  --f-tx4: #8890A0;
+  --f-inv: #F2F5F9;
+  --f-inv-hover: #FFFFFF;
+  --f-on-inv: #0F1218;
+  --f-on-inv2: #5D6675;
+
+  --f-line0: rgba(220, 232, 255, 0.05);
+  --nf-line: rgba(220, 232, 255, 0.07);
+  --f-line: rgba(220, 232, 255, 0.075);
+  --f-sep: rgba(220, 232, 255, 0.095);
+  --f-line2: rgba(220, 232, 255, 0.125);
+
+  --f-fill: rgba(220, 232, 255, 0.035);
+  --f-pane: rgba(220, 232, 255, 0.048);
+  --sgm-hover: rgba(220, 232, 255, 0.055);
+  --f-fill2: rgba(220, 232, 255, 0.068);
+  --f-fill3: rgba(220, 232, 255, 0.11);
+  --look-accent: #9CC3F0;
+
+  --frame: var(--f-frame);
+  --sheet: var(--f-ground);
+  --raise: var(--f-card);
+  --raise2: var(--f-raise);
+  --raise3: var(--f-raise3);
+  --tx: var(--f-tx);
+  --tx2: var(--f-tx2);
+  --tx3: var(--f-tx3);
+  --tx4: var(--f-tx4);
+  --inv: var(--f-inv);
+  --on-inv: var(--f-on-inv);
+  --line0: var(--f-line0);
+  --line: var(--f-line);
+  --line2: var(--f-line2);
+  --fill: var(--f-fill);
+  --fill2: var(--f-fill2);
+  --fill3: var(--f-fill3);
+}
+
+/* Look 3 · Umber — Warm Espresso Charcoal Dark */
+[data-look="umber"] {
+  color-scheme: dark;
+  --f-wall: #0D0B09;
+  --xg-stage-top: #100D0B;
+  --g-hero: #120F0D;
+  --f-frame: #14110F;
+  --f-ground: #1B1815;
+  --nf-card: #1D1A17;
+  --sgm-surface: #1F1C18;
+  --f-card: #211E1A;
+  --f-raise: #282420;
+  --f-raise2: #2C2823;
+  --f-raise3: #312C27;
+
+  --f-tx: #F6F3EE;
+  --f-tx-dim-hero: rgba(246, 243, 238, 0.60);
+  --f-tx2: #D2CCC3;
+  --f-tx3: #A39D92;
+  --f-tx4: #8E887E;
+  --f-inv: #F6F3EE;
+  --f-inv-hover: #FFFFFF;
+  --f-on-inv: #14110F;
+  --f-on-inv2: #6B655D;
+
+  --f-line0: rgba(255, 244, 230, 0.05);
+  --nf-line: rgba(255, 244, 230, 0.07);
+  --f-line: rgba(255, 244, 230, 0.075);
+  --f-sep: rgba(255, 244, 230, 0.095);
+  --f-line2: rgba(255, 244, 230, 0.125);
+
+  --f-fill: rgba(255, 244, 230, 0.035);
+  --f-pane: rgba(255, 244, 230, 0.048);
+  --sgm-hover: rgba(255, 244, 230, 0.055);
+  --f-fill2: rgba(255, 244, 230, 0.068);
+  --f-fill3: rgba(255, 244, 230, 0.11);
+  --look-accent: #EADFCF;
+
+  --frame: var(--f-frame);
+  --sheet: var(--f-ground);
+  --raise: var(--f-card);
+  --raise2: var(--f-raise);
+  --raise3: var(--f-raise3);
+  --tx: var(--f-tx);
+  --tx2: var(--f-tx2);
+  --tx3: var(--f-tx3);
+  --tx4: var(--f-tx4);
+  --inv: var(--f-inv);
+  --on-inv: var(--f-on-inv);
+  --line0: var(--f-line0);
+  --line: var(--f-line);
+  --line2: var(--f-line2);
+  --fill: var(--f-fill);
+  --fill2: var(--f-fill2);
+  --fill3: var(--f-fill3);
+}
+
+/* Look 4 · Light — Warm Alabaster Paper (/app-demo Appearance "Light") */
+[data-look="light"] {
+  color-scheme: light;
+  --f-wall: #E4E4E0;
+  --xg-stage-top: #E9E9E5;
+  --g-hero: #E6E6E2;
+  --f-frame: #ECECE9;
+  --f-ground: #FAFAF8;
+  --nf-card: #F3F3F0;
+  --sgm-surface: #FFFFFF;
+  --f-card: #FFFFFF;
+  --f-raise: #FFFFFF;
+  --f-raise2: #F5F5F2;
+  --f-raise3: #EFEFEC;
+
+  --f-tx: #1D1D1C;
+  --f-tx-dim-hero: rgba(29, 29, 28, 0.56);
+  --f-tx2: #41413F;
+  --f-tx3: #686865;
+  --f-tx4: #757572;
+  --f-inv: #1F1F1E;
+  --f-inv-hover: #000000;
+  --f-on-inv: #FFFFFF;
+  --f-on-inv2: #9C9C97;
+
+  --f-line0: rgba(24, 24, 23, 0.06);
+  --nf-line: rgba(24, 24, 23, 0.08);
+  --f-line: rgba(24, 24, 23, 0.09);
+  --f-sep: rgba(24, 24, 23, 0.105);
+  --f-line2: rgba(24, 24, 23, 0.16);
+  --g-nt-edge: rgba(24, 24, 23, 0.20);
+
+  --f-fill: rgba(24, 24, 23, 0.03);
+  --f-pane: rgba(24, 24, 23, 0.042);
+  --sgm-hover: rgba(24, 24, 23, 0.048);
+  --f-fill2: rgba(24, 24, 23, 0.055);
+  --f-fill3: rgba(24, 24, 23, 0.10);
+  --f-sys: rgba(24, 24, 23, 0.08);
+  --f-shade: rgba(24, 24, 23, 0.26);
+
+  --f-ask: #8A5420;
+  --f-ask-tint: rgba(138, 84, 32, 0.095);
+  --ok: #3B6B4B;
+  --f-ok: #3B6B4B;
+  --f-lim-good: #1F8A4C;
+  --f-lim-mid: #A27A08;
+  --f-lim-bad: #C2412D;
+  --danger: #C2412D;
+  --f-danger: #C2412D;
+  --look-accent: #252524;
+
+  --ring-retinal-half: inset 0 0 0 0.5px rgba(24, 24, 23, 0.16);
+  --ring-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --f-float:
+    0 0 0 1px rgba(24, 24, 23, 0.14),
+    0 24px 64px -16px rgba(0, 0, 0, 0.16),
+    0 8px 20px -8px rgba(0, 0, 0, 0.10);
+  --sgm-lift:
+    0 0 0 1px rgba(24, 24, 23, 0.10),
+    0 12px 28px -8px rgba(0, 0, 0, 0.12),
+    0 28px 56px -16px rgba(0, 0, 0, 0.16);
+  --shadow-mac-window:
+    0 0 0 1px rgba(24, 24, 23, 0.12),
+    0 36px 90px -24px rgba(24, 24, 23, 0.22),
+    0 10px 24px -8px rgba(24, 24, 23, 0.10);
+  --shadow-sheet:
+    inset 0 0 0 1px rgba(24, 24, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 12px 32px rgba(0, 0, 0, 0.06);
+
+  --frame: var(--f-frame);
+  --sheet: var(--f-ground);
+  --raise: var(--f-card);
+  --raise2: var(--f-raise);
+  --raise3: var(--f-raise3);
+  --tx: var(--f-tx);
+  --tx2: var(--f-tx2);
+  --tx3: var(--f-tx3);
+  --tx4: var(--f-tx4);
+  --inv: var(--f-inv);
+  --on-inv: var(--f-on-inv);
+  --line0: var(--f-line0);
+  --line: var(--f-line);
+  --line2: var(--f-line2);
+  --fill: var(--f-fill);
+  --fill2: var(--f-fill2);
+  --fill3: var(--f-fill3);
+  --ask: var(--f-ask);
+  --ask-tint: var(--f-ask-tint);
+  --lim-good: var(--f-lim-good);
+  --lim-mid: var(--f-lim-mid);
+  --lim-bad: var(--f-lim-bad);
+  --hi: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --ring: 0 0 0 3px rgba(24, 24, 23, 0.08);
+  --float: var(--f-float);
+}
+
+/* Look 5 · Bone — Warm Editorial Stone Colorway (.sg[data-c="bone"]) */
+[data-look="bone"] {
+  color-scheme: light;
+  --f-wall: #DDD8CE;
+  --xg-stage-top: #E5E0D6;
+  --g-hero: #E2DDD3;
+  --f-frame: #E2DDD3;
+  --f-ground: #EDE9E1;
+  --nf-card: #E7E2D9;
+  --sgm-surface: #F6F3EE;
+  --f-card: #F6F3EE;
+  --f-raise: #FAF8F4;
+  --f-raise2: #EFEBE2;
+  --f-raise3: #E4DFD4;
+
+  --f-tx: #171614;
+  --f-tx-dim-hero: rgba(23, 22, 20, 0.56);
+  --f-tx2: #3A3834;
+  --f-tx3: rgba(23, 22, 20, 0.62);
+  --f-tx4: rgba(23, 22, 20, 0.48);
+  --f-inv: #171614;
+  --f-inv-hover: #000000;
+  --f-on-inv: #F6F3EE;
+  --f-on-inv2: #8E8A82;
+
+  --f-line0: rgba(23, 22, 20, 0.06);
+  --nf-line: rgba(23, 22, 20, 0.09);
+  --f-line: rgba(23, 22, 20, 0.12);
+  --f-sep: rgba(23, 22, 20, 0.14);
+  --f-line2: rgba(23, 22, 20, 0.18);
+
+  --f-fill: rgba(23, 22, 20, 0.04);
+  --f-pane: rgba(23, 22, 20, 0.055);
+  --sgm-hover: rgba(23, 22, 20, 0.06);
+  --f-fill2: rgba(23, 22, 20, 0.07);
+  --f-fill3: rgba(23, 22, 20, 0.11);
+  --f-sys: rgba(23, 22, 20, 0.09);
+
+  --f-ask: #B84318;
+  --f-ask-tint: rgba(232, 80, 28, 0.11);
+  --h-acc: #E8501C;
+  --look-accent: #E8501C;
+
+  --f-float:
+    0 0 0 1px rgba(23, 22, 20, 0.14),
+    0 24px 64px -16px rgba(23, 22, 20, 0.18),
+    0 8px 20px -8px rgba(23, 22, 20, 0.10);
+
+  --frame: var(--f-frame);
+  --sheet: var(--f-ground);
+  --raise: var(--f-card);
+  --raise2: var(--f-raise);
+  --raise3: var(--f-raise3);
+  --tx: var(--f-tx);
+  --tx2: var(--f-tx2);
+  --tx3: var(--f-tx3);
+  --tx4: var(--f-tx4);
+  --inv: var(--f-inv);
+  --on-inv: var(--f-on-inv);
+  --line0: var(--f-line0);
+  --line: var(--f-line);
+  --line2: var(--f-line2);
+  --fill: var(--f-fill);
+  --fill2: var(--f-fill2);
+  --fill3: var(--f-fill3);
+  --ask: var(--f-ask);
+  --ask-tint: var(--f-ask-tint);
+  --float: var(--f-float);
+}
+
+/* ============================================================================
+   Modern Low-Specificity CSS Reset & Optical Rendering Physics
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  interpolate-size: allow-keywords;
+  font-family: var(--f-font);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  color: var(--f-tx);
+  background-color: var(--f-ground);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--f-font);
+  font-size: var(--f-t-body);
+  line-height: var(--leading-body);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  color: var(--f-tx);
+  background-color: var(--f-ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition:
+    background-color var(--duration-normal) var(--app-ease),
+    color var(--duration-normal) var(--app-ease);
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre) {
+  margin: 0;
+}
+
+:where(h1, h2, h3, h4) {
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+:where(p) {
+  text-wrap: pretty;
+}
+
+:where(img, picture, video, canvas) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(svg) {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, summary, [role="button"]) {
+  cursor: pointer;
+}
+
+:where(a) {
+  color: inherit;
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--font-mono);
+}
+
+:where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--g-sel);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(126, 196, 255, 0.24);
+  color: var(--f-tx);
+}
+
+/* ============================================================================
+   Shared Optical Crispness, Grain & OKLab Squircle Utilities
+   ============================================================================ */
+
+.tabular-nums,
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.xg-grain,
+.agently-grain,
+.film-grain {
+  background-image: var(--noise-grain-svg);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+:where(.oklab-squircle, .t-mint, .t-sky, .t-pink, .t-ember, .t-warm, .t-gold, .t-slate) {
+  background:
+    radial-gradient(75% 75% at 92% 6%, var(--m2) 0, color-mix(in oklab, var(--m2) 0%, transparent) 72%),
+    radial-gradient(70% 55% at 45% 108%, var(--m4) 0, color-mix(in oklab, var(--m4) 0%, transparent) 75%),
+    radial-gradient(85% 85% at 104% 104%, var(--m3) 0, color-mix(in oklab, var(--m3) 0%, transparent) 78%),
+    linear-gradient(155deg, var(--m1) 0, var(--m1) 28%, color-mix(in oklab, var(--m1), var(--m3)) 100%);
+  box-shadow: var(--ring-squircle);
+}
+
+:where(.t-mint)  { --m1: #22C98E; --m2: #BDF6DF; --m3: #0C8577; --m4: #36C5F0; }
+:where(.t-sky)   { --m1: #4BA3FF; --m2: #C2E4FF; --m3: #1B58C8; --m4: #2FD0EE; }
+:where(.t-pink)  { --m1: #FF6FAE; --m2: #FFCFE2; --m3: #E0356F; --m4: #FF9A6B; }
+:where(.t-ember) { --m1: #FF8340; --m2: #FFD3A6; --m3: #E2402A; --m4: #FF5F6D; }
+:where(.t-warm)  { --m1: #EBA86E; --m2: #FFE4C6; --m3: #B86A3E; --m4: #FFB566; }
+:where(.t-gold)  { --m1: #E3B93A; --m2: #FFF0B3; --m3: #A9780C; --m4: #FFD24D; }
+:where(.t-slate) { --m1: #6B7280; --m2: #CDD2DA; --m3: #262B33; --m4: #8D99AB; }
+
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================================
+   Shared Dark-Glass Suite Switcher (.suite-switcher & .suite-topbar)
+   Adapts automatically across Graphite, Harbor, Umber, Light, and Bone Looks!
+   ============================================================================ */
+
+:where(.suite-switcher, .suite-topbar) {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 7px var(--f-gut);
+  background: color-mix(in srgb, var(--f-frame) 84%, transparent);
+  backdrop-filter: var(--blur-nav);
+  -webkit-backdrop-filter: var(--blur-nav);
+  box-shadow: inset 0 -1px 0 var(--f-line);
+  font-family: var(--f-font);
+  font-size: var(--f-t-meta);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-ui);
+}
+
+:where(
+  .suite-switcher__inner,
+  .suite-switcher-inner,
+  .suite-topbar__inner,
+  .suite-topbar-inner,
+  .suite-switcher > .container,
+  .suite-topbar > .container
+) {
+  width: 100%;
+  max-width: var(--f-wrap);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+:where(.suite-switcher__left, .suite-switcher-left, .suite-switcher__right, .suite-switcher-right) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:where(
+  .suite-switcher__brand,
+  .suite-switcher-brand,
+  .suite-switcher__label,
+  .suite-switcher-label,
+  .suite-topbar__brand,
+  .suite-topbar-brand
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--f-t-meta);
+  font-weight: var(--fw-app-semi);
+  letter-spacing: -0.012em;
+  color: var(--f-tx);
+  text-decoration: none;
+}
+
+:where(
+  .suite-switcher__links,
+  .suite-switcher-links,
+  .suite-switcher__nav,
+  .suite-switcher-nav,
+  .suite-switcher__tabs,
+  .suite-switcher-tabs,
+  .suite-topbar__links,
+  .suite-topbar__nav,
+  .suite-switcher ul,
+  .suite-topbar ul
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 3px;
+  max-width: 100%;
+  background: var(--f-fill);
+  box-shadow: var(--ring-card);
+  border-radius: var(--f-r-pill);
+}
+
+:where(.suite-switcher, .suite-topbar) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--f-r-pill);
+  font-size: var(--f-t-micro);
+  font-weight: var(--fw-app-med);
+  letter-spacing: -0.008em;
+  color: var(--f-tx3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-micro) ease,
+    color var(--duration-micro) ease,
+    box-shadow var(--duration-micro) ease,
+    transform var(--duration-instant) ease;
+}
+
+:where(.suite-switcher, .suite-topbar) a:hover {
+  color: var(--f-tx);
+  background-color: var(--f-fill2);
+}
+
+:where(.suite-switcher, .suite-topbar) a:active {
+  transform: scale(var(--press-scale));
+}
+
+:where(.suite-switcher, .suite-topbar)
+  a:is(.suite-switcher__hub-link, .suite-hub-link, [href="../index.html"]) {
+  background: var(--f-fill);
+  box-shadow: var(--ring-card);
+  color: var(--f-tx2);
+}
+
+:where(.suite-switcher, .suite-topbar)
+  a:is(.suite-switcher__hub-link, .suite-hub-link, [href="../index.html"]):hover {
+  background: var(--f-fill2);
+  color: var(--f-tx);
+}
+
+:where(.suite-switcher, .suite-topbar)
+  a:is(.active, .is-active, [aria-current="page"], [data-active="true"], [class*="--active"]) {
+  background: var(--f-inv);
+  color: var(--f-on-inv);
+  font-weight: var(--fw-strong);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  :where(.suite-switcher, .suite-topbar) {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  :where(
+    .suite-switcher__inner,
+    .suite-switcher-inner,
+    .suite-topbar__inner,
+    .suite-topbar-inner
+  ) {
+    justify-content: center;
+  }
+
+  :where(
+    .suite-switcher__links,
+    .suite-switcher-links,
+    .suite-switcher__nav,
+    .suite-switcher-nav,
+    .suite-switcher__tabs,
+    .suite-switcher-tabs,
+    .suite-topbar__links,
+    .suite-topbar__nav,
+    .suite-switcher ul,
+    .suite-topbar ul
+  ) {
+    border-radius: var(--f-r-s);
+  }
+
+  :where(.suite-switcher, .suite-topbar) a {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================================
+   Accessibility & Environmental Adaptation Fallbacks
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-micro: 120ms;
+    --duration-fast: 120ms;
+    --duration-normal: 160ms;
+    --f-t-arrive: 180ms;
+    --duration-slow: 180ms;
+    --duration-notch: 180ms;
+    --press-scale: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --blur-nav: none;
+    --blur-caption: none;
+    --blur-tray: none;
+  }
+
+  .suite-switcher,
+  .suite-topbar {
+    background: var(--f-frame);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --f-line0: rgba(255, 255, 255, 0.16);
+    --f-line: rgba(255, 255, 255, 0.24);
+    --f-sep: rgba(255, 255, 255, 0.28);
+    --f-line2: rgba(255, 255, 255, 0.36);
+    --f-tx3: #C8C8C4;
+    --f-tx4: #A8A8A3;
+  }
+
+  [data-look="light"],
+  [data-look="bone"] {
+    --f-line0: rgba(24, 24, 23, 0.18);
+    --f-line: rgba(24, 24, 23, 0.28);
+    --f-sep: rgba(24, 24, 23, 0.32);
+    --f-line2: rgba(24, 24, 23, 0.42);
+    --f-tx3: #3A3A38;
+    --f-tx4: #4A4A47;
+  }
+}

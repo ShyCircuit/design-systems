@@ -1,0 +1,604 @@
+{
+  "$schema": "https://agently.dev/forensic-extracted-tokens/v1",
+  "metadata": {
+    "sourceUrl": "https://agently.dev",
+    "inspectedRoutes": [
+      "https://agently.dev/",
+      "https://agently.dev/pricing",
+      "https://agently.dev/docs/welcome",
+      "https://agently.dev/brand",
+      "https://agently.dev/integrations",
+      "https://agently.dev/changelog",
+      "https://agently.dev/app-demo/index.html"
+    ],
+    "extractedAt": "2026-12-30",
+    "systemSlug": "agently-precision",
+    "aestheticName": "Hardware-Notch Obsidian & Theatrical Optical Precision",
+    "stackVerdict": {
+      "framework": "Next.js 15 App Router (RSC, _next/static, Railway lax1 edge + Cloudflare)",
+      "uiComponentLibrary": "None (0% shadcn/ui, 0% Radix UI, 0% Base UI, 0% Headless UI, 0% React Aria, 0% Nextra/Fumadocs/Mintlify)",
+      "cssArchitecture": "100% bespoke semantic CSS modules & scoped global sheets (:root:has(.sf), --f-*, --g-*, --sgm-*, --xg-*, --nl-*, --sm-*, --sd-*, --zpr-*, --zd-*); Tailwind CSS v3.4 compiled in legacy global sheet (447032679349293d.css) only for older .jv-* (Jarvis) invite/modal views, unused on flagship surfaces",
+      "fontLoader": "next/font/google self-hosted WOFF2 variable fonts (Inter normal 100..900, Inter italic 100..900, Geist Mono 400) with size-adjusted Arial fallback metrics",
+      "iconLibrary": "Inlined raw 24x24 Lucide vector geometries (.ag-i, svg.i) without lucide-react runtime classes + bespoke 12x12/16x16 UI micro-strokes + custom 48x48 animated character SVGs (.ag-ch / A_FACES)",
+      "motionEngine": "Zero Framer Motion / zero GSAP — 100% native CSS @keyframes, CSS @property (<percentage>, <number>, <angle>, <length>), CSS scroll-driven animation-timeline: scroll(), IntersectionObserver, ResizeObserver, and vanilla requestAnimationFrame state machines"
+    }
+  },
+  "fonts": {
+    "families": {
+      "--f-font": "\"Inter\", \"Inter Fallback\", Inter, system-ui, sans-serif",
+      "--f-font-d": "\"Inter\", \"Inter Fallback\", Inter, system-ui, sans-serif",
+      "--font-inter-i": "\"Inter\", \"Inter Fallback\"",
+      "--font-mono": "\"Geist Mono\", \"Geist Mono Fallback\", ui-monospace, Menlo, monospace",
+      "--app-sans": "'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    },
+    "woff2Preloads": [
+      {
+        "family": "Inter",
+        "style": "normal",
+        "weight": "100 900",
+        "display": "swap",
+        "latinFile": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+        "displayVariantLatinFile": "/_next/static/media/32b04a225cda6443-s.p.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "90.44%",
+          "descentOverride": "22.52%",
+          "lineGapOverride": "0.00%",
+          "sizeAdjust": "107.12%"
+        }
+      },
+      {
+        "family": "Inter",
+        "style": "italic",
+        "weight": "100 900",
+        "display": "swap",
+        "latinFile": "/_next/static/media/31a001caa4a891ac-s.p.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "90.44%",
+          "descentOverride": "22.52%",
+          "lineGapOverride": "0.00%",
+          "sizeAdjust": "107.12%"
+        }
+      },
+      {
+        "family": "Geist Mono",
+        "style": "normal",
+        "weight": "400",
+        "display": "swap",
+        "latinFile": "/_next/static/media/190cd984471a34c4-s.p.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "74.67%",
+          "descentOverride": "21.92%",
+          "lineGapOverride": "0.00%",
+          "sizeAdjust": "134.59%"
+        }
+      }
+    ],
+    "renderingPhysics": {
+      "-webkit-font-smoothing": "antialiased",
+      "font-optical-sizing": "auto",
+      "font-synthesis": "none",
+      "text-rendering": "auto",
+      "numericAlignment": "font-variant-numeric: tabular-nums on time, table, .tnum, .sg-bar, .zpr-num, .sd-fig, .xgc-tag",
+      "fractionalVariableWeights": {
+        "regular": 400,
+        "displayItalic": 420,
+        "chipMedium": 450,
+        "marketingHeadAndUi": 500,
+        "appOpticalMedium": 510,
+        "appOpticalSemibold": 590,
+        "marketingStrong": 600,
+        "heroVariantBold": 640
+      },
+      "googleFontsOpticalAxis": "Inter:opsz,wght@14..32,400;14..32,510;14..32,590"
+    },
+    "computedTypographyScale": {
+      "heroDisplayH1": {
+        "selector": ".sz .xg-hero .xg-h1[data-lines=\"2\"]",
+        "formula": "clamp(56px, 6.2vw, 96px)",
+        "computedAt1440": {
+          "fontSize": "89.28px",
+          "lineHeight": "93.744px",
+          "lineHeightRatio": 1.05,
+          "fontWeight": 500,
+          "letterSpacing": "-0.045em (-4.0176px)",
+          "fontOpticalSizing": "auto",
+          "textWrap": "balance",
+          "line1Color": "#F5F5F4",
+          "line2Color": "color-mix(in srgb, #F5F5F4 60%, transparent) (~#9E9E9D on #1A1A1A)"
+        },
+        "mobileFormula": "min(52px, calc((100vw - 2 * var(--f-gut)) * 0.145))"
+      },
+      "pricingGiantNumeral": {
+        "selector": ".zpr .zpr-num",
+        "fontSize": "112px",
+        "mobileFontSize": "88px",
+        "lineHeight": "1.0 (112px)",
+        "fontWeight": 500,
+        "letterSpacing": "-0.05em (-5.6px)",
+        "fontVariantNumeric": "tabular-nums",
+        "color": "#F5F5F4"
+      },
+      "sectionDisplayH2": {
+        "selector": ".sf-h2",
+        "tokenSize": "--f-t-h2",
+        "desktop": "64px",
+        "tablet1200": "56px",
+        "mobile760": "40px",
+        "lineHeight": "1.05 (67.2px)",
+        "fontWeight": 500,
+        "letterSpacing": "-0.04em (-2.56px)",
+        "fontOpticalSizing": "auto",
+        "textWrap": "balance",
+        "color": "#F5F5F4"
+      },
+      "docsBannerH1": {
+        "selector": ".zd .zd-banner .zp-h1",
+        "desktop": "48px",
+        "mobile760": "34px",
+        "lineHeight": 1.05,
+        "fontWeight": 500,
+        "letterSpacing": "-0.04em",
+        "color": "#FFFFFF"
+      },
+      "editorialPullQuote": {
+        "selector": ".zv-quote blockquote",
+        "tokenSize": "--f-t-quote",
+        "desktop": "30px",
+        "mobile760": "22px",
+        "lineHeight": "1.2 (36px)",
+        "fontWeight": 500,
+        "letterSpacing": "-0.025em (-0.75px)",
+        "textWrap": "balance",
+        "color": "#121212"
+      },
+      "proseSectionH2": {
+        "selector": ".zp-prose h2",
+        "tokenSize": "--f-t-sec",
+        "desktop": "26px",
+        "mobile760": "22px",
+        "lineHeight": 1.2,
+        "fontWeight": 600,
+        "letterSpacing": "-0.025em",
+        "color": "#F5F5F4"
+      },
+      "cardTitleLarge": {
+        "selector": ".sf-copy h3 / .zpr-name h2",
+        "tokenSize": "--f-t-title",
+        "fontSize": "24px",
+        "lineHeight": "1.25 (30px)",
+        "fontWeight": 600,
+        "letterSpacing": "-0.025em (-0.6px)",
+        "color": "#F5F5F4"
+      },
+      "leadSubtitle": {
+        "selector": ".xg-lead / .sf-sub",
+        "tokenSize": "--f-t-lead",
+        "desktop": "20px",
+        "mobile760": "18px",
+        "lineHeight": "1.55 (31px)",
+        "fontWeight": 400,
+        "letterSpacing": "normal",
+        "textWrap": "balance",
+        "colorHero": "#9F9F9C",
+        "colorSection": "#DADAD7"
+      },
+      "faqQuestionH3": {
+        "selector": ".se-faq summary h3",
+        "fontSize": "20px",
+        "lineHeight": "1.25 (25px)",
+        "fontWeight": 600,
+        "letterSpacing": "-0.025em (-0.5px)",
+        "color": "#F5F5F4"
+      },
+      "filmCaptionPill": {
+        "selector": ".lf-cap",
+        "fontSize": "19px",
+        "mobile760": "14px",
+        "lineHeight": "26px",
+        "fontWeight": 510,
+        "letterSpacing": "-0.01em (-0.19px)",
+        "color": "#F5F4F1"
+      },
+      "bentoCardHeadingAndBody": {
+        "selector": ".sf-grid.sf-bento > .sf-card > .sf-copy h3, p",
+        "tokenSize": "--f-t-body",
+        "fontSize": "16px",
+        "lineHeight": "1.5 (24px)",
+        "headingWeight": 600,
+        "headingTracking": "-0.01em (-0.16px)",
+        "bodyWeight": 400,
+        "bodyTracking": "normal",
+        "headingColor": "#F5F5F4",
+        "bodyColor": "#DADAD7"
+      },
+      "docsProseBody": {
+        "selector": ".zd .zp-prose",
+        "fontSize": "16px",
+        "lineHeight": "1.75 (28px)",
+        "measure": "60ch (max 720px)",
+        "fontWeight": 400,
+        "color": "#DADAD7"
+      },
+      "uiControlAndNav": {
+        "selector": ".sg-bar / .sf-btn.is-s / .zd-it",
+        "tokenSize": "--f-t-ui",
+        "fontSize": "14px",
+        "lineHeight": "1.5715 (22px) or 1.0 (14px in pill buttons)",
+        "fontWeight": "500 (nav) / 510 (app UI) / 600 (compact CTA)",
+        "letterSpacing": "-0.01em (-0.14px)",
+        "color": "#F5F5F4"
+      },
+      "appWorkspaceBase": {
+        "selector": "app-demo body",
+        "fontSize": "14px",
+        "lineHeight": "20px (1.4285)",
+        "fontWeight": 400,
+        "letterSpacing": "-0.003em",
+        "fontOpticalSizing": "auto"
+      },
+      "metaBadgeAndTimestamp": {
+        "selector": ".zs / .sf-new / .se-foot h4 / time",
+        "tokenSize": "--f-t-meta",
+        "fontSize": "13px",
+        "lineHeight": "1.385 (18px)",
+        "fontWeight": "500 (labels) / 400 (timestamps)",
+        "letterSpacing": "-0.01em (-0.13px)",
+        "color": "#9F9F9C / #7C7C78"
+      },
+      "microTrustAndTag": {
+        "selector": ".xg-trust a / .sg-pp-ft-b",
+        "fontSize": "12px (trust) / 10px (uppercase feature badge)",
+        "lineHeight": "16px / 10px",
+        "fontWeight": "500 / 600",
+        "letterSpacing": "normal / +0.06em"
+      }
+    }
+  },
+  "colors": {
+    "foundationGraphiteDark": {
+      "surfaces": {
+        "--g-notch": { "value": "#000000", "role": "Hardware MacBook notch pure OLED black" },
+        "--f-wall": { "value": "#09090C", "role": "Deepest recessed stage backdrop & demo wall" },
+        "--xg-stage-top": { "value": "#0B0B0C", "role": "Hero upper sky gradient origin (0 -> 48svh)" },
+        "--g-hero": { "value": "#0F0F10", "role": "Deep obsidian badge & dark logo tile canvas" },
+        "--f-frame": { "value": "#111111", "role": "macOS app outer window bezel, recessed Bento wells (.sf-art), code <pre>, and footer (.se-foot)" },
+        "--f-ground": { "value": "#1A1A1A", "role": "Primary page canvas & app inner sheet canvas" },
+        "--nf-card": { "value": "#19191B", "role": "Background work-stream task card" },
+        "--sgm-surface": { "value": "#1C1C1C", "role": "Desktop Mega-Menu floating popover surface" },
+        "--f-card": { "value": "#202020", "role": "Primary Bento card (.sf-card), Pricing Pro card, and floating notch pills" },
+        "--f-raise": { "value": "#272727", "role": "Elevated inner card, chat bubble, BYOK selector menu (.sd-menu), dropdown (.sg-dd)" },
+        "--f-raise3": { "value": "#303030", "role": "Highest solid elevation tier: active segmented tab, avatar chip, button hover" }
+      },
+      "translucentFills": {
+        "--f-fill": { "value": "rgba(255, 255, 255, 0.035)", "hexApproxOn1A1A1A": "#222222", "role": "Subtle input field, search omnibar, table header, hover row" },
+        "--f-pane": { "value": "rgba(255, 255, 255, 0.045)", "hexApproxOn272727": "#313131", "role": "Approval preview inner sub-well (.sf-ap-pv)" },
+        "--sgm-hover": { "value": "rgba(255, 255, 255, 0.05)", "hexApproxOn1C1C1C": "#282828", "role": "Mega-menu item hover fill" },
+        "--f-fill2": { "value": "rgba(255, 255, 255, 0.065)", "hexApproxOn1A1A1A": "#292929", "role": "Active sidebar item, icon tile, FAQ plus circle, subtle pill" },
+        "--f-sys": { "value": "rgba(118, 118, 128, 0.24)", "hexApproxOn1A1A1A": "#323235", "role": "macOS system translucent secondary button (.sf-btn.is-2)" },
+        "--f-shade": { "value": "rgba(0, 0, 0, 0.45)", "role": "Modal scrim & hero pill dark glass base" }
+      },
+      "hairlines": {
+        "--f-line0": { "value": "rgba(255, 255, 255, 0.05)", "role": "Ultra-subtle inner sheet frame & row divider" },
+        "--nf-line": { "value": "rgba(255, 255, 255, 0.07)", "role": "Work-stream card hairline & mega-menu outer ring" },
+        "--f-line": { "value": "rgba(255, 255, 255, 0.075)", "role": "Canonical 1px inset card ring (Bento cards, code blocks, footer top)" },
+        "--f-sep": { "value": "rgba(255, 255, 255, 0.09)", "role": "Internal list & form separator hairline" },
+        "--f-line2": { "value": "rgba(255, 255, 255, 0.12)", "role": "High-emphasis ring: floating windows, input pills, changelog top rule" },
+        "--g-nt-edge": { "value": "rgba(255, 255, 255, 0.20)", "role": "MacBook hardware notch 1px bottom specular rim" }
+      },
+      "inkHierarchy": {
+        "--f-tx": { "value": "#F5F5F4", "contrastOnGround1A1A1A": "15.1:1 (AAA)", "contrastOnFrame111111": "16.8:1 (AAA)", "role": "Primary warm chalk-white headline & UI ink (never harsh #FFFFFF except hover)" },
+        "--f-tx2": { "value": "#DADAD7", "contrastOnGround1A1A1A": "11.8:1 (AAA)", "contrastOnCard202020": "10.8:1 (AAA)", "role": "Secondary body copy, subtitles, prose paragraphs" },
+        "--f-tx3": { "value": "#9F9F9C", "contrastOnGround1A1A1A": "6.3:1 (AA)", "contrastOnCard202020": "5.7:1 (AA)", "role": "Muted metadata, hero lead, inactive nav items, helper captions" },
+        "--f-tx4": { "value": "#7C7C78", "contrastOnGround1A1A1A": "3.9:1", "role": "Subtle timestamps, input placeholders, footer section headers" },
+        "--f-inv": { "value": "#F5F5F4", "role": "Inverted primary CTA pill & editorial pull-quote surface" },
+        "--f-inv-hover": { "value": "#FFFFFF", "role": "Inverted primary CTA hover peak white" },
+        "--f-on-inv": { "value": "#121212", "contrastOnInvF5F5F4": "16.5:1 (AAA)", "role": "Ink inside primary CTA buttons & inverted pull-quote card" },
+        "--f-on-inv2": { "value": "#6B6A66", "role": "Muted attribution ink on inverted #F5F5F4 surface" }
+      },
+      "accentsAndSemantic": {
+        "--f-ask": { "value": "#E8BA8A", "tint": "rgba(232, 186, 138, 0.14)", "role": "Signature 'Needs You' champagne-amber human-approval signal & low-quota warning" },
+        "--sgm-mint": { "value": "#2DFFAB", "role": "Luminous electric mint: notch dot 1, hero inline brain glyph, subpage banner right glow, subscribe check" },
+        "--sgm-sky": { "value": "#7EC4FF", "role": "Luminous sky cyan: notch dot 2 & aurora mid-transition" },
+        "--sgm-pink": { "value": "#FF7AB6", "role": "Luminous rose-pink: notch dot 3, subpage banner left glow, aurora closing left orb" },
+        "--sgm-ember": { "value": "#FF6A2B", "role": "Live indicator dot & ember accent" },
+        "--g-sel": { "value": "#2F6FEB", "role": "Keyboard :focus-visible 2px accessibility ring" },
+        "--f-tint": { "value": "#9CC3F0", "onTint": "#0F1218", "onTint2": "#2A3747", "onTint3": "#33435A", "role": "Harbor ice-blue tinted emphasis card surface" },
+        "--ok": { "value": "#8FBF9F", "role": "Calm sage green completion & verified state" },
+        "--f-lim-good": { "value": "#6FCF97", "role": "Healthy plan quota gauge arc (>50%)" },
+        "--f-lim-mid": { "value": "#E9C46A", "role": "Moderate plan quota gauge arc" },
+        "--f-lim-bad": { "value": "#F0715A", "role": "Depleted plan quota gauge arc (<15%)" },
+        "--danger": { "value": "#D8886A", "role": "Warm terracotta error/danger state" },
+        "--f-me": { "value": "#BAAB9C", "onMe": "#201C18", "role": "Warm sandstone user avatar default fill" },
+        "--f-eye": { "value": "#F7F5FF", "role": "Linus orb character blinking eyes fill" },
+        "trafficLights": {
+          "--f-light-1": "#FF5F57",
+          "--f-light-2": "#FEBC2E",
+          "--f-light-3": "#4A4A4F",
+          "activeMacGreen": "#28C840"
+        },
+        "linusOrbStops": {
+          "--f-orb-1": "#5CE1FF",
+          "--f-orb-2": "#4F7BFF",
+          "--f-orb-3": "#A45CFF",
+          "--f-orb-4": "#FF5FA8"
+        }
+      }
+    },
+    "alternateThemes": {
+      "marketingBoneLight": {
+        "selector": ".sg[data-c=bone]",
+        "--h-g": "#EDE9E1",
+        "--h-tx": "#171614",
+        "--h-tx2": "rgba(23, 22, 20, 0.62)",
+        "--h-fill": "rgba(23, 22, 20, 0.07)",
+        "--h-line": "rgba(23, 22, 20, 0.12)",
+        "--h-inv": "#171614",
+        "--h-on-inv": "#F6F3EE",
+        "--h-acc": "#E8501C"
+      },
+      "marketingEmber": {
+        "selector": ".sg[data-c=ember]",
+        "--h-g": "#F2541B",
+        "--h-tx": "#140A05",
+        "--h-tx2": "rgba(20, 10, 5, 0.74)",
+        "--h-fill": "rgba(20, 10, 5, 0.10)",
+        "--h-line": "rgba(20, 10, 5, 0.18)",
+        "--h-inv": "#140A05",
+        "--h-on-inv": "#FFF3EA",
+        "--h-acc": "#140A05"
+      },
+      "desktopAppHarborDark": {
+        "selector": ":root[data-look=\"harbor\"]",
+        "--frame": "#0F1218",
+        "--sheet": "#161A21",
+        "--raise": "#1C2129",
+        "--raise2": "#222832",
+        "--raise3": "#2B333E",
+        "--tx": "#F2F5F9",
+        "--tx2": "#CBD2DC",
+        "--tx3": "#9DA5B1",
+        "--tx4": "#8890A0",
+        "--line0": "rgba(220, 232, 255, 0.05)",
+        "--line": "rgba(220, 232, 255, 0.075)",
+        "--line2": "rgba(220, 232, 255, 0.12)",
+        "--look-accent": "#9CC3F0"
+      },
+      "desktopAppUmberDark": {
+        "selector": ":root[data-look=\"umber\"]",
+        "--frame": "#14110F",
+        "--sheet": "#1B1815",
+        "--raise": "#211E1A",
+        "--raise2": "#282420",
+        "--raise3": "#312C27",
+        "--tx": "#F6F3EE",
+        "--tx2": "#D2CCC3",
+        "--tx3": "#A39D92",
+        "--tx4": "#8E887E",
+        "--line0": "rgba(255, 244, 230, 0.05)",
+        "--line": "rgba(255, 244, 230, 0.075)",
+        "--line2": "rgba(255, 244, 230, 0.12)",
+        "--look-accent": "#EADFCF"
+      },
+      "desktopAppLightMode": {
+        "selector": ":root[data-look=\"light\"]",
+        "--frame": "#ECECE9",
+        "--sheet": "#FAFAF8",
+        "--raise": "#FFFFFF",
+        "--raise2": "#FFFFFF",
+        "--raise3": "#EFEFEC",
+        "--tx": "#1D1D1C",
+        "--tx2": "#41413F",
+        "--tx3": "#686865",
+        "--tx4": "#757572",
+        "--inv": "#1F1F1E",
+        "--on-inv": "#FFFFFF",
+        "--line0": "rgba(24, 24, 23, 0.06)",
+        "--line": "rgba(24, 24, 23, 0.09)",
+        "--line2": "rgba(24, 24, 23, 0.16)",
+        "--fill": "rgba(24, 24, 23, 0.03)",
+        "--fill2": "rgba(24, 24, 23, 0.055)",
+        "--fill3": "rgba(24, 24, 23, 0.10)",
+        "--hi": "inset 0 1px 0 rgba(255, 255, 255, 0.60)",
+        "--ring": "0 0 0 3px rgba(24, 24, 23, 0.07)",
+        "--float": "0 0 0 1px rgba(24, 24, 23, 0.16), 0 24px 64px -16px rgba(0, 0, 0, 0.18), 0 8px 20px -8px rgba(0, 0, 0, 0.12)",
+        "--ask": "#8A5420",
+        "--ask-tint": "rgba(138, 84, 32, 0.09)",
+        "--ok": "#3B6B4B",
+        "--lim-good": "#1F8A4C",
+        "--lim-mid": "#A27A08",
+        "--lim-bad": "#C2412D"
+      },
+      "desktopAppUserAccents": {
+        "Sky": "#8CC2FF",
+        "Lagoon": "#72CCE8",
+        "Rose": "#F2A6C2",
+        "Steel": "#AEBDD6"
+      }
+    },
+    "megaMenuSquircleGradientsOklab": {
+      "formula": "radial-gradient(75% 75% at 92% 6%, var(--m2) 0, color-mix(in oklab, var(--m2) 0%, transparent) 72%), radial-gradient(70% 55% at 45% 108%, var(--m4) 0, color-mix(in oklab, var(--m4) 0%, transparent) 75%), radial-gradient(85% 85% at 104% 104%, var(--m3) 0, color-mix(in oklab, var(--m3) 0%, transparent) 78%), linear-gradient(155deg, var(--m1) 0, var(--m1) 28%, color-mix(in oklab, var(--m1), var(--m3)) 100%)",
+      "ring": "inset 0 0 0 1px rgba(255, 255, 255, 0.16)",
+      "palettes": {
+        "t-mint": { "--m1": "#22C98E", "--m2": "#BDF6DF", "--m3": "#0C8577", "--m4": "#36C5F0" },
+        "t-sky": { "--m1": "#4BA3FF", "--m2": "#C2E4FF", "--m3": "#1B58C8", "--m4": "#2FD0EE" },
+        "t-pink": { "--m1": "#FF6FAE", "--m2": "#FFCFE2", "--m3": "#E0356F", "--m4": "#FF9A6B" },
+        "t-ember": { "--m1": "#FF8340", "--m2": "#FFD3A6", "--m3": "#E2402A", "--m4": "#FF5F6D" },
+        "t-warm": { "--m1": "#EBA86E", "--m2": "#FFE4C6", "--m3": "#B86A3E", "--m4": "#FFB566" },
+        "t-gold": { "--m1": "#E3B93A", "--m2": "#FFF0B3", "--m3": "#A9780C", "--m4": "#FFD24D" },
+        "t-slate": { "--m1": "#6B7280", "--m2": "#CDD2DA", "--m3": "#262B33", "--m4": "#8D99AB" }
+      }
+    },
+    "agentPersonaColors": {
+      "prospectorAndDealDesk": { "primary": "#3E90E0", "shade": "#135490", "tint": "#95BFED" },
+      "writer": { "primary": "#EA7FB4", "shade": "#9C4D75", "tint": "#FDC5DE" },
+      "ledger": { "primary": "#0EC6E1", "shade": "#048395", "tint": "#A9EFFD" },
+      "analyst": { "primary": "#0FC1B2", "shade": "#0E7C73", "tint": "#9BE9DE" },
+      "inboxAndSupport": { "primary": "#C765A3", "shade": "#7C3463", "tint": "#E0A7C8" },
+      "claudeExternalMcp": { "primary": "#D97757" }
+    },
+    "atmosphericLighting": {
+      "notchStageLampTungsten": {
+        "--l-w": "236 220 200",
+        "--l-c": "246 238 228",
+        "--l-h": "252 250 247",
+        "--l-dust": "255 241 224",
+        "cone": "conic-gradient(at 50% calc(38px - 300px * 0.445), rgb(236 220 200 / 0) 136deg ... rgb(236 220 200 / 0.203) 180deg ... rgb(236 220 200 / 0) 224deg)"
+      },
+      "notchStageLampVoiceIridescent": {
+        "selector": "[data-light=voice] .xg-cone",
+        "cone": "conic-gradient(at 50% var(--xg-apex-w), rgb(45 255 171 / 0) 136deg, rgb(45 255 171 / .06) 143deg, rgb(70 236 200 / .1) 152deg, rgb(110 220 236 / .14) 162deg, rgb(214 244 248 / .18) 172deg, rgb(255 252 250 / .21) 180deg, rgb(255 226 236 / .18) 188deg, rgb(255 150 196 / .13) 198deg, rgb(255 122 182 / .07) 210deg, rgb(255 122 182 / 0) 224deg)"
+      },
+      "subpageDualCornerMeshBanner": {
+        "selector": ".zlt / .zpr-hero / .zd-banner",
+        "--c1": "#FF7AB6 (bottom-left rose-magenta radial 80% -> 0%)",
+        "--c2": "#2DFFAB (top-right emerald-mint radial 72% -> 0%)",
+        "base": "#111111 (--f-frame)"
+      },
+      "closingAuroraGlow": {
+        "selector": ".zl-glow",
+        "blur": "filter: blur(44px)",
+        "leftOrb": "radial-gradient(closest-side, #FF7AB6 0, rgba(255,122,182,.78) 42%, transparent 100%)",
+        "centerOrb": "radial-gradient(closest-side, rgba(196,238,240,.66) 0, rgba(160,224,236,.46) 40%, transparent 100%)",
+        "rightOrb": "radial-gradient(closest-side, #2DFFAB 0, rgba(45,255,171,.7) 38%, rgba(126,196,255,.45) 66%, transparent 100%)"
+      }
+    }
+  },
+  "geometryAndElevation": {
+    "radii": {
+      "--f-r-card": { "value": "28px", "usage": "Outer Bento cards (.sf-card), Pricing cards, 16:9 film stage (.lf), Inverted pull-quote (.zv-quote), Docs/Pricing hero banners" },
+      "trayRadius": { "value": "22px", "usage": "Needs-You frosted approval tray (.nl-tray) wrapping 14px inner rows with 6px padding (22 - 6 = 16px optical concentricity)" },
+      "--f-r-win": { "value": "20px", "usage": "macOS app window (.sf-win), Bento recessed inner well top corners (.sf-art: 20px 20px 0 0), chat bubbles, mobile floating menu" },
+      "--sgm-panel-r": { "value": "18px", "usage": "Desktop Mega-Menu popover container (.sg-pp)" },
+      "drawerRadius": { "value": "16px", "usage": "Desktop app slide-over drawer & brand showcase tiles" },
+      "--f-r-s": { "value": "12px", "usage": "Standard inner card, code <pre>, sidebar item, BYOK menu (.sd-menu), app inner sheet (.sf-sheet)" },
+      "--sgm-tile-r": { "value": "10px", "usage": "36x36 / 40x40 app icon squircles & footer social buttons" },
+      "--sm-r-tile": { "value": "8px", "usage": "Compact 28x28 app tiles, desktop app buttons (.btn), inputs (.field), work-stream cards (.nf-card)" },
+      "kbdRadius": { "value": "6px", "usage": "Inline <code> and <kbd> shortcut badges" },
+      "--f-r-pill": { "value": "999px", "usage": "All marketing CTAs, navbar links, announcement pills, composer bar, search input pill, status badges" }
+    },
+    "concentricFramingMath": [
+      {
+        "component": "Needs-You Frosted Tray (.nl-tray -> .nl-row)",
+        "outerRadius": "22px",
+        "outerPadding": "6px",
+        "innerRadius": "14px",
+        "note": "Exact concentricity (14px + 6px = 20px..22px optical match)"
+      },
+      {
+        "component": "Mega-Menu Popover (.sg-pp -> .sg-pp-row)",
+        "outerRadius": "18px",
+        "outerPadding": "8px",
+        "innerRadius": "12px",
+        "note": "Tight 2px row gap with 10px squircle icon tiles inside"
+      },
+      {
+        "component": "BYOK Quota Menu (.sd-menu -> .sd-opt)",
+        "outerRadius": "12px",
+        "outerPadding": "4px",
+        "innerRadius": "8px",
+        "note": "Exact R_inner = R_outer - P (12 - 4 = 8px)"
+      },
+      {
+        "component": "Desktop App Segmented Control (.segs -> button)",
+        "outerRadius": "10px",
+        "outerPadding": "2px",
+        "innerRadius": "8px",
+        "note": "Exact R_inner = R_outer - P (10 - 2 = 8px)"
+      },
+      {
+        "component": "Bento Card & Recessed Stage Well (.sf-card -> .sf-art)",
+        "outerRadius": "28px",
+        "horizontalMargin": "32px (--f-7)",
+        "innerRadius": "20px 20px 0 0",
+        "bottomMask": "linear-gradient(180deg, #000 calc(100% - 110px), transparent)"
+      }
+    ],
+    "shadowsAndRings": {
+      "cardInsetRing": "inset 0 0 0 1px rgba(255, 255, 255, 0.075)",
+      "pillStrongInsetRing": "inset 0 0 0 1px rgba(255, 255, 255, 0.12)",
+      "--f-float": "0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px -16px rgba(0, 0, 0, 0.70), 0 8px 20px -8px rgba(0, 0, 0, 0.50)",
+      "heroMacWindowShadow": "0 0 0 1px rgba(255, 255, 255, 0.10), 0 -1px 0 0 rgba(255, 240, 222, 0.14), 0 50px 110px -30px #000000",
+      "heroTopSpecularRim": "linear-gradient(90deg, rgb(255 230 200 / 0), rgb(255 232 204 / 0.4) 20%, rgb(255 248 240 / 0.95) 50%, rgb(255 232 204 / 0.4) 80%, rgb(255 230 200 / 0))",
+      "--sgm-lift": "0 0 0 1px rgba(255, 255, 255, 0.07), 0 8px 16px -8px rgba(0, 0, 0, 0.50), 0 28px 56px -16px rgba(0, 0, 0, 0.64)",
+      "needsYouTrayShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -24px 80px -20px rgba(240, 250, 248, 0.22), 0 40px 90px -34px rgba(0, 0, 0, 0.95)",
+      "litApprovalAmberGlow": "inset 0 0 0 1px color-mix(in srgb, #E8BA8A 55%, transparent), 0 0 48px -8px color-mix(in srgb, #E8BA8A 34%, transparent)",
+      "subpixelHalfPxRing": "inset 0 0 0 0.5px rgba(255, 255, 255, 0.16) (used on 2x Retina frosted pills .lf-cap & .md-pill)",
+      "focusVisibleRing": "0 0 0 2px #2F6FEB (navbar/hero) or 0 0 0 2px var(--f-ground), 0 0 0 4px var(--f-tx2) (pricing buttons)"
+    },
+    "glassMaterials": {
+      "stickyNavbarGlass": {
+        "selector": ".sg-bar[data-glass]::before",
+        "backdropFilter": "blur(14px) saturate(1.15)",
+        "background": "linear-gradient(to bottom, color-mix(in srgb, var(--h-g) 78%, transparent) 0, color-mix(in srgb, var(--h-g) 70%, transparent) calc(100% - 18px), transparent 100%)",
+        "maskImage": "linear-gradient(180deg, #000 calc(100% - 22px), transparent)"
+      },
+      "filmCaptionGlass": {
+        "selector": ".lf-cap",
+        "backdropFilter": "blur(20px) saturate(1.4)",
+        "background": "rgba(18, 18, 21, 0.68)"
+      },
+      "needsYouApprovalTrayGlass": {
+        "selector": ".nl-tray",
+        "backdropFilter": "blur(26px) saturate(1.4)",
+        "background": "rgba(22, 22, 24, 0.60)",
+        "fallbackLite": "linear-gradient(180deg, rgb(49, 50, 52), rgb(40, 41, 43))"
+      }
+    }
+  },
+  "spacingAndLayout": {
+    "spacingScale": {
+      "--f-1": "4px",
+      "--f-2": "8px",
+      "--f-3": "12px",
+      "--f-4": "16px",
+      "--f-5": "20px",
+      "--f-6": "24px",
+      "--f-7": "32px",
+      "--f-8": "40px",
+      "--f-10": "64px",
+      "--f-11": "96px",
+      "--f-13": "200px"
+    },
+    "containers": {
+      "--f-wrap": "1184px",
+      "wrapperFormula": "width: min(1184px, 100% - 2 * var(--f-gut))",
+      "--f-gut": "32px (desktop) / 16px (<=760px)",
+      "--f-measure": "720px",
+      "--f-measure-s": "560px",
+      "--g-frame": "1440px",
+      "bentoColumns": "repeat(12, minmax(0, 1fr)) with 16px (--f-4) gap; spans 7 + 5 or 5 + 7",
+      "docsColumns": "272px (--f-list-w) minmax(0, 1fr) 232px with 64px (--f-10) column-gap"
+    },
+    "componentHeights": {
+      "--g-bar-h": "64px (top navbar)",
+      "--g-nt-h": "38px (MacBook hardware notch height; width 300px desktop / 200px mobile)",
+      "--f-h-btn": "48px (primary hero/section pill CTA)",
+      "--f-h-row": "44px (standard interactive list row / touch hit target / footer pill input)",
+      "--f-top-h": "40px (macOS window traffic-light titlebar)",
+      "--f-h-btn-s": "36px (compact navbar CTA, nav links, rail icon tile)",
+      "--f-h-pill": "32px (announcement pill, composer chip, FAQ +/- circle, app compact button)",
+      "--f-h-badge": "24px (micro count pill, search omnibar, cursor name tag)"
+    },
+    "breakpoints": {
+      "desktopWide": ">= 1201px",
+      "tabletLandscape": "<= 1200px (--f-t-h1: 88px, --f-t-h2: 56px, --f-list-w: 240px)",
+      "navCollapse": "<= 999px (desktop mega-menus switch to mobile .sgm drawer)",
+      "bentoStack": "<= 960px (12-col bento collapses to single column)",
+      "mobile": "<= 760px (--f-gut: 16px, --f-t-h1: 52px, --f-t-h2: 40px, --g-nt-w: 200px)",
+      "smallPhone": "<= 379px / 359px (full-width stacked CTAs)"
+    },
+    "motionTokens": {
+      "--f-ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--xg-ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--g-lower": "cubic-bezier(0.32, 0.08, 0.2, 1)",
+      "--app-ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "--app-knob-ease": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "microHoverDuration": "150ms ease",
+      "--f-t-arrive": "420ms",
+      "notchDropDuration": "500ms..620ms"
+    }
+  }
+}

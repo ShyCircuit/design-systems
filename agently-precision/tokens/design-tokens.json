@@ -1,0 +1,201 @@
+{
+  "$description": "Agently Design System (agently-precision) — Hardware-Notch Obsidian & Theatrical Optical Precision — W3C Design Tokens Community Group (DTCG) Format v1.0",
+  "$extensions": {
+    "com.agently.metadata": {
+      "name": "Agently Optical Crispness & Notch Stage",
+      "slug": "agently-precision",
+      "version": "1.0.0",
+      "sourceUrl": "https://agently.dev",
+      "stackVerdict": "0% UI Libraries · 100% Bespoke CSS Custom Properties + Native HTML <details>/<dialog>",
+      "looks": ["graphite", "harbor", "umber", "light", "bone"]
+    }
+  },
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "graphite": {
+        "notch": { "$value": "#000000", "$type": "color", "$description": "Pure OLED black reserved strictly for the physical MacBook hardware notch.", "$extensions": { "com.agently.cssVar": "--g-notch" } },
+        "wall": { "$value": "#09090C", "$type": "color", "$description": "Deepest theatrical stage backdrop behind interactive demos.", "$extensions": { "com.agently.cssVar": "--f-wall" } },
+        "stageTop": { "$value": "#0B0B0C", "$type": "color", "$description": "Upper hero sky gradient origin (0 -> 48svh).", "$extensions": { "com.agently.cssVar": "--xg-stage-top" } },
+        "heroBadge": { "$value": "#0F0F10", "$type": "color", "$description": "Dark brand specimen tile and external agent badge fill.", "$extensions": { "com.agently.cssVar": "--g-hero" } },
+        "frame": { "$value": "#111111", "$type": "color", "$description": "macOS app window bezel, recessed Bento stage wells (.sf-art), code <pre>, and footer.", "$extensions": { "com.agently.cssVar": "--f-frame" } },
+        "ground": { "$value": "#1A1A1A", "$type": "color", "$description": "Canonical dark charcoal page canvas and inner app sheet (L* ~ 10).", "$extensions": { "com.agently.cssVar": "--f-ground" } },
+        "workStreamCard": { "$value": "#19191B", "$type": "color", "$description": "Ambient company background work-stream task card.", "$extensions": { "com.agently.cssVar": "--nf-card" } },
+        "megaMenu": { "$value": "#1C1C1C", "$type": "color", "$description": "Desktop Mega-Menu floating popover surface.", "$extensions": { "com.agently.cssVar": "--sgm-surface" } },
+        "card": { "$value": "#202020", "$type": "color", "$description": "Primary Bento card, Pro pricing card, and floating notch approval pill.", "$extensions": { "com.agently.cssVar": "--f-card" } },
+        "raise": { "$value": "#272727", "$type": "color", "$description": "Elevated nested panel, BYOK model menu (.sd-menu), chat bubble, dropdown.", "$extensions": { "com.agently.cssVar": "--f-raise" } },
+        "raise3": { "$value": "#303030", "$type": "color", "$description": "Highest solid elevation tier: active segmented button, avatar circle, secondary hover.", "$extensions": { "com.agently.cssVar": "--f-raise3" } }
+      },
+      "chalk": {
+        "primary": { "$value": "#F5F5F4", "$type": "color", "$description": "Warm stone chalk primary ink (15.1:1 AAA on #1A1A1A with zero astigmatic halation).", "$extensions": { "com.agently.cssVar": "--f-tx" } },
+        "dimHero": { "$value": "rgba(245, 245, 244, 0.60)", "$type": "color", "$description": "60% chalk fade for Hero Display H1 second line.", "$extensions": { "com.agently.cssVar": "--f-tx-dim-hero" } },
+        "secondary": { "$value": "#DADAD7", "$type": "color", "$description": "Secondary warm silver ink for Bento body copy, subtitles, and docs prose (11.8:1 AAA).", "$extensions": { "com.agently.cssVar": "--f-tx2" } },
+        "muted": { "$value": "#9F9F9C", "$type": "color", "$description": "Muted stone ink for hero lead, inactive nav items, and metadata (6.3:1 AA).", "$extensions": { "com.agently.cssVar": "--f-tx3" } },
+        "subtle": { "$value": "#7C7C78", "$type": "color", "$description": "Subtle ink for timestamps, placeholders, shortcut hints, and footer headers.", "$extensions": { "com.agently.cssVar": "--f-tx4" } },
+        "peakWhite": { "$value": "#FFFFFF", "$type": "color", "$description": "Peak luminance reserved exclusively for primary CTA hover and mesh banner titles.", "$extensions": { "com.agently.cssVar": "--f-inv-hover" } },
+        "obsidianOnInv": { "$value": "#121212", "$type": "color", "$description": "High-contrast obsidian ink inside #F5F5F4 primary CTAs and pull-quote cards (16.5:1 AAA).", "$extensions": { "com.agently.cssVar": "--f-on-inv" } },
+        "mutedOnInv": { "$value": "#6B6A66", "$type": "color", "$description": "Secondary founder attribution ink on #F5F5F4 pull-quote cards.", "$extensions": { "com.agently.cssVar": "--f-on-inv2" } }
+      },
+      "auroraAndSignals": {
+        "askAmber": { "$value": "#E8BA8A", "$type": "color", "$description": "Signature 'Needs You' champagne-amber human-in-the-loop signal and low-quota alert.", "$extensions": { "com.agently.cssVar": "--f-ask" } },
+        "askAmberTint": { "$value": "rgba(232, 186, 138, 0.14)", "$type": "color", "$description": "Translucent champagne-amber pill wash in hardware notch badge.", "$extensions": { "com.agently.cssVar": "--f-ask-tint" } },
+        "mint": { "$value": "#2DFFAB", "$type": "color", "$description": "Luminous aurora mint for notch dot 1, inline brain glyph, and subpage mesh right glow.", "$extensions": { "com.agently.cssVar": "--sgm-mint" } },
+        "sky": { "$value": "#7EC4FF", "$type": "color", "$description": "Luminous aurora sky cyan for notch dot 2 and voice-mode lamp.", "$extensions": { "com.agently.cssVar": "--sgm-sky" } },
+        "pink": { "$value": "#FF7AB6", "$type": "color", "$description": "Luminous aurora rose-pink for notch dot 3, equalizer bar, and subpage mesh left glow.", "$extensions": { "com.agently.cssVar": "--sgm-pink" } },
+        "ember": { "$value": "#FF6A2B", "$type": "color", "$description": "Live status dot and ember colorway accent.", "$extensions": { "com.agently.cssVar": "--sgm-ember" } },
+        "focusBlue": { "$value": "#2F6FEB", "$type": "color", "$description": "Keyboard :focus-visible 2px accessibility ring.", "$extensions": { "com.agently.cssVar": "--g-sel" } },
+        "harborTint": { "$value": "#9CC3F0", "$type": "color", "$description": "Harbor ice-blue emphasis card fill and Harbor Look accent.", "$extensions": { "com.agently.cssVar": "--f-tint" } },
+        "okSage": { "$value": "#8FBF9F", "$type": "color", "$description": "Desaturated dark-adapted sage green completion check.", "$extensions": { "com.agently.cssVar": "--ok" } },
+        "quotaGood": { "$value": "#6FCF97", "$type": "color", "$description": "Healthy BYOK plan circular quota arc (>50%).", "$extensions": { "com.agently.cssVar": "--f-lim-good" } },
+        "quotaMid": { "$value": "#E9C46A", "$type": "color", "$description": "Moderate BYOK plan circular quota arc.", "$extensions": { "com.agently.cssVar": "--f-lim-mid" } },
+        "quotaBad": { "$value": "#F0715A", "$type": "color", "$description": "Depleted BYOK plan circular quota arc (<15%).", "$extensions": { "com.agently.cssVar": "--f-lim-bad" } },
+        "dangerTerracotta": { "$value": "#D8886A", "$type": "color", "$description": "Warm terracotta error and danger signal.", "$extensions": { "com.agently.cssVar": "--danger" } },
+        "sandstoneAvatar": { "$value": "#BAAB9C", "$type": "color", "$description": "Default warm sandstone user avatar fill.", "$extensions": { "com.agently.cssVar": "--f-me" } }
+      },
+      "agents": {
+        "prospector": { "$value": "#3E90E0", "$type": "color", "$description": "Prospector & Deal desk agent persona blue.", "$extensions": { "com.agently.cssVar": "--agent-prospector", "com.agently.shade": "#135490", "com.agently.tint": "#95BFED" } },
+        "writer": { "$value": "#EA7FB4", "$type": "color", "$description": "Writer agent persona rose.", "$extensions": { "com.agently.cssVar": "--agent-writer", "com.agently.shade": "#9C4D75", "com.agently.tint": "#FDC5DE" } },
+        "ledger": { "$value": "#0EC6E1", "$type": "color", "$description": "Ledger finance agent persona cyan.", "$extensions": { "com.agently.cssVar": "--agent-ledger", "com.agently.shade": "#048395", "com.agently.tint": "#A9EFFD" } },
+        "analyst": { "$value": "#0FC1B2", "$type": "color", "$description": "Analyst agent persona teal.", "$extensions": { "com.agently.cssVar": "--agent-analyst", "com.agently.shade": "#0E7C73", "com.agently.tint": "#9BE9DE" } },
+        "inbox": { "$value": "#C765A3", "$type": "color", "$description": "Inbox & Support agent persona plum.", "$extensions": { "com.agently.cssVar": "--agent-inbox", "com.agently.shade": "#7C3463", "com.agently.tint": "#E0A7C8" } },
+        "claudeMcp": { "$value": "#D97757", "$type": "color", "$description": "External Claude MCP agent coral-terracotta badge.", "$extensions": { "com.agently.cssVar": "--agent-claude" } }
+      }
+    },
+    "hairline": {
+      "line0": { "$value": "rgba(255, 255, 255, 0.05)", "$type": "color", "$description": "Ultra-subtle inner app sheet frame and row divider.", "$extensions": { "com.agently.cssVar": "--f-line0" } },
+      "workStream": { "$value": "rgba(255, 255, 255, 0.07)", "$type": "color", "$description": "Ambient task card hairline and mega-menu outer ring.", "$extensions": { "com.agently.cssVar": "--nf-line" } },
+      "canonical": { "$value": "rgba(255, 255, 255, 0.075)", "$type": "color", "$description": "Canonical 1px inset ring on Bento cards, pricing cards, code blocks, and footer.", "$extensions": { "com.agently.cssVar": "--f-line" } },
+      "separator": { "$value": "rgba(255, 255, 255, 0.09)", "$type": "color", "$description": "Internal list, menu, and mail-field separator hairline.", "$extensions": { "com.agently.cssVar": "--f-sep" } },
+      "strong": { "$value": "rgba(255, 255, 255, 0.12)", "$type": "color", "$description": "High-contrast 1px ring for hero pills, composer bar, and floating windows.", "$extensions": { "com.agently.cssVar": "--f-line2" } },
+      "notchEdge": { "$value": "rgba(255, 255, 255, 0.20)", "$type": "color", "$description": "Specular 1px bottom rim along the MacBook hardware notch silhouette.", "$extensions": { "com.agently.cssVar": "--g-nt-edge" } }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "f1": { "$value": "4px", "$type": "dimension", "$description": "4px base micro-inset (concentric pill & BYOK menu padding).", "$extensions": { "com.agently.cssVar": "--f-1" } },
+      "f2": { "$value": "8px", "$type": "dimension", "$description": "8px tight gap & mega-menu padding.", "$extensions": { "com.agently.cssVar": "--f-2" } },
+      "f3": { "$value": "12px", "$type": "dimension", "$description": "12px compact control rhythm.", "$extensions": { "com.agently.cssVar": "--f-3" } },
+      "f4": { "$value": "16px", "$type": "dimension", "$description": "16px Bento 12-column grid gap and mobile page gutter.", "$extensions": { "com.agently.cssVar": "--f-4" } },
+      "f5": { "$value": "20px", "$type": "dimension", "$description": "20px changelog top padding and medium rhythm.", "$extensions": { "com.agently.cssVar": "--f-5" } },
+      "f6": { "$value": "24px", "$type": "dimension", "$description": "24px primary button horizontal padding and FAQ row padding.", "$extensions": { "com.agently.cssVar": "--f-6" } },
+      "f7": { "$value": "32px", "$type": "dimension", "$description": "32px Bento card copy padding, stage well inset, and desktop gutter.", "$extensions": { "com.agently.cssVar": "--f-7" } },
+      "f8": { "$value": "40px", "$type": "dimension", "$description": "40px 4-column changelog gap and footer top padding.", "$extensions": { "com.agently.cssVar": "--f-8" } },
+      "f9": { "$value": "48px", "$type": "dimension", "$description": "48px primary pill button height and section header offset.", "$extensions": { "com.agently.cssVar": "--f-9" } },
+      "f10": { "$value": "64px", "$type": "dimension", "$description": "64px navbar height, pull-quote padding, and 3-column docs gap.", "$extensions": { "com.agently.cssVar": "--f-10" } },
+      "f11": { "$value": "96px", "$type": "dimension", "$description": "96px major marketing section vertical separation.", "$extensions": { "com.agently.cssVar": "--f-11" } },
+      "f12": { "$value": "144px", "$type": "dimension", "$description": "144px theatrical stage clearance.", "$extensions": { "com.agently.cssVar": "--f-12" } },
+      "f13": { "$value": "200px", "$type": "dimension", "$description": "200px closing aurora stage vertical breathing room.", "$extensions": { "com.agently.cssVar": "--f-13" } }
+    },
+    "radius": {
+      "$type": "dimension",
+      "card": { "$value": "28px", "$type": "dimension", "$description": "Outer Bento cards, Pricing cards, 16:9 film frame, Pull-quote card, and subpage mesh banners.", "$extensions": { "com.agently.cssVar": "--f-r-card" } },
+      "tray": { "$value": "22px", "$type": "dimension", "$description": "Frosted Needs-You approval tray (concentric around 14px rows with 6px padding).", "$extensions": { "com.agently.cssVar": "--f-r-tray" } },
+      "window": { "$value": "20px", "$type": "dimension", "$description": "macOS desktop app window and Bento recessed stage well top corners.", "$extensions": { "com.agently.cssVar": "--f-r-win" } },
+      "megaMenu": { "$value": "18px", "$type": "dimension", "$description": "Desktop Mega-Menu popover container.", "$extensions": { "com.agently.cssVar": "--sgm-panel-r" } },
+      "drawer": { "$value": "16px", "$type": "dimension", "$description": "Slide-over detail drawer and brand tiles.", "$extensions": { "com.agently.cssVar": "--f-r-drawer" } },
+      "trayRow": { "$value": "14px", "$type": "dimension", "$description": "Approval row inside 22px Needs-You tray.", "$extensions": { "com.agently.cssVar": "--f-r-row" } },
+      "smallPanel": { "$value": "12px", "$type": "dimension", "$description": "App inner sheet, code <pre>, docs nav items, and BYOK menu container.", "$extensions": { "com.agently.cssVar": "--f-r-s" } },
+      "squircleTile": { "$value": "10px", "$type": "dimension", "$description": "36x36 / 40x40 OKLab app icon squircles and segmented control wrapper.", "$extensions": { "com.agently.cssVar": "--sgm-tile-r" } },
+      "compactControl": { "$value": "8px", "$type": "dimension", "$description": "Desktop app buttons, inputs, BYOK options (12 - 4), and segmented buttons (10 - 2).", "$extensions": { "com.agently.cssVar": "--sm-r-tile" } },
+      "kbd": { "$value": "6px", "$type": "dimension", "$description": "Inline <code> and <kbd> shortcut badges.", "$extensions": { "com.agently.cssVar": "--f-r-kbd" } },
+      "pill": { "$value": "999px", "$type": "dimension", "$description": "All marketing CTAs, navbar items, composer bar, announcement & status capsules.", "$extensions": { "com.agently.cssVar": "--f-r-pill" } }
+    }
+  },
+  "semantic": {
+    "looks": {
+      "graphite": {
+        "frame": { "$value": "#111111", "$type": "color", "$description": "Graphite default outer frame." },
+        "sheet": { "$value": "#1A1A1A", "$type": "color", "$description": "Graphite default canvas/sheet." },
+        "card": { "$value": "#202020", "$type": "color", "$description": "Graphite default card." },
+        "ink": { "$value": "#F5F5F4", "$type": "color", "$description": "Graphite warm chalk primary ink." },
+        "hairline": { "$value": "rgba(255, 255, 255, 0.075)", "$type": "color", "$description": "Graphite 1px inset hairline." }
+      },
+      "harbor": {
+        "frame": { "$value": "#0F1218", "$type": "color", "$description": "Harbor cool maritime slate frame." },
+        "sheet": { "$value": "#161A21", "$type": "color", "$description": "Harbor cool slate sheet." },
+        "card": { "$value": "#1C2129", "$type": "color", "$description": "Harbor cool slate card." },
+        "ink": { "$value": "#F2F5F9", "$type": "color", "$description": "Harbor ice-chalk primary ink." },
+        "hairline": { "$value": "rgba(220, 232, 255, 0.075)", "$type": "color", "$description": "Harbor blue-tinted 1px inset hairline." }
+      },
+      "umber": {
+        "frame": { "$value": "#14110F", "$type": "color", "$description": "Umber warm espresso frame." },
+        "sheet": { "$value": "#1B1815", "$type": "color", "$description": "Umber warm charcoal sheet." },
+        "card": { "$value": "#211E1A", "$type": "color", "$description": "Umber warm card." },
+        "ink": { "$value": "#F6F3EE", "$type": "color", "$description": "Umber parchment-chalk primary ink." },
+        "hairline": { "$value": "rgba(255, 244, 230, 0.075)", "$type": "color", "$description": "Umber warm-tinted 1px inset hairline." }
+      },
+      "light": {
+        "frame": { "$value": "#ECECE9", "$type": "color", "$description": "Light Look warm stone outer frame." },
+        "sheet": { "$value": "#FAFAF8", "$type": "color", "$description": "Light Look warm alabaster paper sheet." },
+        "card": { "$value": "#FFFFFF", "$type": "color", "$description": "Light Look pure white elevated card." },
+        "ink": { "$value": "#1D1D1C", "$type": "color", "$description": "Light Look warm obsidian ink." },
+        "hairline": { "$value": "rgba(24, 24, 23, 0.09)", "$type": "color", "$description": "Light Look 9% charcoal 1px inset hairline." }
+      },
+      "bone": {
+        "frame": { "$value": "#E2DDD3", "$type": "color", "$description": "Bone Look editorial stone frame." },
+        "sheet": { "$value": "#EDE9E1", "$type": "color", "$description": "Bone Look warm editorial canvas." },
+        "card": { "$value": "#F6F3EE", "$type": "color", "$description": "Bone Look warm ivory card." },
+        "ink": { "$value": "#171614", "$type": "color", "$description": "Bone Look deep ink." },
+        "hairline": { "$value": "rgba(23, 22, 20, 0.12)", "$type": "color", "$description": "Bone Look 12% warm hairline." }
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "sans": {
+          "$value": ["Inter", "Inter Variable", "Inter Fallback", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+          "$type": "fontFamily",
+          "$description": "Variable Inter optical sans stack (opsz 14..32, antialiased, font-synthesis: none).",
+          "$extensions": { "com.agently.cssVar": "--f-font" }
+        },
+        "mono": {
+          "$value": ["Geist Mono", "Geist Mono Fallback", "SF Mono", "ui-monospace", "Menlo", "monospace"],
+          "$type": "fontFamily",
+          "$description": "Geist Mono stack for shortcuts, CLI tokens, and MCP configuration.",
+          "$extensions": { "com.agently.cssVar": "--font-mono" }
+        }
+      },
+      "fractionalWeights": {
+        "regular": { "$value": 400, "$type": "fontWeight", "$description": "Prose, leads, and Bento descriptions.", "$extensions": { "com.agently.cssVar": "--fw-regular" } },
+        "displayItalic": { "$value": 420, "$type": "fontWeight", "$description": "Optical italic display lockup weight.", "$extensions": { "com.agently.cssVar": "--fw-italic" } },
+        "chip": { "$value": 450, "$type": "fontWeight", "$description": "Subtle metadata chip weight.", "$extensions": { "com.agently.cssVar": "--fw-chip" } },
+        "uiAndDisplay": { "$value": 500, "$type": "fontWeight", "$description": "Display H1/H2, pricing numerals, primary buttons, and nav items.", "$extensions": { "com.agently.cssVar": "--fw-ui" } },
+        "appOpticalMedium": { "$value": 510, "$type": "fontWeight", "$description": "Calibrated +10-unit medium weight keeping 13px–14px dark-mode app controls razor-sharp.", "$extensions": { "com.agently.cssVar": "--fw-app-med" } },
+        "appOpticalSemibold": { "$value": 590, "$type": "fontWeight", "$description": "Calibrated -10-unit semibold preventing counter merge on dark surfaces.", "$extensions": { "com.agently.cssVar": "--fw-app-semi" } },
+        "strong": { "$value": 600, "$type": "fontWeight", "$description": "Bento 16px H3 titles, FAQ questions, and compact CTAs.", "$extensions": { "com.agently.cssVar": "--fw-strong" } },
+        "heroBold": { "$value": 640, "$type": "fontWeight", "$description": "Alternate upright hero contrast lockup.", "$extensions": { "com.agently.cssVar": "--fw-hero-bold" } }
+      },
+      "scale": {
+        "pricingNumeral": { "$value": "clamp(5.5rem, 7.8vw, 7rem)", "$type": "dimension", "$description": "112px desktop / 88px mobile giant pricing numeral (-0.05em tracking, 1.0 leading, tabular-nums).", "$extensions": { "com.agently.cssVar": "--f-t-num" } },
+        "heroH1": { "$value": "clamp(3.25rem, 6.2vw, 5.58rem)", "$type": "dimension", "$description": "89.28px (@1440px) Hero Display H1 (-0.045em tracking, 1.05 leading, weight 500).", "$extensions": { "com.agently.cssVar": "--f-t-h1" } },
+        "sectionH2": { "$value": "clamp(2.5rem, 4.5vw, 4rem)", "$type": "dimension", "$description": "64px Section Display H2 (-0.04em tracking, 1.05 leading, weight 500).", "$extensions": { "com.agently.cssVar": "--f-t-h2" } },
+        "pullQuote": { "$value": "clamp(1.375rem, 2.1vw, 1.875rem)", "$type": "dimension", "$description": "30px Editorial Pull-Quote (-0.025em tracking, 1.20 leading, weight 500).", "$extensions": { "com.agently.cssVar": "--f-t-quote" } },
+        "proseH2": { "$value": "clamp(1.375rem, 1.8vw, 1.625rem)", "$type": "dimension", "$description": "26px Docs Prose H2 (-0.025em tracking, 1.20 leading, weight 600).", "$extensions": { "com.agently.cssVar": "--f-t-sec" } },
+        "cardTitle": { "$value": "1.5rem", "$type": "dimension", "$description": "24px Plan & Card H3 (-0.025em tracking, 1.25 leading, weight 600).", "$extensions": { "com.agently.cssVar": "--f-t-title" } },
+        "lead": { "$value": "clamp(1.125rem, 1.4vw, 1.25rem)", "$type": "dimension", "$description": "20px Hero & Section Lead (0em tracking, 1.55 leading, weight 400).", "$extensions": { "com.agently.cssVar": "--f-t-lead" } },
+        "body": { "$value": "1rem", "$type": "dimension", "$description": "16px Bento H3/P & Docs Prose (1.50 Bento / 1.75 Docs leading).", "$extensions": { "com.agently.cssVar": "--f-t-body" } },
+        "ui": { "$value": "0.875rem", "$type": "dimension", "$description": "14px Navbar, Compact Pill CTA, and Desktop App Base (-0.01em / -0.003em tracking).", "$extensions": { "com.agently.cssVar": "--f-t-ui" } },
+        "meta": { "$value": "0.8125rem", "$type": "dimension", "$description": "13px Announcement Pill, Timestamps, and Footer Category Headers (-0.01em tracking).", "$extensions": { "com.agently.cssVar": "--f-t-meta" } },
+        "micro": { "$value": "0.75rem", "$type": "dimension", "$description": "12px Hero Trust Micro-Bar (GDPR, Encrypted, No AI training).", "$extensions": { "com.agently.cssVar": "--f-t-micro" } }
+      }
+    },
+    "elevation": {
+      "ringCard": { "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.075)", "$type": "shadow", "$description": "Borderless 1px inset hairline ring inside 28px Bento & Pricing cards.", "$extensions": { "com.agently.cssVar": "--ring-card" } },
+      "ringStrong": { "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.12)", "$type": "shadow", "$description": "Emphasized 1px inset hairline ring for composer pills and hero capsules.", "$extensions": { "com.agently.cssVar": "--ring-strong" } },
+      "ringRetinalHalf": { "$value": "inset 0 0 0 0.5px rgba(255, 255, 255, 0.16)", "$type": "shadow", "$description": "True 1-physical-pixel Retina hairline ring on frosted glass caption pills.", "$extensions": { "com.agently.cssVar": "--ring-retinal-half" } },
+      "floatingPill": { "$value": "0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px -16px rgba(0, 0, 0, 0.70), 0 8px 20px -8px rgba(0, 0, 0, 0.50)", "$type": "shadow", "$description": "Notch drop-pill and floating dialog elevation.", "$extensions": { "com.agently.cssVar": "--f-float" } },
+      "macWindow": { "$value": "0 0 0 1px rgba(255, 255, 255, 0.10), 0 -1px 0 0 rgba(255, 240, 222, 0.14), 0 50px 110px -30px #000000", "$type": "shadow", "$description": "Hero macOS window elevation with warm upward lamp bounce.", "$extensions": { "com.agently.cssVar": "--shadow-mac-window" } },
+      "approvalTray": { "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -24px 80px -20px rgba(240, 250, 248, 0.22), 0 40px 90px -34px rgba(0, 0, 0, 0.95)", "$type": "shadow", "$description": "Dual-ring specular frosted Needs-You approval tray shadow.", "$extensions": { "com.agently.cssVar": "--shadow-approval-tray" } }
+    },
+    "lighting": {
+      "specularRim": { "$value": "linear-gradient(90deg, rgb(255 230 200 / 0) 0%, rgb(255 232 204 / 0.40) 20%, rgb(255 248 240 / 0.95) 50%, rgb(255 232 204 / 0.40) 80%, rgb(255 230 200 / 0) 100%)", "$type": "gradient", "$description": "1px top window rim catching overhead MacBook notch lamp light.", "$extensions": { "com.agently.cssVar": "--gradient-specular-rim" } },
+      "tungstenCone": { "$value": "conic-gradient(from 0deg at 50% -95px, rgb(236 220 200 / 0) 136deg, rgb(236 220 200 / 0.065) 146deg, rgb(246 238 228 / 0.138) 162deg, rgb(252 250 247 / 0.205) 180deg, rgb(246 238 228 / 0.138) 198deg, rgb(236 220 200 / 0.065) 214deg, rgb(236 220 200 / 0) 224deg)", "$type": "gradient", "$description": "Warm theatrical tungsten conic beam radiating downward from the hardware notch.", "$extensions": { "com.agently.cssVar": "--gradient-tungsten-cone" } },
+      "voiceCone": { "$value": "conic-gradient(from 0deg at 50% -95px, rgb(45 255 171 / 0) 136deg, rgb(45 255 171 / 0.068) 143deg, rgb(70 236 200 / 0.108) 152deg, rgb(110 220 236 / 0.148) 162deg, rgb(214 244 248 / 0.188) 172deg, rgb(255 252 250 / 0.215) 180deg, rgb(255 226 236 / 0.188) 188deg, rgb(255 150 196 / 0.135) 198deg, rgb(255 122 182 / 0.075) 210deg, rgb(255 122 182 / 0) 224deg)", "$type": "gradient", "$description": "Iridescent mint-cyan-rose voice-mode conic beam from the hardware notch.", "$extensions": { "com.agently.cssVar": "--gradient-voice-cone" } },
+      "dualCornerBanner": { "$value": "radial-gradient(62% 220% at 0% 100%, rgba(255, 122, 182, 0.42) 0%, rgba(255, 122, 182, 0.16) 44%, rgba(255, 122, 182, 0) 78%), radial-gradient(62% 220% at 100% 0%, rgba(45, 255, 171, 0.36) 0%, rgba(45, 255, 171, 0.14) 42%, rgba(45, 255, 171, 0) 76%), #111111", "$type": "gradient", "$description": "Rose-to-Mint dual-corner mesh backdrop for /pricing and /docs banners.", "$extensions": { "com.agently.cssVar": "--gradient-dual-banner" } }
+    },
+    "motion": {
+      "stageSpring": { "$value": [0.2, 0.8, 0.2, 1], "$type": "cubicBezier", "$description": "Primary Agently stage, drawer, and accordion curve.", "$extensions": { "com.agently.cssVar": "--f-ease" } },
+      "heroOut": { "$value": [0.16, 1, 0.3, 1], "$type": "cubicBezier", "$description": "Fast hero reveal deceleration curve.", "$extensions": { "com.agently.cssVar": "--xg-ease" } },
+      "notchDrop": { "$value": [0.32, 0.08, 0.2, 1], "$type": "cubicBezier", "$description": "Physical hardware notch drop-pill gravity curve.", "$extensions": { "com.agently.cssVar": "--g-lower" } },
+      "switchKnob": { "$value": [0.32, 0.72, 0, 1], "$type": "cubicBezier", "$description": "Elastic macOS pill toggle switch curve.", "$extensions": { "com.agently.cssVar": "--app-knob-ease" } }
+    }
+  }
+}

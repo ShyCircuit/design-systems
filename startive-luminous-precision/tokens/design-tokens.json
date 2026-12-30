@@ -1,0 +1,633 @@
+{
+  "$description": "Startive Design System (Luminous Precision) — W3C Design Tokens Community Group (DTCG) Format Specification v1.0",
+  "$extensions": {
+    "com.startive.metadata": {
+      "name": "Startive Design System",
+      "aesthetic": "Luminous Precision",
+      "version": "1.0.0",
+      "inspiration": "Oripio Startive SaaS & Finlo Flash Financial Suite"
+    }
+  },
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "brand": {
+        "50": {
+          "$value": "#EFF6FF",
+          "$type": "color",
+          "$description": "Lightest sky tint step in the brand blue ramp.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-50" }
+        },
+        "100": {
+          "$value": "#DBEAFE",
+          "$type": "color",
+          "$description": "Soft sky wash for subtle pills and hover highlights.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-100" }
+        },
+        "200": {
+          "$value": "#BFDBFE",
+          "$type": "color",
+          "$description": "Light sky blue for secondary chart segments and borders.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-200" }
+        },
+        "300": {
+          "$value": "#93C5FD",
+          "$type": "color",
+          "$description": "Luminous sky accent for chart bars and soft glows.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-300" }
+        },
+        "400": {
+          "$value": "#5FA0FF",
+          "$type": "color",
+          "$description": "Atmospheric sky blue highlight for CTA top sheen and gradients.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-400" }
+        },
+        "500": {
+          "$value": "#2076FA",
+          "$type": "color",
+          "$description": "Canonical Oripio/Startive Royal Blue primary focal color.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-500" }
+        },
+        "600": {
+          "$value": "#1763DB",
+          "$type": "color",
+          "$description": "Deepened royal blue for interactive hover states.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-600" }
+        },
+        "700": {
+          "$value": "#124FB3",
+          "$type": "color",
+          "$description": "Rich cobalt blue for active states and accessible info text.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-700" }
+        },
+        "800": {
+          "$value": "#0F3E8C",
+          "$type": "color",
+          "$description": "Dark sapphire blue for high-contrast brand accents.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-800" }
+        },
+        "900": {
+          "$value": "#0B2B63",
+          "$type": "color",
+          "$description": "Midnight navy brand tone.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-900" }
+        },
+        "950": {
+          "$value": "#061A3E",
+          "$type": "color",
+          "$description": "Deepest abyssal blue anchor.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-950" }
+        }
+      },
+      "neutral": {
+        "0": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Pure crisp white.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-0" }
+        },
+        "50": {
+          "$value": "#F8FAFC",
+          "$type": "color",
+          "$description": "Ultra-light cool alabaster.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-50" }
+        },
+        "100": {
+          "$value": "#F1F5F9",
+          "$type": "color",
+          "$description": "Cool mist neutral.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-100" }
+        },
+        "200": {
+          "$value": "#E2E8F0",
+          "$type": "color",
+          "$description": "Light hairline slate.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-200" }
+        },
+        "300": {
+          "$value": "#CBD5E1",
+          "$type": "color",
+          "$description": "Soft cool border and disabled icon gray.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-300" }
+        },
+        "400": {
+          "$value": "#94A3B8",
+          "$type": "color",
+          "$description": "Subtle placeholder and axis label slate.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-400" }
+        },
+        "500": {
+          "$value": "#64748B",
+          "$type": "color",
+          "$description": "Muted body copy and secondary metadata slate.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-500" }
+        },
+        "600": {
+          "$value": "#475569",
+          "$type": "color",
+          "$description": "Medium-dark slate for supporting labels.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-600" }
+        },
+        "700": {
+          "$value": "#334155",
+          "$type": "color",
+          "$description": "Secondary ink for subheadings and emphasized paragraphs.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-700" }
+        },
+        "800": {
+          "$value": "#1E293B",
+          "$type": "color",
+          "$description": "Charcoal slate.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-800" }
+        },
+        "900": {
+          "$value": "#0F172A",
+          "$type": "color",
+          "$description": "Deep midnight slate.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-900" }
+        },
+        "950": {
+          "$value": "#010514",
+          "$type": "color",
+          "$description": "Canonical Oripio Obsidian ink and dark CTA anchor.",
+          "$extensions": { "com.startive.cssVar": "--color-neutral-950" }
+        }
+      },
+      "green": {
+        "500": {
+          "$value": "#5FB85F",
+          "$type": "color",
+          "$description": "Canonical Oripio Style-Guide positive green.",
+          "$extensions": { "com.startive.cssVar": "--color-success" }
+        },
+        "700": {
+          "$value": "#257A25",
+          "$type": "color",
+          "$description": "High-contrast accessible green ink for light badges.",
+          "$extensions": { "com.startive.cssVar": "--color-success-ink" }
+        }
+      },
+      "coral": {
+        "500": {
+          "$value": "#F83129",
+          "$type": "color",
+          "$description": "Canonical Oripio Style-Guide alert coral red.",
+          "$extensions": { "com.startive.cssVar": "--color-danger" }
+        },
+        "700": {
+          "$value": "#C81E17",
+          "$type": "color",
+          "$description": "High-contrast accessible crimson ink for light alert badges.",
+          "$extensions": { "com.startive.cssVar": "--color-danger-ink" }
+        }
+      },
+      "amber": {
+        "500": {
+          "$value": "#F59E0B",
+          "$type": "color",
+          "$description": "Warm amber warning indicator.",
+          "$extensions": { "com.startive.cssVar": "--color-warning" }
+        },
+        "700": {
+          "$value": "#B45309",
+          "$type": "color",
+          "$description": "Accessible dark amber ink for warning pills.",
+          "$extensions": { "com.startive.cssVar": "--color-warning-ink" }
+        }
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "0": { "$value": "0px", "$type": "dimension", "$description": "Zero spacing (0px).", "$extensions": { "com.startive.cssVar": "--space-0" } },
+      "px": { "$value": "1px", "$type": "dimension", "$description": "Hairline 1px offset.", "$extensions": { "com.startive.cssVar": "--space-px" } },
+      "0-5": { "$value": "0.125rem", "$type": "dimension", "$description": "2px micro spacing.", "$extensions": { "com.startive.cssVar": "--space-0-5" } },
+      "1": { "$value": "0.25rem", "$type": "dimension", "$description": "4px base grid unit.", "$extensions": { "com.startive.cssVar": "--space-1" } },
+      "1-5": { "$value": "0.375rem", "$type": "dimension", "$description": "6px tight icon-to-label gap.", "$extensions": { "com.startive.cssVar": "--space-1-5" } },
+      "2": { "$value": "0.5rem", "$type": "dimension", "$description": "8px compact spacing.", "$extensions": { "com.startive.cssVar": "--space-2" } },
+      "2-5": { "$value": "0.625rem", "$type": "dimension", "$description": "10px control padding step.", "$extensions": { "com.startive.cssVar": "--space-2-5" } },
+      "3": { "$value": "0.75rem", "$type": "dimension", "$description": "12px small component gap.", "$extensions": { "com.startive.cssVar": "--space-3" } },
+      "3-5": { "$value": "0.875rem", "$type": "dimension", "$description": "14px button horizontal rhythm.", "$extensions": { "com.startive.cssVar": "--space-3-5" } },
+      "4": { "$value": "1rem", "$type": "dimension", "$description": "16px standard component padding.", "$extensions": { "com.startive.cssVar": "--space-4" } },
+      "5": { "$value": "1.25rem", "$type": "dimension", "$description": "20px card internal padding.", "$extensions": { "com.startive.cssVar": "--space-5" } },
+      "6": { "$value": "1.5rem", "$type": "dimension", "$description": "24px grid gutter and card padding.", "$extensions": { "com.startive.cssVar": "--space-6" } },
+      "7": { "$value": "1.75rem", "$type": "dimension", "$description": "28px spacious card padding.", "$extensions": { "com.startive.cssVar": "--space-7" } },
+      "8": { "$value": "2rem", "$type": "dimension", "$description": "32px group separation.", "$extensions": { "com.startive.cssVar": "--space-8" } },
+      "9": { "$value": "2.25rem", "$type": "dimension", "$description": "36px intermediate rhythm step.", "$extensions": { "com.startive.cssVar": "--space-9" } },
+      "10": { "$value": "2.5rem", "$type": "dimension", "$description": "40px sub-section gap.", "$extensions": { "com.startive.cssVar": "--space-10" } },
+      "11": { "$value": "2.75rem", "$type": "dimension", "$description": "44px touch-target & bar height.", "$extensions": { "com.startive.cssVar": "--space-11" } },
+      "12": { "$value": "3rem", "$type": "dimension", "$description": "48px section header margin.", "$extensions": { "com.startive.cssVar": "--space-12" } },
+      "14": { "$value": "3.5rem", "$type": "dimension", "$description": "56px medium-large vertical rhythm.", "$extensions": { "com.startive.cssVar": "--space-14" } },
+      "16": { "$value": "4rem", "$type": "dimension", "$description": "64px mobile section padding.", "$extensions": { "com.startive.cssVar": "--space-16" } },
+      "18": { "$value": "4.5rem", "$type": "dimension", "$description": "72px tablet section padding.", "$extensions": { "com.startive.cssVar": "--space-18" } },
+      "20": { "$value": "5rem", "$type": "dimension", "$description": "80px desktop section padding.", "$extensions": { "com.startive.cssVar": "--space-20" } },
+      "24": { "$value": "6rem", "$type": "dimension", "$description": "96px flagship marketing section spacing.", "$extensions": { "com.startive.cssVar": "--space-24" } },
+      "28": { "$value": "7rem", "$type": "dimension", "$description": "112px generous hero clearance.", "$extensions": { "com.startive.cssVar": "--space-28" } },
+      "32": { "$value": "8rem", "$type": "dimension", "$description": "128px maximum editorial breathing room.", "$extensions": { "com.startive.cssVar": "--space-32" } }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": { "$value": "0px", "$type": "dimension", "$description": "Sharp corner (0px).", "$extensions": { "com.startive.cssVar": "--radius-none" } },
+      "xs": { "$value": "6px", "$type": "dimension", "$description": "Micro badge, checkbox, and chart bar corner radius.", "$extensions": { "com.startive.cssVar": "--radius-xs" } },
+      "sm": { "$value": "10px", "$type": "dimension", "$description": "Input field, carousel square button, and small chip radius.", "$extensions": { "com.startive.cssVar": "--radius-sm" } },
+      "md": { "$value": "14px", "$type": "dimension", "$description": "Button, dropdown, and inner mini-widget radius.", "$extensions": { "com.startive.cssVar": "--radius-md" } },
+      "lg": { "$value": "20px", "$type": "dimension", "$description": "Standard dashboard card and accordion capsule radius.", "$extensions": { "com.startive.cssVar": "--radius-lg" } },
+      "xl": { "$value": "24px", "$type": "dimension", "$description": "Feature spotlight card and Bento container radius.", "$extensions": { "com.startive.cssVar": "--radius-xl" } },
+      "2xl": { "$value": "32px", "$type": "dimension", "$description": "Frosted glass hero product bezel and showcase frame radius.", "$extensions": { "com.startive.cssVar": "--radius-2xl" } },
+      "3xl": { "$value": "40px", "$type": "dimension", "$description": "Editorial CTA banner outer frame radius.", "$extensions": { "com.startive.cssVar": "--radius-3xl" } },
+      "pill": { "$value": "9999px", "$type": "dimension", "$description": "Full capsule pill radius for floating navbars, tags, and pills.", "$extensions": { "com.startive.cssVar": "--radius-pill" } }
+    },
+    "motion": {
+      "easing": {
+        "spring": {
+          "$value": [0.22, 1, 0.36, 1],
+          "$type": "cubicBezier",
+          "$description": "Critically damped Apple-inspired spring curve for cards, drawers, and modals.",
+          "$extensions": { "com.startive.cssVar": "--ease-spring", "com.startive.cssValue": "cubic-bezier(0.22, 1, 0.36, 1)" }
+        },
+        "outQuick": {
+          "$value": [0.16, 1, 0.3, 1],
+          "$type": "cubicBezier",
+          "$description": "Immediate responsive deceleration curve for hover, tabs, and micro-controls.",
+          "$extensions": { "com.startive.cssVar": "--ease-out-quick", "com.startive.cssValue": "cubic-bezier(0.16, 1, 0.3, 1)" }
+        },
+        "standard": {
+          "$value": [0.2, 0, 0, 1],
+          "$type": "cubicBezier",
+          "$description": "Balanced UI state transition curve.",
+          "$extensions": { "com.startive.cssVar": "--ease-standard", "com.startive.cssValue": "cubic-bezier(0.2, 0, 0, 1)" }
+        }
+      },
+      "duration": {
+        "instant": { "$value": "90ms", "$type": "duration", "$description": "Pointer-down active press feedback duration.", "$extensions": { "com.startive.cssVar": "--duration-instant" } },
+        "fast": { "$value": "140ms", "$type": "duration", "$description": "Crisp hover and focus ring transition duration.", "$extensions": { "com.startive.cssVar": "--duration-fast" } },
+        "normal": { "$value": "260ms", "$type": "duration", "$description": "Accordion, tab switch, and card elevation duration.", "$extensions": { "com.startive.cssVar": "--duration-normal" } },
+        "slow": { "$value": "420ms", "$type": "duration", "$description": "Modal entrance, drawer slide, and chart reveal duration.", "$extensions": { "com.startive.cssVar": "--duration-slow" } }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#2076FA",
+          "$type": "color",
+          "$description": "Primary interactive brand color, spotlight cards, and active chart series.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-primary", "com.startive.aliasOf": "{primitive.color.brand.500}" }
+        },
+        "primaryHover": {
+          "$value": "#1763DB",
+          "$type": "color",
+          "$description": "Hover state for primary brand buttons and links.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-primary-hover", "com.startive.aliasOf": "{primitive.color.brand.600}" }
+        },
+        "primaryActive": {
+          "$value": "#1050B8",
+          "$type": "color",
+          "$description": "Pressed/active state for primary brand actions.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-primary-active" }
+        },
+        "sky": {
+          "$value": "#5FA0FF",
+          "$type": "color",
+          "$description": "Luminous sky highlight paired with primary blue in glossy CTAs and multi-series charts.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-sky", "com.startive.aliasOf": "{primitive.color.brand.400}" }
+        },
+        "glow": {
+          "$value": "#8AB9FF",
+          "$type": "color",
+          "$description": "Soft atmospheric blue halo for gradients and spotlight edges.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-glow" }
+        },
+        "tint": {
+          "$value": "#EAF2FF",
+          "$type": "color",
+          "$description": "Soft brand wash for selected accordion items, active filter chips, and icon wells.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-tint" }
+        },
+        "tintSubtle": {
+          "$value": "#F3F7FD",
+          "$type": "color",
+          "$description": "Whisper-light sky tint for subtle row hover and secondary wells.",
+          "$extensions": { "com.startive.cssVar": "--color-brand-tint-subtle" }
+        }
+      },
+      "surface": {
+        "white": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Primary page background and elevated floating metric cards.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-white", "com.startive.aliasOf": "{primitive.color.neutral.0}" }
+        },
+        "canvas": {
+          "$value": "#F6F9FC",
+          "$type": "color",
+          "$description": "App workspace canvas behind white dashboard cards.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-canvas" }
+        },
+        "ice": {
+          "$value": "#F1F6FD",
+          "$type": "color",
+          "$description": "Signature cool ice-blue surface for quiet feature cards and Bento frames.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-ice" }
+        },
+        "muted": {
+          "$value": "#ECEFF4",
+          "$type": "color",
+          "$description": "Neutral presentation backdrop and inactive track fill.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-muted" }
+        },
+        "obsidian": {
+          "$value": "#010514",
+          "$type": "color",
+          "$description": "High-contrast obsidian surface for navbar anchor CTAs and active sidebar pills.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-obsidian", "com.startive.aliasOf": "{primitive.color.neutral.950}" }
+        },
+        "glass": {
+          "$value": "rgba(255, 255, 255, 0.72)",
+          "$type": "color",
+          "$description": "Translucent frosted glass surface for floating navigation, modals, and toolbars.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-glass" }
+        },
+        "glassBezel": {
+          "$value": "rgba(255, 255, 255, 0.52)",
+          "$type": "color",
+          "$description": "Outer translucent glass bezel framing the embedded Finlo Flash hero dashboard.",
+          "$extensions": { "com.startive.cssVar": "--color-surface-glass-bezel" }
+        }
+      },
+      "ink": {
+        "primary": {
+          "$value": "#010514",
+          "$type": "color",
+          "$description": "Primary obsidian ink for headlines, KPI figures, and primary navigation.",
+          "$extensions": { "com.startive.cssVar": "--color-ink-primary", "com.startive.aliasOf": "{primitive.color.neutral.950}" }
+        },
+        "secondary": {
+          "$value": "#334155",
+          "$type": "color",
+          "$description": "Secondary slate ink for emphasized body copy and table values.",
+          "$extensions": { "com.startive.cssVar": "--color-ink-secondary", "com.startive.aliasOf": "{primitive.color.neutral.700}" }
+        },
+        "muted": {
+          "$value": "#64748B",
+          "$type": "color",
+          "$description": "Supporting descriptions, card subtitles, and inactive nav links.",
+          "$extensions": { "com.startive.cssVar": "--color-ink-muted", "com.startive.aliasOf": "{primitive.color.neutral.500}" }
+        },
+        "subtle": {
+          "$value": "#94A3B8",
+          "$type": "color",
+          "$description": "Chart axis labels, input placeholders, and keyboard shortcut hints.",
+          "$extensions": { "com.startive.cssVar": "--color-ink-subtle", "com.startive.aliasOf": "{primitive.color.neutral.400}" }
+        },
+        "onBrand": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Pure white ink on royal blue spotlight cards, primary CTAs, and obsidian pills.",
+          "$extensions": { "com.startive.cssVar": "--color-ink-on-brand", "com.startive.aliasOf": "{primitive.color.neutral.0}" }
+        }
+      },
+      "border": {
+        "subtle": {
+          "$value": "#E6ECF5",
+          "$type": "color",
+          "$description": "Whisper-soft cool divider for cards, table rows, and subtle containers.",
+          "$extensions": { "com.startive.cssVar": "--color-border-subtle" }
+        },
+        "default": {
+          "$value": "#D5E0F0",
+          "$type": "color",
+          "$description": "Default structural border for form inputs, white secondary buttons, and chips.",
+          "$extensions": { "com.startive.cssVar": "--color-border-default" }
+        },
+        "brand": {
+          "$value": "rgba(32, 118, 250, 0.24)",
+          "$type": "color",
+          "$description": "Luminous blue border accent for highlighted pricing tiers and active capsules.",
+          "$extensions": { "com.startive.cssVar": "--color-border-brand" }
+        },
+        "glass": {
+          "$value": "rgba(255, 255, 255, 0.85)",
+          "$type": "color",
+          "$description": "Specular white edge highlight catching light along frosted glass bezels.",
+          "$extensions": { "com.startive.cssVar": "--color-border-glass" }
+        }
+      },
+      "status": {
+        "success": {
+          "$value": "#5FB85F",
+          "$type": "color",
+          "$description": "Positive financial delta, completed payment indicator, and active health dot.",
+          "$extensions": { "com.startive.cssVar": "--color-success", "com.startive.aliasOf": "{primitive.color.green.500}" }
+        },
+        "successBg": {
+          "$value": "rgba(95, 184, 95, 0.14)",
+          "$type": "color",
+          "$description": "Soft green pill background for positive metric badges (+15%).",
+          "$extensions": { "com.startive.cssVar": "--color-success-bg" }
+        },
+        "danger": {
+          "$value": "#F83129",
+          "$type": "color",
+          "$description": "Negative delta (-1.5%), overdue alert, and destructive action color.",
+          "$extensions": { "com.startive.cssVar": "--color-danger", "com.startive.aliasOf": "{primitive.color.coral.500}" }
+        },
+        "dangerBg": {
+          "$value": "rgba(248, 49, 41, 0.12)",
+          "$type": "color",
+          "$description": "Soft coral pill background for negative financial delta badges.",
+          "$extensions": { "com.startive.cssVar": "--color-danger-bg" }
+        },
+        "warning": {
+          "$value": "#F59E0B",
+          "$type": "color",
+          "$description": "Pending approval, review threshold, and star rating accent.",
+          "$extensions": { "com.startive.cssVar": "--color-warning", "com.startive.aliasOf": "{primitive.color.amber.500}" }
+        },
+        "warningBg": {
+          "$value": "rgba(245, 158, 11, 0.14)",
+          "$type": "color",
+          "$description": "Soft amber pill background for pending status badges.",
+          "$extensions": { "com.startive.cssVar": "--color-warning-bg" }
+        }
+      }
+    },
+    "gradient": {
+      "heroMesh": {
+        "$value": "radial-gradient(120% 80% at 15% 15%, rgba(168, 206, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(100% 80% at 85% 20%, rgba(154, 198, 255, 0.50) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #E8F1FF 0%, #F5F9FF 52%, #FFFFFF 100%)",
+        "$type": "gradient",
+        "$description": "Signature airy sky-blue atmospheric radial light beams dissolving seamlessly into pure white.",
+        "$extensions": { "com.startive.cssVar": "--gradient-hero-mesh" }
+      },
+      "featureActive": {
+        "$value": "linear-gradient(165deg, #2076FA 0%, #4D94FF 58%, #82B5FF 100%)",
+        "$type": "gradient",
+        "$description": "Vibrant royal-to-sky spotlight gradient for the 1-of-4 highlighted feature card and virtual cards.",
+        "$extensions": { "com.startive.cssVar": "--gradient-feature-active" }
+      },
+      "ctaPrimary": {
+        "$value": "linear-gradient(180deg, #6EA8FF 0%, #2076FA 100%)",
+        "$type": "gradient",
+        "$description": "Luminous top-lit glossy sky-to-royal blue gradient for primary conversion CTAs.",
+        "$extensions": { "com.startive.cssVar": "--gradient-cta-primary" }
+      },
+      "headlineFade": {
+        "$value": "linear-gradient(90deg, #6E7787 0%, #010514 22%, #010514 78%, #6E7787 100%)",
+        "$type": "gradient",
+        "$description": "Dual-tone horizontal headline ink gradient fading outer edges to cool silver-slate.",
+        "$extensions": { "com.startive.cssVar": "--gradient-headline-fade" }
+      },
+      "styleguideBlend": {
+        "$value": "linear-gradient(115deg, #2076FA 0%, #5599FF 40%, rgba(255, 255, 255, 0.94) 74%, #FFFFFF 100%)",
+        "$type": "gradient",
+        "$description": "Oripio Style-Guide signature diagonal blend from #2076FA into crisp #FFFFFF.",
+        "$extensions": { "com.startive.cssVar": "--gradient-styleguide-blend" }
+      },
+      "chartBarActive": {
+        "$value": "linear-gradient(180deg, #2076FA 0%, #76AEFF 100%)",
+        "$type": "gradient",
+        "$description": "Vertical highlighted column fill in financial Cash Flow bar charts.",
+        "$extensions": { "com.startive.cssVar": "--gradient-chart-bar-active" }
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "sans": {
+          "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "Inter", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+          "$type": "fontFamily",
+          "$description": "SF Pro Display system-first sans stack with optical sizing.",
+          "$extensions": { "com.startive.cssVar": "--font-sans" }
+        },
+        "mono": {
+          "$value": ["SF Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+          "$type": "fontFamily",
+          "$description": "Monospace stack for token code snippets, API keys, and shortcuts.",
+          "$extensions": { "com.startive.cssVar": "--font-mono" }
+        }
+      },
+      "scale": {
+        "displayXl": {
+          "$value": "clamp(2.75rem, 5.2vw, 4.25rem)",
+          "$type": "dimension",
+          "$description": "Hero display headline (44px -> 68px fluid, -0.035em tracking, 1.06 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-display-xl", "com.startive.tracking": "-0.035em", "com.startive.leading": 1.06 }
+        },
+        "displayLg": {
+          "$value": "clamp(2.25rem, 4vw, 3.25rem)",
+          "$type": "dimension",
+          "$description": "Editorial banner and major display title (36px -> 52px fluid, -0.03em tracking, 1.08 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-display-lg", "com.startive.tracking": "-0.03em", "com.startive.leading": 1.08 }
+        },
+        "headingLg": {
+          "$value": "clamp(1.75rem, 2.8vw, 2.375rem)",
+          "$type": "dimension",
+          "$description": "Section title (28px -> 38px fluid, -0.025em tracking, 1.15 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-heading-lg", "com.startive.tracking": "-0.025em", "com.startive.leading": 1.15 }
+        },
+        "headingMd": {
+          "$value": "clamp(1.25rem, 1.8vw, 1.5rem)",
+          "$type": "dimension",
+          "$description": "Card group title and KPI figure size (20px -> 24px fluid, -0.018em tracking, 1.25 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-heading-md", "com.startive.tracking": "-0.018em", "com.startive.leading": 1.25 }
+        },
+        "headingSm": {
+          "$value": "1.125rem",
+          "$type": "dimension",
+          "$description": "Feature card and Bento title (18px, -0.012em tracking, 1.3 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-heading-sm", "com.startive.tracking": "-0.012em", "com.startive.leading": 1.3 }
+        },
+        "bodyLg": {
+          "$value": "1.0625rem",
+          "$type": "dimension",
+          "$description": "Hero lead subcopy (17px, -0.005em tracking, 1.6 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-body-lg", "com.startive.tracking": "-0.005em", "com.startive.leading": 1.6 }
+        },
+        "body": {
+          "$value": "0.9375rem",
+          "$type": "dimension",
+          "$description": "Default UI & marketing body copy (15px, -0.004em tracking, 1.6 leading).",
+          "$extensions": { "com.startive.cssVar": "--text-body", "com.startive.tracking": "-0.004em", "com.startive.leading": 1.6 }
+        },
+        "bodySm": {
+          "$value": "0.8125rem",
+          "$type": "dimension",
+          "$description": "Compact dashboard controls, sidebar items, and card descriptions (13px).",
+          "$extensions": { "com.startive.cssVar": "--text-body-sm", "com.startive.tracking": "0em", "com.startive.leading": 1.5 }
+        },
+        "caption": {
+          "$value": "0.75rem",
+          "$type": "dimension",
+          "$description": "Badges, pill eyebrows, table headers, and chart callouts (12px, +0.01em tracking).",
+          "$extensions": { "com.startive.cssVar": "--text-caption", "com.startive.tracking": "0.01em", "com.startive.leading": 1.35 }
+        }
+      }
+    },
+    "elevation": {
+      "xs": {
+        "$value": "0 1px 2px rgba(1, 5, 20, 0.04)",
+        "$type": "shadow",
+        "$description": "Hairline micro-elevation for active segmented tabs and inputs.",
+        "$extensions": { "com.startive.cssVar": "--shadow-xs" }
+      },
+      "card": {
+        "$value": "0 8px 28px -6px rgba(15, 45, 110, 0.06), 0 2px 6px -1px rgba(1, 5, 20, 0.03)",
+        "$type": "shadow",
+        "$description": "Signature blue-tinted ambient elevation for white cards and floating mini-widgets.",
+        "$extensions": { "com.startive.cssVar": "--shadow-card" }
+      },
+      "cardHover": {
+        "$value": "0 18px 42px -10px rgba(32, 118, 250, 0.14), 0 4px 12px -2px rgba(1, 5, 20, 0.05)",
+        "$type": "shadow",
+        "$description": "Luminous blue-tinted hover lift for interactive feature and Bento cards.",
+        "$extensions": { "com.startive.cssVar": "--shadow-card-hover" }
+      },
+      "ctaBlue": {
+        "$value": "0 10px 24px -6px rgba(32, 118, 250, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55)",
+        "$type": "shadow",
+        "$description": "Primary blue CTA glow paired with crisp top inner specular highlight.",
+        "$extensions": { "com.startive.cssVar": "--shadow-cta-blue" }
+      },
+      "heroFrame": {
+        "$value": "0 32px 80px -16px rgba(23, 78, 178, 0.18), 0 8px 24px -6px rgba(1, 5, 20, 0.06)",
+        "$type": "shadow",
+        "$description": "Deep atmospheric elevation anchoring the frosted-glass Finlo Flash hero bezel.",
+        "$extensions": { "com.startive.cssVar": "--shadow-hero-frame" }
+      },
+      "floatingPill": {
+        "$value": "0 10px 30px -8px rgba(15, 45, 110, 0.08), 0 1px 3px rgba(1, 5, 20, 0.04)",
+        "$type": "shadow",
+        "$description": "Soft floating shadow for the rounded pill navbar and launch announcement capsule.",
+        "$extensions": { "com.startive.cssVar": "--shadow-floating-pill" }
+      }
+    },
+    "material": {
+      "blurGlass": {
+        "$value": "blur(18px) saturate(160%)",
+        "$type": "string",
+        "$description": "Frosted translucent backdrop filter for bezels, sticky chrome, and command palettes.",
+        "$extensions": { "com.startive.cssVar": "--blur-glass" }
+      }
+    },
+    "layout": {
+      "containerMax": {
+        "$value": "1200px",
+        "$type": "dimension",
+        "$description": "Canonical 12-column desktop container max-width.",
+        "$extensions": { "com.startive.cssVar": "--container-max" }
+      }
+    },
+    "zIndex": {
+      "base": { "$value": 0, "$type": "number", "$description": "Default document layer.", "$extensions": { "com.startive.cssVar": "--z-base" } },
+      "raised": { "$value": 10, "$type": "number", "$description": "Hovered cards and overlapping Bento widgets.", "$extensions": { "com.startive.cssVar": "--z-raised" } },
+      "dropdown": { "$value": 100, "$type": "number", "$description": "Filter menus and inline popovers.", "$extensions": { "com.startive.cssVar": "--z-dropdown" } },
+      "sticky": { "$value": 200, "$type": "number", "$description": "In-page sticky section bars.", "$extensions": { "com.startive.cssVar": "--z-sticky" } },
+      "topbar": { "$value": 300, "$type": "number", "$description": "Cross-page suite switcher sticky bar.", "$extensions": { "com.startive.cssVar": "--z-topbar" } },
+      "navbar": { "$value": 400, "$type": "number", "$description": "Floating pill navigation header.", "$extensions": { "com.startive.cssVar": "--z-navbar" } },
+      "drawer": { "$value": 500, "$type": "number", "$description": "Slide-over detail sheets and mobile navigation drawers.", "$extensions": { "com.startive.cssVar": "--z-drawer" } },
+      "overlay": { "$value": 600, "$type": "number", "$description": "Dimming modal scrim backdrop.", "$extensions": { "com.startive.cssVar": "--z-overlay" } },
+      "modal": { "$value": 700, "$type": "number", "$description": "Command Palette (⌘K) and modal dialogs.", "$extensions": { "com.startive.cssVar": "--z-modal" } },
+      "toast": { "$value": 900, "$type": "number", "$description": "Floating copy-confirmation toasts.", "$extensions": { "com.startive.cssVar": "--z-toast" } },
+      "tooltip": { "$value": 1000, "$type": "number", "$description": "Interactive SVG chart hover callouts.", "$extensions": { "com.startive.cssVar": "--z-tooltip" } }
+    }
+  }
+}

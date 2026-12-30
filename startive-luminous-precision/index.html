@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Startive Design System &amp; UI Kit · Oripio Luminous Precision v1.0</title>
+  <meta name="description" content="Interactive Design System &amp; UI Component Laboratory for Startive and Finlo Flash — color architecture, SF Pro Display optical typography, frosted glass bezels, and financial data visualization primitives.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232076FA'/%3E%3Cpath d='M18.2 6L10 17.4h5.6L13.8 26 22 14.6h-5.6L18.2 6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/kit.css">
+</head>
+<body class="kit-page">
+
+  <!-- =====================================================================
+       Shared Cross-Page Suite Switcher (.suite-switcher)
+       ===================================================================== -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Startive Design System Home">
+          <span class="suite-switcher__brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+            </svg>
+          </span>
+          <span>Startive Design Suite</span>
+          <span class="suite-switcher__version">v1.0</span>
+        </a>
+      </div>
+      <nav class="suite-switcher__nav" aria-label="Design System Suite Pages">
+        <a href="./index.html" class="suite-switcher__link active is-active" aria-current="page">01 · Design System &amp; UI Kit</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · SaaS Landing Inspiration</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Finlo Flash App &amp; Patterns</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Inspiration Boards</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Atmospheric Hero Header & Quick Token Export Bar
+       ===================================================================== -->
+  <section class="kit-hero" aria-labelledby="hero-heading">
+    <div class="kit-container kit-hero__inner">
+      <div class="launch-capsule">
+        <span class="launch-capsule__badge">Design System v1.0</span>
+        <span class="launch-capsule__text">Oripio · Startive Luminous Precision Component Laboratory</span>
+      </div>
+
+      <h1 id="hero-heading" class="kit-hero__title">
+        <span class="headline-dual-tone">Luminous precision for</span><br>
+        modern financial interfaces
+      </h1>
+
+      <p class="kit-hero__subtitle">
+        A production-ready UI language combining airy sky-blue atmospheric beams, crisp cool-ice surfaces, frosted glass product bezels, SF Pro Display optical typography, and obsidian high-contrast anchors.
+      </p>
+
+      <div class="kit-hero__actions">
+        <button type="button" id="btn-copy-root-css" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy :root CSS Variables</span>
+        </button>
+
+        <button type="button" id="btn-copy-w3c-json" class="btn btn--secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Copy W3C Token JSON</span>
+        </button>
+
+        <a href="./inspiration-landing.html" class="btn btn--obsidian">
+          <span>View Live SaaS Landing</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="kit-hero__stats" aria-label="System Architecture Highlights">
+        <div class="kit-hero__stat">
+          <span class="kit-hero__stat-label">Primary Focal Anchor</span>
+          <span class="kit-hero__stat-value">
+            <span class="kit-hero__stat-dot" aria-hidden="true"></span>
+            <span class="tabular-nums">#2076FA · Royal Blue</span>
+          </span>
+        </div>
+        <div class="kit-hero__stat">
+          <span class="kit-hero__stat-label">Optical Typeface</span>
+          <span class="kit-hero__stat-value">SF Pro Display</span>
+        </div>
+        <div class="kit-hero__stat">
+          <span class="kit-hero__stat-label">Ink Contrast Ratio</span>
+          <span class="kit-hero__stat-value tabular-nums">#010514 · 20.4:1 AAA</span>
+        </div>
+        <div class="kit-hero__stat">
+          <span class="kit-hero__stat-label">Bezel Refraction</span>
+          <span class="kit-hero__stat-value tabular-nums">blur(18px) · 160%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Sticky Quick-Jump Section Pills & Copy Format Switcher
+       ===================================================================== -->
+  <div class="kit-subnav-wrap">
+    <div class="kit-subnav">
+      <nav class="kit-subnav__pills" aria-label="Jump to Laboratory Sections">
+        <a href="#palette" class="kit-jump-pill is-active">Palette</a>
+        <a href="#typography" class="kit-jump-pill">Typography</a>
+        <a href="#surfaces" class="kit-jump-pill">Surfaces &amp; Glass</a>
+        <a href="#controls" class="kit-jump-pill">Buttons &amp; Controls</a>
+        <a href="#cards" class="kit-jump-pill">Cards &amp; Bento</a>
+        <a href="#dataviz" class="kit-jump-pill">Data Viz</a>
+        <a href="#navigation" class="kit-jump-pill">Navigation &amp; Overlays</a>
+      </nav>
+
+      <div class="kit-copy-mode" role="group" aria-label="Swatch Copy Format">
+        <button type="button" class="kit-copy-mode__btn" data-copy-mode="var" aria-pressed="true">CSS var()</button>
+        <button type="button" class="kit-copy-mode__btn" data-copy-mode="hex" aria-pressed="false">Raw HEX</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ===================================================================
+         01 · Color Architecture & Atmospheric Gradients (Click-to-Copy)
+         =================================================================== -->
+    <section id="palette" class="kit-section" aria-labelledby="title-palette">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">01</span>
+              <span class="kit-eyebrow">Style-Guide Foundation</span>
+            </div>
+            <h2 id="title-palette" class="kit-section__title">Color Architecture &amp; Atmospheric Gradients</h2>
+            <p class="kit-section__desc">
+              Built directly from the Oripio Style-Guide: vibrant royal blue focal energy melting into pure white and cool ice surfaces, anchored by deep obsidian ink and crisp semantic indicators. Click any swatch to copy.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Oripio Official Style-Guide Monument Card -->
+        <div class="oripio-monument" aria-label="Interactive Oripio Official Style-Guide Card">
+          <div class="oripio-monument__topbar">
+            <div class="oripio-brand-lockup">
+              <span class="oripio-brand-circle" aria-hidden="true">
+                <!-- Geometric 4-blade pinwheel emblem matching Image 6 -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L16.5 9.5L12 12V2Z"/>
+                  <path d="M22 12L14.5 16.5L12 12H22Z"/>
+                  <path d="M12 22L7.5 14.5L12 12V22Z"/>
+                  <path d="M2 12L9.5 7.5L12 12H2Z"/>
+                </svg>
+              </span>
+              <span class="oripio-brand-name">Oripio</span>
+            </div>
+            <span class="oripio-monument__hint">Interactive Style-Guide · Click any swatch to copy</span>
+          </div>
+
+          <div class="oripio-board">
+            <div class="oripio-board__top-tabs">
+              <button
+                type="button"
+                class="oripio-tab-btn oripio-tab-btn--blue"
+                data-copy-var="var(--color-brand-primary)"
+                data-copy-hex="#2076FA"
+                data-token-label="Brand Primary (#2076FA)">
+                <span>#2076FA</span>
+              </button>
+              <button
+                type="button"
+                class="oripio-tab-btn oripio-tab-btn--white"
+                data-copy-var="var(--color-surface-white)"
+                data-copy-hex="#FFFFFF"
+                data-token-label="Pure White Surface (#FFFFFF)">
+                <span>#FFFFFF</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="oripio-blend-stage"
+              data-copy-var="var(--font-sans)"
+              data-copy-hex="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif"
+              data-token-label="SF Pro Display Font Stack">
+              <span class="oripio-blend-stage__type">SF Pro Display</span>
+              <span class="oripio-blend-stage__sub">#2076FA → #FFFFFF Atmospheric Blend · Click to copy font stack</span>
+            </button>
+
+            <div class="oripio-board__bottom-bars">
+              <div class="oripio-bar-item">
+                <button
+                  type="button"
+                  class="oripio-bar-swatch oripio-bar-swatch--green"
+                  aria-label="Copy Semantic Success #5FB85F"
+                  data-copy-var="var(--color-success)"
+                  data-copy-hex="#5FB85F"
+                  data-token-label="Semantic Success (#5FB85F)"></button>
+                <span class="oripio-bar-hex">#5FB85F</span>
+              </div>
+              <div class="oripio-bar-item">
+                <button
+                  type="button"
+                  class="oripio-bar-swatch oripio-bar-swatch--coral"
+                  aria-label="Copy Semantic Danger #F83129"
+                  data-copy-var="var(--color-danger)"
+                  data-copy-hex="#F83129"
+                  data-token-label="Semantic Danger (#F83129)"></button>
+                <span class="oripio-bar-hex">#F83129</span>
+              </div>
+              <div class="oripio-bar-item">
+                <button
+                  type="button"
+                  class="oripio-bar-swatch oripio-bar-swatch--obsidian"
+                  aria-label="Copy Primary Obsidian Ink #010514"
+                  data-copy-var="var(--color-ink-primary)"
+                  data-copy-hex="#010514"
+                  data-token-label="Obsidian Primary Ink (#010514)"></button>
+                <span class="oripio-bar-hex">#010514</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Blue Ramp (50 – 900) -->
+        <div class="palette-group">
+          <div class="palette-group__header">
+            <h3 class="palette-group__title">Brand Royal Blue Scale (50 – 900)</h3>
+            <span class="palette-group__meta">500 (#2076FA) is the primary action &amp; spotlight anchor</span>
+          </div>
+          <div class="brand-ramp-grid">
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-50)" data-copy-hex="#EFF6FF" data-token-label="Brand 50">
+              <span class="swatch-card__chip" style="background: var(--color-brand-50);"><span class="swatch-card__pill">50</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 50</span><span class="swatch-card__hex">#EFF6FF</span><span class="swatch-card__var">--color-brand-50</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-100)" data-copy-hex="#DBEAFE" data-token-label="Brand 100">
+              <span class="swatch-card__chip" style="background: var(--color-brand-100);"><span class="swatch-card__pill">100</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 100</span><span class="swatch-card__hex">#DBEAFE</span><span class="swatch-card__var">--color-brand-100</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-200)" data-copy-hex="#BFDBFE" data-token-label="Brand 200">
+              <span class="swatch-card__chip" style="background: var(--color-brand-200);"><span class="swatch-card__pill">200</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 200</span><span class="swatch-card__hex">#BFDBFE</span><span class="swatch-card__var">--color-brand-200</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-300)" data-copy-hex="#93C5FD" data-token-label="Brand 300">
+              <span class="swatch-card__chip" style="background: var(--color-brand-300);"><span class="swatch-card__pill">300</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 300</span><span class="swatch-card__hex">#93C5FD</span><span class="swatch-card__var">--color-brand-300</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-400)" data-copy-hex="#5FA0FF" data-token-label="Brand 400 (Sky)">
+              <span class="swatch-card__chip" style="background: var(--color-brand-400);"><span class="swatch-card__pill">400</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 400</span><span class="swatch-card__hex">#5FA0FF</span><span class="swatch-card__var">--color-brand-400</span></span>
+            </button>
+            <button type="button" class="swatch-card swatch-card--featured" data-copy-var="var(--color-brand-primary)" data-copy-hex="#2076FA" data-token-label="Brand 500 Primary">
+              <span class="swatch-card__chip" style="background: var(--color-brand-500);"><span class="swatch-card__pill">500 ★</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Primary</span><span class="swatch-card__hex">#2076FA</span><span class="swatch-card__var">--color-brand-primary</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-600)" data-copy-hex="#1763DB" data-token-label="Brand 600 Hover">
+              <span class="swatch-card__chip" style="background: var(--color-brand-600);"><span class="swatch-card__pill swatch-card__pill--dark">600</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Hover 600</span><span class="swatch-card__hex">#1763DB</span><span class="swatch-card__var">--color-brand-600</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-700)" data-copy-hex="#124FB3" data-token-label="Brand 700">
+              <span class="swatch-card__chip" style="background: var(--color-brand-700);"><span class="swatch-card__pill swatch-card__pill--dark">700</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 700</span><span class="swatch-card__hex">#124FB3</span><span class="swatch-card__var">--color-brand-700</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-800)" data-copy-hex="#0F3E8C" data-token-label="Brand 800">
+              <span class="swatch-card__chip" style="background: var(--color-brand-800);"><span class="swatch-card__pill swatch-card__pill--dark">800</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 800</span><span class="swatch-card__hex">#0F3E8C</span><span class="swatch-card__var">--color-brand-800</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-900)" data-copy-hex="#0B2B63" data-token-label="Brand 900">
+              <span class="swatch-card__chip" style="background: var(--color-brand-900);"><span class="swatch-card__pill swatch-card__pill--dark">900</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand 900</span><span class="swatch-card__hex">#0B2B63</span><span class="swatch-card__var">--color-brand-900</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cool Ice Surfaces, Obsidian Ink & Semantic Ramp -->
+        <div class="palette-group">
+          <div class="palette-group__header">
+            <h3 class="palette-group__title">Cool Ice Surfaces, Obsidian Ink &amp; Semantic Status</h3>
+            <span class="palette-group__meta">WCAG AA/AAA verified foreground &amp; surface pairings</span>
+          </div>
+          <div class="token-cards-grid">
+            <button type="button" class="swatch-card" data-copy-var="var(--color-surface-white)" data-copy-hex="#FFFFFF" data-token-label="Surface White">
+              <span class="swatch-card__chip" style="background: var(--color-surface-white);"><span class="swatch-card__pill">Base</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Pure White</span><span class="swatch-card__hex">#FFFFFF</span><span class="swatch-card__var">--color-surface-white</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-surface-canvas)" data-copy-hex="#F6F9FC" data-token-label="Surface Canvas">
+              <span class="swatch-card__chip" style="background: var(--color-surface-canvas);"><span class="swatch-card__pill">Canvas</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Airy Canvas</span><span class="swatch-card__hex">#F6F9FC</span><span class="swatch-card__var">--color-surface-canvas</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-surface-ice)" data-copy-hex="#F1F6FD" data-token-label="Surface Cool Ice">
+              <span class="swatch-card__chip" style="background: var(--color-surface-ice);"><span class="swatch-card__pill">Bento Ice</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Cool Ice Surface</span><span class="swatch-card__hex">#F1F6FD</span><span class="swatch-card__var">--color-surface-ice</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-brand-tint)" data-copy-hex="#EAF2FF" data-token-label="Brand Tint">
+              <span class="swatch-card__chip" style="background: var(--color-brand-tint);"><span class="swatch-card__pill">Active Tint</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Brand Sky Tint</span><span class="swatch-card__hex">#EAF2FF</span><span class="swatch-card__var">--color-brand-tint</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-ink-primary)" data-copy-hex="#010514" data-token-label="Obsidian Primary Ink">
+              <span class="swatch-card__chip" style="background: var(--color-ink-primary);"><span class="swatch-card__pill swatch-card__pill--dark">20.4:1 AAA</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Obsidian Ink</span><span class="swatch-card__hex">#010514</span><span class="swatch-card__var">--color-ink-primary</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-ink-secondary)" data-copy-hex="#334155" data-token-label="Secondary Slate Ink">
+              <span class="swatch-card__chip" style="background: var(--color-ink-secondary);"><span class="swatch-card__pill swatch-card__pill--dark">10.3:1 AAA</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Secondary Ink</span><span class="swatch-card__hex">#334155</span><span class="swatch-card__var">--color-ink-secondary</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-ink-muted)" data-copy-hex="#64748B" data-token-label="Muted Slate Ink">
+              <span class="swatch-card__chip" style="background: var(--color-ink-muted);"><span class="swatch-card__pill swatch-card__pill--dark">4.8:1 AA</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Muted Ink</span><span class="swatch-card__hex">#64748B</span><span class="swatch-card__var">--color-ink-muted</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-success)" data-copy-hex="#5FB85F" data-token-label="Semantic Growth Green">
+              <span class="swatch-card__chip" style="background: var(--color-success);"><span class="swatch-card__pill">Positive</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Growth Green</span><span class="swatch-card__hex">#5FB85F</span><span class="swatch-card__var">--color-success</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-danger)" data-copy-hex="#F83129" data-token-label="Semantic Coral Red">
+              <span class="swatch-card__chip" style="background: var(--color-danger);"><span class="swatch-card__pill swatch-card__pill--dark">Alert</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Electric Coral</span><span class="swatch-card__hex">#F83129</span><span class="swatch-card__var">--color-danger</span></span>
+            </button>
+            <button type="button" class="swatch-card" data-copy-var="var(--color-warning)" data-copy-hex="#F59E0B" data-token-label="Semantic Warning Amber">
+              <span class="swatch-card__chip" style="background: var(--color-warning);"><span class="swatch-card__pill">Caution</span></span>
+              <span class="swatch-card__body"><span class="swatch-card__name">Amber Warning</span><span class="swatch-card__hex">#F59E0B</span><span class="swatch-card__var">--color-warning</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Atmospheric Gradient Cards -->
+        <div class="palette-group">
+          <div class="palette-group__header">
+            <h3 class="palette-group__title">Signature Atmospheric Gradients</h3>
+            <span class="palette-group__meta">Click any card to copy its gradient token or CSS declaration</span>
+          </div>
+          <div class="gradient-cards-grid">
+            <button
+              type="button"
+              class="gradient-card"
+              data-copy-var="var(--gradient-hero-mesh)"
+              data-copy-hex="radial-gradient(120% 80% at 15% 15%, rgba(168, 206, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(100% 80% at 85% 20%, rgba(154, 198, 255, 0.50) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #E8F1FF 0%, #F5F9FF 52%, #FFFFFF 100%)"
+              data-token-label="Hero Sky Mesh Gradient">
+              <span class="gradient-card__preview gradient-card__preview--mesh">
+                <span class="kit-eyebrow">Hero Sky Canvas</span>
+              </span>
+              <span class="gradient-card__info">
+                <span class="gradient-card__title">Hero Atmospheric Sky Mesh</span>
+                <span class="gradient-card__token">var(--gradient-hero-mesh)</span>
+                <span class="gradient-card__usage">Radial sky-blue upper light beams fading seamlessly into white</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="gradient-card"
+              data-copy-var="var(--gradient-feature-active)"
+              data-copy-hex="linear-gradient(165deg, #2076FA 0%, #4D94FF 58%, #82B5FF 100%)"
+              data-token-label="Active Spotlight Feature Gradient">
+              <span class="gradient-card__preview gradient-card__preview--spotlight">
+                <span style="font-weight: 600; font-size: 0.95rem;">1-of-4 Active Spotlight</span>
+              </span>
+              <span class="gradient-card__info">
+                <span class="gradient-card__title">Royal Blue Feature Spotlight</span>
+                <span class="gradient-card__token">var(--gradient-feature-active)</span>
+                <span class="gradient-card__usage">Highlights the active focal card inside quiet cool-ice rhythm strips</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="gradient-card"
+              data-copy-var="var(--gradient-cta-primary)"
+              data-copy-hex="linear-gradient(180deg, #6EA8FF 0%, #2076FA 100%)"
+              data-token-label="Luminous Glossy CTA Gradient">
+              <span class="gradient-card__preview gradient-card__preview--cta">
+                <span style="font-weight: 600; font-size: 0.95rem;">Get Started ↗</span>
+              </span>
+              <span class="gradient-card__info">
+                <span class="gradient-card__title">Luminous Glossy Primary CTA</span>
+                <span class="gradient-card__token">var(--gradient-cta-primary)</span>
+                <span class="gradient-card__usage">Top sky-blue specular highlight anchored to #2076FA base</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="gradient-card"
+              data-copy-var="var(--gradient-headline-fade)"
+              data-copy-hex="linear-gradient(90deg, #6E7787 0%, #010514 22%, #010514 78%, #6E7787 100%)"
+              data-token-label="Dual-Tone Display Headline Fade">
+              <span class="gradient-card__preview gradient-card__preview--headline">
+                <span class="gradient-card__sample-headline">Streamline your financial</span>
+              </span>
+              <span class="gradient-card__info">
+                <span class="gradient-card__title">Dual-Tone Headline Edge Fade</span>
+                <span class="gradient-card__token">var(--gradient-headline-fade)</span>
+                <span class="gradient-card__usage">Soft silver-slate outer glyphs focusing the eye on obsidian center ink</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · SF Pro Display Optical Typography Scale
+         =================================================================== -->
+    <section id="typography" class="kit-section kit-section--ice" aria-labelledby="title-typography">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">02</span>
+              <span class="kit-eyebrow">Optical Sizing &amp; Tabular Precision</span>
+            </div>
+            <h2 id="title-typography" class="kit-section__title">SF Pro Display Optical Typography Scale</h2>
+            <p class="kit-section__desc">
+              Tracking tightens progressively at display sizes (<code>-0.035em</code>, <code>1.06</code> leading) while captions open up for effortless legibility, paired with zero-jitter tabular numerals for financial figures.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Interactive Typography Playground -->
+        <div class="type-playground" aria-label="Interactive Live Typography Playground">
+          <div class="type-playground__toolbar">
+            <div class="type-playground__controls">
+              <div class="segmented-control" role="group" aria-label="Preview Type Scale">
+                <button type="button" class="segmented-control__btn is-active" data-type-scale="display-xl" aria-pressed="true">Display XL</button>
+                <button type="button" class="segmented-control__btn" data-type-scale="display-lg" aria-pressed="false">Display LG</button>
+                <button type="button" class="segmented-control__btn" data-type-scale="heading-lg" aria-pressed="false">Heading LG</button>
+                <button type="button" class="segmented-control__btn" data-type-scale="body-lg" aria-pressed="false">Body LG</button>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Preview Font Weight">
+                <button type="button" class="segmented-control__btn" data-type-weight="400" aria-pressed="false">400</button>
+                <button type="button" class="segmented-control__btn is-active" data-type-weight="500" aria-pressed="true">500</button>
+                <button type="button" class="segmented-control__btn" data-type-weight="600" aria-pressed="false">600</button>
+                <button type="button" class="segmented-control__btn" data-type-weight="700" aria-pressed="false">700</button>
+              </div>
+
+              <button type="button" id="toggle-dual-tone" class="type-toggle-chip" aria-pressed="true">
+                <span>Dual-Tone Fade</span>
+              </button>
+              <button type="button" id="toggle-editorial-italic" class="type-toggle-chip" aria-pressed="false">
+                <span>Editorial Italic</span>
+              </button>
+              <button type="button" id="toggle-tabular-nums" class="type-toggle-chip" aria-pressed="false">
+                <span>Tabular Nums</span>
+              </button>
+            </div>
+
+            <button type="button" id="btn-copy-type-rule" class="btn-copy-code">
+              <span>Copy CSS Rule</span>
+            </button>
+          </div>
+
+          <div class="type-playground__stage">
+            <p
+              id="type-live-editable"
+              class="type-playground__editable is-dual-tone"
+              contenteditable="true"
+              spellcheck="false"
+              role="textbox"
+              aria-label="Editable live typography preview text">Streamline your financial operations</p>
+
+            <div class="type-playground__footer">
+              <div class="type-playground__presets" aria-label="Sample Headline Presets">
+                <button type="button" class="type-preset-btn" data-type-preset="Streamline your financial operations">Hero Headline</button>
+                <button type="button" class="type-preset-btn" data-type-preset="Solve Well. Grow Fast.">Editorial Mantra</button>
+                <button type="button" class="type-preset-btn" data-type-preset="$342,323.44 Net Treasury Flow">Financial KPI</button>
+              </div>
+              <span id="type-live-readout" class="type-playground__readout">Display XL · weight 500 · tracking -0.035em · leading 1.06 · dual-tone fade</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Typography Specimen Table -->
+        <div class="type-specimen-list">
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Display XL (Dual-Tone)</span>
+              <span class="type-row__token">var(--text-display-xl)</span>
+              <span class="type-row__specs">44–68px · 500 · -0.035em · 1.06</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-display-xl"><span class="headline-dual-tone">Streamline your financial</span> operations</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Display LG</span>
+              <span class="type-row__token">var(--text-display-lg)</span>
+              <span class="type-row__specs">36–52px · 600 · -0.03em · 1.10</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-display-lg">Everything you need to get things done</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Editorial Italic + Bold</span>
+              <span class="type-row__token">var(--text-display-lg)</span>
+              <span class="type-row__specs">Italic 400 + Bold 700 · -0.03em</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-editorial"><em>Solve</em> <strong>Well</strong> &nbsp;·&nbsp; <em>Grow</em> <strong>Fast</strong></p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Heading LG (Section)</span>
+              <span class="type-row__token">var(--text-heading-lg)</span>
+              <span class="type-row__specs">28–38px · 600 · -0.025em · 1.16</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-heading-lg">We revolutionize your financial workflow</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Heading MD (Bento Card)</span>
+              <span class="type-row__token">var(--text-heading-md)</span>
+              <span class="type-row__specs">20–24px · 600 · -0.018em · 1.25</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-heading-md">Keep tracking your sales funnel &amp; revenue velocity</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Body LG (Lead Copy)</span>
+              <span class="type-row__token">var(--text-body-lg)</span>
+              <span class="type-row__specs">17px · 400 · -0.005em · 1.60</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-body-lg">Empower your financial management with Startive, the leading finance software platform designed to streamline your financial operations with clarity.</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Caption &amp; Trust Label</span>
+              <span class="type-row__token">var(--text-caption)</span>
+              <span class="type-row__specs">12px · 600 · +0.04em · 1.40</span>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-caption">Trusted by 120+ brands around the world</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-row__role">Tabular Financial Numerals</span>
+              <span class="type-row__token">.tabular-nums</span>
+              <span class="type-row__specs">font-variant-numeric: tabular-nums</span>
+            </div>
+            <div class="type-row__sample">
+              <div class="tabular-demo-box">
+                <div class="tabular-demo-stack">
+                  <span id="tabular-live-amount" class="tabular-demo-num tabular-nums">$342,323.44</span>
+                  <span class="tabular-demo-num--comparison tabular-nums">$111,111.11 · Fixed-width digit columns prevent table shift</span>
+                </div>
+                <button type="button" id="btn-nudge-amount" class="btn btn--secondary btn--sm">
+                  <span>+ $1,254.37 Live Tick</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · Surfaces, Frosted Glass Bezels & Blue-Tinted Elevation
+         =================================================================== -->
+    <section id="surfaces" class="kit-section" aria-labelledby="title-surfaces">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">03</span>
+              <span class="kit-eyebrow">Materials &amp; Depth</span>
+            </div>
+            <h2 id="title-surfaces" class="kit-section__title">Surfaces, Frosted Glass Bezels &amp; Blue-Tinted Elevation</h2>
+            <p class="kit-section__desc">
+              Startive never uses muddy black shadows. Every card rests on cool ambient sapphire shadows (<code>rgba(15, 45, 110, ...)</code>) while flagship product frames float inside frosted translucent glass bezels.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Side-by-Side Material Cards -->
+        <div class="materials-grid">
+          <article class="material-card material-card--white">
+            <div class="material-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6"/></svg>
+            </div>
+            <div>
+              <h3 class="material-card__title">Pure White Card</h3>
+              <p class="material-card__desc">Crisp elevated container for primary KPI widgets, floating navbars, and transaction rows.</p>
+              <span class="material-card__token">var(--color-surface-white)</span>
+            </div>
+          </article>
+
+          <article class="material-card material-card--ice">
+            <div class="material-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <h3 class="material-card__title">Cool Ice Tinted Card</h3>
+              <p class="material-card__desc">Soft structural container (<code>#F1F6FD</code>) for bento workflows and quiet rhythm cards without heavy borders.</p>
+              <span class="material-card__token">var(--color-surface-ice)</span>
+            </div>
+          </article>
+
+          <article class="material-card material-card--spotlight">
+            <div class="material-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 11v2"/><path d="M20 11v2"/></svg>
+            </div>
+            <div>
+              <h3 class="material-card__title">Active Royal Blue Spotlight</h3>
+              <p class="material-card__desc">Signature 1-of-4 focal card drawing immediate visual attention with luminous blue saturation.</p>
+              <span class="material-card__token">var(--gradient-feature-active)</span>
+            </div>
+          </article>
+
+          <div class="glass-stage-card" aria-label="Frosted Glass Dashboard Bezel Material Specimen">
+            <span class="glass-stage-orb" aria-hidden="true"></span>
+            <article class="glass-bezel-specimen">
+              <div class="material-card__icon" style="background: var(--color-surface-white); box-shadow: var(--shadow-xs);" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2076FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 10h20"/></svg>
+              </div>
+              <div>
+                <h3 class="material-card__title">Frosted Glass Bezel</h3>
+                <p class="material-card__desc"><code>backdrop-filter: blur(18px) saturate(160%)</code> with specular 85% white inner border.</p>
+                <span class="material-card__token">var(--blur-glass)</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 5 Blue-Tinted Elevation Shadow Tiers -->
+        <div class="palette-group">
+          <div class="palette-group__header">
+            <h3 class="palette-group__title">5 Blue-Tinted Elevation Shadow Tiers</h3>
+            <span class="palette-group__meta">Click any elevation tier to copy its CSS shadow variable</span>
+          </div>
+          <div class="elevation-grid">
+            <button type="button" class="elevation-card elevation-card--tier-1" data-copy-var="var(--shadow-xs)" data-copy-hex="0 1px 2px rgba(1, 5, 20, 0.04)" data-token-label="Shadow Tier 01 (XS)">
+              <span class="elevation-card__tier">TIER 01</span>
+              <span>
+                <span class="elevation-card__name">Micro Control</span>
+                <span class="elevation-card__var">var(--shadow-xs)</span>
+              </span>
+            </button>
+
+            <button type="button" class="elevation-card elevation-card--tier-2" data-copy-var="var(--shadow-card)" data-copy-hex="0 8px 28px -6px rgba(15, 45, 110, 0.06), 0 2px 6px -1px rgba(1, 5, 20, 0.03)" data-token-label="Shadow Tier 02 (Card)">
+              <span class="elevation-card__tier">TIER 02</span>
+              <span>
+                <span class="elevation-card__name">Resting Card</span>
+                <span class="elevation-card__var">var(--shadow-card)</span>
+              </span>
+            </button>
+
+            <button type="button" class="elevation-card elevation-card--tier-3" data-copy-var="var(--shadow-floating-pill)" data-copy-hex="0 10px 30px -8px rgba(15, 45, 110, 0.08), 0 1px 3px rgba(1, 5, 20, 0.04)" data-token-label="Shadow Tier 03 (Floating Pill)">
+              <span class="elevation-card__tier">TIER 03</span>
+              <span>
+                <span class="elevation-card__name">Floating Pill</span>
+                <span class="elevation-card__var">var(--shadow-floating-pill)</span>
+              </span>
+            </button>
+
+            <button type="button" class="elevation-card elevation-card--tier-4" data-copy-var="var(--shadow-card-hover)" data-copy-hex="0 18px 42px -10px rgba(32, 118, 250, 0.14), 0 4px 12px -2px rgba(1, 5, 20, 0.05)" data-token-label="Shadow Tier 04 (Card Hover)">
+              <span class="elevation-card__tier">TIER 04</span>
+              <span>
+                <span class="elevation-card__name">Interactive Hover</span>
+                <span class="elevation-card__var">var(--shadow-card-hover)</span>
+              </span>
+            </button>
+
+            <button type="button" class="elevation-card elevation-card--tier-5" data-copy-var="var(--shadow-hero-frame)" data-copy-hex="0 32px 80px -16px rgba(23, 78, 178, 0.18), 0 8px 24px -6px rgba(1, 5, 20, 0.06)" data-token-label="Shadow Tier 05 (Hero Frame)">
+              <span class="elevation-card__tier">TIER 05</span>
+              <span>
+                <span class="elevation-card__name">Hero Glass Frame</span>
+                <span class="elevation-card__var">var(--shadow-hero-frame)</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Radii Scale -->
+        <div class="palette-group">
+          <div class="palette-group__header">
+            <h3 class="palette-group__title">Concentric Corner Radius Scale</h3>
+            <span class="palette-group__meta">Outer containers use 24–32px; inner nested cards step down to 14–20px</span>
+          </div>
+          <div class="radius-strip">
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-xs)" data-copy-hex="6px" data-token-label="Radius XS (6px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-xs);"></span>
+              <span class="radius-chip__label">xs · 6px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-sm)" data-copy-hex="10px" data-token-label="Radius SM (10px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-sm);"></span>
+              <span class="radius-chip__label">sm · 10px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-md)" data-copy-hex="14px" data-token-label="Radius MD (14px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-md);"></span>
+              <span class="radius-chip__label">md · 14px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-lg)" data-copy-hex="20px" data-token-label="Radius LG (20px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-lg);"></span>
+              <span class="radius-chip__label">lg · 20px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-xl)" data-copy-hex="24px" data-token-label="Radius XL (24px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-xl);"></span>
+              <span class="radius-chip__label">xl · 24px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-2xl)" data-copy-hex="32px" data-token-label="Radius 2XL (32px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-2xl);"></span>
+              <span class="radius-chip__label">2xl · 32px</span>
+            </button>
+            <button type="button" class="radius-chip" data-copy-var="var(--radius-pill)" data-copy-hex="9999px" data-token-label="Radius Pill (9999px)">
+              <span class="radius-chip__box" style="border-radius: var(--radius-pill);"></span>
+              <span class="radius-chip__label">pill · full</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · Buttons, Badges, Inputs & Segmented Controls (with Code Drawers)
+         =================================================================== -->
+    <section id="controls" class="kit-section kit-section--ice" aria-labelledby="title-controls">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">04</span>
+              <span class="kit-eyebrow">Interactive Primitives</span>
+            </div>
+            <h2 id="title-controls" class="kit-section__title">Buttons, Badges, Inputs &amp; Segmented Controls</h2>
+            <p class="kit-section__desc">
+              Every interactive control responds immediately on pointer-down (<code>scale(0.97)</code>), exposes a crisp <code>2px</code> royal-blue focus ring, and ships with copy-ready HTML &amp; CSS drawers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 4A: Signature Button Hierarchy -->
+        <div class="lab-panel">
+          <div class="lab-panel__header">
+            <div class="lab-panel__title-wrap">
+              <h3 class="lab-panel__title">Button Hierarchy &amp; Carousel Square Controls</h3>
+              <span class="lab-panel__tag">5 Variants · Pointer-Down Scale</span>
+            </div>
+            <div class="lab-panel__actions">
+              <button type="button" class="btn-copy-code" data-copy-target="code-buttons" data-copy-label="Buttons HTML">Copy HTML</button>
+              <button type="button" class="btn-copy-code" data-drawer-toggle="drawer-buttons" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="lab-panel__canvas lab-panel__canvas--ice">
+            <!-- 1. Luminous Glossy Sky-Blue Primary -->
+            <button type="button" class="btn btn--primary">Get Started</button>
+
+            <!-- 2. Pure White Secondary -->
+            <button type="button" class="btn btn--secondary">Learn more</button>
+
+            <!-- 3. Obsidian Anchor CTA -->
+            <button type="button" class="btn btn--obsidian">Get Started</button>
+
+            <!-- 4. Editorial Icon-Badge Pill (+ Follow from Image 7) -->
+            <button type="button" id="btn-follow-demo" class="btn btn--follow-pill" aria-pressed="false">
+              <span class="btn--follow-pill__disc" aria-hidden="true">
+                <span class="js-follow-icon" style="font-size: 1.1rem; font-weight: 700; line-height: 1;">+</span>
+              </span>
+              <span class="js-follow-label">Follow</span>
+            </button>
+
+            <!-- 5. Carousel Square Nav Pair (< white + > blue gradient from Image 5) -->
+            <div class="carousel-nav-pair" role="group" aria-label="Testimonial Carousel Controls">
+              <button type="button" id="carousel-demo-prev" class="btn-square btn-square--prev" aria-label="Previous testimonial">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" id="carousel-demo-next" class="btn-square btn-square--next" aria-label="Next testimonial">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <span id="carousel-demo-count" class="badge badge--neutral tabular-nums">1 / 3</span>
+            </div>
+          </div>
+
+          <div id="drawer-buttons" class="code-drawer" hidden>
+            <div class="code-drawer__bar">
+              <span>Startive Button Hierarchy Markup &amp; CSS Hooks</span>
+              <span>tokens.css + kit.css</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-buttons">&lt;!-- Luminous Glossy Sky-Blue Primary --&gt;
+&lt;button type="button" class="btn btn--primary"&gt;Get Started&lt;/button&gt;
+
+&lt;!-- Pure White Secondary --&gt;
+&lt;button type="button" class="btn btn--secondary"&gt;Learn more&lt;/button&gt;
+
+&lt;!-- Obsidian Anchor CTA (#010514) --&gt;
+&lt;button type="button" class="btn btn--obsidian"&gt;Get Started&lt;/button&gt;
+
+&lt;!-- Editorial Icon-Badge Pill (+ Follow) --&gt;
+&lt;button type="button" class="btn btn--follow-pill"&gt;
+  &lt;span class="btn--follow-pill__disc"&gt;+&lt;/span&gt;
+  &lt;span&gt;Follow&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Carousel Square Nav Pair --&gt;
+&lt;div class="carousel-nav-pair"&gt;
+  &lt;button type="button" class="btn-square btn-square--prev" aria-label="Previous"&gt;&amp;lsaquo;&lt;/button&gt;
+  &lt;button type="button" class="btn-square btn-square--next" aria-label="Next"&gt;&amp;rsaquo;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel 4B: Badges, Launch Capsule & Financial Metric Deltas -->
+        <div class="lab-panel">
+          <div class="lab-panel__header">
+            <div class="lab-panel__title-wrap">
+              <h3 class="lab-panel__title">Launch Capsules, Section Eyebrows &amp; Metric Delta Badges</h3>
+              <span class="lab-panel__tag">WCAG AA Contrast Verified</span>
+            </div>
+            <div class="lab-panel__actions">
+              <button type="button" class="btn-copy-code" data-copy-target="code-badges" data-copy-label="Badges &amp; Pills HTML">Copy HTML</button>
+              <button type="button" class="btn-copy-code" data-drawer-toggle="drawer-badges" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="lab-panel__canvas">
+            <!-- "New" Announcement Launch Pill -->
+            <div class="launch-capsule" style="margin-bottom: 0;">
+              <span class="launch-capsule__badge">New</span>
+              <span class="launch-capsule__text">Announcing our latest product launch</span>
+            </div>
+
+            <!-- Eyebrow Section Pills -->
+            <span class="kit-eyebrow">Why choose us</span>
+            <span class="kit-eyebrow">Some of features</span>
+            <span class="kit-eyebrow">Asked Question</span>
+
+            <!-- Metric Delta Badges -->
+            <span class="badge badge--obsidian tabular-nums">+15% ↑</span>
+            <span class="badge badge--success tabular-nums">
+              <span style="width: 6px; height: 6px; border-radius: 999px; background: var(--color-success);" aria-hidden="true"></span>
+              +15% ↑
+            </span>
+            <span class="badge badge--brand-tint tabular-nums">↑ 12.9%</span>
+            <span class="badge badge--danger tabular-nums">-1.5% ↓</span>
+            <span class="badge badge--neutral">Scheduled</span>
+          </div>
+
+          <div id="drawer-badges" class="code-drawer" hidden>
+            <div class="code-drawer__bar">
+              <span>Badges, Eyebrows &amp; Delta Pills Markup</span>
+              <span>Semantic Status Tokens</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-badges">&lt;!-- Hero Launch Announcement Capsule --&gt;
+&lt;div class="launch-capsule"&gt;
+  &lt;span class="launch-capsule__badge"&gt;New&lt;/span&gt;
+  &lt;span class="launch-capsule__text"&gt;Announcing our latest product launch&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Section Eyebrow Pills --&gt;
+&lt;span class="kit-eyebrow"&gt;Why choose us&lt;/span&gt;
+&lt;span class="kit-eyebrow"&gt;Some of features&lt;/span&gt;
+
+&lt;!-- Financial Metric Delta Badges --&gt;
+&lt;span class="badge badge--obsidian tabular-nums"&gt;+15% ↑&lt;/span&gt;
+&lt;span class="badge badge--success tabular-nums"&gt;+15% ↑&lt;/span&gt;
+&lt;span class="badge badge--brand-tint tabular-nums"&gt;↑ 12.9%&lt;/span&gt;
+&lt;span class="badge badge--danger tabular-nums"&gt;-1.5% ↓&lt;/span&gt;
+&lt;span class="badge badge--neutral"&gt;Scheduled&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel 4C: Inputs, Search ⌘K, Switches, Dropdown & Segmented Tabs -->
+        <div class="lab-panel">
+          <div class="lab-panel__header">
+            <div class="lab-panel__title-wrap">
+              <h3 class="lab-panel__title">Inputs, Search ⌘K, Switches, Filter Dropdowns &amp; Segmented Tabs</h3>
+              <span class="lab-panel__tag">Live Interactive State</span>
+            </div>
+            <div class="lab-panel__actions">
+              <button type="button" class="btn-copy-code" data-copy-target="code-inputs" data-copy-label="Form Controls HTML">Copy HTML</button>
+              <button type="button" class="btn-copy-code" data-drawer-toggle="drawer-inputs" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="lab-panel__canvas lab-panel__canvas--grid">
+            <!-- Column 1: Search ⌘K + Floating-Focus Input -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="control-field">
+                <label class="control-label" for="kit-cmd-search">Finlo Command Search (Press ⌘K)</label>
+                <div class="search-cmd-wrap">
+                  <span class="search-cmd-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </span>
+                  <input id="kit-cmd-search" type="search" class="input-text input-text--search" placeholder="Search transactions, invoices...">
+                  <kbd class="kbd-shortcut">⌘ K</kbd>
+                </div>
+              </div>
+
+              <div class="control-field">
+                <label class="control-label" for="kit-amount-input">Transfer Amount (16px zoom-safe)</label>
+                <input id="kit-amount-input" type="text" class="input-text tabular-nums" value="$1,389.00">
+              </div>
+            </div>
+
+            <!-- Column 2: Custom Apple-Physics Switches -->
+            <div class="control-field">
+              <span class="control-label">Automation Preferences</span>
+              <div class="switch-list">
+                <div class="switch-row">
+                  <span class="switch-row__text" id="sw-label-1">AI Smart Categorization</span>
+                  <button type="button" class="ui-switch" role="switch" aria-checked="true" aria-labelledby="sw-label-1"></button>
+                </div>
+                <div class="switch-row">
+                  <span class="switch-row__text" id="sw-label-2">Instant Anomaly Alerts</span>
+                  <button type="button" class="ui-switch" role="switch" aria-checked="true" aria-labelledby="sw-label-2"></button>
+                </div>
+                <div class="switch-row">
+                  <span class="switch-row__text" id="sw-label-3">Auto-Pay Scheduled Bills</span>
+                  <button type="button" class="ui-switch" role="switch" aria-checked="false" aria-labelledby="sw-label-3"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 3: Dropdown Filter Pill + Segmented Tabs -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="control-field">
+                <span class="control-label">Timeframe Filter Dropdown Pill</span>
+                <div>
+                  <div class="dropdown-pill-wrap" data-dropdown>
+                    <button type="button" class="dropdown-pill-btn" data-dropdown-trigger aria-expanded="false" aria-haspopup="listbox">
+                      <span data-dropdown-label>This Month</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="dropdown-menu" data-dropdown-menu role="listbox" hidden>
+                      <button type="button" class="dropdown-menu__item is-selected" data-dropdown-option="This Month">This Month</button>
+                      <button type="button" class="dropdown-menu__item" data-dropdown-option="Last Quarter">Last Quarter</button>
+                      <button type="button" class="dropdown-menu__item" data-dropdown-option="Full Year 2025">Full Year 2025</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-field">
+                <span class="control-label">Segmented Cash Flow Pill Tabs</span>
+                <div class="segmented-control" role="tablist" aria-label="Cash Flow Segment">
+                  <button type="button" role="tab" class="segmented-control__btn is-active" data-ctrl-tab="Income" aria-selected="true">Income</button>
+                  <button type="button" role="tab" class="segmented-control__btn" data-ctrl-tab="Expense" aria-selected="false">Expense</button>
+                  <button type="button" role="tab" class="segmented-control__btn" data-ctrl-tab="Savings" aria-selected="false">Savings</button>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.25rem;">
+                  <strong id="ctrl-tab-amount" class="tabular-nums" style="font-size: 1.2rem;">$342,323.44</strong>
+                  <span id="ctrl-tab-delta" style="font-size: 0.75rem; color: var(--color-ink-muted);">+18.4% vs last quarter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-inputs" class="code-drawer" hidden>
+            <div class="code-drawer__bar">
+              <span>Search ⌘K, Switches, Filter Pill &amp; Segmented Control Markup</span>
+              <span>Accessible ARIA Roles</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-inputs">&lt;!-- Search ⌘K Command Input --&gt;
+&lt;div class="search-cmd-wrap"&gt;
+  &lt;input type="search" class="input-text input-text--search" placeholder="Search..."&gt;
+  &lt;kbd class="kbd-shortcut"&gt;⌘ K&lt;/kbd&gt;
+&lt;/div&gt;
+
+&lt;!-- Apple-Spring Switch --&gt;
+&lt;button type="button" class="ui-switch" role="switch" aria-checked="true" aria-label="Enable alerts"&gt;&lt;/button&gt;
+
+&lt;!-- Segmented Cash Flow Pill Tabs --&gt;
+&lt;div class="segmented-control" role="tablist"&gt;
+  &lt;button type="button" role="tab" class="segmented-control__btn is-active" aria-selected="true"&gt;Income&lt;/button&gt;
+  &lt;button type="button" role="tab" class="segmented-control__btn" aria-selected="false"&gt;Expense&lt;/button&gt;
+  &lt;button type="button" role="tab" class="segmented-control__btn" aria-selected="false"&gt;Savings&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 · Signature Card Patterns & Bento Primitives
+         =================================================================== -->
+    <section id="cards" class="kit-section" aria-labelledby="title-cards">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">05</span>
+              <span class="kit-eyebrow">Why choose us · Bento Architecture</span>
+            </div>
+            <h2 id="title-cards" class="kit-section__title">Signature Card Patterns &amp; Bento Primitives</h2>
+            <p class="kit-section__desc">
+              Visual rhythm comes from pairing quiet cool-ice cards (<code>#F1F6FD</code>) with a single high-energy royal-blue spotlight card, layered floating mini-UI metrics, avatar transaction stacks, and smooth accordions.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-showcase-grid">
+          <!-- (a) Quiet Ice Feature Card vs Active #2076FA Spotlight Feature Card -->
+          <div class="specimen-wrapper">
+            <div class="specimen-wrapper__head">
+              <span class="specimen-wrapper__label">A · Quiet Ice vs Active #2076FA Spotlight (Click to swap)</span>
+              <button type="button" class="btn-copy-code" data-copy-target="snippet-spotlight" data-copy-label="Spotlight Feature Cards HTML">Copy HTML</button>
+            </div>
+
+            <div class="feature-pair-grid">
+              <button type="button" class="feature-rhythm-card" data-rhythm-card>
+                <span class="feature-rhythm-card__badge" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <div>
+                  <h3 class="feature-rhythm-card__title">Smart task management</h3>
+                  <p class="feature-rhythm-card__desc">Empower your financial services management with Startive company.</p>
+                </div>
+              </button>
+
+              <button type="button" class="feature-rhythm-card is-spotlight" data-rhythm-card>
+                <span class="feature-rhythm-card__badge" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M8 8v8"/><path d="M16 8v8"/><path d="M4 11v2"/><path d="M20 11v2"/></svg>
+                </span>
+                <div>
+                  <h3 class="feature-rhythm-card__title">Across All Devices</h3>
+                  <p class="feature-rhythm-card__desc">Empower your financial services management with Startive company.</p>
+                </div>
+              </button>
+            </div>
+
+            <pre class="sr-only"><code id="snippet-spotlight">&lt;article class="feature-rhythm-card"&gt;
+  &lt;span class="feature-rhythm-card__badge"&gt;...&lt;/span&gt;
+  &lt;h3 class="feature-rhythm-card__title"&gt;Smart task management&lt;/h3&gt;
+  &lt;p class="feature-rhythm-card__desc"&gt;Empower your financial services management.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="feature-rhythm-card is-spotlight"&gt;
+  &lt;span class="feature-rhythm-card__badge"&gt;...&lt;/span&gt;
+  &lt;h3 class="feature-rhythm-card__title"&gt;Across All Devices&lt;/h3&gt;
+  &lt;p class="feature-rhythm-card__desc"&gt;Synced across desktop, tablet, and mobile.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+
+          <!-- (b) Bento Mini-UI Floating Metric Card ("Total profit $18,560.00") -->
+          <div class="specimen-wrapper">
+            <div class="specimen-wrapper__head">
+              <span class="specimen-wrapper__label">B · Bento Mini-UI Floating Metric Card</span>
+              <button type="button" class="btn-copy-code" data-copy-target="snippet-bento" data-copy-label="Bento Floating Metric HTML">Copy HTML</button>
+            </div>
+
+            <div class="bento-stage">
+              <div class="bento-floating-stack">
+                <div class="bento-floating-card">
+                  <div class="bento-metric-top">
+                    <div>
+                      <span class="bento-metric-label">Total profit</span>
+                      <span class="bento-metric-val tabular-nums">$18,560.00</span>
+                    </div>
+                    <button type="button" class="bento-arrow-btn" aria-label="Inspect profit funnel">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                  </div>
+                  <div class="bento-mini-bars-row">
+                    <span class="badge badge--brand-tint tabular-nums">↑ 12.9%</span>
+                    <div class="bento-mini-bars" aria-hidden="true">
+                      <span class="bento-mini-bar" style="height: 58%;"></span>
+                      <span class="bento-mini-bar" style="height: 78%;"></span>
+                      <span class="bento-mini-bar" style="height: 68%;"></span>
+                      <span class="bento-mini-bar" style="height: 100%;"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Layered Stacked Ghost Card beneath (matching Image 5) -->
+                <div class="bento-floating-card bento-floating-card--ghost" aria-hidden="true">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <strong class="tabular-nums" style="font-size: 0.9rem;">$18,560.00</strong>
+                    <span class="badge badge--brand-tint tabular-nums" style="font-size: 0.65rem;">↑ 12.9%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-caption-box">
+                <h4>Keep tracking your sales funnel</h4>
+                <p>Empower your financial services management with Startive company.</p>
+              </div>
+            </div>
+
+            <pre class="sr-only"><code id="snippet-bento">&lt;div class="bento-stage"&gt;
+  &lt;div class="bento-floating-card"&gt;
+    &lt;span class="bento-metric-label"&gt;Total profit&lt;/span&gt;
+    &lt;strong class="bento-metric-val tabular-nums"&gt;$18,560.00&lt;/strong&gt;
+    &lt;span class="badge badge--brand-tint tabular-nums"&gt;↑ 12.9%&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <!-- (e) Transaction Avatar List Rows -->
+          <div class="specimen-wrapper">
+            <div class="specimen-wrapper__head">
+              <span class="specimen-wrapper__label">C · Transaction Avatar List Rows (Click row to select)</span>
+              <button type="button" class="btn-copy-code" data-copy-target="snippet-tx" data-copy-label="Transaction Avatar Row HTML">Copy HTML</button>
+            </div>
+
+            <div class="tx-stack">
+              <div class="tx-row" data-tx-row>
+                <div class="tx-row__person">
+                  <span class="tx-avatar" style="background: #DBEAFE; color: #1763DB;" aria-hidden="true">AA</span>
+                  <div>
+                    <span class="tx-row__name">Albert Asher</span>
+                    <span class="tx-row__meta">Payroll Disbursement · Instant</span>
+                  </div>
+                </div>
+                <span class="tx-amount-pill tabular-nums">$389.00</span>
+              </div>
+
+              <div class="tx-row is-highlighted" data-tx-row>
+                <div class="tx-row__person">
+                  <span class="tx-avatar" style="background: rgba(95, 184, 95, 0.18); color: #1E6B1E;" aria-hidden="true">AB</span>
+                  <div>
+                    <span class="tx-row__name">Alexo Bmntn</span>
+                    <span class="tx-row__status">Order Successful</span>
+                  </div>
+                </div>
+                <span class="tx-amount-pill tabular-nums">$389.00</span>
+              </div>
+
+              <div class="tx-row" data-tx-row>
+                <div class="tx-row__person">
+                  <span class="tx-avatar" style="background: #ECEFF4; color: #010514;" aria-hidden="true">MS</span>
+                  <div>
+                    <span class="tx-row__name">Muayet Solana</span>
+                    <span class="tx-row__meta">Vendor Settlement · ACH</span>
+                  </div>
+                </div>
+                <span class="tx-amount-pill tabular-nums">$389.00</span>
+              </div>
+            </div>
+
+            <pre class="sr-only"><code id="snippet-tx">&lt;div class="tx-row is-highlighted"&gt;
+  &lt;div class="tx-row__person"&gt;
+    &lt;span class="tx-avatar"&gt;AB&lt;/span&gt;
+    &lt;div&gt;
+      &lt;span class="tx-row__name"&gt;Alexo Bmntn&lt;/span&gt;
+      &lt;span class="tx-row__status"&gt;Order Successful&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;span class="tx-amount-pill tabular-nums"&gt;$389.00&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <!-- (f) Interactive Accordion & FAQ Capsules -->
+          <div class="specimen-wrapper">
+            <div class="specimen-wrapper__head">
+              <span class="specimen-wrapper__label">D · Interactive Split Accordion &amp; FAQ Capsules</span>
+              <button type="button" class="btn-copy-code" data-copy-target="snippet-accordion" data-copy-label="Accordion Capsule HTML">Copy HTML</button>
+            </div>
+
+            <div class="accordion-stack" data-accordion-group>
+              <div class="accordion-capsule">
+                <button type="button" class="accordion-capsule__trigger" aria-expanded="false">
+                  <span class="accordion-capsule__title-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
+                    <span>Smart report with AI</span>
+                  </span>
+                  <svg class="accordion-capsule__chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-capsule__panel" hidden>
+                  Automated anomaly detection and real-time cash burn forecasting synthesized directly from your connected corporate ledgers.
+                </div>
+              </div>
+
+              <div class="accordion-capsule is-open">
+                <button type="button" class="accordion-capsule__trigger" aria-expanded="true">
+                  <span class="accordion-capsule__title-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Custom Expenses Report</span>
+                  </span>
+                  <svg class="accordion-capsule__chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-capsule__panel">
+                  Empower your financial management with Startive, the leading finance software platform designed to streamline your financial operations.
+                </div>
+              </div>
+
+              <div class="accordion-capsule">
+                <button type="button" class="accordion-capsule__trigger" aria-expanded="false">
+                  <span class="accordion-capsule__title-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>What was the last budget for a Financial Sales funnel?</span>
+                  </span>
+                  <svg class="accordion-capsule__chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-capsule__panel" hidden>
+                  Every sales funnel budget snapshot is versioned by fiscal month with instant variance breakdowns across team cards and recurring SaaS spend.
+                </div>
+              </div>
+            </div>
+
+            <pre class="sr-only"><code id="snippet-accordion">&lt;div class="accordion-capsule is-open"&gt;
+  &lt;button type="button" class="accordion-capsule__trigger" aria-expanded="true"&gt;
+    &lt;span&gt;Custom Expenses Report&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="accordion-capsule__panel"&gt;
+    Empower your financial management with Startive.
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06 · Financial Data Visualization Primitives
+         =================================================================== -->
+    <section id="dataviz" class="kit-section kit-section--ice" aria-labelledby="title-dataviz">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">06</span>
+              <span class="kit-eyebrow">Finlo Flash Analytical Language</span>
+            </div>
+            <h2 id="title-dataviz" class="kit-section__title">Financial Data Visualization Primitives</h2>
+            <p class="kit-section__desc">
+              Zero heavy chart libraries or visual noise—pure vector cubic-bezier area splines, floating callout pills, 3-tone segmented horizontal spending bars, and glossy active vertical columns.
+            </p>
+          </div>
+        </div>
+
+        <div class="dataviz-grid">
+          <!-- (c) Smooth SVG Spline Sparkline Card ("Earning Overview") -->
+          <article class="finlo-widget-card" aria-label="Earning Overview Interactive Spline Chart">
+            <div class="finlo-widget__top">
+              <span class="finlo-widget__title">
+                <span>Earning Overview</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <button type="button" class="btn-copy-code" data-copy-target="snippet-spline" data-copy-label="SVG Spline Card">Copy SVG</button>
+              </div>
+            </div>
+
+            <div class="finlo-widget__kpi-row">
+              <span class="finlo-widget__kpi tabular-nums">$20,520.32</span>
+              <span class="badge badge--obsidian tabular-nums">+15% ↑</span>
+            </div>
+
+            <div class="spline-chart-wrap">
+              <div class="spline-callout" aria-live="polite">
+                <span id="spline-callout-month">May 2025:</span>
+                <strong id="spline-callout-val" class="tabular-nums">$8,689.20</strong>
+              </div>
+
+              <svg class="spline-svg" viewBox="0 0 470 135" role="img" aria-label="Earning overview 6-month trend line from January to June">
+                <defs>
+                  <linearGradient id="startiveSplineFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2076FA" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#2076FA" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle Horizontal Reference Gridlines -->
+                <line x1="15" y1="35" x2="455" y2="35" stroke="#E6ECF5" stroke-dasharray="3 3"/>
+                <line x1="15" y1="75" x2="455" y2="75" stroke="#E6ECF5" stroke-dasharray="3 3"/>
+                <line x1="15" y1="115" x2="455" y2="115" stroke="#E6ECF5"/>
+
+                <!-- Smooth Cubic Bezier Area Fill -->
+                <path
+                  d="M 35 108 C 70 104, 85 74, 115 74 C 148 74, 165 88, 195 88 C 230 88, 245 62, 275 62 C 308 62, 325 46, 355 46 C 388 46, 408 54, 435 54 L 435 122 L 35 122 Z"
+                  fill="url(#startiveSplineFill)"/>
+
+                <!-- Smooth Cubic Bezier Stroke -->
+                <path
+                  d="M 35 108 C 70 104, 85 74, 115 74 C 148 74, 165 88, 195 88 C 230 88, 245 62, 275 62 C 308 62, 325 46, 355 46 C 388 46, 408 54, 435 54"
+                  fill="none"
+                  stroke="#2076FA"
+                  stroke-width="2.75"
+                  stroke-linecap="round"/>
+
+                <!-- Active Vertical Dashed Guide -->
+                <line id="spline-active-guide" x1="355" y1="46" x2="355" y2="122" stroke="#2076FA" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                <!-- Active Point Halo + Core Node -->
+                <circle id="spline-active-halo" cx="355" cy="46" r="9" fill="#2076FA" fill-opacity="0.18"/>
+                <circle id="spline-active-dot" cx="355" cy="46" r="4.8" fill="#FFFFFF" stroke="#2076FA" stroke-width="2.8"/>
+
+                <!-- Interactive Hover / Tap Scrub Targets -->
+                <circle class="spline-hit-point" data-spline-hit="0" cx="35" cy="108" r="16" fill="transparent"/>
+                <circle class="spline-hit-point" data-spline-hit="1" cx="115" cy="74" r="16" fill="transparent"/>
+                <circle class="spline-hit-point" data-spline-hit="2" cx="195" cy="88" r="16" fill="transparent"/>
+                <circle class="spline-hit-point" data-spline-hit="3" cx="275" cy="62" r="16" fill="transparent"/>
+                <circle class="spline-hit-point" data-spline-hit="4" cx="355" cy="46" r="16" fill="transparent"/>
+                <circle class="spline-hit-point" data-spline-hit="5" cx="435" cy="54" r="16" fill="transparent"/>
+              </svg>
+
+              <div class="spline-months-row" role="group" aria-label="Select month on Earning Overview">
+                <button type="button" class="spline-month-btn" data-spline-idx="0">Jan</button>
+                <button type="button" class="spline-month-btn" data-spline-idx="1">Feb</button>
+                <button type="button" class="spline-month-btn" data-spline-idx="2">Mar</button>
+                <button type="button" class="spline-month-btn" data-spline-idx="3">Apr</button>
+                <button type="button" class="spline-month-btn is-active" data-spline-idx="4">May</button>
+                <button type="button" class="spline-month-btn" data-spline-idx="5">Jun</button>
+              </div>
+            </div>
+
+            <pre class="sr-only"><code id="snippet-spline">&lt;!-- Startive Smooth SVG Area Spline --&gt;
+&lt;svg viewBox="0 0 470 135"&gt;
+  &lt;path d="M 35 108 C 70 104, 85 74, 115 74 C 148 74, 165 88, 195 88 C 230 88, 245 62, 275 62 C 308 62, 325 46, 355 46 C 388 46, 408 54, 435 54"
+        fill="none" stroke="var(--color-brand-primary)" stroke-width="2.75" /&gt;
+&lt;/svg&gt;</code></pre>
+          </article>
+
+          <!-- (d) Segmented Spending Breakdown Bar ("Spending Overview") -->
+          <article class="finlo-widget-card" aria-label="Spending Overview Segmented Breakdown Card">
+            <div class="finlo-widget__top">
+              <span class="finlo-widget__title">
+                <span>Spending Overview</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <button type="button" class="btn-copy-code" data-copy-target="snippet-spending" data-copy-label="Spending Breakdown HTML">Copy HTML</button>
+            </div>
+
+            <div class="finlo-widget__kpi-row">
+              <span class="finlo-widget__kpi tabular-nums">$20,520.32</span>
+              <span class="badge badge--danger tabular-nums">-1.5% ↓</span>
+            </div>
+
+            <div>
+              <span style="display: block; font-size: var(--text-caption); font-weight: 600; color: var(--color-ink-secondary); margin-bottom: 0.55rem;">Spending Breakdown</span>
+              <div class="spending-legend">
+                <button type="button" class="spending-legend__item is-active" data-spend-key="rent">
+                  <span class="spending-legend__label">
+                    <span class="spending-dot" style="background: var(--color-brand-primary);"></span>
+                    <span>House Rent</span>
+                  </span>
+                  <span class="spending-legend__val tabular-nums">$2,000.00</span>
+                </button>
+
+                <button type="button" class="spending-legend__item" data-spend-key="food">
+                  <span class="spending-legend__label">
+                    <span class="spending-dot" style="background: var(--color-brand-sky);"></span>
+                    <span>Food</span>
+                  </span>
+                  <span class="spending-legend__val tabular-nums">$1,500.00</span>
+                </button>
+
+                <button type="button" class="spending-legend__item" data-spend-key="others">
+                  <span class="spending-legend__label">
+                    <span class="spending-dot" style="background: var(--color-brand-200);"></span>
+                    <span>Others</span>
+                  </span>
+                  <span class="spending-legend__val tabular-nums">$800.00</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="segmented-bar-track" role="group" aria-label="Segmented Spending Proportion Bar">
+              <button type="button" class="segmented-bar-fill segmented-bar-fill--rent is-active" data-spend-key="rent" aria-label="House Rent 46.5%"></button>
+              <button type="button" class="segmented-bar-fill segmented-bar-fill--food" data-spend-key="food" aria-label="Food 34.9%"></button>
+              <button type="button" class="segmented-bar-fill segmented-bar-fill--others" data-spend-key="others" aria-label="Others 18.6%"></button>
+            </div>
+
+            <div id="spending-share-readout" style="font-size: var(--text-caption); color: var(--color-ink-secondary);" aria-live="polite">
+              House Rent · $2,000.00 (46.5% of monthly budget)
+            </div>
+
+            <pre class="sr-only"><code id="snippet-spending">&lt;div class="segmented-bar-track"&gt;
+  &lt;div class="segmented-bar-fill segmented-bar-fill--rent" style="width: 46.5%;"&gt;&lt;/div&gt;
+  &lt;div class="segmented-bar-fill segmented-bar-fill--food" style="width: 34.9%;"&gt;&lt;/div&gt;
+  &lt;div class="segmented-bar-fill segmented-bar-fill--others" style="width: 18.6%;"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+
+          <!-- Cash Flow Interactive Vertical Bar Chart Specimen -->
+          <article class="finlo-widget-card finlo-widget-card--wide" aria-label="Cash Flow Interactive Vertical Column Chart">
+            <div class="finlo-widget__top">
+              <div>
+                <span class="finlo-widget__title" style="margin-bottom: 0.3rem;">Cash Flow · Interactive Multi-Series Column Primitive</span>
+                <div class="finlo-widget__kpi-row">
+                  <span id="cashflow-total-kpi" class="finlo-widget__kpi tabular-nums">$342,323.44</span>
+                  <span id="cashflow-active-callout" class="spline-callout" style="margin-bottom: 0;">August 2025: <strong class="tabular-nums">$8,689.20</strong></span>
+                </div>
+              </div>
+
+              <div class="segmented-control" role="tablist" aria-label="Cash Flow Series">
+                <button type="button" role="tab" class="segmented-control__btn is-active" data-cash-tab="Income" aria-selected="true">Income</button>
+                <button type="button" role="tab" class="segmented-control__btn" data-cash-tab="Expense" aria-selected="false">Expense</button>
+                <button type="button" role="tab" class="segmented-control__btn" data-cash-tab="Savings" aria-selected="false">Savings</button>
+              </div>
+            </div>
+
+            <div class="cashflow-bars-stage" role="group" aria-label="Monthly Cash Flow Columns">
+              <button type="button" class="cashflow-col-btn" data-cash-col="0">
+                <span class="cashflow-col-bar" style="height: 42%;"></span>
+                <span class="cashflow-col-label">Apr</span>
+              </button>
+              <button type="button" class="cashflow-col-btn" data-cash-col="1">
+                <span class="cashflow-col-bar" style="height: 56%;"></span>
+                <span class="cashflow-col-label">May</span>
+              </button>
+              <button type="button" class="cashflow-col-btn" data-cash-col="2">
+                <span class="cashflow-col-bar" style="height: 48%;"></span>
+                <span class="cashflow-col-label">Jun</span>
+              </button>
+              <button type="button" class="cashflow-col-btn" data-cash-col="3">
+                <span class="cashflow-col-bar" style="height: 66%;"></span>
+                <span class="cashflow-col-label">Jul</span>
+              </button>
+              <button type="button" class="cashflow-col-btn is-active" data-cash-col="4">
+                <span class="cashflow-col-bar" style="height: 94%;"></span>
+                <span class="cashflow-col-label">Aug</span>
+              </button>
+              <button type="button" class="cashflow-col-btn" data-cash-col="5">
+                <span class="cashflow-col-bar" style="height: 61%;"></span>
+                <span class="cashflow-col-label">Sep</span>
+              </button>
+              <button type="button" class="cashflow-col-btn" data-cash-col="6">
+                <span class="cashflow-col-bar" style="height: 73%;"></span>
+                <span class="cashflow-col-label">Oct</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07 · Navigation Shells, Floating Pill Header & Frosted Overlays
+         =================================================================== -->
+    <section id="navigation" class="kit-section" aria-labelledby="title-navigation">
+      <div class="kit-container">
+        <div class="kit-section__header">
+          <div class="kit-section__heading-group">
+            <div class="kit-eyebrow-row">
+              <span class="kit-step-num">07</span>
+              <span class="kit-eyebrow">Wayfinding &amp; Modal Chrome</span>
+            </div>
+            <h2 id="title-navigation" class="kit-section__title">Navigation Shells &amp; Frosted Overlays</h2>
+            <p class="kit-section__desc">
+              Marketing pages float a crisp white capsule navbar with an obsidian CTA anchor over the sky mesh, while app workspaces pair an obsidian active sidebar rail pill with translucent frosted-glass dialogs.
+            </p>
+          </div>
+          <button type="button" class="btn-copy-code" data-copy-target="snippet-navbar" data-copy-label="Floating Pill Navbar HTML">Copy Navbar HTML</button>
+        </div>
+
+        <!-- Startive Floating White Pill Navbar Specimen -->
+        <div class="nav-specimen-stage" aria-label="Startive Floating Pill Navbar Specimen">
+          <div class="floating-pill-navbar">
+            <span class="floating-pill-navbar__brand">Startive</span>
+            <div class="floating-pill-navbar__links" role="navigation" aria-label="Specimen Marketing Links">
+              <button type="button" class="floating-pill-navbar__link is-active" data-demo-nav>Home</button>
+              <button type="button" class="floating-pill-navbar__link" data-demo-nav>About Us</button>
+              <button type="button" class="floating-pill-navbar__link" data-demo-nav>Blog</button>
+              <button type="button" class="floating-pill-navbar__link" data-demo-nav>Pages</button>
+              <button type="button" class="floating-pill-navbar__link" data-demo-nav>Pricing</button>
+            </div>
+            <button type="button" class="btn btn--obsidian btn--sm" style="border-radius: var(--radius-sm); padding: 0.55rem 1.05rem;">Get Started</button>
+          </div>
+        </div>
+
+        <pre class="sr-only"><code id="snippet-navbar">&lt;header class="floating-pill-navbar"&gt;
+  &lt;a href="/" class="floating-pill-navbar__brand"&gt;Startive&lt;/a&gt;
+  &lt;nav class="floating-pill-navbar__links"&gt;
+    &lt;a href="#home" class="floating-pill-navbar__link is-active"&gt;Home&lt;/a&gt;
+    &lt;a href="#pricing" class="floating-pill-navbar__link"&gt;Pricing&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;a href="#start" class="btn btn--obsidian btn--sm"&gt;Get Started&lt;/a&gt;
+&lt;/header&gt;</code></pre>
+
+        <div class="shells-split-grid">
+          <!-- Finlo Flash Sidebar Navigation Rail Specimen -->
+          <div class="finlo-sidebar-specimen" aria-label="Finlo Flash Sidebar Navigation Specimen">
+            <div class="finlo-sidebar-brand">
+              <span class="finlo-bolt-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              </span>
+              <span>Finlo Flash · Main Menu</span>
+            </div>
+
+            <button type="button" class="finlo-nav-item is-active" data-demo-side>
+              <span class="finlo-nav-item__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Dashboard</span>
+              </span>
+            </button>
+
+            <button type="button" class="finlo-nav-item" data-demo-side>
+              <span class="finlo-nav-item__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span>Wallets</span>
+              </span>
+            </button>
+
+            <button type="button" class="finlo-nav-item" data-demo-side>
+              <span class="finlo-nav-item__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Analytics</span>
+              </span>
+              <span class="finlo-nav-dot" aria-label="New analytics insight"></span>
+            </button>
+
+            <button type="button" class="finlo-nav-item" data-demo-side>
+              <span class="finlo-nav-item__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <span>Transactions</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Upcoming Bill Row + Frosted Overlay & Toast Triggers -->
+          <div class="specimen-wrapper" style="justify-content: space-between;">
+            <div>
+              <div class="specimen-wrapper__head" style="margin-bottom: 0.75rem;">
+                <span class="specimen-wrapper__label">Upcoming Bill &amp; Frosted Dialog Overlay</span>
+                <span class="badge badge--neutral">Esc to dismiss</span>
+              </div>
+
+              <div class="tx-row" style="margin-bottom: 0.9rem;">
+                <div class="tx-row__person">
+                  <span class="tx-avatar" style="background: rgba(248, 49, 41, 0.12); color: #C41E17;" aria-hidden="true">N</span>
+                  <div>
+                    <span class="tx-row__name">Netflix Subscription</span>
+                    <span class="tx-row__meta">June 28, 2026 · <strong class="tabular-nums" style="color: var(--color-ink-primary);">$15.99</strong></span>
+                  </div>
+                </div>
+                <span class="badge badge--neutral">Scheduled</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <button type="button" id="btn-open-glass-modal" class="btn btn--primary btn--sm">
+                <span>Preview Frosted Glass Modal</span>
+              </button>
+              <button type="button" id="btn-trigger-toast-demo" class="btn btn--secondary btn--sm">
+                <span>Trigger Confirmation Toast</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Editorial Closing Banner ("Solve Well. Grow Fast.")
+         =================================================================== -->
+    <section class="kit-section" style="border-bottom: 0; padding-bottom: 1rem;" aria-label="Explore Live Reference Applications">
+      <div class="kit-container">
+        <div class="closing-banner">
+          <div>
+            <h2 class="closing-banner__title">
+              <em>Solve</em> <strong>Well</strong><br>
+              <em>Grow</em> <strong>Fast</strong>
+            </h2>
+            <p class="closing-banner__desc">
+              See every token, gradient, and interactive primitive assembled inside the full Startive SaaS Landing Page and Finlo Flash Multi-View Workspace.
+            </p>
+          </div>
+          <div class="closing-banner__actions">
+            <a href="./inspiration-landing.html" class="btn btn--primary">02 · SaaS Landing Page ↗</a>
+            <a href="./inspiration-dashboard.html" class="btn btn--secondary">03 · Finlo Flash App ↗</a>
+            <button type="button" id="btn-copy-root-footer" class="btn btn--obsidian">Copy :root CSS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="kit-footer">
+    <div class="kit-container kit-footer__inner">
+      <span>Startive Design System v1.0 · Inspired by Oripio Luminous Precision</span>
+      <div class="kit-footer__links">
+        <a href="../index.html">← All Design Systems</a>
+        <a href="./index.html">01 · Design System &amp; UI Kit</a>
+        <a href="./inspiration-landing.html">02 · SaaS Landing Inspiration</a>
+        <a href="./inspiration-dashboard.html">03 · Finlo Flash App &amp; Patterns</a>
+        <a href="./inspiration-gallery.html">04 · Inspiration Boards</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Interactive Frosted Glass Modal Overlay Specimen
+       ===================================================================== -->
+  <div id="kit-demo-modal" class="kit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-demo-title" hidden>
+    <div class="kit-modal">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem;">
+        <span class="kit-eyebrow">Frosted Glass Overlay</span>
+        <button type="button" class="btn-copy-code" data-close-modal aria-label="Close modal">✕ Close</button>
+      </div>
+      <h3 id="modal-demo-title" style="margin: 0 0 0.45rem; font-size: var(--text-heading-md); letter-spacing: -0.02em;">Approve Team Disbursement</h3>
+      <p style="margin: 0 0 1.15rem; font-size: var(--text-body-sm); color: var(--color-ink-secondary); line-height: 1.55;">
+        Translucent surface elevation using <code>backdrop-filter: blur(18px) saturate(160%)</code> with high-contrast obsidian typography and tabular currency totals.
+      </p>
+      <div class="tx-row is-highlighted" style="margin-bottom: 1.25rem;">
+        <div class="tx-row__person">
+          <span class="tx-avatar" style="background: #DBEAFE; color: #1763DB;">AA</span>
+          <div>
+            <span class="tx-row__name">Albert Asher · Product Design</span>
+            <span class="tx-row__status">Instant Treasury Rail</span>
+          </div>
+        </div>
+        <span class="tx-amount-pill tabular-nums">$1,389.00</span>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+        <button type="button" class="btn btn--secondary btn--sm" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--primary btn--sm" data-close-modal>Confirm $1,389.00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Floating Clipboard & Action Confirmation Toast
+       ===================================================================== -->
+  <div id="kit-toast" class="kit-toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5FB85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="kit-toast-text">Copied token</span>
+    <span id="kit-toast-code" class="kit-toast__code">var(--color-brand-primary)</span>
+  </div>
+
+  <script src="./assets/kit.js"></script>
+</body>
+</html>

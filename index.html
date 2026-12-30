@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design Systems Registry · syedashaabali/design-systems</title>
+  <meta name="description" content="Multi-design-system monorepo registry and interactive launcher for syedashaabali/design-systems — portable DESIGN.md specifications, W3C &amp; Tailwind tokens, AI prompt kits, live showcases, and archived inspiration boards.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23FFFFFF'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%235FB85F'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%238AB9FF'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-canvas: #F7F9FC;
+      --bg-surface: #FFFFFF;
+      --bg-ice: #F1F6FD;
+      --bg-obsidian: #010514;
+      --ink-primary: #010514;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --brand-blue: #2076FA;
+      --brand-blue-hover: #1763DB;
+      --brand-tint: #EAF2FF;
+      --border-subtle: #E4ECF5;
+      --border-default: #CFDCEB;
+      --success: #5FB85F;
+      --danger: #F83129;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 2px 8px -2px rgba(15, 45, 110, 0.06), 0 1px 3px rgba(1, 5, 20, 0.03);
+      --shadow-card: 0 14px 38px -10px rgba(15, 45, 110, 0.09), 0 3px 10px -2px rgba(1, 5, 20, 0.04);
+      --shadow-cta: 0 10px 24px -6px rgba(32, 118, 250, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(95% 65% at 12% 0%, rgba(168, 206, 255, 0.38) 0%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(85% 55% at 88% 4%, rgba(154, 198, 255, 0.32) 0%, rgba(255, 255, 255, 0) 55%);
+      background-repeat: no-repeat;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 1220px;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3.2vw, 2rem);
+    }
+
+    /* ---------- Sticky Top Registry Bar ---------- */
+    .hub-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.84);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hub-topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      padding-block: 0.65rem;
+    }
+
+    .hub-repo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .hub-repo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-obsidian);
+      display: inline-grid;
+      grid-template-columns: repeat(2, 6px);
+      gap: 2.5px;
+      place-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-repo-mark span {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+    }
+
+    .hub-repo-path {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hub-repo-path strong {
+      font-weight: 700;
+    }
+
+    .hub-repo-slash {
+      color: var(--ink-muted);
+      margin-inline: 0.15rem;
+    }
+
+    .hub-count-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-blue-hover);
+    }
+
+    .hub-topbar__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hub-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .hub-search input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+      width: 10.5rem;
+    }
+
+    .hub-cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 140ms ease, color 140ms ease, transform 100ms ease;
+    }
+
+    .hub-cmd-chip:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .hub-cmd-chip:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------- Compact Editorial Hero ---------- */
+    .hub-hero {
+      padding-block: clamp(1.6rem, 3vw, 2.35rem) clamp(1.1rem, 2vw, 1.5rem);
+    }
+
+    .hub-hero__grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+    }
+
+    .hub-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .hub-eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--brand-blue);
+    }
+
+    .hub-hero__title {
+      margin: 0.65rem 0 0.4rem;
+      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.034em;
+    }
+
+    .hub-hero__subtitle {
+      margin: 0;
+      max-width: 43rem;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .hub-filter-pills {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-filter-pill {
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .hub-filter-pill.is-active {
+      background: var(--bg-obsidian);
+      color: #FFFFFF;
+    }
+
+    /* ---------- Featured System Card (01 · Startive) ---------- */
+    .registry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .system-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: clamp(1rem, 2.2vw, 1.4rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .system-card__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: clamp(1.25rem, 2.5vw, 1.85rem);
+      align-items: stretch;
+    }
+
+    /* Left Visual Preview Stage + 7-Board Filmstrip */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: var(--bg-ice);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 0.75rem;
+    }
+
+    .preview-stage__main {
+      position: relative;
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 16 / 11.4;
+      text-decoration: none;
+    }
+
+    .preview-stage__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .preview-stage__main:hover .preview-stage__img {
+      transform: scale(1.018);
+    }
+
+    .preview-stage__badge {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(1, 5, 20, 0.82);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .preview-filmstrip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .filmstrip-thumb {
+      padding: 2px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background: var(--bg-surface);
+      cursor: pointer;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+
+    .filmstrip-thumb:hover {
+      transform: translateY(-1px);
+      border-color: #93C5FD;
+    }
+
+    .filmstrip-thumb.is-active {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 2px rgba(32, 118, 250, 0.18);
+    }
+
+    .filmstrip-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    /* Right System Spec & Launch Panel */
+    .system-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .system-info__top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .system-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .system-index-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-blue-hover);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .system-slug {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: var(--bg-ice);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .system-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+    }
+
+    .system-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .system-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .system-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--bg-ice);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+    }
+
+    /* Live Click-to-Copy Palette Chips */
+    .palette-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .block-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .palette-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.58rem 0.28rem 0.34rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 140ms ease, transform 100ms ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .swatch-btn:active {
+      transform: scale(0.96);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(1, 5, 20, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* 4 Direct Interactive Launch Buttons */
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 140ms ease, box-shadow 160ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .launch-btn--primary {
+      background: linear-gradient(180deg, #6EA8FF 0%, #2076FA 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-cta);
+    }
+
+    .launch-btn--obsidian {
+      background: var(--bg-obsidian);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -6px rgba(1, 5, 20, 0.25);
+    }
+
+    .launch-btn--surface {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-default);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .launch-btn--surface:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .launch-btn--ice {
+      background: var(--bg-ice);
+      color: var(--brand-blue-hover);
+      border-color: #C9DCF8;
+    }
+
+    .launch-btn--ice:hover {
+      background: var(--brand-tint);
+      border-color: var(--brand-blue);
+    }
+
+    /* Artifact & Token File Strip */
+    .artifact-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .artifact-link {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 0.16rem 0.42rem;
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .artifact-link:hover {
+      color: var(--brand-blue);
+      border-color: var(--brand-blue);
+      background: var(--brand-tint);
+    }
+
+    /* ---------- 02 · Blueprint Card (_template) ---------- */
+    .blueprint-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3F7FD 100%);
+      border: 1.5px dashed #BBD0EA;
+      border-radius: 22px;
+      padding: clamp(1.1rem, 2.2vw, 1.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .blueprint-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .blueprint-title {
+      margin: 0.55rem 0 0.35rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+    }
+
+    .blueprint-desc {
+      margin: 0 0 0.9rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .blueprint-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .blueprint-tree {
+      margin: 0;
+      padding: 0.9rem 1.05rem;
+      border-radius: 14px;
+      background: var(--bg-obsidian);
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .blueprint-tree .hl {
+      color: #76AEFF;
+    }
+
+    .blueprint-tree .cm {
+      color: #94A3B8;
+    }
+
+    /* ---------- Footer & Toast ---------- */
+    .hub-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding-block: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .hub-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .hub-footer__links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hub-footer__links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hub-footer__links a:hover {
+      color: var(--brand-blue);
+    }
+
+    .hub-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 250;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: var(--bg-obsidian);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px -8px rgba(1, 5, 20, 0.32);
+    }
+
+    @media (max-width: 960px) {
+      .system-card__layout,
+      .blueprint-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .launch-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Registry Header -->
+  <header class="hub-topbar" role="banner">
+    <div class="hub-container hub-topbar__inner">
+      <a href="./index.html" class="hub-repo-brand" aria-label="syedashaabali/design-systems Registry Home">
+        <span class="hub-repo-mark" aria-hidden="true">
+          <span style="background:#2076FA;"></span>
+          <span style="background:#FFFFFF;"></span>
+          <span style="background:#5FB85F;"></span>
+          <span style="background:#8AB9FF;"></span>
+        </span>
+        <span class="hub-repo-path">
+          syedashaabali<span class="hub-repo-slash">/</span><strong>design-systems</strong>
+        </span>
+        <span class="hub-count-pill tabular-nums">01 Active · _template Ready</span>
+      </a>
+
+      <div class="hub-topbar__actions">
+        <label class="hub-search" aria-label="Filter design systems">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="hub-search-input" placeholder="Filter systems or tokens…" autocomplete="off">
+        </label>
+
+        <button type="button" class="hub-cmd-chip" data-copy-cmd="python3 -m http.server 8080" title="Copy local preview server command">
+          <span>$ python3 -m http.server 8080</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Monorepo Hero -->
+  <section class="hub-hero" aria-labelledby="hub-heading">
+    <div class="hub-container hub-hero__grid">
+      <div>
+        <span class="hub-eyebrow">
+          <span class="hub-eyebrow__dot" aria-hidden="true"></span>
+          <span>Multi-Design-System Monorepo &amp; Interactive Launcher</span>
+        </span>
+        <h1 id="hub-heading" class="hub-hero__title">Design Systems Registry</h1>
+        <p class="hub-hero__subtitle">
+          Self-contained design languages pairing LLM-ready <code>DESIGN.md</code> specifications, AI coding-agent prompt kits, W3C &amp; Tailwind CSS tokens, zero-build HTML component laboratories, and original reference boards.
+        </p>
+      </div>
+
+      <div class="hub-filter-pills" role="group" aria-label="Filter Registry Entries">
+        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (2)</button>
+        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (1)</button>
+        <button type="button" class="hub-filter-pill" data-hub-filter="blueprint">Starter Blueprint (1)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog List -->
+  <main class="hub-container registry-list">
+
+    <!-- ===================================================================
+         01 · Startive — Luminous Precision
+         =================================================================== -->
+    <article class="system-card" data-entry-type="system" data-search-text="startive luminous precision oripio fintech saas light sky blue sf pro display 2076fa 010514 5fb85f f83129 f1f6fd finlo flash">
+      <div class="system-card__layout">
+
+        <!-- Left Column: Live Visual Stage + All 7 Original Inspiration Thumbnails -->
+        <div class="preview-stage">
+          <a href="./startive-luminous-precision/index.html" class="preview-stage__main" id="startive-main-link" aria-label="Launch Startive Design System &amp; UI Kit">
+            <img
+              id="startive-active-preview"
+              src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg"
+              alt="Startive — Luminous Precision Full SaaS Landing Page &amp; Finlo Flash Workspace Overview"
+              width="2000"
+              height="1525"
+              loading="eager"
+              decoding="sync"
+              class="preview-stage__img"
+            >
+            <span class="preview-stage__badge" id="startive-active-caption">01 / 07 · Full Landing &amp; Bento Overview</span>
+          </a>
+
+          <!-- Interactive 7-Board Reference Filmstrip (renders all 7 local .jpg screenshots) -->
+          <div class="preview-filmstrip" role="group" aria-label="Preview all 7 Startive original inspiration boards">
+            <button
+              type="button"
+              class="filmstrip-thumb is-active"
+              data-preview-src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg"
+              data-preview-caption="01 / 07 · Full Landing &amp; Bento Overview"
+              aria-label="Preview Board 01: Full Landing Overview">
+              <img src="./startive-luminous-precision/inspiration/01-full-landing-overview.jpg" alt="Board 01 thumbnail" width="2000" height="1525" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/02-angled-collage-ux-problem.jpg"
+              data-preview-caption="02 / 07 · Angled Section Collage &amp; UX Problem Thesis"
+              aria-label="Preview Board 02: Angled Collage and UX Problem">
+              <img src="./startive-luminous-precision/inspiration/02-angled-collage-ux-problem.jpg" alt="Board 02 thumbnail" width="2000" height="1367" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/03-desktop-mobile-responsive.jpg"
+              data-preview-caption="03 / 07 · Desktop (1200px) &amp; Mobile (390px) Responsive"
+              aria-label="Preview Board 03: Desktop and Mobile Responsive">
+              <img src="./startive-luminous-precision/inspiration/03-desktop-mobile-responsive.jpg" alt="Board 03 thumbnail" width="2000" height="1520" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/04-hardware-presentation.jpg"
+              data-preview-caption="04 / 07 · Hardware Presentation &amp; Frosted Glass Bezel"
+              aria-label="Preview Board 04: Hardware Presentation">
+              <img src="./startive-luminous-precision/inspiration/04-hardware-presentation.jpg" alt="Board 04 thumbnail" width="2000" height="1557" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/05-bento-testimonials-faq-detail.jpg"
+              data-preview-caption="05 / 07 · Finlo Flash KPIs, Bento Funnel, Quotes &amp; FAQ"
+              aria-label="Preview Board 05: Bento, Testimonials and FAQ">
+              <img src="./startive-luminous-precision/inspiration/05-bento-testimonials-faq-detail.jpg" alt="Board 05 thumbnail" width="1946" height="1694" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/06-oripio-official-style-guide.jpg"
+              data-preview-caption="06 / 07 · Official Oripio Style-Guide (#2076FA · SF Pro Display)"
+              aria-label="Preview Board 06: Official Oripio Style-Guide">
+              <img src="./startive-luminous-precision/inspiration/06-oripio-official-style-guide.jpg" alt="Board 06 thumbnail" width="1934" height="1476" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./startive-luminous-precision/inspiration/07-editorial-closing-cta.jpg"
+              data-preview-caption="07 / 07 · Solve Well / Grow Fast Editorial Closing CTA"
+              aria-label="Preview Board 07: Editorial Closing CTA">
+              <img src="./startive-luminous-precision/inspiration/07-editorial-closing-cta.jpg" alt="Board 07 thumbnail" width="2000" height="827" loading="eager">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Metadata, Live Swatches, 4 Direct Launchers & Specs -->
+        <div class="system-info">
+          <div class="system-info__top">
+            <div class="system-header-row">
+              <span class="system-index-badge">01 · Production System</span>
+              <code class="system-slug">./startive-luminous-precision/</code>
+            </div>
+
+            <h2 class="system-title">Startive — Luminous Precision</h2>
+            <p class="system-desc">
+              Light-first SaaS &amp; FinTech design language inspired by Startive / Oripio: atmospheric sky-blue beams, pure white &amp; cool ice surface layering, translucent frosted-glass product bezels, razor-sharp obsidian anchors, and tabular financial telemetry.
+            </p>
+
+            <div class="system-tags" aria-label="System Characteristics">
+              <span class="system-tag">SF Pro Display</span>
+              <span class="system-tag">Light-First SaaS &amp; FinTech</span>
+              <span class="system-tag tabular-nums">20.4:1 AAA Obsidian Ink</span>
+              <span class="system-tag tabular-nums">7 Original Boards</span>
+            </div>
+          </div>
+
+          <!-- Click-to-Copy Palette Strip -->
+          <div class="palette-block">
+            <span class="block-label">Canonical Color Primitives (Click to Copy HEX)</span>
+            <div class="palette-strip">
+              <button type="button" class="swatch-btn" data-copy-cmd="#2076FA" title="Copy Royal Brand Blue #2076FA">
+                <span class="swatch-dot" style="background:#2076FA;"></span>
+                <span>#2076FA</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#010514" title="Copy Deep Obsidian Ink #010514">
+                <span class="swatch-dot" style="background:#010514;"></span>
+                <span>#010514</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#F1F6FD" title="Copy Cool Ice Surface #F1F6FD">
+                <span class="swatch-dot" style="background:#F1F6FD;"></span>
+                <span>#F1F6FD</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#FFFFFF" title="Copy Pure White Surface #FFFFFF">
+                <span class="swatch-dot" style="background:#FFFFFF;"></span>
+                <span>#FFFFFF</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#5FB85F" title="Copy Semantic Growth Green #5FB85F">
+                <span class="swatch-dot" style="background:#5FB85F;"></span>
+                <span>#5FB85F</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#F83129" title="Copy Semantic Alert Red #F83129">
+                <span class="swatch-dot" style="background:#F83129;"></span>
+                <span>#F83129</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Direct Interactive Suite Launch Buttons -->
+          <div class="palette-block">
+            <span class="block-label">Interactive Browser Surfaces</span>
+            <div class="launch-grid">
+              <a href="./startive-luminous-precision/index.html" class="launch-btn launch-btn--primary">
+                <span>01 · UI Kit &amp; Token Lab</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./startive-luminous-precision/inspiration-landing.html" class="launch-btn launch-btn--obsidian">
+                <span>02 · SaaS Landing Showcase</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./startive-luminous-precision/inspiration-dashboard.html" class="launch-btn launch-btn--surface">
+                <span>03 · Finlo Flash App Shell</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./startive-luminous-precision/inspiration-gallery.html" class="launch-btn launch-btn--ice">
+                <span>04 · Inspiration Gallery (7)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Artifact & Token Exports -->
+          <div class="artifact-links" aria-label="Specification and Token Files">
+            <a href="./startive-luminous-precision/DESIGN.md" class="artifact-link">DESIGN.md</a>
+            <a href="./startive-luminous-precision/AI_PROMPT_KIT.md" class="artifact-link">AI_PROMPT_KIT.md</a>
+            <a href="./startive-luminous-precision/tokens/tokens.css" class="artifact-link">tokens/tokens.css</a>
+            <a href="./startive-luminous-precision/tokens/design-tokens.json" class="artifact-link">tokens/design-tokens.json</a>
+            <a href="./startive-luminous-precision/tokens/tailwind-v4-theme.css" class="artifact-link">tailwind-v4-theme.css</a>
+            <a href="./startive-luminous-precision/inspiration/README.md" class="artifact-link">inspiration/README.md</a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================
+         02 · Next Design System Starter Blueprint (_template)
+         =================================================================== -->
+    <article class="blueprint-card" data-entry-type="blueprint" data-search-text="template starter blueprint next design system scaffold onboarding checklist w3c tailwind">
+      <div>
+        <span class="blueprint-badge">02 · Extensible Monorepo Blueprint</span>
+        <h2 class="blueprint-title">Next Design System (<code>./_template/</code>)</h2>
+        <p class="blueprint-desc">
+          Ready-to-clone architectural contract for adding future design systems to <code>syedashaabali/design-systems</code>. Standardized around portable <code>DESIGN.md</code> specs, AI coding prompts, W3C &amp; Tailwind token exports, interactive offline HTML previews, and numbered source reference boards.
+        </p>
+        <div class="blueprint-actions">
+          <a href="./_template/README.md" class="launch-btn launch-btn--obsidian">
+            <span>Open _template/README.md Guide</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="launch-btn launch-btn--surface" data-copy-cmd="mkdir -p new-system-slug/{tokens,inspiration,assets}" style="cursor:pointer;font-family:inherit;">
+            <span>Copy Folder Scaffold Command</span>
+          </button>
+        </div>
+      </div>
+
+      <pre class="blueprint-tree" aria-label="Standard Design System Directory Structure"><code><span class="hl">&lt;system-slug&gt;/</span>
+├── DESIGN.md              <span class="cm"># LLM &amp; human design spec</span>
+├── AI_PROMPT_KIT.md       <span class="cm"># Cursor / Claude / AGY prompts</span>
+├── README.md              <span class="cm"># Quickstart &amp; thumbnails</span>
+├── <span class="hl">tokens/</span>                <span class="cm"># CSS, W3C JSON, Tailwind v3/v4</span>
+├── <span class="hl">inspiration/</span>           <span class="cm"># Original .jpg/.png + README</span>
+└── index.html             <span class="cm"># Interactive UI Kit + ← All Systems</span></code></pre>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="hub-footer">
+    <div class="hub-container hub-footer__inner">
+      <span><strong>syedashaabali/design-systems</strong> · Zero-build static registry ready for localhost &amp; GitHub Pages</span>
+      <div class="hub-footer__links">
+        <a href="./README.md">Monorepo README.md</a>
+        <a href="./startive-luminous-precision/index.html">01 · Startive Suite</a>
+        <a href="./startive-luminous-precision/inspiration-gallery.html">7 Original Inspiration Boards</a>
+        <a href="./_template/README.md">_template Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="hub-toast" class="hub-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5FB85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="hub-toast-text">Copied</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const toast = document.getElementById('hub-toast');
+      const toastText = document.getElementById('hub-toast-text');
+      let toastTimer = null;
+
+      function notify(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 2200);
+      }
+
+      // 1. Copy HEX / Shell Command buttons
+      document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy-cmd') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => notify('Copied: ' + text),
+              () => notify(text)
+            );
+          } else {
+            notify(text);
+          }
+        });
+      });
+
+      // 2. Interactive 7-Board Filmstrip Switcher on Startive Card
+      const mainPreview = document.getElementById('startive-active-preview');
+      const mainCaption = document.getElementById('startive-active-caption');
+      const thumbs = Array.from(document.querySelectorAll('.filmstrip-thumb'));
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const src = thumb.getAttribute('data-preview-src');
+          const cap = thumb.getAttribute('data-preview-caption');
+          if (mainPreview && src) mainPreview.src = src;
+          if (mainCaption && cap) mainCaption.textContent = cap;
+          thumbs.forEach((t) => t.classList.toggle('is-active', t === thumb));
+        });
+      });
+
+      // 3. Registry Filter Pills & Live Search Input
+      const filterPills = Array.from(document.querySelectorAll('[data-hub-filter]'));
+      const searchInput = document.getElementById('hub-search-input');
+      const entries = Array.from(document.querySelectorAll('[data-entry-type]'));
+      let activeType = 'all';
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        entries.forEach((entry) => {
+          const type = entry.getAttribute('data-entry-type');
+          const hay = (entry.getAttribute('data-search-text') || '').toLowerCase();
+          const typeOk = activeType === 'all' || type === activeType;
+          const queryOk = !q || hay.includes(q);
+          entry.hidden = !(typeOk && queryOk);
+        });
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeType = pill.getAttribute('data-hub-filter') || 'all';
+          filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+</body>
+</html>

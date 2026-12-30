@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>04 · Original Inspiration Boards — Startive Design System ("Luminous Precision")</title>
+  <meta name="description" content="Interactive visual archive of all 7 original Startive and Oripio inspiration boards, with extracted CSS tokens, architectural notes, and full-resolution lightbox inspection.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232076FA'/%3E%3Cpath d='M18.2 6L10 17.4h5.6L13.8 26 22 14.6h-5.6L18.2 6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
+</head>
+<body class="gallery-page">
+
+  <!-- Shared Cross-Page Suite Switcher -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Startive Design System Home">
+          <span class="suite-switcher__brand-mark" aria-hidden="true" style="width:24px;height:24px;border-radius:6px;background:var(--gradient-cta-primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+            </svg>
+          </span>
+          <span>Startive Design Suite</span>
+        </a>
+      </div>
+      <nav class="suite-switcher__nav" aria-label="Design System Suite Pages">
+        <a href="./index.html" class="suite-switcher__link">01 · Design System &amp; UI Kit</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · SaaS Landing Inspiration</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Finlo Flash App &amp; Patterns</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link active is-active" aria-current="page">04 · Inspiration Boards</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact Atmospheric Hero Header -->
+  <section class="gallery-hero" aria-labelledby="gallery-heading">
+    <div class="gallery-container gallery-hero__top">
+      <div class="gallery-hero__copy">
+        <div class="gallery-capsule">
+          <span class="gallery-capsule__badge">7 Source Boards</span>
+          <span>Original Startive &amp; Oripio Visual Reference Archive</span>
+        </div>
+        <h1 id="gallery-heading" class="gallery-hero__title">
+          <span class="gallery-hero__title-fade">Source inspiration &amp;</span> token provenance
+        </h1>
+        <p class="gallery-hero__subtitle">
+          Every color primitive, frosted-glass bezel, SF Pro Display scale, and Bento workflow pattern in Startive was distilled directly from these seven original design boards. Click any board to inspect full resolution or click any token chip to copy.
+        </p>
+      </div>
+
+      <div class="gallery-hero__meta" aria-label="Archive Summary">
+        <div class="gallery-stat-chip">
+          <span class="gallery-stat-chip__label">Reference Set</span>
+          <span class="gallery-stat-chip__val tabular-nums">07 Original JPEGs</span>
+        </div>
+        <div class="gallery-stat-chip">
+          <span class="gallery-stat-chip__label">Core Anchor</span>
+          <span class="gallery-stat-chip__val tabular-nums">#2076FA · #010514</span>
+        </div>
+        <div class="gallery-stat-chip">
+          <span class="gallery-stat-chip__label">Markdown Spec</span>
+          <a href="./inspiration/README.md" class="gallery-stat-chip__val" style="color:var(--color-brand-primary);text-decoration:none;">inspiration/README.md ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Filter & Grid View Mode Bar -->
+  <div class="gallery-toolbar-wrap">
+    <div class="gallery-container gallery-toolbar">
+      <div class="gallery-filters" role="group" aria-label="Filter Inspiration Boards">
+        <button type="button" class="gallery-filter-btn is-active" data-filter="all" aria-pressed="true">All 7 Boards</button>
+        <button type="button" class="gallery-filter-btn" data-filter="tokens" aria-pressed="false">Style-Guide &amp; Tokens</button>
+        <button type="button" class="gallery-filter-btn" data-filter="landing" aria-pressed="false">Landing &amp; Bento</button>
+        <button type="button" class="gallery-filter-btn" data-filter="responsive" aria-pressed="false">Responsive &amp; App KPIs</button>
+        <button type="button" class="gallery-filter-btn" data-filter="editorial" aria-pressed="false">Hardware &amp; Editorial</button>
+      </div>
+
+      <div class="gallery-view-toggle" role="group" aria-label="Gallery Layout Density">
+        <button type="button" class="gallery-view-btn is-active" data-view-mode="grid" aria-pressed="true">2-Col Gallery</button>
+        <button type="button" class="gallery-view-btn" data-view-mode="single" aria-pressed="false">1-Col Full Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 7-Board Visual Archive -->
+  <main class="gallery-main">
+    <div class="gallery-container">
+      <div class="boards-grid" id="boards-grid">
+
+        <!-- Board 01 -->
+        <article class="board-card" data-board-card data-category="landing">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 01: Full Landing Page Architecture in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/01-full-landing-overview.jpg"
+                alt="01 — Startive Full SaaS Landing Page Overview with Sky-Mesh Hero, Finlo Flash Dashboard, 4-Card Feature Strip, and 3+2 Bento Workflow Grid"
+                width="2000"
+                height="1525"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">01</span>
+                <span class="board-card__category">Full Scroll Architecture</span>
+              </span>
+              <code class="board-card__file">01-full-landing-overview.jpg</code>
+            </div>
+            <h2 class="board-card__title">Full Landing Page Scroll Rhythm &amp; Bento Cadence</h2>
+            <p class="board-card__desc">
+              Establishes the atmospheric sky-mesh hero, floating pill navbar with obsidian CTA, embedded Finlo Flash preview, 1-of-4 royal-blue spotlight rhythm, and asymmetric 3+2 Bento workflow stages.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="var(--gradient-hero-mesh)">
+                <span class="token-chip__dot" style="background:linear-gradient(135deg,#A8CEFF,#FFFFFF);"></span>
+                --gradient-hero-mesh
+              </button>
+              <button type="button" class="token-chip" data-copy-token="#2076FA">
+                <span class="token-chip__dot" style="background:#2076FA;"></span>
+                #2076FA
+              </button>
+              <button type="button" class="token-chip" data-copy-token="#F1F6FD">
+                <span class="token-chip__dot" style="background:#F1F6FD;"></span>
+                #F1F6FD Ice
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">2000 × 1525 px · JPEG</span>
+              <a href="./inspiration-landing.html" class="board-card__surface-link">Live in 02 · SaaS Landing →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 02 -->
+        <article class="board-card" data-board-card data-category="landing">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 02: Angled Section Collage and UX Problem Thesis in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/02-angled-collage-ux-problem.jpg"
+                alt="02 — Angled Startive UI Section Collage and Five Core SaaS UX Conversion Problems"
+                width="2000"
+                height="1367"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">02</span>
+                <span class="board-card__category">UX Thesis &amp; Storytelling</span>
+              </span>
+              <code class="board-card__file">02-angled-collage-ux-problem.jpg</code>
+            </div>
+            <h2 class="board-card__title">Angled Section Collage &amp; Core SaaS UX Problem Thesis</h2>
+            <p class="board-card__desc">
+              Documents the 5 SaaS conversion failures solved by Startive: single-focal-accent budgeting, interactive product micro-UIs, 50/50 accordion split storytelling, and disciplined CTA hierarchy.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="var(--gradient-feature-active)">
+                <span class="token-chip__dot" style="background:linear-gradient(165deg,#2076FA,#82B5FF);"></span>
+                --gradient-feature-active
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--shadow-card)">
+                <span class="token-chip__dot" style="background:#EAF2FF;"></span>
+                --shadow-card
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">2000 × 1367 px · JPEG</span>
+              <a href="./DESIGN.md" class="board-card__surface-link">Codified in DESIGN.md §1 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 03 -->
+        <article class="board-card" data-board-card data-category="responsive landing">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 03: Desktop and Mobile Responsive Layout Comparison in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/03-desktop-mobile-responsive.jpg"
+                alt="03 — Desktop 1200px and Mobile 390px Responsive Adaptation Comparison"
+                width="2000"
+                height="1520"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">03</span>
+                <span class="board-card__category">Responsive System</span>
+              </span>
+              <code class="board-card__file">03-desktop-mobile-responsive.jpg</code>
+            </div>
+            <h2 class="board-card__title">Desktop (1200px) &amp; Mobile (390px) Responsive Reflow</h2>
+            <p class="board-card__desc">
+              Illustrates how the floating pill navbar condenses into a 3-part mobile triad (hamburger, centered Startive brand, compact obsidian CTA) while 4-column feature cards stack cleanly without overflow.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="var(--text-display-xl)">
+                <span class="token-chip__dot" style="background:#010514;"></span>
+                clamp(2.75rem, 5.2vw, 4.25rem)
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--radius-pill)">
+                <span class="token-chip__dot" style="background:#FFFFFF;"></span>
+                --radius-pill
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">2000 × 1520 px · JPEG</span>
+              <a href="./inspiration-landing.html" class="board-card__surface-link">Test Responsive Navbar →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 04 -->
+        <article class="board-card" data-board-card data-category="editorial">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 04: Hardware Presentation on Laptop Screen in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/04-hardware-presentation.jpg"
+                alt="04 — Startive Hero Surface Displayed on Space-Black Laptop Hardware"
+                width="2000"
+                height="1557"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">04</span>
+                <span class="board-card__category">Optical Contrast &amp; Glass</span>
+              </span>
+              <code class="board-card__file">04-hardware-presentation.jpg</code>
+            </div>
+            <h2 class="board-card__title">Hardware Presentation &amp; Frosted Bezel Luminance</h2>
+            <p class="board-card__desc">
+              Validates how light-first atmospheric sky gradients, dual-tone display headlines, glossy sky-to-royal buttons, and translucent frosted-glass dashboard bezels project authority on Retina displays.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="var(--blur-glass)">
+                <span class="token-chip__dot" style="background:#DBEAFE;"></span>
+                blur(18px) saturate(160%)
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--gradient-cta-primary)">
+                <span class="token-chip__dot" style="background:linear-gradient(180deg,#6EA8FF,#2076FA);"></span>
+                --gradient-cta-primary
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">2000 × 1557 px · JPEG</span>
+              <a href="./index.html#surfaces" class="board-card__surface-link">Inspect Glass Tokens →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 05 -->
+        <article class="board-card" data-board-card data-category="responsive landing">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 05: Finlo Flash Dashboard KPIs, Bento Funnel Charts, Testimonials, and FAQ in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/05-bento-testimonials-faq-detail.jpg"
+                alt="05 — Close-up of Finlo Flash KPI Cards, Bento Sales Funnel Telemetry, Executive Testimonial, and Capsule FAQ"
+                width="1946"
+                height="1694"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">05</span>
+                <span class="board-card__category">Finlo Flash &amp; Data Viz</span>
+              </span>
+              <code class="board-card__file">05-bento-testimonials-faq-detail.jpg</code>
+            </div>
+            <h2 class="board-card__title">Finlo Flash App Shell, Bento Telemetry, Quotes &amp; FAQ</h2>
+            <p class="board-card__desc">
+              Close-up study of the obsidian active sidebar pill, tabular KPI cards ($20,520.32 &amp; $342,323.44 Cash Flow), semantic growth/alert pills (+15% ↑ / +1.5% ↓), executive quotes, and ice FAQ capsules.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="#5FB85F">
+                <span class="token-chip__dot" style="background:#5FB85F;"></span>
+                #5FB85F
+              </button>
+              <button type="button" class="token-chip" data-copy-token="#F83129">
+                <span class="token-chip__dot" style="background:#F83129;"></span>
+                #F83129
+              </button>
+              <button type="button" class="token-chip" data-copy-token="tabular-nums">
+                <span class="token-chip__dot" style="background:#010514;"></span>
+                tabular-nums
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">1946 × 1694 px · JPEG</span>
+              <a href="./inspiration-dashboard.html" class="board-card__surface-link">Live in 03 · Finlo Flash App →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 06 -->
+        <article class="board-card" data-board-card data-category="tokens">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 06: Official Oripio Style-Guide Monument in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/06-oripio-official-style-guide.jpg"
+                alt="06 — Official Oripio Style-Guide Defining #2076FA, #FFFFFF, SF Pro Display, #5FB85F, #F83129, and #010514"
+                width="1934"
+                height="1476"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">06</span>
+                <span class="board-card__category">Canonical Style-Guide</span>
+              </span>
+              <code class="board-card__file">06-oripio-official-style-guide.jpg</code>
+            </div>
+            <h2 class="board-card__title">Official Oripio Style-Guide Monument &amp; Core Primitives</h2>
+            <p class="board-card__desc">
+              The authoritative token source defining Royal Blue (#2076FA), Pure White (#FFFFFF), the signature SF Pro Display blend stage, Growth Green (#5FB85F), Alert Red (#F83129), and Obsidian (#010514).
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="#2076FA">
+                <span class="token-chip__dot" style="background:#2076FA;"></span>
+                #2076FA
+              </button>
+              <button type="button" class="token-chip" data-copy-token="#FFFFFF">
+                <span class="token-chip__dot" style="background:#FFFFFF;"></span>
+                #FFFFFF
+              </button>
+              <button type="button" class="token-chip" data-copy-token="#010514">
+                <span class="token-chip__dot" style="background:#010514;"></span>
+                #010514
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--font-sans)">
+                <span class="token-chip__dot" style="background:linear-gradient(115deg,#2076FA,#FFFFFF);"></span>
+                SF Pro Display
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">1934 × 1476 px · JPEG</span>
+              <a href="./index.html#palette" class="board-card__surface-link">Interactive Monument in 01 · UI Kit →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 07 (Wide Panoramic Editorial Banner) -->
+        <article class="board-card board-card--wide" data-board-card data-category="editorial">
+          <div class="board-card__bezel" role="button" tabindex="0" aria-label="Inspect Board 07: Solve Well Grow Fast Editorial Closing CTA Banner in full resolution">
+            <div class="board-card__img-wrap">
+              <img
+                src="./inspiration/07-editorial-closing-cta.jpg"
+                alt="07 — Solve Well Grow Fast Editorial Closing Banner with Italic-Bold Contrast and Tilted Startive Hero Preview"
+                width="2000"
+                height="827"
+                loading="eager"
+                decoding="sync"
+                class="board-card__img"
+              >
+            </div>
+            <span class="board-card__zoom-pill">⤢ Inspect Full-Res</span>
+          </div>
+          <div class="board-card__body">
+            <div class="board-card__header">
+              <span class="board-card__num-group">
+                <span class="board-card__num tabular-nums">07</span>
+                <span class="board-card__category">Editorial Closing Signature</span>
+              </span>
+              <code class="board-card__file">07-editorial-closing-cta.jpg</code>
+            </div>
+            <h2 class="board-card__title">“Solve Well / Grow Fast” Editorial Closing Banner</h2>
+            <p class="board-card__desc">
+              Pairs light italic and bold roman display contrast (“Solve Well / Grow Fast”) over a soft diagonal ice-sky gradient container, accented by a white capsule pill CTA with an obsidian circular plus badge and tilted hero preview.
+            </p>
+            <div class="board-card__tokens">
+              <button type="button" class="token-chip" data-copy-token="var(--gradient-footer-banner)">
+                <span class="token-chip__dot" style="background:linear-gradient(135deg,#EEF4FC,#E8F1FF);"></span>
+                --gradient-footer-banner
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--radius-2xl)">
+                <span class="token-chip__dot" style="background:#F1F6FD;"></span>
+                --radius-2xl (32px)
+              </button>
+              <button type="button" class="token-chip" data-copy-token="var(--tracking-display-xl)">
+                <span class="token-chip__dot" style="background:#010514;"></span>
+                -0.035em Tracking
+              </button>
+            </div>
+            <div class="board-card__footer">
+              <span class="board-card__dim tabular-nums">2000 × 827 px · Panoramic JPEG</span>
+              <a href="./inspiration-landing.html" class="board-card__surface-link">Live Closing Section in 02 · Landing →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="gallery-footer">
+    <div class="gallery-container gallery-footer__inner">
+      <span>Startive Design System v1.0 · All 7 Original Reference Boards Archived Locally</span>
+      <div class="gallery-footer__links">
+        <a href="../index.html">← All Design Systems</a>
+        <a href="./index.html">01 · Design System &amp; UI Kit</a>
+        <a href="./inspiration-landing.html">02 · SaaS Landing Inspiration</a>
+        <a href="./inspiration-dashboard.html">03 · Finlo Flash App &amp; Patterns</a>
+        <a href="./inspiration/README.md">Markdown Gallery</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Keyboard-Accessible Lightbox Modal -->
+  <div id="board-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__dialog">
+      <div class="lightbox__topbar">
+        <div class="lightbox__meta">
+          <span id="lightbox-num" class="board-card__num tabular-nums">01 / 07</span>
+          <h3 id="lightbox-title" class="lightbox__title">Full Landing Page Scroll Rhythm</h3>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" id="lightbox-prev" class="lightbox__btn" aria-label="Previous board">← Prev</button>
+          <button type="button" id="lightbox-next" class="lightbox__btn" aria-label="Next board">Next →</button>
+          <button type="button" id="lightbox-zoom" class="lightbox__btn">1:1 Zoom</button>
+          <button type="button" id="lightbox-close" class="lightbox__btn" aria-label="Close lightbox">✕ Close</button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightbox-img" src="./inspiration/01-full-landing-overview.jpg" alt="" class="lightbox__img">
+      </div>
+      <div class="lightbox__caption">
+        <span id="lightbox-desc"></span>
+        <code id="lightbox-file" class="board-card__file">01-full-landing-overview.jpg</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clipboard Confirmation Toast -->
+  <div id="gallery-toast" class="gallery-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5FB85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="gallery-toast-text">Copied token</span>
+  </div>
+
+  <script src="./assets/gallery.js"></script>
+</body>
+</html>

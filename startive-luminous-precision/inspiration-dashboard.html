@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>03 · Finlo Flash App &amp; UI Patterns — Startive Design System</title>
+  <meta name="description" content="Full-screen Finlo Flash SaaS financial workspace and multi-view inner-app UI pattern gallery built on the Startive Design System.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232076FA'/%3E%3Cpath d='M18.2 6L10 17.4h5.6L13.8 26 22 14.6h-5.6L18.2 6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/dashboard.css">
+</head>
+<body class="finlo-page">
+
+  <!-- Shared Cross-Page Suite Switcher -->
+  <nav class="suite-switcher" aria-label="Startive Suite Navigation">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Startive Design System Home">
+          <span class="suite-switcher__emblem" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15.4 9.2L22 12L15.4 14.8L12 22L8.6 14.8L2 12L8.6 9.2L12 2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="suite-switcher__title">Startive</span>
+          <span class="suite-switcher__tag">UI Suite</span>
+        </a>
+      </div>
+
+      <div class="suite-switcher__links" role="navigation" aria-label="Suite Pages">
+        <a href="./index.html" class="suite-switcher__link">01 · Design System &amp; UI Kit</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · SaaS Landing Inspiration</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link is-active active" aria-current="page">03 · Finlo Flash App &amp; Patterns</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Inspiration Boards</a>
+      </div>
+
+      <div class="suite-switcher__actions">
+        <button type="button" class="suite-cmd-trigger" data-open-cmd aria-label="Open Command Palette (Command K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span>Command</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Atmospheric Top Canvas + Pattern View Switcher Bar -->
+  <div class="finlo-stage">
+    <section class="pattern-header" aria-label="Inner-App Pattern Switcher">
+      <div class="pattern-header__copy">
+        <span class="eyebrow-pill">
+          <span class="eyebrow-pill__badge">App UI</span>
+          <span>Finlo Flash Workspace &amp; Inner-Page Patterns</span>
+        </span>
+        <p class="pattern-header__desc">Explore four reusable SaaS product views—executive analytics, tabular ledgers, virtual cards &amp; payment forms, and split-screen onboarding.</p>
+      </div>
+
+      <div class="pattern-tabs" role="tablist" aria-label="SaaS Inner-App Pattern Views">
+        <button type="button" role="tab" id="tab-dashboard" class="pattern-tab is-active" aria-selected="true" aria-controls="panel-dashboard" data-view-target="dashboard">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.8"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" role="tab" id="tab-transactions" class="pattern-tab" aria-selected="false" aria-controls="panel-transactions" data-view-target="transactions">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M3 12h18"></path>
+            <path d="M3 18h12"></path>
+          </svg>
+          <span>Transactions</span>
+        </button>
+        <button type="button" role="tab" id="tab-wallets" class="pattern-tab" aria-selected="false" aria-controls="panel-wallets" data-view-target="wallets">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="M2 10h20"></path>
+          </svg>
+          <span>Wallets</span>
+        </button>
+        <button type="button" role="tab" id="tab-auth" class="pattern-tab" aria-selected="false" aria-controls="panel-auth" data-view-target="auth">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>Auth</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Frosted-Glass Finlo Flash SaaS Workspace Bezel -->
+    <div class="finlo-bezel">
+      <div class="finlo-shell" id="finlo-shell">
+
+        <!-- Mobile Drawer Backdrop Scrim -->
+        <div class="finlo-sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+        <!-- Finlo Flash Left Sidebar -->
+        <aside class="finlo-sidebar" id="finlo-sidebar" aria-label="Finlo Flash Workspace Navigation">
+          <div class="finlo-sidebar__head">
+            <button type="button" class="finlo-brand" data-view-jump="dashboard" aria-label="Finlo Flash Home">
+              <span class="finlo-brand__bolt" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M13.5 2.5L5.8 13.2H12L10.5 21.5L18.2 10.8H12L13.5 2.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="finlo-brand__name">Finlo Flash</span>
+            </button>
+
+            <button type="button" class="finlo-rail-toggle" id="sidebar-collapse-btn" title="Toggle compact sidebar rail" aria-label="Toggle compact sidebar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="finlo-drawer-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Search Command Trigger -->
+          <div class="finlo-sidebar__search">
+            <button type="button" class="finlo-search-btn" data-open-cmd aria-label="Search workspace or run command (Command K)">
+              <span class="finlo-search-btn__left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <span class="finlo-search-btn__label">Search</span>
+              </span>
+              <kbd class="finlo-search-btn__kbd">⌘ K</kbd>
+            </button>
+          </div>
+
+          <!-- Navigation Menu Groups -->
+          <div class="finlo-sidebar__scroll">
+            <div class="finlo-nav-group">
+              <p class="finlo-nav-group__title">MAIN MENU</p>
+              <ul class="finlo-nav-list">
+                <li>
+                  <button type="button" class="finlo-nav-item is-active" data-nav-item data-view-jump="dashboard">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1.8"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
+                    </svg>
+                    <span class="finlo-nav-item__text">Dashboard</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="wallets">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"></path>
+                      <rect x="15" y="9" width="7" height="6" rx="1.5"></rect>
+                    </svg>
+                    <span class="finlo-nav-item__text">Wallets</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="dashboard" data-nav-subaction="analytics">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                      <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Analytics</span>
+                    <span class="finlo-nav-dot" title="Live cash flow insights ready" aria-label="New insight indicator"></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="transactions">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                      <path d="M7 9h10M7 13h6"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Transactions</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="transactions" data-nav-subaction="invoices">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Invoices</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="finlo-nav-group">
+              <p class="finlo-nav-group__title">FEATURES</p>
+              <ul class="finlo-nav-list">
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="dashboard" data-nav-subaction="recurring">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                      <path d="M3 3v5h5"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Recurring</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="dashboard" data-nav-subaction="subscriptions">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M5 20a7 7 0 0 1 14 0"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Subscriptions</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-open-cmd>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Feedback</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="finlo-nav-group">
+              <p class="finlo-nav-group__title">GENERAL</p>
+              <ul class="finlo-nav-list">
+                <li>
+                  <button type="button" class="finlo-nav-item" data-nav-item data-view-jump="auth">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="finlo-nav-item__text">Settings &amp; Auth</span>
+                    <span class="finlo-nav-tag">UI</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="finlo-sidebar__foot">
+            <div class="finlo-vault-chip">
+              <div class="finlo-vault-chip__row">
+                <span class="finlo-vault-chip__dot"></span>
+                <span class="finlo-vault-chip__title">Treasury Sync Live</span>
+              </div>
+              <p class="finlo-vault-chip__sub">SOC2 Type II · Multi-currency</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main SaaS Workspace -->
+        <div class="finlo-main">
+
+          <!-- Workspace Topbar -->
+          <header class="finlo-topbar">
+            <div class="finlo-topbar__left">
+              <button type="button" class="finlo-burger" id="mobile-menu-btn" aria-label="Open workspace navigation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 7h16M4 12h16M4 17h11"></path>
+                </svg>
+              </button>
+              <div class="finlo-greeting">
+                <h1 class="finlo-greeting__title">Welcome back, Oripio <span aria-hidden="true">👋</span></h1>
+              </div>
+            </div>
+
+            <div class="finlo-topbar__right">
+              <!-- Timeframe Switcher -->
+              <div class="timeframe-pills" role="group" aria-label="Reporting timeframe">
+                <button type="button" class="timeframe-pill is-active" data-timeframe="month">This Month</button>
+                <button type="button" class="timeframe-pill" data-timeframe="quarter">Quarter</button>
+                <button type="button" class="timeframe-pill" data-timeframe="year">Full Year</button>
+              </div>
+
+              <!-- Utility Icons -->
+              <div class="finlo-utilities">
+                <button type="button" class="icon-circle-btn" data-open-cmd title="Keyboard shortcuts (⌘K)" aria-label="Open shortcuts and command palette">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.5"></circle>
+                    <path d="M9.3 9a2.8 2.8 0 0 1 5.3 1c0 1.8-2.6 2.3-2.6 3.8"></path>
+                    <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+                  </svg>
+                </button>
+
+                <button type="button" class="icon-circle-btn" id="digest-mail-btn" title="Send weekly CFO digest" aria-label="Send executive digest">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                    <path d="m3.5 6.5 8.5 6 8.5-6"></path>
+                  </svg>
+                </button>
+
+                <!-- Notification Trigger + Popover -->
+                <div class="notif-wrap">
+                  <button type="button" class="icon-circle-btn" id="notif-btn" aria-expanded="false" aria-controls="notif-popover" aria-label="Notifications (3 unread)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-badge-dot" id="notif-dot" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="notif-popover" id="notif-popover" role="dialog" aria-label="Workspace Notifications" hidden>
+                    <div class="notif-popover__head">
+                      <div>
+                        <p class="notif-popover__title">Notifications</p>
+                        <p class="notif-popover__sub">Real-time treasury alerts</p>
+                      </div>
+                      <button type="button" class="text-link-btn" id="notif-mark-read">Mark all read</button>
+                    </div>
+                    <ul class="notif-list" id="notif-list">
+                      <li class="notif-item is-unread">
+                        <span class="notif-item__dot notif-item__dot--green"></span>
+                        <div class="notif-item__body">
+                          <p class="notif-item__text"><strong>+$14,509.00</strong> retainer settled from <strong>Solaytic Cloud</strong></p>
+                          <span class="notif-item__time">4 minutes ago · ACH Treasury</span>
+                        </div>
+                      </li>
+                      <li class="notif-item is-unread">
+                        <span class="notif-item__dot notif-item__dot--blue"></span>
+                        <div class="notif-item__body">
+                          <p class="notif-item__text"><strong>Netflix Subscription</strong> ($15.99) scheduled for June 28</p>
+                          <span class="notif-item__time">2 hours ago · Auto-bill</span>
+                        </div>
+                      </li>
+                      <li class="notif-item is-unread">
+                        <span class="notif-item__dot notif-item__dot--coral"></span>
+                        <div class="notif-item__body">
+                          <p class="notif-item__text">Contractor card limit reached <strong>92%</strong> of monthly cap</p>
+                          <span class="notif-item__time">Yesterday · Corporate Visa ••8920</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile Chip -->
+              <button type="button" class="profile-chip" data-view-jump="auth" title="View Auth & Workspace Profile">
+                <span class="profile-chip__avatar" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="18" fill="#DBEAFE"/>
+                    <circle cx="18" cy="14" r="6" fill="#1E3A8A"/>
+                    <path d="M7.5 32.5C9.5 25.8 13.4 23 18 23C22.6 23 26.5 25.8 28.5 32.5" fill="#2076FA"/>
+                  </svg>
+                </span>
+                <span class="profile-chip__meta">
+                  <span class="profile-chip__name">Oripio Design</span>
+                  <span class="profile-chip__mail">oripio@gmail.com</span>
+                </span>
+                <svg class="profile-chip__chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="m8 9 4-4 4 4M16 15l-4 4-4-4"></path>
+                </svg>
+              </button>
+
+              <!-- Primary Glossy Blue CTA -->
+              <button type="button" class="btn-gloss-blue" id="new-transfer-cta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span>New Transfer</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- ============================================================
+               VIEW A: EXECUTIVE FINANCIAL DASHBOARD (DEFAULT)
+               ============================================================ -->
+          <main id="panel-dashboard" class="finlo-view is-active" role="tabpanel" aria-labelledby="tab-dashboard" data-view-panel="dashboard">
+
+            <!-- KPI Summary Row -->
+            <section class="kpi-strip" aria-label="Key Financial Performance Indicators">
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Total Liquidity</span>
+                  <span class="kpi-card__icon kpi-card__icon--ice" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__val-row">
+                  <strong class="kpi-card__val tabular-nums" id="kpi-liquidity">$342,323.44</strong>
+                  <span class="delta-pill delta-pill--green tabular-nums" id="kpi-liquidity-delta">+18.4% ↑</span>
+                </div>
+                <p class="kpi-card__foot">Across 3 multi-currency treasury vaults</p>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Monthly Revenue</span>
+                  <span class="kpi-card__icon kpi-card__icon--ice" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+                      <path d="M16 7h6v6"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__val-row">
+                  <strong class="kpi-card__val tabular-nums" id="kpi-inflow">$48,920.00</strong>
+                  <span class="delta-pill delta-pill--obsidian tabular-nums" id="kpi-inflow-delta">+15.0% ↑</span>
+                </div>
+                <p class="kpi-card__foot">98.4% automated recurring collection</p>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Operating Spend</span>
+                  <span class="kpi-card__icon kpi-card__icon--ice" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                      <path d="M2 10h20"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__val-row">
+                  <strong class="kpi-card__val tabular-nums" id="kpi-burn">$20,520.32</strong>
+                  <span class="delta-pill delta-pill--coral tabular-nums" id="kpi-burn-delta">-1.5% ↓</span>
+                </div>
+                <p class="kpi-card__foot">Within approved Q2 department cap</p>
+              </article>
+
+              <!-- Signature Royal Blue Spotlight KPI Tile -->
+              <article class="kpi-card kpi-card--spotlight">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Net Cash Runway</span>
+                  <span class="kpi-card__icon kpi-card__icon--white" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__val-row">
+                  <strong class="kpi-card__val tabular-nums" id="kpi-runway">24.8 Months</strong>
+                  <span class="delta-pill delta-pill--glass tabular-nums">+3.2 mo</span>
+                </div>
+                <p class="kpi-card__foot">4.85% APY active yield on idle reserve</p>
+              </article>
+            </section>
+
+            <!-- Row 2: Earning Overview Spline + Spending Overview Breakdown -->
+            <section class="dash-bento-top" aria-label="Earnings and Spending Analytics">
+
+              <!-- Card 1: Earning Overview -->
+              <article class="finlo-card">
+                <div class="finlo-card__head">
+                  <div class="finlo-card__title-wrap">
+                    <h2 class="finlo-card__title">Earning Overview</h2>
+                    <span class="info-glyph" title="Gross settled inflows across operating accounts" aria-label="Info">ⓘ</span>
+                  </div>
+                  <div class="select-pill-wrap">
+                    <select class="select-pill" id="earning-period-select" aria-label="Earning overview period">
+                      <option value="month">This Month</option>
+                      <option value="quarter">This Quarter</option>
+                      <option value="year">Full Year</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="metric-hero-row">
+                  <span class="metric-hero-val tabular-nums" id="earning-total">$20,520.32</span>
+                  <span class="delta-pill delta-pill--obsidian tabular-nums" id="earning-delta">+15% ↑</span>
+                </div>
+
+                <!-- Interactive SVG Area Spline Chart -->
+                <div class="spline-stage" id="earning-chart-stage">
+                  <div class="floating-chart-pill" id="earning-tooltip" style="left: 72%; top: 10%;">
+                    <span class="floating-chart-pill__date" id="earning-tt-date">May 2025 :</span>
+                    <strong class="floating-chart-pill__val tabular-nums" id="earning-tt-val">$8,689.20</strong>
+                  </div>
+
+                  <svg class="spline-svg" id="earning-chart-svg" viewBox="0 0 540 190" role="img" aria-label="Earning overview area spline chart from January to June">
+                    <defs>
+                      <linearGradient id="finloAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2076FA" stop-opacity="0.26"/>
+                        <stop offset="78%" stop-color="#8AB9FF" stop-opacity="0.06"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Subtle Dashed Gridlines -->
+                    <line x1="24" y1="36" x2="516" y2="36" stroke="#E6ECF5" stroke-dasharray="4 4"/>
+                    <line x1="24" y1="82" x2="516" y2="82" stroke="#E6ECF5" stroke-dasharray="4 4"/>
+                    <line x1="24" y1="128" x2="516" y2="128" stroke="#E6ECF5" stroke-dasharray="4 4"/>
+                    <line x1="24" y1="158" x2="516" y2="158" stroke="#E6ECF5"/>
+
+                    <!-- Area & Smooth Spline Curve -->
+                    <path id="earning-area-path" d="M 34 142 C 72 138, 92 98, 130 98 C 168 98, 188 122, 226 112 C 264 102, 286 64, 322 68 C 358 72, 382 44, 418 48 C 454 52, 480 86, 510 74 L 510 158 L 34 158 Z" fill="url(#finloAreaGrad)"/>
+                    <path id="earning-line-path" d="M 34 142 C 72 138, 92 98, 130 98 C 168 98, 188 122, 226 112 C 264 102, 286 64, 322 68 C 358 72, 382 44, 418 48 C 454 52, 480 86, 510 74" fill="none" stroke="#2076FA" stroke-width="2.6" stroke-linecap="round"/>
+
+                    <!-- Active Vertical Guide & Glowing Marker -->
+                    <line id="earning-guide-line" x1="418" y1="48" x2="418" y2="158" stroke="#2076FA" stroke-width="1.4" stroke-dasharray="3 3"/>
+                    <circle id="earning-active-halo" cx="418" cy="48" r="10" fill="#2076FA" fill-opacity="0.18"/>
+                    <circle id="earning-active-dot" cx="418" cy="48" r="5" fill="#FFFFFF" stroke="#2076FA" stroke-width="3"/>
+
+                    <!-- X-Axis Labels -->
+                    <g class="spline-axis-labels" fill="#64748B" font-size="11.5" text-anchor="middle">
+                      <text x="34" y="178">Jan</text>
+                      <text x="130" y="178">Feb</text>
+                      <text x="226" y="178">Mar</text>
+                      <text x="322" y="178">Apr</text>
+                      <text x="418" y="178" font-weight="600" fill="#010514">May</text>
+                      <text x="510" y="178">Jun</text>
+                    </g>
+
+                    <!-- Interactive Scrub Hit Columns -->
+                    <g class="spline-hit-group">
+                      <rect x="10" y="16" width="72" height="150" fill="transparent" tabindex="0" role="button" aria-label="Jan 2025: $4,420.10" data-earning-idx="0"/>
+                      <rect x="94" y="16" width="72" height="150" fill="transparent" tabindex="0" role="button" aria-label="Feb 2025: $6,840.50" data-earning-idx="1"/>
+                      <rect x="190" y="16" width="72" height="150" fill="transparent" tabindex="0" role="button" aria-label="Mar 2025: $5,910.00" data-earning-idx="2"/>
+                      <rect x="286" y="16" width="72" height="150" fill="transparent" tabindex="0" role="button" aria-label="Apr 2025: $7,940.80" data-earning-idx="3"/>
+                      <rect x="382" y="16" width="72" height="150" fill="transparent" tabindex="0" role="button" aria-label="May 2025: $8,689.20" data-earning-idx="4"/>
+                      <rect x="466" y="16" width="68" height="150" fill="transparent" tabindex="0" role="button" aria-label="Jun 2025: $7,619.72" data-earning-idx="5"/>
+                    </g>
+                  </svg>
+                </div>
+              </article>
+
+              <!-- Card 2: Spending Overview & Breakdown -->
+              <article class="finlo-card">
+                <div class="finlo-card__head">
+                  <div class="finlo-card__title-wrap">
+                    <h2 class="finlo-card__title">Spending Overview</h2>
+                    <span class="info-glyph" title="Categorized monthly operating outflow" aria-label="Info">ⓘ</span>
+                  </div>
+                  <div class="select-pill-wrap">
+                    <select class="select-pill" id="spending-period-select" aria-label="Spending overview period">
+                      <option value="month">This Month</option>
+                      <option value="quarter">This Quarter</option>
+                      <option value="year">Full Year</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="metric-hero-row">
+                  <span class="metric-hero-val tabular-nums" id="spending-total">$20,520.32</span>
+                  <span class="delta-pill delta-pill--coral tabular-nums" id="spending-delta">-1.5% ↓</span>
+                </div>
+
+                <div class="spend-breakdown">
+                  <div class="spend-breakdown__head">
+                    <h3 class="spend-breakdown__title">Spending Breakdown</h3>
+                    <span class="spend-breakdown__hint" id="spending-hover-note">46.5% allocated to fixed workspace lease</span>
+                  </div>
+
+                  <div class="spend-legend">
+                    <button type="button" class="spend-legend__item is-selected" data-spend-cat="rent">
+                      <span class="spend-legend__top">
+                        <span class="spend-dot spend-dot--royal"></span>
+                        <span class="spend-legend__name">House Rent</span>
+                      </span>
+                      <strong class="spend-legend__val tabular-nums" id="spend-rent">$2,000.00</strong>
+                    </button>
+
+                    <button type="button" class="spend-legend__item" data-spend-cat="food">
+                      <span class="spend-legend__top">
+                        <span class="spend-dot spend-dot--sky"></span>
+                        <span class="spend-legend__name">Food</span>
+                      </span>
+                      <strong class="spend-legend__val tabular-nums" id="spend-food">$1,500.00</strong>
+                    </button>
+
+                    <button type="button" class="spend-legend__item" data-spend-cat="ops">
+                      <span class="spend-legend__top">
+                        <span class="spend-dot spend-dot--ice"></span>
+                        <span class="spend-legend__name">Operations</span>
+                      </span>
+                      <strong class="spend-legend__val tabular-nums" id="spend-ops">$800.00</strong>
+                    </button>
+                  </div>
+
+                  <!-- Segmented 3-Tone Blue Horizontal Stacked Bar -->
+                  <div class="spend-stacked-bar" id="spending-segments" role="group" aria-label="Segmented spending breakdown bar">
+                    <button type="button" class="spend-seg spend-seg--royal is-active" style="flex: 46.5;" data-spend-cat="rent" aria-label="House Rent: $2,000.00 (46.5%)"></button>
+                    <button type="button" class="spend-seg spend-seg--sky" style="flex: 34.9;" data-spend-cat="food" aria-label="Food: $1,500.00 (34.9%)"></button>
+                    <button type="button" class="spend-seg spend-seg--ice" style="flex: 18.6;" data-spend-cat="ops" aria-label="Operations: $800.00 (18.6%)"></button>
+                  </div>
+
+                  <!-- Supporting Mini Policy Rows -->
+                  <div class="spend-mini-rows">
+                    <div class="spend-mini-row">
+                      <span class="spend-mini-row__label">Auto-categorized receipts</span>
+                      <span class="spend-mini-row__val tabular-nums">142 / 142 synced</span>
+                    </div>
+                    <div class="spend-mini-row">
+                      <span class="spend-mini-row__label">Remaining monthly allowance</span>
+                      <span class="spend-mini-row__val spend-mini-row__val--green tabular-nums">+$4,479.68 buffer</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <!-- Row 3: Cash Flow 12-Month Bar Chart + Upcoming Bill & Payment -->
+            <section class="dash-bento-bottom" id="analytics-cashflow-section" aria-label="Cash Flow and Scheduled Bills">
+
+              <!-- Card 3: Cash Flow 12-Month Interactive Bar Chart -->
+              <article class="finlo-card">
+                <div class="finlo-card__head">
+                  <div class="finlo-card__title-wrap">
+                    <h2 class="finlo-card__title">Cash Flow</h2>
+                    <span class="info-glyph" title="12-month net treasury cash movement" aria-label="Info">ⓘ</span>
+                  </div>
+                  <span class="pill-dropdown-static">Yearly ▾</span>
+                </div>
+
+                <div class="cashflow-controls">
+                  <strong class="metric-hero-val tabular-nums" id="cashflow-total">$342,323.44</strong>
+
+                  <div class="segmented-pills" role="tablist" aria-label="Cash Flow Series">
+                    <button type="button" role="tab" class="seg-pill is-active" aria-selected="true" data-cashflow-tab="income">Income</button>
+                    <button type="button" role="tab" class="seg-pill" aria-selected="false" data-cashflow-tab="expense">Expense</button>
+                    <button type="button" role="tab" class="seg-pill" aria-selected="false" data-cashflow-tab="savings">Savings</button>
+                  </div>
+                </div>
+
+                <div class="cashflow-chart-wrap">
+                  <div class="cashflow-yaxis" aria-hidden="true">
+                    <span>30k</span>
+                    <span>20k</span>
+                    <span>10k</span>
+                    <span>0k</span>
+                  </div>
+
+                  <div class="cashflow-plot">
+                    <!-- Floating Active Bar Callout -->
+                    <div class="floating-chart-pill cashflow-callout" id="cashflow-callout">
+                      <span class="floating-chart-pill__date" id="cashflow-tt-month">Aug 2025 :</span>
+                      <strong class="floating-chart-pill__val tabular-nums" id="cashflow-tt-val">$8,689.20</strong>
+                    </div>
+
+                    <div class="cashflow-bars" id="cashflow-bars" role="group" aria-label="12 month cash flow columns">
+                      <button type="button" class="cf-col" data-cf-idx="0" aria-label="January: $16,400.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 52%;"></span></span>
+                        <span class="cf-col__label">Jan</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="1" aria-label="February: $21,200.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 66%;"></span></span>
+                        <span class="cf-col__label">Feb</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="2" aria-label="March: $18,900.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 59%;"></span></span>
+                        <span class="cf-col__label">Mar</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="3" aria-label="April: $24,100.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 74%;"></span></span>
+                        <span class="cf-col__label">Apr</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="4" aria-label="May: $19,750.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 62%;"></span></span>
+                        <span class="cf-col__label">May</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="5" aria-label="June: $22,480.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 70%;"></span></span>
+                        <span class="cf-col__label">Jun</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="6" aria-label="July: $20,310.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 64%;"></span></span>
+                        <span class="cf-col__label">Jul</span>
+                      </button>
+                      <button type="button" class="cf-col is-active" data-cf-idx="7" aria-label="August 2025: $8,689.20 net surge">
+                        <span class="cf-col__track">
+                          <span class="cf-col__fill" style="height: 88%;">
+                            <span class="cf-col__node"></span>
+                          </span>
+                        </span>
+                        <span class="cf-col__label">Aug</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="8" aria-label="September: $23,600.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 72%;"></span></span>
+                        <span class="cf-col__label">Sep</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="9" aria-label="October: $25,840.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 79%;"></span></span>
+                        <span class="cf-col__label">Oct</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="10" aria-label="November: $21,920.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 68%;"></span></span>
+                        <span class="cf-col__label">Nov</span>
+                      </button>
+                      <button type="button" class="cf-col" data-cf-idx="11" aria-label="December: $27,450.00">
+                        <span class="cf-col__track"><span class="cf-col__fill" style="height: 84%;"></span></span>
+                        <span class="cf-col__label">Dec</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4: Upcoming Bill & Payment -->
+              <article class="finlo-card" id="upcoming-bills-card">
+                <div class="finlo-card__head">
+                  <h2 class="finlo-card__title">Upcoming Bill &amp; Payment</h2>
+                  <button type="button" class="square-add-btn" id="open-add-bill-btn" title="Schedule a new recurring bill" aria-label="Add Bill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="bill-list" id="upcoming-bills-list">
+                  <!-- Bill 1: Netflix -->
+                  <div class="bill-card">
+                    <div class="bill-card__top">
+                      <span class="bill-logo bill-logo--netflix" aria-hidden="true">N</span>
+                      <div class="bill-card__info">
+                        <p class="bill-card__name">Netflix Subscription</p>
+                        <p class="bill-card__date">June 28, 2026</p>
+                      </div>
+                      <span class="bill-card__chev" aria-hidden="true">›</span>
+                    </div>
+                    <div class="bill-card__bottom">
+                      <strong class="bill-card__amount tabular-nums">$15.99</strong>
+                      <span class="status-tag status-tag--neutral">Scheduled</span>
+                    </div>
+                  </div>
+
+                  <!-- Bill 2: Spotify -->
+                  <div class="bill-card">
+                    <div class="bill-card__top">
+                      <span class="bill-logo bill-logo--spotify" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                          <path d="M6 9.5c4-1.3 8.5-1 12 1"></path>
+                          <path d="M7 13c3.2-1 6.8-.8 9.8.8"></path>
+                          <path d="M8.2 16.3c2.4-.7 5-.5 7.2.6"></path>
+                        </svg>
+                      </span>
+                      <div class="bill-card__info">
+                        <p class="bill-card__name">Spotify Premium</p>
+                        <p class="bill-card__date">July 02, 2026</p>
+                      </div>
+                      <span class="bill-card__chev" aria-hidden="true">›</span>
+                    </div>
+                    <div class="bill-card__bottom">
+                      <strong class="bill-card__amount tabular-nums">$19.99</strong>
+                      <span class="status-tag status-tag--green">Auto-pay</span>
+                    </div>
+                  </div>
+
+                  <!-- Bill 3: Figma Organization -->
+                  <div class="bill-card">
+                    <div class="bill-card__top">
+                      <span class="bill-logo bill-logo--figma" aria-hidden="true">F</span>
+                      <div class="bill-card__info">
+                        <p class="bill-card__name">Figma Organization</p>
+                        <p class="bill-card__date">July 11, 2026</p>
+                      </div>
+                      <span class="bill-card__chev" aria-hidden="true">›</span>
+                    </div>
+                    <div class="bill-card__bottom">
+                      <strong class="bill-card__amount tabular-nums">$75.00</strong>
+                      <span class="status-tag status-tag--blue">Scheduled</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </section>
+          </main>
+
+          <!-- ============================================================
+               VIEW B: TRANSACTIONS & INVOICES DATA TABLE PATTERN
+               ============================================================ -->
+          <section id="panel-transactions" class="finlo-view" role="tabpanel" aria-labelledby="tab-transactions" data-view-panel="transactions" hidden>
+            <div class="view-section-head">
+              <div>
+                <span class="mini-eyebrow">Ledger &amp; Settlements</span>
+                <h2 class="view-section-title">Transactions &amp; Invoices</h2>
+              </div>
+              <div class="view-section-actions">
+                <button type="button" class="btn-white-outline" id="tx-export-csv-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <path d="m7 10 5 5 5-5M12 15V3"></path>
+                  </svg>
+                  <span>Export CSV</span>
+                </button>
+                <button type="button" class="btn-obsidian" id="tx-add-bill-shortcut">
+                  <span>+ Schedule Invoice</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="finlo-card ledger-card">
+              <div class="ledger-toolbar">
+                <div class="ledger-search">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                  </svg>
+                  <input type="search" id="tx-search-input" class="ledger-search__input" placeholder="Search counterparty, invoice #INV, or method..." aria-label="Filter transactions">
+                </div>
+
+                <div class="status-filter-pills" role="group" aria-label="Filter by settlement status">
+                  <button type="button" class="filter-pill is-active" data-tx-status="all">All <span class="filter-pill__count" id="count-all">8</span></button>
+                  <button type="button" class="filter-pill" data-tx-status="completed">
+                    <span class="status-dot status-dot--green"></span>Completed
+                  </button>
+                  <button type="button" class="filter-pill" data-tx-status="scheduled">
+                    <span class="status-dot status-dot--blue"></span>Scheduled
+                  </button>
+                  <button type="button" class="filter-pill" data-tx-status="failed">
+                    <span class="status-dot status-dot--coral"></span>Failed
+                  </button>
+                </div>
+
+                <select id="tx-category-select" class="select-pill" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Team Payout">Team Payout</option>
+                  <option value="Client Retainer">Client Retainer</option>
+                  <option value="Cloud &amp; SaaS">Cloud &amp; SaaS</option>
+                  <option value="Treasury Ops">Treasury Ops</option>
+                </select>
+              </div>
+
+              <!-- Contextual Obsidian Bulk Selection Bar -->
+              <div class="bulk-bar" id="tx-bulk-bar" hidden>
+                <div class="bulk-bar__left">
+                  <span class="bulk-bar__badge tabular-nums" id="tx-selected-count">2 selected</span>
+                  <span class="bulk-bar__hint">Batch actions ready</span>
+                </div>
+                <div class="bulk-bar__actions">
+                  <button type="button" class="bulk-bar__btn" id="tx-bulk-approve">Mark Completed</button>
+                  <button type="button" class="bulk-bar__btn" id="tx-bulk-export">Export Selected</button>
+                  <button type="button" class="bulk-bar__btn bulk-bar__btn--ghost" id="tx-bulk-clear">Clear</button>
+                </div>
+              </div>
+
+              <!-- Container-Query Responsive Financial Ledger Table -->
+              <div class="ledger-table-container">
+                <table class="ledger-table" aria-label="Financial transactions and invoices">
+                  <thead>
+                    <tr>
+                      <th class="col-check">
+                        <input type="checkbox" id="tx-select-all" aria-label="Select all visible rows">
+                      </th>
+                      <th>Counterparty &amp; Invoice</th>
+                      <th>Category</th>
+                      <th>Date &amp; Rail</th>
+                      <th>Status</th>
+                      <th class="col-amount">Amount</th>
+                      <th class="col-action" aria-label="Inspect"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tx-tbody">
+                    <tr class="tx-row" data-tx-id="INV-2094">
+                      <td class="col-check"><input type="checkbox" class="tx-row-check" value="INV-2094" aria-label="Select Albert Asher"></td>
+                      <td>
+                        <div class="tx-entity">
+                          <span class="tx-avatar tx-avatar--blue">AA</span>
+                          <div>
+                            <p class="tx-entity__name">Albert Asher</p>
+                            <p class="tx-entity__sub">#INV-2094 · Product Design Lead</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="cat-chip">Team Payout</span></td>
+                      <td>
+                        <p class="tx-date">Jun 24, 2026</p>
+                        <p class="tx-rail">Instant Wire ••4829</p>
+                      </td>
+                      <td><span class="status-tag status-tag--green">Completed</span></td>
+                      <td class="col-amount"><strong class="tx-amount tabular-nums">-$1,389.00</strong></td>
+                      <td class="col-action"><span class="row-inspect-pill">Details ›</span></td>
+                    </tr>
+                    <tr class="tx-row" data-tx-id="INV-2093">
+                      <td class="col-check"><input type="checkbox" class="tx-row-check" value="INV-2093" aria-label="Select Solaytic Cloud"></td>
+                      <td>
+                        <div class="tx-entity">
+                          <span class="tx-avatar tx-avatar--obsidian">SC</span>
+                          <div>
+                            <p class="tx-entity__name">Solaytic Cloud Inc.</p>
+                            <p class="tx-entity__sub">#INV-2093 · Enterprise Annual License</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="cat-chip">Client Retainer</span></td>
+                      <td>
+                        <p class="tx-date">Jun 23, 2026</p>
+                        <p class="tx-rail">ACH Settlement ••9012</p>
+                      </td>
+                      <td><span class="status-tag status-tag--green">Completed</span></td>
+                      <td class="col-amount"><strong class="tx-amount tx-amount--positive tabular-nums">+$14,509.00</strong></td>
+                      <td class="col-action"><span class="row-inspect-pill">Details ›</span></td>
+                    </tr>
+                    <tr class="tx-row" data-tx-id="INV-2092">
+                      <td class="col-check"><input type="checkbox" class="tx-row-check" value="INV-2092" aria-label="Select Muayet Solana"></td>
+                      <td>
+                        <div class="tx-entity">
+                          <span class="tx-avatar tx-avatar--sky">MS</span>
+                          <div>
+                            <p class="tx-entity__name">Muayet Solana</p>
+                            <p class="tx-entity__sub">#INV-2092 · Frontend Systems Sprint</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="cat-chip">Team Payout</span></td>
+                      <td>
+                        <p class="tx-date">Jun 22, 2026</p>
+                        <p class="tx-rail">SEPA Instant ••3310</p>
+                      </td>
+                      <td><span class="status-tag status-tag--blue">Scheduled</span></td>
+                      <td class="col-amount"><strong class="tx-amount tabular-nums">-$389.00</strong></td>
+                      <td class="col-action"><span class="row-inspect-pill">Details ›</span></td>
+                    </tr>
+                    <tr class="tx-row" data-tx-id="INV-2091">
+                      <td class="col-check"><input type="checkbox" class="tx-row-check" value="INV-2091" aria-label="Select Utosia Cloud"></td>
+                      <td>
+                        <div class="tx-entity">
+                          <span class="tx-avatar tx-avatar--coral">UC</span>
+                          <div>
+                            <p class="tx-entity__name">Utosia Compute Cluster</p>
+                            <p class="tx-entity__sub">#INV-2091 · GPU Inference Usage</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="cat-chip">Cloud &amp; SaaS</span></td>
+                      <td>
+                        <p class="tx-date">Jun 20, 2026</p>
+                        <p class="tx-rail">Corporate Visa ••8920</p>
+                      </td>
+                      <td><span class="status-tag status-tag--coral">Failed</span></td>
+                      <td class="col-amount"><strong class="tx-amount tabular-nums">-$2,450.00</strong></td>
+                      <td class="col-action"><span class="row-inspect-pill">Details ›</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW C: WALLETS, VIRTUAL CARDS & QUICK TRANSFER FLOW
+               ============================================================ -->
+          <section id="panel-wallets" class="finlo-view" role="tabpanel" aria-labelledby="tab-wallets" data-view-panel="wallets" hidden>
+            <div class="view-section-head">
+              <div>
+                <span class="mini-eyebrow">Corporate Cards &amp; Treasury</span>
+                <h2 class="view-section-title">Wallets &amp; Instant Team Transfers</h2>
+              </div>
+              <div class="view-section-actions">
+                <span class="status-tag status-tag--green">+$1,389.00 Daily Wire Free</span>
+              </div>
+            </div>
+
+            <div class="wallets-grid">
+              <!-- Left Column: Virtual Corporate Card + Ice Vaults + Limit Meters -->
+              <div class="wallets-left">
+
+                <!-- Signature Royal Blue Virtual Corporate Card -->
+                <article class="corp-card" id="virtual-card">
+                  <div class="corp-card__top">
+                    <div class="corp-card__brand">
+                      <span class="corp-card__bolt" aria-hidden="true">⚡</span>
+                      <span>Finlo Corporate</span>
+                      <span class="corp-card__pill" id="card-status-badge">Active Virtual</span>
+                    </div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                      <path d="M8.5 14.5A3.5 3.5 0 0 1 8.5 9.5"></path>
+                      <path d="M11.5 17A7 7 0 0 1 11.5 7"></path>
+                      <path d="M14.5 19.5a10.5 10.5 0 0 1 0-15"></path>
+                    </svg>
+                  </div>
+
+                  <div class="corp-card__balance-wrap">
+                    <span class="corp-card__caption">Available Spend Limit</span>
+                    <strong class="corp-card__balance tabular-nums" id="wallet-card-balance">$84,250.00</strong>
+                  </div>
+
+                  <div class="corp-card__number-row">
+                    <code class="corp-card__pan tabular-nums" id="card-pan-display">4532 •••• •••• 8920</code>
+                    <div class="corp-card__pan-actions">
+                      <button type="button" class="corp-card__mini-btn" id="toggle-card-reveal">Reveal</button>
+                      <button type="button" class="corp-card__mini-btn" id="copy-card-number">Copy</button>
+                    </div>
+                  </div>
+
+                  <div class="corp-card__foot">
+                    <div>
+                      <span class="corp-card__meta-label">CARDHOLDER</span>
+                      <p class="corp-card__meta-val">ORIPIO DESIGN STUDIO</p>
+                    </div>
+                    <div>
+                      <span class="corp-card__meta-label">EXP / CVV</span>
+                      <p class="corp-card__meta-val tabular-nums" id="card-cvv-display">09/28 · •••</p>
+                    </div>
+                    <label class="freeze-switch">
+                      <input type="checkbox" id="freeze-card-toggle">
+                      <span>Freeze</span>
+                    </label>
+                  </div>
+                </article>
+
+                <!-- Soft Ice Secondary Treasury Vault Cards -->
+                <div class="vault-pair">
+                  <article class="ice-vault-card">
+                    <div class="ice-vault-card__head">
+                      <span class="ice-vault-card__flag">USD</span>
+                      <span class="status-tag status-tag--green">4.85% APY</span>
+                    </div>
+                    <p class="ice-vault-card__name">Operating Reserve Vault</p>
+                    <strong class="ice-vault-card__val tabular-nums" id="usd-vault-balance">$196,400.00</strong>
+                    <p class="ice-vault-card__sub">Routing ••0210 · FDIC Sweep</p>
+                  </article>
+
+                  <article class="ice-vault-card">
+                    <div class="ice-vault-card__head">
+                      <span class="ice-vault-card__flag">EUR</span>
+                      <span class="status-tag status-tag--blue">SEPA Instant</span>
+                    </div>
+                    <p class="ice-vault-card__name">European Settlement Account</p>
+                    <strong class="ice-vault-card__val tabular-nums">€56,920.00</strong>
+                    <p class="ice-vault-card__sub">IBAN DE89 •••• 4410 · Zero FX</p>
+                  </article>
+                </div>
+
+                <!-- Spending Limit Progress Meters -->
+                <article class="finlo-card">
+                  <div class="finlo-card__head">
+                    <h3 class="finlo-card__title">Department Spending Limits</h3>
+                    <span class="tabular-nums limit-cap-readout" id="limit-cloud-cap">$10,000 cap</span>
+                  </div>
+
+                  <div class="limit-meters">
+                    <div class="limit-meter">
+                      <div class="limit-meter__row">
+                        <span class="limit-meter__name">Cloud &amp; AI Infrastructure</span>
+                        <span class="limit-meter__nums tabular-nums" id="limit-cloud-text">$6,420 / $10,000</span>
+                      </div>
+                      <div class="limit-track">
+                        <div class="limit-fill limit-fill--blue" id="limit-cloud-bar" style="width: 64.2%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="limit-meter">
+                      <div class="limit-meter__row">
+                        <span class="limit-meter__name">Team Offsites &amp; Perks</span>
+                        <span class="limit-meter__nums tabular-nums">$2,180 / $4,000</span>
+                      </div>
+                      <div class="limit-track">
+                        <div class="limit-fill limit-fill--green" style="width: 54.5%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="limit-meter">
+                      <div class="limit-meter__row">
+                        <span class="limit-meter__name">External Design Contractors</span>
+                        <span class="limit-meter__nums limit-meter__nums--alert tabular-nums">$13,800 / $15,000 (92%)</span>
+                      </div>
+                      <div class="limit-track">
+                        <div class="limit-fill limit-fill--coral" style="width: 92%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="limit-slider-row">
+                    <label for="limit-slider" class="limit-slider-label">Adjust Cloud Monthly Cap</label>
+                    <input type="range" id="limit-slider" min="7000" max="20000" step="500" value="10000">
+                  </div>
+                </article>
+              </div>
+
+              <!-- Right Column: Interactive "Send Team Payment" Form -->
+              <article class="finlo-card transfer-card">
+                <div class="finlo-card__head">
+                  <div>
+                    <h3 class="finlo-card__title">Send Team Payment</h3>
+                    <p class="finlo-card__sub">Instant global payout with automated invoice matching</p>
+                  </div>
+                  <span class="status-tag status-tag--blue">0% Fee</span>
+                </div>
+
+                <form id="transfer-form" class="transfer-form" novalidate>
+                  <div class="field-group">
+                    <span class="field-label">Select Team Recipient</span>
+                    <div class="recipient-chips" role="radiogroup" aria-label="Recipient">
+                      <button type="button" class="recipient-chip is-selected" data-recipient="Albert Asher" data-role="Product Design">
+                        <span class="recipient-chip__av">AA</span>
+                        <span>Albert Asher</span>
+                      </button>
+                      <button type="button" class="recipient-chip" data-recipient="Alexo Bmntn" data-role="Growth Ops">
+                        <span class="recipient-chip__av">AB</span>
+                        <span>Alexo Bmntn</span>
+                      </button>
+                      <button type="button" class="recipient-chip" data-recipient="Muayet Solana" data-role="Frontend Eng">
+                        <span class="recipient-chip__av">MS</span>
+                        <span>Muayet Solana</span>
+                      </button>
+                      <button type="button" class="recipient-chip" data-recipient="Harrison Cole" data-role="Security">
+                        <span class="recipient-chip__av">HC</span>
+                        <span>Harrison</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="transfer-amount">Transfer Amount (USD)</label>
+                    <div class="currency-box" id="currency-box">
+                      <span class="currency-box__prefix">$</span>
+                      <input type="number" id="transfer-amount" class="currency-box__input tabular-nums" value="1389.00" min="1" max="50000" step="0.01" required>
+                      <span class="currency-box__code">USD</span>
+                    </div>
+                    <div class="amount-presets">
+                      <button type="button" class="preset-chip" data-amount-set="389.00">$389.00</button>
+                      <button type="button" class="preset-chip" data-amount-set="1389.00">$1,389.00</button>
+                      <button type="button" class="preset-chip" data-amount-add="500">+$500</button>
+                      <button type="button" class="preset-chip" data-amount-add="1000">+$1,000</button>
+                    </div>
+                    <p class="field-error" id="transfer-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="field-group">
+                      <label class="field-label" for="transfer-source">Funding Vault</label>
+                      <select id="transfer-source" class="startive-input">
+                        <option value="usd">USD Operating ($196,400)</option>
+                        <option value="card">Finlo Virtual Visa ($84,250)</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="transfer-rail">Settlement Speed</label>
+                      <select id="transfer-rail" class="startive-input">
+                        <option value="Instant Wire">Instant Wire (Under 10s)</option>
+                        <option value="Same-Day ACH">Same-Day ACH</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="transfer-memo">Invoice Reference / Memo</label>
+                    <input type="text" id="transfer-memo" class="startive-input" value="Q2 Design System Milestone #INV-2095" maxlength="90" required>
+                  </div>
+
+                  <div class="transfer-summary-box">
+                    <div class="transfer-summary-row">
+                      <span>Recipient gets</span>
+                      <strong class="tabular-nums" id="transfer-preview-amt">$1,389.00 USD</strong>
+                    </div>
+                    <div class="transfer-summary-row">
+                      <span>Network &amp; FX fee</span>
+                      <span class="text-green">$0.00 (Waived on Pro)</span>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-gloss-blue btn-full">
+                    <span>Authorize &amp; Send Payment</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+
+                <!-- Instant Confirmation Receipt State -->
+                <div class="transfer-receipt" id="transfer-confirmation" hidden>
+                  <div class="transfer-receipt__icon" aria-hidden="true">✓</div>
+                  <span class="status-tag status-tag--green">Order Successful</span>
+                  <h4 class="transfer-receipt__title tabular-nums" id="receipt-headline">$1,389.00 Sent to Albert Asher</h4>
+                  <p class="transfer-receipt__sub" id="receipt-meta">Ref #INV-2095 · Settled via Instant Wire · Added to Ledger</p>
+                  <div class="transfer-receipt__actions">
+                    <button type="button" class="btn-white-outline" data-view-jump="transactions">Inspect in Ledger</button>
+                    <button type="button" class="btn-obsidian" id="send-another-btn">Send Another</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW D: AUTH & WORKSPACE ONBOARDING SPLIT-SCREEN PATTERN
+               ============================================================ -->
+          <section id="panel-auth" class="finlo-view" role="tabpanel" aria-labelledby="tab-auth" data-view-panel="auth" hidden>
+            <div class="auth-showcase">
+
+              <!-- Left White Form Column -->
+              <div class="auth-form-pane">
+                <div class="auth-brand-row">
+                  <span class="finlo-brand__bolt" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M13.5 2.5L5.8 13.2H12L10.5 21.5L18.2 10.8H12L13.5 2.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="auth-brand-name">Startive · Finlo Flash</span>
+                </div>
+
+                <!-- Sign In / Create Workspace Switcher -->
+                <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+                  <button type="button" role="tab" class="auth-mode-tab is-active" aria-selected="true" data-auth-mode="signin">Sign In</button>
+                  <button type="button" role="tab" class="auth-mode-tab" aria-selected="false" data-auth-mode="signup">Create Workspace</button>
+                </div>
+
+                <h2 class="auth-title" id="auth-heading">Sign in to your treasury</h2>
+                <p class="auth-subtitle" id="auth-subheading">Manage team cards, automated bills, and real-time cash flow in one place.</p>
+
+                <!-- SSO Buttons -->
+                <div class="sso-grid">
+                  <button type="button" class="sso-btn" data-sso="Google">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.5h3.2c1.9-1.7 3.1-4.3 3.1-7.4z" fill="#2076FA"/>
+                      <path d="M12 22c2.7 0 5-.9 6.7-2.4l-3.2-2.5c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.6A10 10 0 0 0 12 22z" fill="#5FB85F"/>
+                      <path d="M6.2 13.8a6 6 0 0 1 0-3.6V7.6H2.9a10 10 0 0 0 0 8.8l3.3-2.6z" fill="#F59E0B"/>
+                      <path d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 2.9 7.6l3.3 2.6C7 7.7 9.3 5.9 12 5.9z" fill="#F83129"/>
+                    </svg>
+                    <span>Google SSO</span>
+                  </button>
+                  <button type="button" class="sso-btn" data-sso="Apple">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16.7 12.6c0-2.1 1.7-3.2 1.8-3.3-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.6 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.5-1-2.5-3.3zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/>
+                    </svg>
+                    <span>Apple ID</span>
+                  </button>
+                </div>
+
+                <div class="auth-divider"><span>or continue with work email</span></div>
+
+                <form id="auth-form" class="auth-form" novalidate>
+                  <!-- Onboarding Extra Workspace Field (shown in Create Workspace mode) -->
+                  <div class="field-group" id="auth-workspace-group" hidden>
+                    <label class="field-label" for="auth-workspace-name">Company / Workspace Name</label>
+                    <input type="text" id="auth-workspace-name" class="startive-input" placeholder="e.g. Startive Studio Inc.">
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="auth-email">Work Email</label>
+                      <label class="magic-switch">
+                        <input type="checkbox" id="auth-magic-toggle">
+                        <span>Passwordless Magic Link ✨</span>
+                      </label>
+                    </div>
+                    <input type="email" id="auth-email" class="startive-input" value="oripio@startive.io" placeholder="you@company.com" required>
+                  </div>
+
+                  <div class="field-group" id="auth-password-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="auth-password">Password</label>
+                      <button type="button" class="text-link-btn" id="toggle-pw-vis">Show</button>
+                    </div>
+                    <input type="password" id="auth-password" class="startive-input" value="Startive#2026!" minlength="8" required>
+                    <div class="pw-meter" aria-hidden="true">
+                      <span class="pw-meter__fill" id="pw-strength-bar" style="width: 88%;"></span>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-gloss-blue btn-full" id="auth-submit-btn">
+                    <span id="auth-submit-label">Sign in to Finlo Flash</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+
+                <div class="auth-feedback" id="auth-feedback-banner" role="status" hidden></div>
+              </div>
+
+              <!-- Right Atmospheric Sky-Mesh Showcase Pane -->
+              <div class="auth-mesh-pane">
+                <div class="auth-mesh-pane__top">
+                  <span class="eyebrow-pill">
+                    <span class="eyebrow-pill__badge">New</span>
+                    <span>Startive Financial OS 2.4</span>
+                  </span>
+                  <h3 class="auth-mesh-headline">Streamline your financial operations.</h3>
+                  <p class="auth-mesh-copy">Trusted by 120+ modern finance teams for automated treasury sweeps, instant cards, and zero-touch reconciliation.</p>
+                </div>
+
+                <!-- Floating Frosted-Glass Social Proof Bento Stack (from Image 1 & 5) -->
+                <div class="auth-floating-stack">
+                  <div class="profit-float-card">
+                    <div class="profit-float-card__head">
+                      <div>
+                        <span class="profit-float-card__label">Total profit</span>
+                        <strong class="profit-float-card__val tabular-nums">$18,560.00</strong>
+                      </div>
+                      <span class="profit-arrow-btn" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="profit-float-card__foot">
+                      <span class="delta-pill delta-pill--green tabular-nums">↑ 12.9%</span>
+                      <div class="mini-bars" aria-hidden="true">
+                        <span style="height: 45%;"></span>
+                        <span style="height: 68%;"></span>
+                        <span style="height: 56%;"></span>
+                        <span class="is-hi" style="height: 95%;"></span>
+                        <span class="is-hi" style="height: 82%;"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="settlement-toast-card">
+                    <span class="tx-avatar tx-avatar--blue">MS</span>
+                    <div class="settlement-toast-card__info">
+                      <p class="settlement-toast-card__name">Muayet Solana</p>
+                      <p class="settlement-toast-card__status">Order Successful · Instant Wire</p>
+                    </div>
+                    <strong class="settlement-toast-card__amt tabular-nums">$389.00</strong>
+                  </div>
+
+                  <blockquote class="auth-quote-card">
+                    <div class="auth-quote-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="auth-quote-card__text">“Finlo Flash cut our monthly reconciliation close from five days to under forty minutes.”</p>
+                    <footer class="auth-quote-card__author">
+                      <strong>Alexender Tukara</strong> · CEO at Startive Agency
+                    </footer>
+                  </blockquote>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FROSTED-GLASS COMMAND PALETTE MODAL (⌘K)
+       ============================================================ -->
+  <div class="overlay-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" hidden>
+    <div class="cmd-modal">
+      <div class="cmd-modal__search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-modal__input" placeholder="Jump to view, send transfer, add bill, or export CSV..." aria-label="Search commands" autocomplete="off">
+        <button type="button" class="kbd-esc-btn" data-close-overlay>ESC</button>
+      </div>
+      <p id="cmd-palette-title" class="sr-only">Finlo Flash Command Palette</p>
+
+      <ul class="cmd-list" id="cmd-list" role="listbox">
+        <!-- Populated & filtered interactively by dashboard.js -->
+      </ul>
+
+      <div class="cmd-modal__foot">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Execute</span>
+        <span><kbd>ESC</kbd> Dismiss</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SLIDE-OVER SHEET 1: + ADD UPCOMING BILL
+       ============================================================ -->
+  <div class="overlay-backdrop overlay-backdrop--sheet" id="add-bill-drawer" role="dialog" aria-modal="true" aria-labelledby="add-bill-title" hidden>
+    <div class="slide-sheet">
+      <div class="slide-sheet__head">
+        <div>
+          <span class="mini-eyebrow">Recurring Treasury</span>
+          <h3 class="slide-sheet__title" id="add-bill-title">Schedule Upcoming Bill</h3>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-overlay aria-label="Close Add Bill sheet">✕</button>
+      </div>
+
+      <form id="add-bill-form" class="slide-sheet__body" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="bill-vendor">Vendor or Subscription Name</label>
+          <input type="text" id="bill-vendor" class="startive-input" placeholder="e.g. Linear Workspace, AWS Cloud" required>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="bill-amount">Amount (USD)</label>
+            <input type="number" id="bill-amount" class="startive-input tabular-nums" placeholder="49.00" min="1" step="0.01" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="bill-date">Due Date</label>
+            <input type="text" id="bill-date" class="startive-input" value="July 18, 2026" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="bill-status">Payment Automation</label>
+          <select id="bill-status" class="startive-input">
+            <option value="Scheduled">Scheduled (1-click approval)</option>
+            <option value="Auto-pay">Auto-pay via Virtual Visa ••8920</option>
+          </select>
+        </div>
+
+        <p class="field-error" id="bill-form-error" role="alert" hidden></p>
+
+        <div class="slide-sheet__foot">
+          <button type="button" class="btn-white-outline" data-close-overlay>Cancel</button>
+          <button type="submit" class="btn-gloss-blue">Save Scheduled Bill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SLIDE-OVER SHEET 2: TRANSACTION & INVOICE DETAIL DRAWER
+       ============================================================ -->
+  <div class="overlay-backdrop overlay-backdrop--sheet" id="tx-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="tx-drawer-title" hidden>
+    <div class="slide-sheet">
+      <div class="slide-sheet__head">
+        <div>
+          <span class="mini-eyebrow" id="tx-drawer-id">#INV-2094</span>
+          <h3 class="slide-sheet__title" id="tx-drawer-title">Settlement Receipt</h3>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-overlay aria-label="Close transaction detail">✕</button>
+      </div>
+
+      <div class="slide-sheet__body" id="tx-drawer-body">
+        <!-- Populated on row click by dashboard.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Live Toast Region -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./assets/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/**
+ * Startive Design System ("Luminous Precision") — Tailwind CSS v4 @theme Configuration
+ *
+ * Usage in Tailwind CSS v4 (app.css / globals.css):
+ *   @import "tailwindcss";
+ *   @import "./tokens/tailwind-v4-theme.css";
+ */
+
+@theme {
+  /* ==========================================================================
+     1. Brand, Surface, Ink, Border & Semantic Status Colors
+     Generates bg-*, text-*, border-*, ring-*, fill-*, stroke-* utilities
+     ========================================================================== */
+  --color-brand-primary: #2076FA;
+  --color-brand-primary-hover: #1763DB;
+  --color-brand-primary-active: #1050B8;
+  --color-brand-sky: #5FA0FF;
+  --color-brand-glow: #8AB9FF;
+  --color-brand-tint: #EAF2FF;
+  --color-brand-tint-subtle: #F3F7FD;
+
+  --color-brand-50: #EFF6FF;
+  --color-brand-100: #DBEAFE;
+  --color-brand-200: #BFDBFE;
+  --color-brand-300: #93C5FD;
+  --color-brand-400: #5FA0FF;
+  --color-brand-500: #2076FA;
+  --color-brand-600: #1763DB;
+  --color-brand-700: #124FB3;
+  --color-brand-800: #0F3E8C;
+  --color-brand-900: #0B2B63;
+  --color-brand-950: #061A3E;
+
+  --color-surface-white: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-canvas: #F6F9FC;
+  --color-surface-ice: #F1F6FD;
+  --color-surface-ice-hover: #E7F0FC;
+  --color-surface-muted: #ECEFF4;
+  --color-surface-obsidian: #010514;
+  --color-surface-glass: rgba(255, 255, 255, 0.72);
+  --color-surface-glass-bezel: rgba(255, 255, 255, 0.52);
+
+  --color-ink-primary: #010514;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+  --color-ink-subtle: #94A3B8;
+  --color-ink-faint: #CBD5E1;
+  --color-ink-on-brand: #FFFFFF;
+  --color-ink-brand: #2076FA;
+  --color-obsidian: #010514;
+
+  --color-border-subtle: #E6ECF5;
+  --color-border-default: #D5E0F0;
+  --color-border-strong: #BBD0EA;
+  --color-border-brand: rgba(32, 118, 250, 0.24);
+  --color-border-glass: rgba(255, 255, 255, 0.85);
+
+  --color-success: #5FB85F;
+  --color-success-bg: rgba(95, 184, 95, 0.14);
+  --color-success-ink: #257A25;
+  --color-success-border: rgba(95, 184, 95, 0.28);
+
+  --color-danger: #F83129;
+  --color-danger-bg: rgba(248, 49, 41, 0.12);
+  --color-danger-ink: #C81E17;
+  --color-danger-border: rgba(248, 49, 41, 0.25);
+
+  --color-warning: #F59E0B;
+  --color-warning-bg: rgba(245, 158, 11, 0.14);
+  --color-warning-ink: #B45309;
+  --color-warning-border: rgba(245, 158, 11, 0.28);
+
+  --color-info: #2076FA;
+  --color-info-bg: rgba(32, 118, 250, 0.12);
+  --color-info-ink: #124FB3;
+  --color-info-border: rgba(32, 118, 250, 0.24);
+
+  /* ==========================================================================
+     2. Font Families & Optical Typography Scale
+     Generates font-sans, font-mono, text-display-xl, text-heading-lg, etc.
+     ========================================================================== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display-xl: clamp(2.75rem, 5.2vw, 4.25rem);
+  --text-display-xl--line-height: 1.06;
+  --text-display-xl--letter-spacing: -0.035em;
+
+  --text-display-lg: clamp(2.25rem, 4vw, 3.25rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.03em;
+
+  --text-heading-lg: clamp(1.75rem, 2.8vw, 2.375rem);
+  --text-heading-lg--line-height: 1.15;
+  --text-heading-lg--letter-spacing: -0.025em;
+
+  --text-heading-md: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-heading-md--line-height: 1.25;
+  --text-heading-md--letter-spacing: -0.018em;
+
+  --text-heading-sm: 1.125rem;
+  --text-heading-sm--line-height: 1.3;
+  --text-heading-sm--letter-spacing: -0.012em;
+
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: -0.005em;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.004em;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--letter-spacing: 0em;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.35;
+  --text-caption--letter-spacing: 0.01em;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.25;
+  --text-micro--letter-spacing: 0.015em;
+
+  /* ==========================================================================
+     3. Border Radii (rounded-xs .. rounded-pill)
+     ========================================================================== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-3xl: 40px;
+  --radius-pill: 9999px;
+
+  /* ==========================================================================
+     4. Blue-Tinted Ambient Shadows (shadow-card, shadow-cta-blue, etc.)
+     ========================================================================== */
+  --shadow-xs: 0 1px 2px rgba(1, 5, 20, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 45, 110, 0.06), 0 1px 3px rgba(1, 5, 20, 0.03);
+  --shadow-card: 0 8px 28px -6px rgba(15, 45, 110, 0.06), 0 2px 6px -1px rgba(1, 5, 20, 0.03);
+  --shadow-card-hover: 0 18px 42px -10px rgba(32, 118, 250, 0.14), 0 4px 12px -2px rgba(1, 5, 20, 0.05);
+  --shadow-cta-blue: 0 10px 24px -6px rgba(32, 118, 250, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  --shadow-cta-blue-hover: 0 14px 30px -6px rgba(32, 118, 250, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  --shadow-cta-obsidian: 0 10px 24px -6px rgba(1, 5, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-hero-frame: 0 32px 80px -16px rgba(23, 78, 178, 0.18), 0 8px 24px -6px rgba(1, 5, 20, 0.06);
+  --shadow-floating-pill: 0 10px 30px -8px rgba(15, 45, 110, 0.08), 0 1px 3px rgba(1, 5, 20, 0.04);
+  --shadow-modal: 0 36px 90px -16px rgba(15, 45, 110, 0.24), 0 12px 28px -8px rgba(1, 5, 20, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(32, 118, 250, 0.22);
+
+  /* ==========================================================================
+     5. Atmospheric Background Images (bg-hero-mesh, bg-feature-active, etc.)
+     ========================================================================== */
+  --background-image-hero-mesh:
+    radial-gradient(120% 80% at 15% 15%, rgba(168, 206, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(100% 80% at 85% 20%, rgba(154, 198, 255, 0.50) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #E8F1FF 0%, #F5F9FF 52%, #FFFFFF 100%);
+  --background-image-feature-active: linear-gradient(165deg, #2076FA 0%, #4D94FF 58%, #82B5FF 100%);
+  --background-image-cta-primary: linear-gradient(180deg, #6EA8FF 0%, #2076FA 100%);
+  --background-image-cta-primary-hover: linear-gradient(180deg, #5899FF 0%, #1763DB 100%);
+  --background-image-headline-fade: linear-gradient(90deg, #6E7787 0%, #010514 22%, #010514 78%, #6E7787 100%);
+  --background-image-styleguide-blend: linear-gradient(115deg, #2076FA 0%, #5599FF 40%, rgba(255, 255, 255, 0.94) 74%, #FFFFFF 100%);
+  --background-image-surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 246, 253, 0.65) 100%);
+  --background-image-chart-area: linear-gradient(180deg, rgba(32, 118, 250, 0.24) 0%, rgba(32, 118, 250, 0) 100%);
+  --background-image-chart-bar-active: linear-gradient(180deg, #2076FA 0%, #76AEFF 100%);
+  --background-image-footer-banner:
+    radial-gradient(90% 90% at 80% 20%, rgba(154, 198, 255, 0.45) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #EEF4FC 0%, #F7FAFF 55%, #E8F1FF 100%);
+
+  /* Direct --gradient-* aliases for raw CSS custom property parity */
+  --gradient-hero-mesh: var(--background-image-hero-mesh);
+  --gradient-feature-active: var(--background-image-feature-active);
+  --gradient-cta-primary: var(--background-image-cta-primary);
+  --gradient-headline-fade: var(--background-image-headline-fade);
+
+  /* ==========================================================================
+     6. Backdrop Blur, Motion Curves & Container Widths
+     ========================================================================== */
+  --blur-glass: 18px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quick: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-startive: 1200px;
+}
+
+@utility glass-bezel {
+  background: var(--color-surface-glass-bezel);
+  backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  border: 1px solid var(--color-border-glass);
+  box-shadow: var(--shadow-hero-frame);
+}
+
+@utility headline-fade {
+  background: var(--background-image-headline-fade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}

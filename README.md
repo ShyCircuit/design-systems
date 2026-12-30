@@ -1,4 +1,4 @@
-# Design Systems Monorepo (`syedashaabali/design-systems`)
+# Design Systems Monorepo (`ShyCircuit/design-systems`)
 
 A curated, zero-build monorepo of **production-ready Design Systems**, portable `DESIGN.md` specifications, AI coding-agent prompt kits (`AI_PROMPT_KIT.md`), W3C & Tailwind CSS v3/v4 token exports, interactive HTML component laboratories, and archived visual reference boards.
 
@@ -67,7 +67,7 @@ No Node.js build step, bundler, or external runtime dependency is needed—every
 ### Local Preview Server
 
 ```bash
-git clone https://github.com/syedashaabali/design-systems.git
+git clone https://github.com/ShyCircuit/design-systems.git
 cd design-systems
 python3 -m http.server 8080
 ```
@@ -76,9 +76,9 @@ Open **`http://localhost:8080/`** to launch the **Design Systems Registry**, cli
 
 ### GitHub Pages Deployment
 
-1. Open **Settings → Pages** in `syedashaabali/design-systems`.
+1. Open **Settings → Pages** in `ShyCircuit/design-systems`.
 2. Under **Build and deployment**, select **Deploy from a branch** → Branch: **`main`**, Folder: **`/ (root)`**.
-3. Save—GitHub Pages will serve the root [`index.html`](./index.html) Design Systems Registry directly at `https://syedashaabali.github.io/design-systems/`.
+3. Save—GitHub Pages will serve the root [`index.html`](./index.html) Design Systems Registry directly at `https://shycircuit.github.io/design-systems/`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Startive ("Luminous Precision") — Original Reference & Inspiration Boards
 
-> **Part of [`syedashaabali/design-systems`](../../README.md) → [`startive-luminous-precision`](../README.md)**  
+> **Part of [`ShyCircuit/design-systems`](../../README.md) → [`startive-luminous-precision`](../README.md)**  
 > Browse these 7 boards interactively in the browser via [`../inspiration-gallery.html`](../inspiration-gallery.html), or inspect every extracted token in [`../DESIGN.md`](../DESIGN.md) and [`../tokens/tokens.css`](../tokens/tokens.css).
 
 This directory archives the **7 original Startive / Oripio design boards** from which every color primitive, atmospheric gradient, frosted-glass bezel recipe, SF Pro Display typographic scale, Bento stage hierarchy, and responsive rule in **Startive — Luminous Precision** was extracted.

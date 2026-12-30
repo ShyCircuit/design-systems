@@ -1,6 +1,6 @@
 # Startive Design System — "Luminous Precision"
 
-> **System `01` in [`syedashaabali/design-systems`](../README.md)** · Light-first SaaS & FinTech design system, W3C & Tailwind token suite, AI coding-agent prompt kit, 4-page interactive HTML showcase, and all 7 original Oripio / Startive inspiration boards.
+> **System `01` in [`ShyCircuit/design-systems`](../README.md)** · Light-first SaaS & FinTech design system, W3C & Tailwind token suite, AI coding-agent prompt kit, 4-page interactive HTML showcase, and all 7 original Oripio / Startive inspiration boards.
 
 | Official Style-Guide (`#2076FA` · `SF Pro Display` · `#010514`) | Full Landing Architecture & Finlo Flash Hero |
 | :---: | :---: |

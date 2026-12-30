@@ -1,6 +1,6 @@
 # Design System Starter Blueprint (`_template`)
 
-Use this blueprint whenever you add a new design system to [`syedashaabali/design-systems`](../README.md). Every system in this monorepo is **100% self-contained** inside its own `<system-slug>/` directory—carrying its canonical tokens, AI prompt kit, interactive HTML showcases, and original inspiration reference boards with zero build steps required.
+Use this blueprint whenever you add a new design system to [`ShyCircuit/design-systems`](../README.md). Every system in this monorepo is **100% self-contained** inside its own `<system-slug>/` directory—carrying its canonical tokens, AI prompt kit, interactive HTML showcases, and original inspiration reference boards with zero build steps required.
 
 ---
 

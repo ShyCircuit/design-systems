@@ -1,7 +1,7 @@
 # Agently Design System — "Hardware-Notch Obsidian & Theatrical Optical Precision"
 
 > **Portable Design System & Crispness Engineering Specification (`DESIGN.md`)**  
-> **System `02` (`agently-precision`)** · Grounded in live DOM, computed-style, and bundle forensics of [`https://agently.dev`](https://agently.dev) (see [`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md) and [`tokens/raw-extracted-tokens.json`](./tokens/raw-extracted-tokens.json)).  
+> **System `02` (`agently-precision`)** · Grounded in live DOM, Shadow-DOM, computed-style, and bundle forensics of [`https://agently.dev`](https://agently.dev) and `/app-demo/index.html` (see [`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md), [`CRM_CANVAS_FORENSICS.md`](./CRM_CANVAS_FORENSICS.md), [`tokens/raw-extracted-tokens.json`](./tokens/raw-extracted-tokens.json), and [`tokens/crm-extracted-tokens.json`](./tokens/crm-extracted-tokens.json)).  
 > Drop this file directly into any repository, Antigravity/Cursor/Claude Code workspace, or Google Stitch `upload_design_md` workflow alongside [`tokens/tokens.css`](./tokens/tokens.css).
 
 ---
@@ -305,22 +305,138 @@ Never use flat solid circles for integration or app tiles. Composite 3 corner ra
 
 ---
 
-## 5. Accessibility, Motion Physics & Anti-Patterns Checklist
+## 5. Brightfield Agentic CRM & Executive Canvas Architecture (`/app-demo`)
 
-### 5.1 Accessibility & Motion Guardrails
+> **Full Forensic Source:** [`CRM_CANVAS_FORENSICS.md`](./CRM_CANVAS_FORENSICS.md) · [`tokens/crm-extracted-tokens.json`](./tokens/crm-extracted-tokens.json) · [`inspiration/09-brightfield-crm-canvas-user-focus.jpg`](./inspiration/09-brightfield-crm-canvas-user-focus.jpg) (`09`–`17`)
+
+Inside `/app-demo/index.html` (`Brightfield` Executive CRM & Agent Workspace), Agently codifies a dense, zero-noise product architecture designed for multi-agent CRM triage, pipeline revenue telemetry, multi-lane scheduling, knowledge graphs, and live scaled document artifacts.
+
+### 5.1 Almost-Flush Micro-Stepped Elevation & Window Chrome (`1440 × 900`)
+
+Unlike legacy dashboards that pile heavy drop-shadows onto dark cards, `Brightfield` steps upward in ultra-subtle `+6` RGB increments with **zero drop-shadows on widget cards**:
+
+| Tier | CRM Token / Base Token | Graphite Value | Radius | Exact Hairline & Elevation Recipe |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Outer Bezel & `58px` Left Rail** | `var(--crm-frame)` / `var(--f-frame)` | `#111111` | `20px` (in `.sf-win`) | `40px` titlebar (`12×12px` traffic lights, `28px` `B Brightfield ▾` pill, centered `360×28px` `Search or ask Linus ⌘K` omnibar) + `58px` rail (`36×36px` `10px`-radius `1.8px`-stroke icons + `28×28px` `#BAAB9C` `M` avatar) |
+| **2. Recessed Workspace `.sheet`** | `var(--crm-sheet)` / `var(--f-ground)` | `#1A1A1A` | `12px` | `margin: 0 8px 8px 0`; `var(--crm-sheet-shadow)` (`inset 0 0 0 1px rgba(255,255,255,0.075), inset 0 1px 0 rgba(255,255,255,0.04), 0 16px 48px rgba(0,0,0,0.30)`) |
+| **3. Flush CRM Widget Panel `.w`** | `var(--crm-panel)` / `var(--f-card)` | `#202020` | `16px` | **Zero drop-shadow**; `var(--crm-panel-ring)`: `inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04)` |
+
+- **Canvas Header (`52px`) & Two-Tone Executive Greeting**:
+  - Top bar: `"Canvas"` (`590 14px/21px`, `-0.01em`, `#F5F5F4`) left; `Layout Overview ▾` (`32px` pill, `#8A8A86` label + `#CFCFCC` value) and `Customize` (`32px`, `8px` radius, `510 13px`, `var(--f-fill2)` + `1px` inset ring) right.
+  - Greeting H1 (`30px / 34px`, weight `590`, `-0.025em` tracking): Primary greeting `"Good afternoon, Maya."` in `#F5F5F4` (`var(--f-tx)`) followed inline by `"Board call at 3."` in `#8A8A86` (`var(--crm-greeting-dim)`)—achieving hierarchy purely via luminance.
+  - Live Triage Strip (`14px`, `tabular-nums` counts at weight `510` in `#F5F5F4`): `• 6 need you` (`6×6px` `#E8BA8A` amber dot), `• 3 working` (`6×6px` `#F5F5F4` pulsing radar dot, `1.8s`), `31 handled today` (no dot).
+
+### 5.2 Single-Box Amber Triage Focus (`Needs you 6`) vs Flat Unboxed Rows
+
+The #1 reason `Brightfield` avoids "box-in-a-box" visual clutter is its **Single-Box Triage Rule**:
+
+```css
+/* Base row shared across Needs you (rows 2–6), Working now, Handled, and Schedules:
+   ZERO borders, ZERO horizontal dividers, ZERO background fill at rest */
+.crm-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 10px;
+  background: transparent;
+}
+.crm-row:hover {
+  background: var(--crm-row-hover); /* rgba(255, 255, 255, 0.035) */
+}
+
+/* ONLY the #1 human-blocking decision (.lead) gets an inset amber focus ring + action pills */
+.crm-row--lead {
+  align-items: start;
+  padding: 12px 8px;
+  margin-bottom: 4px;
+  background: var(--crm-lead-bg);      /* rgba(255, 255, 255, 0.015) */
+  box-shadow: var(--crm-lead-ring);    /* inset 0 0 0 1px rgba(232, 186, 138, 0.34) */
+}
+```
+
+- **Lead Action Pills (`margin-top: 12px; gap: 8px`)**: `28px`-tall `999px` capsules at `13px` weight `590`—primary `Approve and send` in `#F5F5F4` (`#121212` ink) and secondary `Review` in `rgba(118, 118, 128, 0.24)` (`#F5F5F4` ink).
+
+### 5.3 Composite Agent Silhouettes & Overlapped `14×14px` Corner Integration Badges
+
+Every `28×28px` (`viewBox="0 0 48 48"`) CRM row avatar combines an expressive geometric agent character with an overlapped bottom-right connector tile:
+
+1. **6 Distinct Geometric Agent Silhouettes & 3 Eye Moods**:
+   - **Deal desk**: `#3E90E0` folded contract arch with `rgba(10,10,12,0.24)` corner ear & signature squiggle (`+ Gmail` badge on *Larkspur quote · $15,120/yr*).
+   - **Writer**: `#EA7FB4` fountain-pen nib teardrop with slit & breather hole (`+ Slack` badge on *Approve the weekly update*).
+   - **Ledger**: `#0EC6E1` serrated-bottom invoice ticket with horizontal rules (`+ Stripe` dark `#3A3A38` `S` badge on *Two invoices are 30 days late · $6,050*).
+   - **Linus**: Dark iridescent orb sphere with `#F7F5FF` eyes (`+ HubSpot` sprocket badge on *Northwind's security review*).
+   - **Analyst**: `#0FC1B2` 270° pie body with `#9BE9DE` detached upper-right slice (`+ Google Slides` `#F4B400` badge on *Fix slide 4 before the board call*).
+   - **Prospector**: `#3E90E0` magnifier lens with `#135490` handle; **Inbox / Support**: `#C765A3` letter tray or lifering (`+ Linear` badge on *Three customer bugs are open*).
+   - **Mood States**: `.s-ask` adds warm `#E8BA8A` oval blush cheeks beneath the eyes; `.s-live` runs a synchronized global `4.6s` blink / `3.0s` lateral eye-glance clock; `.s-done` (`Handled`) swaps pupils for happy upward curved arcs (`^ ^`).
+2. **Overlapped `14×14px` App Integration Badge (`.nv-badge`)**:
+   - Positioned at `right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 4px; background: #FFFFFF; box-shadow: 0 0 0 1.5px var(--crm-panel)` (`#202020` cutout halo cleanly separating the `10×10px` app mark from the agent silhouette).
+
+### 5.4 Exact 12-Column `row dense` (`12px` Gap) CRM Widget Grid & Telemetry Recipes
+
+`.board` (`container: board / inline-size; padding: 4px 24px 32px`) drives a 12-column CSS Grid (`grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px`), collapsing via `@container board` to `6` columns at `<= 1060px` and `2` columns at `<= 700px`:
+
+| Slot | Widget (`48px` Header `.w-hd`) | Desktop Span (`1440px` Computed Box) | Key Optical & Interactive Mechanics |
+| :--- | :--- | :--- | :--- |
+| **Cols 1–5, Rows 1–2** | **`Needs you 6`** | `span 5` × `row-span 2` (`545.5 × 436.5px`) | Row 1 `.lead` amber ring (`Send Rosa Bell the Larkspur quote · $15,120 a year · 2h`) + 5 flat unboxed rows (`3h`..`2d`). |
+| **Cols 6–9, Row 1** | **`Working now 3`** | `span 4` × `row-span 1` (`434.0 × 215.0px`) | Flat rows (`Linus`, `Prospector`, `Inbox`) with **`2.6s` `.shimmer` text wave** (`250%` `linear-gradient` sweeping `#F5F5F4` across `#9F9F9C` subtitles) + `48×4px` `#F5F5F4` progress bar on `rgba(255,255,255,0.10)` track. |
+| **Cols 10–12, Row 1** | **`Handled 31 All`** | `span 3` × `row-span 1` (`322.5 × 215.0px`) | Flat rows with `.s-done` happy `^ ^` eyes and **intentionally muted `#9F9F9C` (`15×15px`, `1.8px` stroke) checkmarks** so finished items recede. |
+| **Cols 6–9, Row 2** | **`[S] Revenue`** *(packed by `row dense`)* | `span 4` × `row-span 1` (`434.0 × 209.5px`) | `16×16` dark `#3A3A38` Stripe `S` badge; **`$84.2k`** (`590 30px/1`, `-0.03em`, `tabular-nums`); `October revenue` + `#8FBF9F` `+9%`; **12-bar stepped chart (`N D J F M A M J J A S O`)** (`gap: 4px`, `var(--crm-bar-radius)` `4px 4px 2px 2px`, inactive `var(--crm-bar-idle)` `22%` chalk, active October peak `var(--crm-bar-peak)` `#F5F5F4`). |
+| **Cols 10–12, Row 2** | **`Site health`** *(packed by `row dense`)* | `span 3` × `row-span 1` (`322.5 × 209.5px`) | `64×64px` SVG ring (`r=27`, `stroke-width: 5`, `var(--crm-gauge-track)` `10%` white track, `#F5F5F4` rounded arc `dasharray: 169.6 / dashoffset: 13.6` = **`92`** centered in `590 20px`) + `✓ Loads in 1.2s`, `#E8BA8A` amber `• 2 images missing alt text`, `✓ Search basics`. |
+| **Cols 1–12, Row 3** | **`Today · Day ▾`** | `span 12` × `row-span 1` (`1326.0 × 376.0px`) | Full-width 6-lane CRM & Agent Gantt Schedule (`8 am – 7 pm` / `720-min` coordinate space; see §5.5 below). |
+| **Cols 1–5, Row 4** | **`Schedules 4`** | `span 5` × `row-span 1` (`545.5 × 268.0px`) | Flat unboxed recurring schedule rows (`Morning brief · Tomorrow`, `Weekly lead list · Mon`, `Renewals · Mon`, `Daily close · 6 pm`). |
+| **Cols 6–12, Row 4** | **`Brain (2,418)`** | `span 7` × `row-span 1` (`768.5 × 268.0px`) | `30px` `590` `2,418` (`things known · 31 new this week`) + cited CRM facts (`[Gmail] Sara Lindqvist signs for Fresh Thyme...`, `[Stripe] Acme pays 31 days late...`). |
+
+### 5.5 `Today` Multi-Lane CRM & Agent Gantt Schedule Physics (`8 am – 7 pm`)
+
+Every horizontal position inside `.tm` maps over a `12-hour` (`720-minute`, `8:00 am → 8:00 pm`) coordinate space (`left% = (minutesSince8am / 720) * 100%`; `1 hour = 8.3333%`):
+
+- **Left Gutter & Top Axis**: `var(--gantt-gutter)` (`156px`) `Team and calendar` column (`Meetings` with `rgba(255,255,255,0.015)` tint, `Linus`, `Prospector`, `Deal desk`, `Ledger`, `Writer`) + `32px` top axis (`11px` `510` `tabular-nums` ticks `8 am`..`7 pm`, omitting `2 pm` so it never collides with the `2:14 pm` playhead badge) + `6 × 48px` (`var(--gantt-lane-h)`) lanes with `1px` `var(--gantt-grid-line)` vertical hour hairlines.
+- **`2:14 pm` (`51.9444%`) Cutout-Halo Playhead & `135°` Hatched Future Zone**:
+  - Top badge (`.tm-tag`): `height: 20px; padding: 0 6px; border-radius: 6px; background: #F5F5F4; color: #121212; font: 590 11px/1 Inter; transform: translateX(-50%)`.
+  - Vertical playhead (`.tm-now`): `width: 2px; background: #F5F5F4; box-shadow: var(--gantt-now-halo)` (`0 0 0 1px var(--f-card)`—carving a crisp `1px` `#202020` dark halo on both sides as it slices through running blocks).
+  - Future time zone (`.tm-future`, `left: 51.9444%; right: 0`): Shaded with `var(--gantt-future-hatch)` (`repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px)`).
+- **Outside `.tm-beside` Labels & 6 Block Variants (`height: 32px; border-radius: 8px`)**:
+  - Short blocks never truncate text inside narrow bars; they place 2-line `12px / 11px` labels `+8px` outside via `.tm-beside` (or right-aligned *before* the bar via `.tm-beside.pre`, e.g., `Northwind call · Brief ready`).
+  - **`.meet`**: `rgba(255,255,255,0.065)` fill + `1px` `var(--f-line)` inset ring (`Standup`, `Northwind call`, `Board call`).
+  - **`.done`**: `#272727` neutral or `color-mix(in srgb, var(--h) 22%, #202020)` agent-hued fill + `36%` hued ring (`Lead list refresh · +8 leads`, `Northwind quote · Sent`, `Chased 3 invoices`, `Customer notes`).
+  - **`.run` + `.est` Projected Tail**: Active task up to `2:14 pm` uses `color-mix(in srgb, var(--h) 28%, transparent)` + `70%` hued `1px` ring, seamlessly joined right of `2:14 pm` by a hollow `0 8px 8px 0` `.est` estimated-completion cap (`20 Toronto founders · 12 of 20`, `Moving Jordan's call`).
+  - **`.wait` (Human-Blocked Amber)**: `color-mix(in srgb, #E8BA8A 6%, transparent)` fill + `inset 0 0 0 1px rgba(232, 186, 138, 0.34)` ring + `#E8BA8A` subtitle (`Larkspur quote · Waiting on you · 2h`, `Acme and Globex · 5h`, `Weekly update · 3h`).
+  - **`.sched` (Future Recurring)**: `transparent` fill + `1px dashed` `var(--f-line2)` (or `60%` agent hue) inside the hatched future zone (`Evening wrap · Every day`, `Follow up on replies`, `Daily close`, `Post to #customers`).
+
+### 5.6 Multi-View CRM Surfaces (`Brain` Sankey, `Agents + Live Lead Browser`, `16:10` `Artifacts` & `53-Week` Heatmap)
+
+1. **`Brightfield's Brain` — CRM Entity Directory & 3-Column SVG Knowledge Sankey**:
+   - `256px` left directory (`Ask the Brain ⌘K`, `Areas`: `Business 37`, `Customers 412`, `People 186`, `Voice 24`, `Playbooks 8`, `Learnings 34`; `Upkeep`: `To review` `#E8BA8A` `9` badge, `Sources 10`).
+   - `236px · minmax(0,1fr) · 236px` (`column-gap: 80px`) Sankey stage connecting left **Sources** (`Gmail`, `HubSpot · 186 contacts, 41 deals`, `Notion · 412 pages`, `Slack`, `Linear · Sign in again` `#E8BA8A`) through animated `1px` cubic-bezier SVG paths (`stroke-dasharray: 3 5` flow on hover) into the center `#202020` `16px`-radius **What it knows (`2,418`)** vault (`+3 new`, `+12 new` pills) and out to right **Agents (`This week` reads)**, anchored by a bottom `#E8BA8A`-ringed `9 things to review` banner.
+2. **`Agents & Rooms` — Inline Deal Quote Cards, Live `480px` Lead Browser & `76px` Places Strip**:
+   - `248px` left roster (`Linus` hero card, `Rooms` with `32×32px` diagonally stacked dual-agent avatars `Sales · 5 in the room`, and `Agents` list) + `640px` center thread (hosting `#202020` `16px`-radius inline quote approval cards with `#1A1A1A` `12px`-radius recessed line-item tables: `Team plan, 12 seats · $15,120` / `Billed yearly, 10% off · Dec 1` + `26×26px` dual-circle OKLCH BYOK quota composer chip).
+   - Expandable right contextual drawer (`424px` `Drafts` email editor or `480px` `#F7F7F4` **Live Agent Browser** watching `Prospector`'s `#3E90E0` cursor highlight `Dev Anand · Head of Operations` on `tailspindata.com/team` with `[Take over]`) controlled by a `76px` right icon strip (`2×18px` `#F5F5F4` left active bar).
+3. **`Artifacts` (`16:10` Live Scaled Quotes/CSVs), `Marketplace` & `53-Week` OKLCH Activity Heatmap**:
+   - `repeat(auto-fill, minmax(240px, 1fr))` (`20px × 32px` gap) `16:10` (`10px` radius) preview tiles rendering real `1280×960` HTML documents (`Quote for Larkspur Clinics $15,120`, `November board update` slide deck, `Revenue` chart) scaled dynamically via `ResizeObserver` (`scale(~0.17)`), alongside 4-column mini CSV grids (`Toronto founders.csv`, `Overdue, November 23.csv`) and `Made while working` Python scripts (`dedupe_hubspot.py`).
+   - `Profile` telemetry features a `53-week × 7-day` (`gap: 3px`) OKLCH token-activity heatmap (`51M Tokens`, `2M Peak day`, `12 days Streak`) with `1.45×` hover cell zoom and `#272727` floating tooltip.
+
+---
+
+## 6. Accessibility, Motion Physics & Anti-Patterns Checklist
+
+### 6.1 Accessibility & Motion Guardrails
 - **Keyboard Focus**: Enforce `:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--g-sel); }` (`#2F6FEB`) on dark chrome and double-ring `0 0 0 2px var(--f-ground), 0 0 0 4px var(--f-tx2)` on inverted `#F5F5F4` pill buttons.
-- **Touch Targets**: Expand compact `30px`–`32px` pills (`Approve`, app rail buttons) to `>= 44×44px` hit areas on coarse pointers (`@media (pointer: coarse)`).
-- **Reduced Motion & Transparency**: `@media (prefers-reduced-motion: reduce)` freezes conic/orbital loops, cursor drift, and 3D camera transforms; `@media (prefers-reduced-transparency: reduce)` replaces `blur(26px)` glass trays with solid `linear-gradient(180deg, #313234, #28292B)` and `1px` `--f-line2` inset rings.
+- **Touch Targets**: Expand compact `28px`–`32px` pills (`Approve and send`, `Approve`, app rail buttons) to `>= 44×44px` hit areas on coarse pointers (`@media (pointer: coarse)`).
+- **Reduced Motion & Transparency**: `@media (prefers-reduced-motion: reduce)` freezes conic/orbital loops, `.shimmer` text waves, eye-blink clocks, cursor drift, and 3D camera transforms; `@media (prefers-reduced-transparency: reduce)` replaces `blur(26px)` glass trays with solid `linear-gradient(180deg, #313234, #28292B)` and `1px` `--f-line2` inset rings.
 
-### 5.2 Explicit "Do / Don't" Checklist for Engineers & AI Coding Agents
+### 6.2 Explicit "Do / Don't" Checklist for Engineers & AI Coding Agents
 
 | DO (Authentic `agently-precision` Optical Engineering) | DON'T (Generic Dark-Mode AI Slop & Boilerplate Drift) |
 | :--- | :--- |
 | **DO** pair warm stone-chalk `#F5F5F4` ink (`15.1:1` AAA) with `#1A1A1A` charcoal ground and `#111111` recessed wells. | **DON'T** slap pure `#FFFFFF` text onto pure `#000000` canvases (`21:1` halation glare) or `#09090B` blue-violet Zinc defaults. |
 | **DO** reserve `#000000` strictly for the `300×38px` MacBook hardware notch (`--g-notch`) at `top: 0; left: 50%`. | **DON'T** scatter random purple/indigo glowing circles across the background without a coherent overhead light origin. |
 | **DO** render all primary CTAs as monochrome `#F5F5F4` (`#121212` ink) pills and secondary CTAs in `rgba(118,118,128,0.24)`. | **DON'T** paint primary buttons electric purple, neon green, or saturated blue—chromatic color is strictly semantic! |
-| **DO** ration champagne-amber `#E8BA8A` (`--f-ask`) exclusively for human-in-the-loop approvals and low-quota warnings. | **DON'T** use harsh `#FF0000` red or `#FFFF00` yellow traffic-cone badges on dark charcoal cards. |
-| **DO** draw every card, code block, and pill edge with `box-shadow: inset 0 0 0 1px rgba(255,255,255,0.075..0.12)` (or `0.5px` Retina). | **DON'T** use outer `border: 1px solid #333` on `28px` rounded cards (causes subpixel corner bleed and box-sizing shifts). |
-| **DO** tune Variable `Inter` to fractional weights (`510` for `13–14px` UI, `590` for subheads, `500` at `-0.045em` for `89px` H1). | **DON'T** render `72px–96px` headlines in heavy `font-weight: 700 / 800` with `0em` tracking. |
-| **DO** enforce concentric nested radii (`R_inner = R_outer - P`: `22px -> 14px`, `12px -> 8px`, `10px -> 8px`, `44px -> 36px`). | **DON'T** nest a `12px`-radius button inside a `12px`-radius container with `8px` padding (pinched corners!). |
-| **DO** feather Bento recessed `#111111` stages and sticky glass navbars smoothly using CSS `mask-image` gradients. | **DON'T** chop embedded UI stages with hard `1px` bottom borders or add macOS traffic lights to every small Bento card. |
+| **DO** box **only the #1 human-blocking CRM item** (`.lead` with `1px` `rgba(232,186,138,0.34)` amber ring) while keeping queued rows flat, unboxed, and divider-free. | **DON'T** wrap every single to-do, activity row, or CRM task in its own bordered inner sub-card or heavy table cage. |
+| **DO** mute finished checkmarks in `Handled` and `Site health` to `#9F9F9C` (`--f-tx3`) so `#E8BA8A` amber alerts and `#8FBF9F` `+9%` deltas stand out effortlessly. | **DON'T** litter dark dashboards with bright neon-green checkmarks, red warning triangles, and drop-shadowed KPI tiles. |
+| **DO** draw every card, code block, and pill edge with `box-shadow: inset 0 0 0 1px rgba(255,255,255,0.075..0.12)` (or `0.5px` Retina). | **DON'T** use outer `border: 1px solid #333` on `16px–28px` rounded cards (causes subpixel corner bleed and box-sizing shifts). |
+| **DO** tune Variable `Inter` to fractional weights (`510` for `13–14px` UI, `590` for `14px/30px` CRM headers & KPIs, `500` at `-0.045em` for `89px` H1). | **DON'T** render `72px–96px` headlines or `30px` dashboard greetings in heavy `font-weight: 700 / 800` with `0em` tracking. |
+| **DO** enforce concentric nested radii (`R_inner = R_outer - P`: `22px -> 14px`, `16px -> 10px`, `12px -> 8px`, `10px -> 8px`, `44px -> 36px`). | **DON'T** nest a `12px`-radius button inside a `12px`-radius container with `8px` padding (pinched corners!). |
+| **DO** feather Bento recessed `#111111` stages and sticky glass navbars smoothly using CSS `mask-image` gradients, and place narrow Gantt labels outside bars via `.tm-beside`. | **DON'T** chop embedded UI stages with hard `1px` bottom borders or cram truncated ellipsis text inside narrow `24px`-wide Gantt pills. |

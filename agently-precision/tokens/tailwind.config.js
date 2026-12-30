@@ -82,6 +82,19 @@ module.exports = {
           'inbox-shade': '#7C3463',
           claude: '#D97757',
         },
+        crm: {
+          frame: 'var(--crm-frame, #111111)',
+          sheet: 'var(--crm-sheet, #1A1A1A)',
+          panel: 'var(--crm-panel, #202020)',
+          'lead-bg': 'var(--crm-lead-bg, rgba(255, 255, 255, 0.015))',
+          'row-hover': 'var(--crm-row-hover, rgba(255, 255, 255, 0.035))',
+          'greeting-dim': 'var(--crm-greeting-dim, #8A8A86)',
+          'bar-idle': 'var(--crm-bar-idle, rgba(245, 245, 244, 0.22))',
+          'bar-peak': 'var(--crm-bar-peak, #F5F5F4)',
+          'gauge-track': 'var(--crm-gauge-track, rgba(255, 255, 255, 0.10))',
+          'browser-canvas': '#F7F7F4',
+          'browser-lead': '#EEF5FD',
+        },
       },
 
       fontFamily: {
@@ -196,10 +209,15 @@ module.exports = {
         win: '20px',
         panel: '18px',
         drawer: '16px',
+        'crm-panel': '16px',
         row: '14px',
         s: '12px',
+        'crm-sheet': '12px',
         tile: '10px',
+        'crm-lead': '10px',
+        'artifact-frame': '10px',
         compact: '8px',
+        'gantt-block': '8px',
         kbd: '6px',
         pill: '999px',
       },
@@ -211,6 +229,14 @@ module.exports = {
         'ring-strong': 'inset 0 0 0 1px var(--f-line2, rgba(255, 255, 255, 0.12))',
         'ring-retinal': 'inset 0 0 0 0.5px rgba(255, 255, 255, 0.16)',
         'ring-squircle': 'inset 0 0 0 1px rgba(255, 255, 255, 0.16)',
+        'crm-panel':
+          'var(--crm-panel-ring, inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04))',
+        'crm-sheet':
+          'var(--crm-sheet-shadow, inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.30))',
+        'crm-lead':
+          'var(--crm-lead-ring, inset 0 0 0 1px rgba(232, 186, 138, 0.34))',
+        'gantt-now-halo':
+          'var(--gantt-now-halo, 0 0 0 1px #202020)',
         float:
           '0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px -16px rgba(0, 0, 0, 0.70), 0 8px 20px -8px rgba(0, 0, 0, 0.50)',
         megamenu:
@@ -234,6 +260,8 @@ module.exports = {
           'radial-gradient(62% 220% at 0% 100%, rgba(255, 122, 182, 0.42) 0%, rgba(255, 122, 182, 0.16) 44%, rgba(255, 122, 182, 0) 78%), radial-gradient(62% 220% at 100% 0%, rgba(45, 255, 171, 0.36) 0%, rgba(45, 255, 171, 0.14) 42%, rgba(45, 255, 171, 0) 76%), #111111',
         'linus-orb':
           'radial-gradient(85% 85% at 24% 20%, #5CE1FF 0%, #4F7BFF 36%, #A45CFF 68%, #FF5FA8 100%)',
+        'gantt-future-hatch':
+          'var(--gantt-future-hatch, repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px))',
       },
 
       backdropBlur: {

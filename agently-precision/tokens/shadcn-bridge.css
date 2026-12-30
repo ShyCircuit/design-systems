@@ -272,3 +272,50 @@
 :where([data-slot="table"], [data-slot="table-cell"]) {
   font-variant-numeric: tabular-nums lining-nums;
 }
+
+/* ============================================================================
+   4. Brightfield Agentic CRM Triage & Gantt Patterns for shadcn/ui Apps
+   Apply data-crm="panel", data-crm="lead", data-crm="flat-row", or data-crm="gantt-future"
+   ============================================================================ */
+
+/* Almost-Flush Zero-Shadow CRM Panel (16px radius, +6 RGB units over #1A1A1A sheet) */
+:where([data-slot="card"][data-crm="panel"], [data-crm="panel"]) {
+  background-color: var(--crm-panel, var(--card));
+  border: 0 !important;
+  border-radius: 16px;
+  box-shadow: var(
+    --crm-panel-ring,
+    inset 0 0 0 1px var(--border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04)
+  );
+}
+
+/* Single-Box Champagne-Amber Lead Triage Focus (#1 human-blocking decision only) */
+:where([data-crm="lead"]) {
+  background-color: var(--crm-lead-bg, rgba(255, 255, 255, 0.015));
+  border-radius: 10px;
+  border: 0 !important;
+  box-shadow: var(--crm-lead-ring, inset 0 0 0 1px rgba(232, 186, 138, 0.34));
+}
+
+/* Flat, Unboxed, Zero-Divider Queued CRM List Rows (rows 2–N) */
+:where([data-crm="flat-row"]) {
+  background-color: transparent;
+  border-radius: 10px;
+  border: 0 !important;
+  box-shadow: none;
+  transition: background-color 150ms ease;
+}
+
+:where([data-crm="flat-row"]:hover) {
+  background-color: var(--crm-row-hover, rgba(255, 255, 255, 0.035));
+}
+
+/* 135° Diagonal Hatched Future-Time Zone in Gantt / Timeline Schedules */
+:where([data-crm="gantt-future"]) {
+  background-image: var(
+    --gantt-future-hatch,
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px)
+  );
+}
+

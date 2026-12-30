@@ -519,6 +519,165 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
+
+  /* ==========================================================================
+     9. Brightfield Agentic CRM Canvas, 6-Lane Gantt, Sankey & Artifacts Tokens
+     Source: https://agently.dev/app-demo/index.html + pages/{canvas,brain,artifacts}.css
+     ========================================================================== */
+
+  /* Verbatim /app-demo Short-Name Parity Aliases */
+  --fill0: rgba(255, 255, 255, 0.015);
+  --lit: rgba(255, 255, 255, 0.045);
+  --pane: var(--f-pane);
+  --pane-ln: rgba(255, 255, 255, 0.065);
+  --pane-hv: rgba(255, 255, 255, 0.075);
+  --sep: var(--f-sep);
+  --sysfill: rgba(118, 118, 128, 0.24);
+  --sysfill2: rgba(118, 118, 128, 0.34);
+  --track: rgba(0, 0, 0, 0.24);
+  --ask-line: rgba(232, 186, 138, 0.34);
+  --me: var(--f-me);
+  --on-me: var(--f-on-me);
+  --scrim: var(--f-shade);
+  --tile-b: #F5F5F4;
+  --on-tile-b: #121212;
+  --knob: var(--f-ground);
+  --accent: var(--look-accent);
+  --sans: var(--f-font);
+  --mono: var(--font-mono);
+  --ease: var(--app-ease);
+  --spring: var(--f-ease);
+  --knob-ease: var(--app-knob-ease);
+  --act-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Almost-Flush Micro-Stepped CRM Panels (#111111 -> #1A1A1A -> #202020, Zero Drop Shadow) */
+  --crm-frame: var(--f-frame);
+  --crm-sheet: var(--f-ground);
+  --crm-panel: var(--f-card);
+  --crm-panel-radius: 16px;
+  --crm-sheet-radius: 12px;
+  --crm-grid-gap: 12px;
+  --crm-rail-w: 58px;
+  --crm-titlebar-h: 40px;
+  --crm-header-h: 52px;
+  --crm-widget-hd-h: 48px;
+  --crm-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --crm-panel-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --crm-sheet-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.30);
+
+  /* Single-Box Amber Triage Focus (Needs You Row 1 vs Flat Unboxed Rows 2–6) */
+  --crm-lead-bg: rgba(255, 255, 255, 0.015);
+  --crm-lead-ring: inset 0 0 0 1px rgba(232, 186, 138, 0.34);
+  --crm-lead-radius: 10px;
+  --crm-row-hover: rgba(255, 255, 255, 0.035);
+  --crm-greeting-size: 1.875rem;
+  --crm-greeting-dim: #8A8A86;
+  --crm-check-muted: var(--f-tx3);
+  --crm-progress-w: 48px;
+  --crm-progress-h: 4px;
+  --crm-progress-track: rgba(255, 255, 255, 0.10);
+  --crm-progress-fill: var(--f-tx);
+  --crm-app-badge-size: 14px;
+  --crm-app-badge-radius: 4px;
+  --crm-app-badge-halo: 0 0 0 1.5px var(--crm-panel);
+
+  /* Stepped 12-Bar Revenue Telemetry & 64x64 Site Health Ring Gauge */
+  --crm-kpi-size: 1.875rem;
+  --crm-kpi-tracking: -0.03em;
+  --crm-bar-idle: color-mix(in srgb, var(--f-tx) 22%, transparent);
+  --crm-bar-hover: color-mix(in srgb, var(--f-tx) 40%, transparent);
+  --crm-bar-peak: var(--f-tx);
+  --crm-bar-radius: 4px 4px 2px 2px;
+  --crm-bar-gap: 4px;
+  --crm-gauge-size: 64px;
+  --crm-gauge-stroke: 5px;
+  --crm-gauge-track: rgba(255, 255, 255, 0.10);
+  --crm-gauge-arc: var(--f-tx);
+
+  /* Today 6-Lane CRM & Agent Gantt Schedule (8 am – 7 pm, 2:14 pm = 51.9444%) */
+  --gantt-gutter: 156px;
+  --gantt-gutter-narrow: 124px;
+  --gantt-axis-h: 32px;
+  --gantt-lane-h: 48px;
+  --gantt-block-h: 32px;
+  --gantt-block-radius: 8px;
+  --gantt-now-pct: 51.944444%;
+  --gantt-grid-line: rgba(255, 255, 255, 0.05);
+  --gantt-lane-divider: rgba(255, 255, 255, 0.035);
+  --gantt-cal-tint: rgba(255, 255, 255, 0.015);
+  --gantt-future-hatch: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px);
+  --gantt-now-line: var(--f-tx);
+  --gantt-now-halo: 0 0 0 1px var(--f-card);
+  --gantt-now-pill-bg: var(--f-inv);
+  --gantt-now-pill-ink: var(--f-on-inv);
+
+  /* Gantt Swimlane Block State Tints & Inset Rings */
+  --gantt-meet-bg: var(--f-fill2);
+  --gantt-meet-ring: inset 0 0 0 1px var(--f-line);
+  --gantt-done-bg: var(--f-raise);
+  --gantt-done-ring: inset 0 0 0 1px var(--f-line);
+  --gantt-run-bg: color-mix(in srgb, var(--f-tx) 14%, transparent);
+  --gantt-run-ring: inset 0 0 0 1px var(--f-line2);
+  --gantt-est-ring: inset 0 0 0 1px var(--f-line);
+  --gantt-wait-bg: color-mix(in srgb, var(--f-ask) 6%, transparent);
+  --gantt-wait-ring: var(--crm-lead-ring);
+  --gantt-wait-meta: var(--f-ask);
+  --gantt-sched-border: 1px dashed var(--f-line2);
+
+  /* Agent-Hued Swimlane Block Presets (Prospector/Deal desk, Ledger, Writer, Analyst, Inbox) */
+  --gantt-prospector-done-bg: color-mix(in srgb, var(--agent-prospector) 22%, var(--f-card));
+  --gantt-prospector-done-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-prospector) 36%, transparent);
+  --gantt-prospector-run-bg: color-mix(in srgb, var(--agent-prospector) 28%, transparent);
+  --gantt-prospector-run-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-prospector) 70%, transparent);
+  --gantt-prospector-est-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-prospector) 34%, transparent);
+  --gantt-prospector-sched-border: 1px dashed color-mix(in srgb, var(--agent-prospector) 60%, transparent);
+
+  --gantt-deal-done-bg: var(--gantt-prospector-done-bg);
+  --gantt-deal-done-ring: var(--gantt-prospector-done-ring);
+  --gantt-deal-run-bg: var(--gantt-prospector-run-bg);
+  --gantt-deal-run-ring: var(--gantt-prospector-run-ring);
+  --gantt-deal-sched-border: var(--gantt-prospector-sched-border);
+
+  --gantt-ledger-done-bg: color-mix(in srgb, var(--agent-ledger) 22%, var(--f-card));
+  --gantt-ledger-done-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-ledger) 36%, transparent);
+  --gantt-ledger-run-bg: color-mix(in srgb, var(--agent-ledger) 28%, transparent);
+  --gantt-ledger-run-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-ledger) 70%, transparent);
+  --gantt-ledger-est-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-ledger) 34%, transparent);
+  --gantt-ledger-sched-border: 1px dashed color-mix(in srgb, var(--agent-ledger) 60%, transparent);
+
+  --gantt-writer-done-bg: color-mix(in srgb, var(--agent-writer) 22%, var(--f-card));
+  --gantt-writer-done-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-writer) 36%, transparent);
+  --gantt-writer-run-bg: color-mix(in srgb, var(--agent-writer) 28%, transparent);
+  --gantt-writer-run-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-writer) 70%, transparent);
+  --gantt-writer-est-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-writer) 34%, transparent);
+  --gantt-writer-sched-border: 1px dashed color-mix(in srgb, var(--agent-writer) 60%, transparent);
+
+  --gantt-analyst-done-bg: color-mix(in srgb, var(--agent-analyst) 22%, var(--f-card));
+  --gantt-analyst-done-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-analyst) 36%, transparent);
+  --gantt-inbox-done-bg: color-mix(in srgb, var(--agent-inbox) 22%, var(--f-card));
+  --gantt-inbox-done-ring: inset 0 0 0 1px color-mix(in srgb, var(--agent-inbox) 36%, transparent);
+
+  /* Brain Knowledge Sankey, Live Agent Browser, 16:10 Artifacts & 53-Week OKLCH Heatmap */
+  --sankey-nav-w: 256px;
+  --sankey-col-w: 236px;
+  --sankey-gap: 80px;
+  --sankey-edge-idle: rgba(255, 255, 255, 0.09);
+  --sankey-edge-active: rgba(255, 255, 255, 0.55);
+
+  --browser-canvas: #F7F7F4;
+  --browser-ink: #1C1C1B;
+  --browser-lead-tint: #EEF5FD;
+  --browser-lead-ring: #3E90E0;
+
+  --artifact-ratio: 16 / 10;
+  --artifact-radius: 10px;
+  --artifact-sheet-radius: 8px 8px 0 0;
+
+  --heatmap-0: var(--f-fill2);
+  --heatmap-1: color-mix(in oklab, var(--f-tx) 20%, var(--f-card));
+  --heatmap-2: color-mix(in oklab, var(--f-tx) 40%, var(--f-card));
+  --heatmap-3: color-mix(in oklab, var(--f-tx) 64%, var(--f-card));
+  --heatmap-4: var(--f-tx);
 }
 
 @media (max-width: 760px) {
@@ -588,6 +747,19 @@
   --fill: var(--f-fill);
   --fill2: var(--f-fill2);
   --fill3: var(--f-fill3);
+
+  /* Harbor CRM & Gantt Adaptations */
+  --crm-frame: var(--f-frame);
+  --crm-sheet: var(--f-ground);
+  --crm-panel: var(--f-card);
+  --crm-panel-ring: inset 0 0 0 1px rgba(220, 232, 255, 0.075), inset 0 1px 0 rgba(220, 232, 255, 0.04);
+  --crm-sheet-shadow: inset 0 0 0 1px rgba(220, 232, 255, 0.075), inset 0 1px 0 rgba(220, 232, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.34);
+  --crm-row-hover: rgba(220, 232, 255, 0.038);
+  --crm-greeting-dim: #8890A0;
+  --gantt-grid-line: rgba(220, 232, 255, 0.05);
+  --gantt-lane-divider: rgba(220, 232, 255, 0.035);
+  --gantt-future-hatch: repeating-linear-gradient(135deg, rgba(220, 232, 255, 0.025) 0 6px, transparent 6px 12px);
+  --gantt-now-halo: 0 0 0 1px var(--f-card);
 }
 
 /* Look 3 · Umber — Warm Espresso Charcoal Dark */
@@ -645,6 +817,19 @@
   --fill: var(--f-fill);
   --fill2: var(--f-fill2);
   --fill3: var(--f-fill3);
+
+  /* Umber CRM & Gantt Adaptations */
+  --crm-frame: var(--f-frame);
+  --crm-sheet: var(--f-ground);
+  --crm-panel: var(--f-card);
+  --crm-panel-ring: inset 0 0 0 1px rgba(255, 244, 230, 0.075), inset 0 1px 0 rgba(255, 244, 230, 0.04);
+  --crm-sheet-shadow: inset 0 0 0 1px rgba(255, 244, 230, 0.075), inset 0 1px 0 rgba(255, 244, 230, 0.04), 0 16px 48px rgba(0, 0, 0, 0.34);
+  --crm-row-hover: rgba(255, 244, 230, 0.038);
+  --crm-greeting-dim: #8E887E;
+  --gantt-grid-line: rgba(255, 244, 230, 0.05);
+  --gantt-lane-divider: rgba(255, 244, 230, 0.035);
+  --gantt-future-hatch: repeating-linear-gradient(135deg, rgba(255, 244, 230, 0.025) 0 6px, transparent 6px 12px);
+  --gantt-now-halo: 0 0 0 1px var(--f-card);
 }
 
 /* Look 4 · Light — Warm Alabaster Paper (/app-demo Appearance "Light") */
@@ -742,6 +927,37 @@
   --hi: inset 0 1px 0 rgba(255, 255, 255, 0.60);
   --ring: 0 0 0 3px rgba(24, 24, 23, 0.08);
   --float: var(--f-float);
+
+  /* Light Look CRM & Gantt Adaptations */
+  --fill0: rgba(24, 24, 23, 0.018);
+  --sysfill: rgba(24, 24, 23, 0.08);
+  --sysfill2: rgba(24, 24, 23, 0.13);
+  --track: rgba(24, 24, 23, 0.06);
+  --ask-line: rgba(138, 84, 32, 0.32);
+  --tile-b: #1F1F1E;
+  --on-tile-b: #FFFFFF;
+  --knob: #FFFFFF;
+
+  --crm-frame: var(--f-frame);
+  --crm-sheet: var(--f-ground);
+  --crm-panel: var(--f-card);
+  --crm-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --crm-panel-ring: inset 0 0 0 1px rgba(24, 24, 23, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --crm-sheet-shadow: inset 0 0 0 1px rgba(24, 24, 23, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --crm-lead-bg: rgba(138, 84, 32, 0.04);
+  --crm-lead-ring: inset 0 0 0 1px rgba(138, 84, 32, 0.32);
+  --crm-row-hover: rgba(24, 24, 23, 0.032);
+  --crm-greeting-dim: #757572;
+  --crm-progress-track: rgba(24, 24, 23, 0.10);
+  --crm-gauge-track: rgba(24, 24, 23, 0.10);
+  --gantt-grid-line: rgba(24, 24, 23, 0.06);
+  --gantt-lane-divider: rgba(24, 24, 23, 0.045);
+  --gantt-cal-tint: rgba(24, 24, 23, 0.02);
+  --gantt-future-hatch: repeating-linear-gradient(135deg, rgba(24, 24, 23, 0.028) 0 6px, transparent 6px 12px);
+  --gantt-now-halo: 0 0 0 1px var(--f-card);
+  --gantt-done-bg: #F4F4F1;
+  --sankey-edge-idle: rgba(24, 24, 23, 0.12);
+  --sankey-edge-active: rgba(24, 24, 23, 0.55);
 }
 
 /* Look 5 · Bone — Warm Editorial Stone Colorway (.sg[data-c="bone"]) */
@@ -812,6 +1028,28 @@
   --ask: var(--f-ask);
   --ask-tint: var(--f-ask-tint);
   --float: var(--f-float);
+
+  /* Bone Look CRM & Gantt Adaptations */
+  --fill0: rgba(23, 22, 20, 0.022);
+  --ask-line: rgba(184, 67, 24, 0.34);
+  --tile-b: #171614;
+  --on-tile-b: #F6F3EE;
+  --crm-frame: var(--f-frame);
+  --crm-sheet: var(--f-ground);
+  --crm-panel: var(--f-card);
+  --crm-panel-ring: inset 0 0 0 1px rgba(23, 22, 20, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --crm-sheet-shadow: inset 0 0 0 1px rgba(23, 22, 20, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 32px rgba(23, 22, 20, 0.08);
+  --crm-lead-bg: rgba(184, 67, 24, 0.05);
+  --crm-lead-ring: inset 0 0 0 1px rgba(184, 67, 24, 0.34);
+  --crm-row-hover: rgba(23, 22, 20, 0.04);
+  --crm-greeting-dim: rgba(23, 22, 20, 0.48);
+  --crm-progress-track: rgba(23, 22, 20, 0.11);
+  --crm-gauge-track: rgba(23, 22, 20, 0.11);
+  --gantt-grid-line: rgba(23, 22, 20, 0.065);
+  --gantt-lane-divider: rgba(23, 22, 20, 0.05);
+  --gantt-future-hatch: repeating-linear-gradient(135deg, rgba(23, 22, 20, 0.032) 0 6px, transparent 6px 12px);
+  --gantt-now-halo: 0 0 0 1px var(--f-card);
+  --gantt-done-bg: #ECE7DC;
 }
 
 /* ============================================================================
@@ -948,6 +1186,124 @@ body {
 :where(.t-warm)  { --m1: #EBA86E; --m2: #FFE4C6; --m3: #B86A3E; --m4: #FFB566; }
 :where(.t-gold)  { --m1: #E3B93A; --m2: #FFF0B3; --m3: #A9780C; --m4: #FFD24D; }
 :where(.t-slate) { --m1: #6B7280; --m2: #CDD2DA; --m3: #262B33; --m4: #8D99AB; }
+
+/* ============================================================================
+   Brightfield CRM Shimmer, Live Radar Pulse & 6-Lane Gantt Schedule Helpers
+   ============================================================================ */
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: -150% 0; }
+}
+
+@keyframes agently-ping {
+  0%        { box-shadow: 0 0 0 0 color-mix(in srgb, var(--f-tx) 45%, transparent); }
+  80%, 100% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes agently-sankey-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+:where(.shimmer, .k-shimmer) {
+  background: linear-gradient(
+    90deg,
+    var(--f-tx3) 0%,
+    var(--f-tx3) 40%,
+    var(--f-tx) 50%,
+    var(--f-tx3) 60%,
+    var(--f-tx3) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.6s linear infinite;
+}
+
+:where(.dot.live, .crm-dot-live) {
+  animation: agently-ping 1.8s var(--app-ease) infinite;
+}
+
+/* 135° Diagonal Hatched Future-Time Zone (right of 2:14 pm playhead) */
+:where(.tm-future, .gantt-future) {
+  background: var(--gantt-future-hatch);
+  pointer-events: none;
+}
+
+/* 2px White Playhead Line with 1px Card-Surface Cutout Halo */
+:where(.tm-now, .gantt-now) {
+  width: 2px;
+  background: var(--gantt-now-line);
+  box-shadow: var(--gantt-now-halo);
+  pointer-events: none;
+}
+
+/* Canonical Gantt Swimlane Block Variants (.meet, .done, .run, .est, .wait, .sched) */
+:where(.tm-blk.meet, .gantt-blk.meet) {
+  color: var(--f-tx);
+  background: var(--gantt-meet-bg);
+  box-shadow: var(--gantt-meet-ring);
+}
+
+:where(.tm-blk.done, .gantt-blk.done) {
+  color: var(--f-tx2);
+  background: var(--gantt-done-bg);
+  box-shadow: var(--gantt-done-ring);
+}
+
+:where(.tm-blk.run, .gantt-blk.run) {
+  color: var(--f-tx);
+  background: var(--gantt-run-bg);
+  box-shadow: var(--gantt-run-ring);
+}
+
+:where(.tm-blk.est, .gantt-blk.est) {
+  background: transparent;
+  box-shadow: var(--gantt-est-ring);
+  border-radius: 0 var(--gantt-block-radius) var(--gantt-block-radius) 0;
+}
+
+:where(.tm-blk.wait, .gantt-blk.wait) {
+  color: var(--f-tx);
+  background: var(--gantt-wait-bg);
+  box-shadow: var(--gantt-wait-ring);
+}
+
+:where(.tm-blk.wait .tm-bm, .gantt-blk.wait .gantt-bm) {
+  color: var(--gantt-wait-meta);
+}
+
+:where(.tm-blk.sched, .gantt-blk.sched) {
+  color: var(--f-tx3);
+  background: transparent;
+  border: var(--gantt-sched-border);
+}
+
+/* Agent-Hued Swimlane Overrides (--h = --agent-prospector | --agent-ledger | --agent-writer) */
+:where(.tm-lane.hued, .gantt-lane.hued, [data-agent-hue]) :where(.tm-blk.done, .gantt-blk.done),
+:where(.tm-blk.done.hued, .gantt-blk.done.hued) {
+  color: var(--f-tx);
+  background: color-mix(in srgb, var(--h, var(--agent-prospector)) 22%, var(--f-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h, var(--agent-prospector)) 36%, transparent);
+}
+
+:where(.tm-lane.hued, .gantt-lane.hued, [data-agent-hue]) :where(.tm-blk.run, .gantt-blk.run),
+:where(.tm-blk.run.hued, .gantt-blk.run.hued) {
+  color: var(--f-tx);
+  background: color-mix(in srgb, var(--h, var(--agent-prospector)) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h, var(--agent-prospector)) 70%, transparent);
+}
+
+:where(.tm-lane.hued, .gantt-lane.hued, [data-agent-hue]) :where(.tm-blk.est, .gantt-blk.est),
+:where(.tm-blk.est.hued, .gantt-blk.est.hued) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h, var(--agent-prospector)) 34%, transparent);
+}
+
+:where(.tm-lane.hued, .gantt-lane.hued, [data-agent-hue]) :where(.tm-blk.sched, .gantt-blk.sched),
+:where(.tm-blk.sched.hued, .gantt-blk.sched.hued) {
+  border-color: color-mix(in srgb, var(--h, var(--agent-prospector)) 60%, transparent);
+}
 
 .sr-only,
 .visually-hidden {
@@ -1169,6 +1525,14 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+
+  .shimmer,
+  .k-shimmer {
+    background: none !important;
+    color: var(--f-tx2) !important;
+    -webkit-text-fill-color: currentColor !important;
+    animation: none !important;
   }
 }
 

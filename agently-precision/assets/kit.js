@@ -653,6 +653,149 @@
     });
   }
 
+  /* ---------- 07 · Brightfield CRM & Gantt Interactive Primitives ---------- */
+  function initBrightfieldCrmPrimitives() {
+    /* 7A: Single-Box Amber Lead Focus Transfer & Live Approve */
+    const crmRows = document.querySelectorAll("[data-crm-triage-row]");
+    const crmCountBadge = document.getElementById("crm-needs-count");
+
+    function updateCrmNeedsCount() {
+      const openRows = document.querySelectorAll(
+        "[data-crm-triage-row]:not(.is-resolved)"
+      );
+      if (crmCountBadge) crmCountBadge.textContent = String(openRows.length);
+    }
+
+    crmRows.forEach((row) => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("[data-crm-approve]") || e.target.closest("[data-crm-review]")) {
+          return;
+        }
+        crmRows.forEach((r) => r.classList.toggle("is-lead", r === row));
+      });
+    });
+
+    document.querySelectorAll("[data-crm-approve]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const row = btn.closest("[data-crm-triage-row]");
+        if (!row) return;
+        const titleEl = row.querySelector(".crm-li__title");
+        const taskName = titleEl ? titleEl.textContent : "Decision";
+        row.classList.add("is-resolved");
+        row.classList.remove("is-lead");
+
+        const nextOpen = document.querySelector(
+          "[data-crm-triage-row]:not(.is-resolved)"
+        );
+        if (nextOpen) nextOpen.classList.add("is-lead");
+        updateCrmNeedsCount();
+        showToast(`✓ Dispatched: ${taskName}`, "Moved to Handled");
+      });
+    });
+
+    document.querySelectorAll("[data-crm-review]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const dialog = document.getElementById("ag-native-dialog");
+        if (dialog && typeof dialog.showModal === "function") {
+          dialog.showModal();
+        }
+      });
+    });
+
+    const resetCrmBtn = document.getElementById("btn-reset-crm-triage");
+    if (resetCrmBtn) {
+      resetCrmBtn.addEventListener("click", () => {
+        crmRows.forEach((r, idx) => {
+          r.classList.remove("is-resolved");
+          r.classList.toggle("is-lead", idx === 0);
+        });
+        updateCrmNeedsCount();
+      });
+    }
+
+    /* 7B: Stepped 12-Bar Revenue Chart Month Scrubbing */
+    const revCols = document.querySelectorAll("[data-rev-month]");
+    const revNumEl = document.getElementById("crm-rev-num");
+    const revSubEl = document.getElementById("crm-rev-sub");
+    revCols.forEach((col) => {
+      const activate = () => {
+        revCols.forEach((c) => c.classList.toggle("is-peak", c === col));
+        if (revNumEl) revNumEl.textContent = col.getAttribute("data-rev-val") || "$84.2k";
+        if (revSubEl) revSubEl.textContent = col.getAttribute("data-rev-month") || "October revenue";
+      };
+      col.addEventListener("mouseenter", activate);
+      col.addEventListener("click", activate);
+    });
+
+    /* 7C: Gantt Swimlane Agent Colours Toggle */
+    const ganttBoard = document.getElementById("crm-gantt-board");
+    const ganttHueBtn = document.getElementById("btn-toggle-gantt-hue");
+    if (ganttBoard && ganttHueBtn) {
+      ganttHueBtn.addEventListener("click", () => {
+        const isOn = ganttBoard.getAttribute("data-hue") === "on";
+        const next = !isOn;
+        ganttBoard.setAttribute("data-hue", next ? "on" : "off");
+        ganttHueBtn.setAttribute("aria-pressed", String(next));
+        ganttHueBtn.textContent = next ? "Agent colours: Their own" : "Agent colours: Monochrome";
+      });
+    }
+
+    /* 7D: 53-Week x 7-Day OKLCH Token Activity Heatmap Generator */
+    const hmMatrix = document.getElementById("crm-heatmap-matrix");
+    const hmReadout = document.getElementById("crm-heatmap-readout");
+    if (hmMatrix) {
+      const months = ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const frag = document.createDocumentFragment();
+
+      for (let w = 0; w < 53; w++) {
+        for (let d = 0; d < 7; d++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "hm-dot";
+
+          /* Ramp density smoothly toward Q3/Q4 weeks like crm-09 screenshot */
+          const seed = (w * 17 + d * 31) % 19;
+          let lv = 0;
+          if (w > 34 && seed > 4) lv = seed > 14 ? 4 : seed > 10 ? 3 : 2;
+          else if (w > 18 && seed > 7) lv = seed > 15 ? 3 : 1;
+          else if (seed > 13) lv = 1;
+          if (d >= 5 && lv > 1) lv -= 1; // quieter weekends
+
+          const isPeak = w === 49 && d === 2; // Wed, Oct 14 peak day!
+          if (isPeak) {
+            lv = 4;
+            dot.classList.add("is-peak-day");
+          }
+          if (lv > 0) dot.setAttribute("data-lv", String(lv));
+
+          const mName = months[Math.min(11, Math.floor((w / 53) * 12))];
+          const dayNum = ((w * 7 + d) % 28) + 1;
+          const tokStr = isPeak
+            ? "2.0M tokens · 184 messages · Ledger & 2 more"
+            : lv === 0
+            ? "120K tokens · 14 messages"
+            : `${(lv * 0.44 + 0.2).toFixed(1)}M tokens · ${lv * 38 + 19} messages`;
+          const summary = isPeak
+            ? `Wed, Oct 14 (Peak) · ${tokStr}`
+            : `${days[d]}, ${mName} ${dayNum} · ${tokStr}`;
+
+          dot.setAttribute("aria-label", summary);
+          const show = () => {
+            if (hmReadout) hmReadout.textContent = summary;
+          };
+          dot.addEventListener("mouseenter", show);
+          dot.addEventListener("focus", show);
+          dot.addEventListener("click", show);
+          frag.appendChild(dot);
+        }
+      }
+      hmMatrix.appendChild(frag);
+    }
+  }
+
   /* ---------- Sticky Subnav Height Sync & Scroll-Spy ---------- */
   function initStickyAndScrollSpy() {
     const switcher = document.querySelector(".suite-switcher");
@@ -699,6 +842,7 @@
     initCrispnessDeconstructor();
     initOpticalTypePlayground();
     initComponentSpecimens();
+    initBrightfieldCrmPrimitives();
     initStickyAndScrollSpy();
   });
 })();

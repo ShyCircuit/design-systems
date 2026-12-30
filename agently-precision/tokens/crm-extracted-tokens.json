@@ -1,0 +1,709 @@
+{
+  "$schema": "https://agently.dev/crm-forensic-extracted-tokens/v1",
+  "metadata": {
+    "appName": "Agently Desktop — Brightfield Executive CRM & Agent Workspace",
+    "sourceUrl": "https://agently.dev/app-demo/index.html",
+    "heroHostSelector": ".xg-obj > .xg-win > .sf-win > iframe[src=\"/app-demo/index.html\"] on https://agently.dev/",
+    "stylesheets": [
+      "https://agently.dev/app-demo/index.html (inline shell + AGENTS_CSS + ART + Settings + 53-week Activity CSS)",
+      "https://agently.dev/app-demo/pages/canvas.css (1079 lines — Executive CRM Canvas & Today Gantt)",
+      "https://agently.dev/app-demo/pages/brain.css (1410 lines — Company Brain Knowledge Graph & CRM Entities)",
+      "https://agently.dev/app-demo/pages/artifacts.css (1085 lines — Artifacts 16:10 Live Quote/Deck/CSV Tiles)",
+      "https://agently.dev/app-demo/pages/market.css (1286 lines — Agent & Sales Team Marketplace)",
+      "https://agently.dev/_next/static/css/063c164c40fcb7b6.css (.xg-obj / .xg-win / .xg-rim / .xg-wash hero frame)"
+    ],
+    "measuredViewports": [
+      { "width": 1440, "height": 900, "deviceScaleFactor": 2, "role": "Canonical macOS Desktop App Viewport" },
+      { "width": 1440, "height": 1100, "deviceScaleFactor": 2, "role": "Extended Desktop Viewport" },
+      { "width": 1440, "height": 1352, "deviceScaleFactor": 2, "role": "Zero-Scroll Full Canvas + Gantt + Bottom Cards Capture" }
+    ],
+    "userFocusReference": "inspiration/09-brightfield-crm-canvas-user-focus.jpg"
+  },
+  "rootCustomProperties": {
+    "graphiteDefault": {
+      "--frame": "#111111",
+      "--sheet": "#1A1A1A",
+      "--raise": "#202020",
+      "--raise2": "#272727",
+      "--raise3": "#303030",
+      "--tx": "#F5F5F4",
+      "--tx2": "#CFCFCC",
+      "--tx3": "#9F9F9C",
+      "--tx4": "#8A8A86",
+      "--inv": "#F5F5F4",
+      "--on-inv": "#121212",
+      "--line0": "rgba(255, 255, 255, 0.05)",
+      "--line": "rgba(255, 255, 255, 0.075)",
+      "--line2": "rgba(255, 255, 255, 0.12)",
+      "--sep": "rgba(255, 255, 255, 0.09)",
+      "--fill0": "rgba(255, 255, 255, 0.015)",
+      "--fill": "rgba(255, 255, 255, 0.035)",
+      "--lit": "rgba(255, 255, 255, 0.045)",
+      "--pane": "rgba(255, 255, 255, 0.045)",
+      "--pane-ln": "rgba(255, 255, 255, 0.065)",
+      "--pane-hv": "rgba(255, 255, 255, 0.075)",
+      "--fill2": "rgba(255, 255, 255, 0.065)",
+      "--fill3": "rgba(255, 255, 255, 0.10)",
+      "--sysfill": "rgba(118, 118, 128, 0.24)",
+      "--sysfill2": "rgba(118, 118, 128, 0.34)",
+      "--track": "rgba(0, 0, 0, 0.24)",
+      "--hi": "inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+      "--ring": "0 0 0 3px rgba(255, 255, 255, 0.06)",
+      "--float": "0 0 0 1px var(--line2), 0 24px 64px -16px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.5)",
+      "--look-accent": "#F5F5F4",
+      "--accent": "var(--look-accent)",
+      "--knob": "var(--sheet)",
+      "--ask": "#E8BA8A",
+      "--ask-tint": "rgba(232, 186, 138, 0.12)",
+      "--ask-line": "rgba(232, 186, 138, 0.34)",
+      "--ok": "#8FBF9F",
+      "--lim-good": "#6FCF97",
+      "--lim-mid": "#E9C46A",
+      "--lim-bad": "#F0715A",
+      "--me": "#BAAB9C",
+      "--on-me": "#201C18",
+      "--scrim": "rgba(0, 0, 0, 0.45)",
+      "--tile-b": "#F5F5F4",
+      "--on-tile-b": "#121212",
+      "--sans": "'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+      "--mono": "'Geist Mono', ui-monospace, Menlo, monospace",
+      "--ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "--spring": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--knob-ease": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "--act-ease": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    "alternateLooks": {
+      "harbor": {
+        "--frame": "#0F1218",
+        "--sheet": "#161A21",
+        "--raise": "#1C2129",
+        "--raise2": "#222832",
+        "--raise3": "#2B333E",
+        "--tx": "#F2F5F9",
+        "--tx2": "#CBD2DC",
+        "--tx3": "#9DA5B1",
+        "--tx4": "#8890A0",
+        "--line0": "rgba(220, 232, 255, 0.05)",
+        "--line": "rgba(220, 232, 255, 0.075)",
+        "--line2": "rgba(220, 232, 255, 0.12)",
+        "--look-accent": "#9CC3F0"
+      },
+      "umber": {
+        "--frame": "#14110F",
+        "--sheet": "#1B1815",
+        "--raise": "#211E1A",
+        "--raise2": "#282420",
+        "--raise3": "#312C27",
+        "--tx": "#F6F3EE",
+        "--tx2": "#D2CCC3",
+        "--tx3": "#A39D92",
+        "--tx4": "#8E887E",
+        "--line0": "rgba(255, 244, 230, 0.05)",
+        "--line": "rgba(255, 244, 230, 0.075)",
+        "--line2": "rgba(255, 244, 230, 0.12)",
+        "--look-accent": "#EADFCF"
+      },
+      "light": {
+        "--frame": "#ECECE9",
+        "--sheet": "#FAFAF8",
+        "--raise": "#FFFFFF",
+        "--raise2": "#FFFFFF",
+        "--raise3": "#EFEFEC",
+        "--tx": "#1D1D1C",
+        "--tx2": "#41413F",
+        "--tx3": "#686865",
+        "--tx4": "#757572",
+        "--inv": "#1F1F1E",
+        "--on-inv": "#FFFFFF",
+        "--line0": "rgba(24, 24, 23, 0.06)",
+        "--line": "rgba(24, 24, 23, 0.09)",
+        "--line2": "rgba(24, 24, 23, 0.16)",
+        "--fill": "rgba(24, 24, 23, 0.03)",
+        "--fill2": "rgba(24, 24, 23, 0.055)",
+        "--fill3": "rgba(24, 24, 23, 0.10)",
+        "--track": "rgba(24, 24, 23, 0.06)",
+        "--hi": "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+        "--ring": "0 0 0 3px rgba(24, 24, 23, 0.07)",
+        "--float": "0 0 0 1px var(--line2), 0 24px 64px -16px rgba(0, 0, 0, 0.18), 0 8px 20px -8px rgba(0, 0, 0, 0.12)",
+        "--look-accent": "#252524",
+        "--knob": "#FFFFFF",
+        "--ask": "#8A5420",
+        "--ask-tint": "rgba(138, 84, 32, 0.09)",
+        "--ok": "#3B6B4B",
+        "--lim-good": "#1F8A4C",
+        "--lim-mid": "#A27A08",
+        "--lim-bad": "#C2412D",
+        "--tile-b": "#1F1F1E",
+        "--on-tile-b": "#FFFFFF"
+      }
+    },
+    "accentSwatches": [
+      { "name": "The Look's own", "value": "var(--look-accent)" },
+      { "name": "Sky", "value": "#8CC2FF" },
+      { "name": "Lagoon", "value": "#72CCE8" },
+      { "name": "Rose", "value": "#F2A6C2" },
+      { "name": "Steel", "value": "#AEBDD6" }
+    ],
+    "appIconVariants": [
+      { "name": "Graphite", "value": "#1F1F1E" },
+      { "name": "Paper", "value": "#F5F5F4" },
+      { "name": "Harbor", "value": "#9CC3F0" },
+      { "name": "Umber", "value": "#C9A27E" },
+      { "name": "Sage", "value": "#8FBF9F" }
+    ]
+  },
+  "heroEmbedFrame": {
+    "containerSelector": ".xg-obj > .xg-win > .sf-win",
+    "computedAt1440x900": {
+      "width": "1184px",
+      "height": "740px",
+      "iframeNativeSize": "1440px x 900px",
+      "iframeScaleTransform": "matrix(0.8222, 0, 0, 0.8222, 0, 0) (1184 / 1440 = 0.82222)",
+      "borderRadius": "20px",
+      "background": "#111111",
+      "boxShadow": "0 0 0 1px rgba(255, 255, 255, 0.10), 0 -1px 0 0 rgba(255, 240, 222, 0.14), 0 50px 110px -30px #000000",
+      "topSpecularRim": {
+        "selector": ".xg-rim",
+        "height": "1px",
+        "background": "linear-gradient(90deg, rgba(255, 230, 200, 0), rgba(255, 232, 204, 0.4) 20%, rgba(255, 248, 240, 0.95) 50%, rgba(255, 232, 204, 0.4) 80%, rgba(255, 230, 200, 0))",
+        "boxShadow": "0 0 12px 0.5px rgba(255, 236, 212, 0.16)"
+      },
+      "overheadWash": {
+        "selector": ".xg-wash",
+        "height": "260px",
+        "background": "radial-gradient(64% 100% at 50% 0, rgba(255, 236, 214, 0.13), rgba(255, 236, 214, 0.045) 46%, rgba(255, 236, 214, 0) 80%)"
+      }
+    }
+  },
+  "windowAndChromeGeometry": {
+    "winGrid": {
+      "selector": ".win#design",
+      "display": "grid",
+      "gridTemplateRows": "40px minmax(0, 1fr)",
+      "background": "#111111 (--frame)",
+      "baseTypography": "400 14px/20px Inter, letter-spacing: -0.003em (-0.042px), font-optical-sizing: auto, -webkit-font-smoothing: antialiased"
+    },
+    "macosTitlebar": {
+      "selector": ".top",
+      "height": "40px",
+      "paddingInline": "16px",
+      "gap": "16px",
+      "trafficLights": {
+        "selector": ".lights i",
+        "size": "12px x 12px",
+        "gap": "8px",
+        "borderRadius": "50%",
+        "insetRing": "inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)",
+        "colors": ["#FF5F57", "#FEBC2E", "#28C840"]
+      },
+      "workspacePill": {
+        "selector": ".ws",
+        "height": "28px",
+        "marginLeft": "12px",
+        "padding": "0 8px 0 4px",
+        "gap": "8px",
+        "borderRadius": "8px",
+        "font": "510 13px/20px Inter",
+        "color": "#F5F5F4",
+        "hoverBackground": "rgba(255, 255, 255, 0.065) (--fill2)",
+        "avatarTileB": {
+          "selector": ".ws .b",
+          "size": "20px x 20px",
+          "borderRadius": "6px",
+          "background": "#F5F5F4 (--tile-b)",
+          "color": "#121212 (--on-tile-b)",
+          "font": "590 11px/1 Inter"
+        },
+        "chevron": { "size": "14px", "color": "#9F9F9C (--tx3)", "strokeWidth": 1.8 }
+      },
+      "omnibar": {
+        "selector": ".omni",
+        "position": "absolute; left: 50%; top: 6px; transform: translateX(-50%)",
+        "width": "min(360px, 40vw) (360px at 1440px)",
+        "height": "28px",
+        "padding": "0 6px 0 10px",
+        "gap": "8px",
+        "borderRadius": "8px",
+        "background": "rgba(255, 255, 255, 0.035) (--fill)",
+        "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075) (--line)",
+        "color": "#9F9F9C (--tx3)",
+        "fontSize": "13px",
+        "placeholder": "Search or ask Linus",
+        "kbdBadge": {
+          "selector": ".kbd",
+          "text": "⌘K",
+          "minWidth": "20px",
+          "height": "20px",
+          "padding": "0 6px",
+          "borderRadius": "6px",
+          "font": "510 11px/1 Inter (tabular-nums)",
+          "color": "#9F9F9C (--tx3)",
+          "background": "rgba(255, 255, 255, 0.065) (--fill2)",
+          "boxShadow": "inset 0 -1px 0 rgba(255, 255, 255, 0.075)"
+        }
+      }
+    },
+    "leftIconRail": {
+      "selector": ".body > nav.rail",
+      "bodyGridTemplateColumns": "58px minmax(0, 1fr)",
+      "width": "58px",
+      "padding": "4px 0 12px",
+      "gap": "4px",
+      "buttonGeometry": {
+        "size": "36px x 36px",
+        "borderRadius": "10px",
+        "iconSize": "18px x 18px",
+        "strokeWidth": 1.8,
+        "inactiveColor": "#9F9F9C (--tx3)",
+        "hoverState": "background: rgba(255, 255, 255, 0.065); color: #F5F5F4",
+        "activeState": "background: rgba(255, 255, 255, 0.065) (--fill2); color: #F5F5F4; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) (--hi)"
+      },
+      "topItems": [
+        { "id": "agents", "icon": "bot", "title": "Agents" },
+        { "id": "canvas", "icon": "grid", "title": "Canvas", "defaultActive": true },
+        { "id": "brain", "icon": "brain", "title": "Brain" },
+        { "id": "artifacts", "icon": "shapes", "title": "Artifacts" },
+        { "id": "market", "icon": "store", "title": "Marketplace" }
+      ],
+      "bottomItems": [
+        { "id": "bugs", "icon": "bug", "title": "Report a bug" },
+        { "id": "profile", "icon": "gear", "title": "Settings" },
+        {
+          "id": "avatar",
+          "selector": ".rail .me",
+          "text": "M",
+          "size": "28px x 28px",
+          "marginTop": "6px",
+          "borderRadius": "50%",
+          "background": "#BAAB9C (--me)",
+          "color": "#201C18 (--on-me)",
+          "font": "590 12px/28px Inter"
+        }
+      ]
+    },
+    "recessedAppSheet": {
+      "selector": ".sheet",
+      "computedRectAt1440x900": { "x": 58, "y": 40, "width": 1374, "height": 852 },
+      "margin": "0 8px 8px 0",
+      "borderRadius": "12px",
+      "background": "#1A1A1A (--sheet)",
+      "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.30)"
+    }
+  },
+  "canvasExecutiveCrmSpec": {
+    "shadowHostTypography": "400 14px/1.5 (21px) Inter, letter-spacing: -0.01em (-0.14px), font-feature-settings: 'cv11', 'ss01', 'ss03', font-optical-sizing: auto",
+    "topHeader": {
+      "selector": "header.head",
+      "height": "52px",
+      "padding": "0 12px 0 20px",
+      "title": { "text": "Canvas", "font": "590 14px/21px Inter", "color": "#F5F5F4", "letterSpacing": "-0.01em" },
+      "layoutDropdown": {
+        "selector": "button.tpl",
+        "height": "32px",
+        "padding": "0 10px",
+        "gap": "8px",
+        "borderRadius": "8px",
+        "fontSize": "13px",
+        "labelColor": "#8A8A86 (--tx4) ('Layout')",
+        "valueColor": "#CFCFCC (--tx2) ('Overview')",
+        "chevronSize": "14px",
+        "hoverBackground": "rgba(255, 255, 255, 0.065) (--fill2)"
+      },
+      "customizeButton": {
+        "selector": "header.head .btn",
+        "height": "32px",
+        "padding": "0 12px",
+        "gap": "6px",
+        "borderRadius": "8px",
+        "font": "510 13px/1 Inter",
+        "color": "#F5F5F4 (--tx)",
+        "background": "rgba(255, 255, 255, 0.065) (--fill2)",
+        "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075) (--line)",
+        "iconSize": "15px x 15px (sliders)"
+      }
+    },
+    "boardContainer": {
+      "selector": ".board",
+      "containerQuery": "board / inline-size",
+      "padding": "4px 24px 32px",
+      "innerWidthAt1440": "1326px"
+    },
+    "executiveGreeting": {
+      "selector": ".greet",
+      "padding": "16px 0 24px",
+      "headline": {
+        "selector": ".greet h1",
+        "font": "590 30px/34px Inter",
+        "letterSpacing": "-0.025em (-0.75px)",
+        "primaryGreeting": { "text": "Good afternoon, Maya.", "color": "#F5F5F4 (--tx)" },
+        "dimmedReminder": { "text": "Board call at 3.", "color": "#8A8A86 (--tx4)" }
+      },
+      "statusStrip": {
+        "selector": ".greet p",
+        "marginTop": "8px",
+        "gap": "4px 16px",
+        "font": "400 14px/21px Inter",
+        "color": "#9F9F9C (--tx3)",
+        "numeralFont": "510 14px/1 Inter (tabular-nums), color: #F5F5F4 (--tx)",
+        "items": [
+          { "dotClass": "dot ask", "dotSize": "6px", "dotColor": "#E8BA8A", "count": "6", "label": "need you" },
+          { "dotClass": "dot live", "dotSize": "6px", "dotColor": "#F5F5F4", "pulseAnimation": "ping 1.8s cubic-bezier(.4,0,.2,1) infinite (0 -> 6px spread rgba(244,243,240,0.45 -> 0))", "count": "3", "label": "working" },
+          { "dotClass": null, "count": "31", "label": "handled today" }
+        ]
+      }
+    },
+    "asymmetric12ColWidgetGrid": {
+      "selector": ".grid",
+      "display": "grid",
+      "gridTemplateColumns": "repeat(12, minmax(0, 1fr)) (12 x 99.5px at 1440px viewport)",
+      "gridAutoFlow": "row dense",
+      "gap": "12px",
+      "computedRowHeights": ["215px", "209.5px", "376px", "268px"],
+      "responsiveContainerBreakpoints": {
+        "desktopDefault": "> 1060px board width -> 12 columns (--c, --r)",
+        "mediumBoard": "<= 1060px board width -> 6 columns (--mc, --mr); hides items 5+ in Needs you and 3+ in Working/Handled",
+        "narrowBoard": "<= 700px board width -> 2 columns (--nc, auto rows); greeting H1 scales to 24px"
+      },
+      "widgetCardShell": {
+        "selector": ".w",
+        "borderRadius": "16px",
+        "background": "#202020 (--raise)",
+        "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "header": {
+          "selector": ".w-hd",
+          "height": "48px",
+          "padding": "0 8px 0 16px",
+          "gap": "8px",
+          "titleFont": "590 14px/21px Inter, letter-spacing: -0.006em (-0.084px), color: #F5F5F4",
+          "countFont": "400 12px/1 Inter (tabular-nums), color: #8A8A86 (--tx4)",
+          "actionBtn": "height: 28px; padding: 0 8px; border-radius: 8px; font: 510 13px/1 Inter; color: #9F9F9C (--tx3); hover: #F5F5F4 on rgba(255,255,255,0.065)"
+        },
+        "bodyPadding": "0 8px 8px"
+      },
+      "widgetPlacementMatrix": [
+        { "key": "needs", "title": "Needs you 6", "colSpan": 5, "rowSpan": 2, "medSpan": "3x2", "narrowSpan": 2, "computedBoxAt1440": "545.5px x 436.5px (cols 1-5, rows 1-2)" },
+        { "key": "working", "title": "Working now 3", "colSpan": 4, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 1, "computedBoxAt1440": "434px x 215px (cols 6-9, row 1)" },
+        { "key": "handled", "title": "Handled 31", "colSpan": 3, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 1, "computedBoxAt1440": "322.5px x 215px (cols 10-12, row 1)" },
+        { "key": "revenue", "title": "[S] Revenue", "colSpan": 4, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 1, "computedBoxAt1440": "434px x 209.5px (cols 6-9, row 2 — placed by grid-auto-flow: row dense!)" },
+        { "key": "site-health", "title": "Site health", "colSpan": 3, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 1, "computedBoxAt1440": "322.5px x 209.5px (cols 10-12, row 2 — placed by grid-auto-flow: row dense!)" },
+        { "key": "today", "title": "Today · Day ▾", "colSpan": 12, "rowSpan": 1, "medSpan": "6x1", "narrowSpan": 2, "computedBoxAt1440": "1326px x 376px (cols 1-12, row 3)" },
+        { "key": "schedules", "title": "Schedules 4", "colSpan": 5, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 2, "computedBoxAt1440": "545.5px x 268px (cols 1-5, row 4)" },
+        { "key": "brain", "title": "Brain", "colSpan": 7, "rowSpan": 1, "medSpan": "3x1", "narrowSpan": 1, "computedBoxAt1440": "768.5px x 268px (cols 6-12, row 4)" }
+      ]
+    },
+    "widgets": {
+      "needsYou": {
+        "whySoClean": "Only row 1 (.li.lead) receives a subtle warm-amber 1px inset ring and action buttons; rows 2-6 are flat, unboxed, zero-divider list items sitting directly on #202020!",
+        "focusedLeadRow": {
+          "selector": ".li.lead",
+          "gridTemplateColumns": "28px minmax(0, 1fr) auto",
+          "gap": "12px",
+          "padding": "12px 8px",
+          "marginBottom": "4px",
+          "borderRadius": "10px",
+          "background": "rgba(255, 255, 255, 0.015) (--fill0)",
+          "boxShadow": "inset 0 0 0 1px rgba(232, 186, 138, 0.34) (--ask-line)",
+          "titleFont": "510 14px/20px Inter, color: #F5F5F4",
+          "metaFont": "400 12px/16px Inter, margin-top: 1px, color: #9F9F9C (--tx3)",
+          "timeFont": "400 12px/1 Inter (tabular-nums), color: #8A8A86 (--tx4)",
+          "actionsRow": {
+            "marginTop": "12px",
+            "gap": "8px",
+            "approveAndSendBtn": "height: 28px; padding: 0 12px; border-radius: 999px; font: 590 13px/1 Inter; background: #F5F5F4 (--inv); color: #121212 (--on-inv)",
+            "reviewBtn": "height: 28px; padding: 0 12px; border-radius: 999px; font: 590 13px/1 Inter; background: rgba(118, 118, 128, 0.24) (--sysfill); hover: rgba(118, 118, 128, 0.34) (--sysfill2); color: #F5F5F4"
+          },
+          "postApprovalState": "Replaces .acts with <span class='sent'>Sent to Rosa Bell · just now</span> (13px --tx3), updates time to 'now', and decrements greeting & header counters from 6 to 5."
+        },
+        "flatRows2To6": {
+          "selector": ".li",
+          "gridTemplateColumns": "28px minmax(0, 1fr) auto",
+          "gap": "12px",
+          "minHeight": "48px (computed 53px)",
+          "padding": "8px",
+          "borderRadius": "10px",
+          "background": "transparent",
+          "hoverBackground": "rgba(255, 255, 255, 0.035) (--fill)",
+          "titleFont": "400 14px/20px Inter, color: #F5F5F4 (.one single-line ellipsis)",
+          "metaFont": "400 12px/16px Inter, color: #9F9F9C"
+        },
+        "agentAvatarAndAppBadge": {
+          "avatarContainer": ".nv-av { position: relative; width: 28px; height: 28px; }",
+          "characterMood": ".s-ask adds champagne-amber blush cheeks: two <ellipse rx='3.5' ry='2.2' fill='#E8BA8A' stroke='rgba(10,10,12,.4)' stroke-width='.8'/> below the eyes!",
+          "appIntegrationBadge": {
+            "selector": ".nv-badge",
+            "position": "absolute; right: -3px; bottom: -3px",
+            "size": "14px x 14px",
+            "borderRadius": "4px",
+            "background": "#FFFFFF",
+            "boxShadow": "0 0 0 1.5px #202020 (var(--raise) cutout halo)",
+            "innerLogoSize": "10px x 10px (.nv-badge img.lg)",
+            "rows": [
+              { "agent": "Deal desk", "color": "#3E90E0 (folded contract)", "badge": "Gmail (logos/gmail.svg)" },
+              { "agent": "Writer", "color": "#EA7FB4 (fountain pen nib)", "badge": "Slack (logos/slack.svg)" },
+              { "agent": "Ledger", "color": "#0EC6E1 (serrated receipt)", "badge": "Stripe (logos/stripe.svg)" },
+              { "agent": "Linus", "color": "Iridescent dark orb (orb.png)", "badge": "HubSpot (logos/hubspot.svg)" },
+              { "agent": "Analyst", "color": "#0FC1B2 / #9BE9DE (split pie chart)", "badge": "Google Slides (#F4B400 / #F8D775 inline SVG)" },
+              { "agent": "Support", "color": "#C765A3 / #E0A7C8 (lifering)", "badge": "Linear (logos/linear.svg)" }
+            ]
+          }
+        }
+      },
+      "workingNow": {
+        "rows": [
+          { "agent": "Linus", "task": "Moving Jordan's call to Friday", "progressPct": 80 },
+          { "agent": "Prospector", "task": "Toronto founders · 12 of 20", "progressPct": 60 },
+          { "agent": "Inbox", "task": "Sorting new email · 14 of 31", "progressPct": 45 }
+        ],
+        "agentNameFont": "510 14px/20px Inter, color: #F5F5F4",
+        "shimmerAnimation": {
+          "selector": ".shimmer",
+          "background": "linear-gradient(90deg, #9F9F9C 0%, #9F9F9C 40%, #F5F5F4 50%, #9F9F9C 60%, #9F9F9C 100%)",
+          "backgroundSize": "250% 100%",
+          "backgroundClip": "text (-webkit-background-clip: text; color: transparent)",
+          "animation": "shimmer 2.6s linear infinite (100% 0 -> -150% 0)",
+          "note": "In the user screenshot, the 50% #F5F5F4 chalk highlight wave is caught sweeping across 'to Friday', '12 of 20', and '14 of 31'!"
+        },
+        "progressBar": {
+          "trackSelector": ".bar",
+          "width": "48px",
+          "height": "4px",
+          "borderRadius": "999px",
+          "trackBackground": "rgba(255, 255, 255, 0.10) (--fill3)",
+          "fillSelector": ".bar i",
+          "fillBackground": "#F5F5F4 (--tx)"
+        }
+      },
+      "handled": {
+        "rows": [
+          { "agent": "Ledger", "mood": "s-done (happy curved ^ ^ eyes: path q2.6-4 5.2 0)", "task": "Chased 3 overdue invoices", "meta": "Ledger · 9:10 am" },
+          { "agent": "Linus", "mood": "s-done (happy curved ^ ^ eyes)", "task": "Board call brief, in Files", "meta": "Linus · 1:12 pm" },
+          { "agent": "Inbox", "mood": "s-done (happy curved ^ ^ eyes)", "task": "Sorted 48 emails, drafted 6", "meta": "Inbox · 11:30 am" }
+        ],
+        "checkmark": {
+          "selector": ".li .ok svg",
+          "size": "15px x 15px",
+          "strokeWidth": 1.8,
+          "color": "#9F9F9C (--tx3) (intentionally muted rather than loud green so completed items recede visually!)"
+        }
+      },
+      "revenueTelemetry": {
+        "headerIcon": "16px x 16px Stripe rounded dark-grey 'S' badge (#3A3A38 rect rx=56 with #FFF 'S')",
+        "primaryMetric": {
+          "selector": ".fig .n",
+          "text": "$84.2k",
+          "font": "590 30px/1 (30px) Inter",
+          "letterSpacing": "-0.03em (-0.9px)",
+          "fontVariantNumeric": "tabular-nums",
+          "color": "#F5F5F4"
+        },
+        "subtitleAndDelta": {
+          "selector": ".fig .l",
+          "marginTop": "6px",
+          "font": "400 13px/19.5px Inter",
+          "color": "#9F9F9C (--tx3)",
+          "deltaSelector": ".up",
+          "deltaText": "+9%",
+          "deltaFont": "510 12px/1 Inter",
+          "deltaColor": "#8FBF9F (--ok)"
+        },
+        "barChart12Months": {
+          "selector": ".cols",
+          "height": "96px (min-height: 96px; max-height: 160px)",
+          "padding": "14px 8px 0",
+          "gap": "4px",
+          "barWidthComputedAt1440": "29.83px each",
+          "barBorderRadius": "4px 4px 2px 2px",
+          "inactiveBarFill": "color-mix(in srgb, #F5F5F4 22%, transparent) (~rgba(245, 245, 244, 0.22))",
+          "hoverBarFill": "color-mix(in srgb, #F5F5F4 40%, transparent)",
+          "activeOctoberBarFill": "#F5F5F4 (--tx) (.cols span.last i, height: 100% = 65px)",
+          "monthLabelFont": "400 11px/1 Inter, color: #8A8A86 (--tx4)",
+          "monthlySeries": [
+            { "month": "N", "value": "$52.1k", "heightPct": 61.88 },
+            { "month": "D", "value": "$55k", "heightPct": 65.32 },
+            { "month": "J", "value": "$57.8k", "heightPct": 68.65 },
+            { "month": "F", "value": "$58.9k", "heightPct": 69.95 },
+            { "month": "M", "value": "$61.2k", "heightPct": 72.68 },
+            { "month": "A", "value": "$63k", "heightPct": 74.82 },
+            { "month": "M", "value": "$66.4k", "heightPct": 78.86 },
+            { "month": "J", "value": "$69.1k", "heightPct": 82.07 },
+            { "month": "J", "value": "$71.5k", "heightPct": 84.92 },
+            { "month": "A", "value": "$74k", "heightPct": 87.89 },
+            { "month": "S", "value": "$77.2k", "heightPct": 91.69 },
+            { "month": "O", "value": "$84.2k", "heightPct": 100.0, "active": true }
+          ]
+        }
+      },
+      "siteHealthGauge": {
+        "layout": ".health { display: flex; align-items: center; gap: 16px; padding: 4px 8px 8px; }",
+        "svgRing": {
+          "containerSize": "64px x 64px",
+          "viewBox": "0 0 64 64",
+          "rotation": "rotate(-90deg)",
+          "cx": 32,
+          "cy": 32,
+          "r": 27,
+          "circumference": "169.646px (2 * pi * 27)",
+          "strokeWidth": "5px",
+          "trackStroke": "rgba(255, 255, 255, 0.10) (--fill3)",
+          "arcStroke": "#F5F5F4 (--tx)",
+          "strokeLinecap": "round",
+          "strokeDasharray": "169.6",
+          "strokeDashoffset": "13.6 (92% filled: 169.6 * (1 - 0.92) = 13.57)",
+          "centerNumeral": "92 — 590 20px/1 Inter, letter-spacing: -0.02em (-0.4px), color: #F5F5F4"
+        },
+        "checksList": {
+          "gap": "8px",
+          "font": "400 13px/19.5px Inter, color: #CFCFCC (--tx2)",
+          "items": [
+            { "icon": "14px check (#9F9F9C --tx3)", "text": "Loads in 1.2s", "tone": "normal" },
+            { "icon": "6px dot.ask (#E8BA8A)", "text": "2 images missing alt text", "tone": "warn (#E8BA8A --ask)" },
+            { "icon": "14px check (#9F9F9C --tx3)", "text": "Search basics", "tone": "normal" }
+          ]
+        }
+      },
+      "todayGanttSchedule": {
+        "selector": ".tm#tm",
+        "leftGutterVar": "--gutter: 156px (124px when .tm.narrow)",
+        "trackWidthAt1440": "1154px (1310px total - 156px gutter)",
+        "timeSpan": "8:00 am (0%) to 8:00 pm (100%) = 12 hours (720 minutes); 1 hour = 8.333333% (~96.17px)",
+        "axisHeader": {
+          "selector": ".tm-axis",
+          "height": "32px",
+          "borderBottom": "1px solid rgba(255, 255, 255, 0.05) (--line0)",
+          "cornerLabel": "'Team and calendar' — 400 12px/18px Inter, color: #8A8A86 (--tx4), padding: 0 16px 0 8px",
+          "hourTicks": "510 11px/1 Inter (tabular-nums), color: #8A8A86 (--tx4), transform: translateX(-50%); Note: '2 pm' tick is intentionally omitted so it never collides with the '2:14 pm' inverted playhead pill!"
+        },
+        "swimlanes": {
+          "laneHeight": "48px",
+          "rowDivider": "1px solid rgba(255, 255, 255, 0.035) (--fill)",
+          "gutterRightDivider": "1px solid rgba(255, 255, 255, 0.05) (--line0)",
+          "verticalHourHairlines": ".tm-gl { width: 1px; background: rgba(255, 255, 255, 0.035) (--fill); }",
+          "meetingsCalendarLaneTint": ".tm-lane.cal { background: rgba(255, 255, 255, 0.015) (--fill0); }",
+          "laneLabel": ".tm-who { gap: 10px; padding: 0 16px 0 8px; font: 510 13px/19.5px Inter; color: #F5F5F4; avatar: 24x24px; }"
+        },
+        "nowPlayheadAndFutureHatching": {
+          "currentTime": "2:14 pm -> 374 min past 8:00 am -> 374 / 720 = 51.944444%",
+          "invertedPillBadge": {
+            "selector": ".tm-tag",
+            "left": "51.944444%",
+            "top": "6px",
+            "height": "20px",
+            "padding": "0 6px",
+            "borderRadius": "6px",
+            "background": "#F5F5F4 (--inv)",
+            "color": "#121212 (--on-inv)",
+            "font": "590 11px/1 Inter (tabular-nums)"
+          },
+          "verticalPlayheadLine": {
+            "selector": ".tm-now",
+            "left": "51.944444%",
+            "width": "2px",
+            "marginLeft": "-1px",
+            "background": "#F5F5F4 (--tx)",
+            "boxShadow": "0 0 0 1px #202020 (--raise) (dark 1px halo on both sides so grid lines/blocks separate crisply from the white playhead!)"
+          },
+          "diagonalFutureHatchZone": {
+            "selector": ".tm-future",
+            "left": "51.944444%",
+            "right": "0",
+            "background": "repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 6px, transparent 6px 12px)"
+          }
+        },
+        "eventBlockVariants": {
+          "baseGeometry": "height: 32px (centered vertically in 48px lane); border-radius: 8px; padding: 0 6px; title (.tm-bt): 12px/16px; meta (.tm-bm): 400 11px/14px tabular-nums",
+          "besideLabelPattern": "When a block is narrower than its label text, text is placed outside in an adjacent .tm-beside element offset by +8px (or right-aligned before the block via .tm-beside.pre, e.g. 'Northwind call · Brief ready')!",
+          "variants": {
+            "meet": {
+              "role": "Calendar meetings (Standup, Northwind call, Board call)",
+              "background": "rgba(255, 255, 255, 0.065) (--fill2)",
+              "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075) (--line)",
+              "color": "#F5F5F4"
+            },
+            "doneNeutral": {
+              "role": "Completed Linus tasks (Morning brief, Board call brief)",
+              "background": "#272727 (--raise2)",
+              "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.075) (--line)",
+              "color": "#CFCFCC (--tx2)"
+            },
+            "doneHued": {
+              "role": "Completed agent-hued tasks (Prospector/Deal desk #3E90E0, Ledger #0EC6E1, Writer #EA7FB4)",
+              "background": "color-mix(in srgb, var(--h) 22%, #202020)",
+              "boxShadow": "inset 0 0 0 1px color-mix(in srgb, var(--h) 36%, transparent)",
+              "color": "#F5F5F4"
+            },
+            "runNeutral": {
+              "role": "Currently running Linus task up to 2:14 pm playhead (Moving Jordan's call)",
+              "background": "color-mix(in srgb, #F5F5F4 14%, transparent)",
+              "boxShadow": "inset 0 0 0 1px rgba(255, 255, 255, 0.12) (--line2)"
+            },
+            "runHued": {
+              "role": "Currently running agent-hued task up to 2:14 pm playhead (Prospector: 20 Toronto founders)",
+              "background": "color-mix(in srgb, var(--h) 28%, transparent)",
+              "boxShadow": "inset 0 0 0 1px color-mix(in srgb, var(--h) 70%, transparent)"
+            },
+            "est": {
+              "role": "Projected completion tail extending right of the 2:14 pm playhead line!",
+              "borderRadius": "0 8px 8px 0",
+              "background": "transparent",
+              "boxShadowNeutral": "inset 0 0 0 1px rgba(255, 255, 255, 0.075)",
+              "boxShadowHued": "inset 0 0 0 1px color-mix(in srgb, var(--h) 34%, transparent)"
+            },
+            "wait": {
+              "role": "Human-blocked 'Needs you' tasks stretching to 2:14 pm playhead (Larkspur quote, Acme and Globex, Weekly update)",
+              "background": "color-mix(in srgb, #E8BA8A 6%, transparent)",
+              "boxShadow": "inset 0 0 0 1px rgba(232, 186, 138, 0.34) (--ask-line)",
+              "titleColor": "#F5F5F4",
+              "metaColor": "#E8BA8A (--ask)"
+            },
+            "sched": {
+              "role": "Future recurring / scheduled blocks inside hatched future zone (Evening wrap, Follow up on replies, Daily close, Post to #customers)",
+              "background": "transparent",
+              "borderNeutral": "1px dashed rgba(255, 255, 255, 0.12) (--line2)",
+              "borderHued": "1px dashed color-mix(in srgb, var(--h) 60%, transparent)",
+              "labelColor": "#9F9F9C (--tx3)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalCrmViews": {
+    "brainEntitiesAndKnowledgeFlow": {
+      "grid": "256px left area nav (.bn) + minmax(0, 1fr) main stage (.bx-main, max-width 1080px, padding 40px 40px 72px)",
+      "areas": [
+        { "id": "business", "label": "Business", "count": 37, "newThisWeek": "+3 new" },
+        { "id": "customers", "label": "Customers", "count": 412, "newThisWeek": "+12 new" },
+        { "id": "people", "label": "People", "count": 186, "newThisWeek": "+8 new" },
+        { "id": "voice", "label": "Voice", "count": 24, "newThisWeek": "+2 new" },
+        { "id": "playbooks", "label": "Playbooks", "count": 8, "newThisWeek": "+2 new" },
+        { "id": "learnings", "label": "Learnings", "count": 34, "newThisWeek": "+4 new" }
+      ],
+      "sankeyFlow": {
+        "selector": ".fl",
+        "gridTemplateColumns": "236px minmax(0, 1fr) 236px",
+        "columnGap": "80px",
+        "centerVaultCard": "padding: 6px; border-radius: 16px; background: #202020; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12)",
+        "svgPaths": "stroke: rgba(255,255,255,0.09), stroke-width: 1; active .lit: stroke: rgba(255,255,255,0.55), stroke-dasharray: 3 5, animation: fl-flow 1.2s linear infinite (stroke-dashoffset -> -16)",
+        "reviewBanner": "border-radius: 12px; background: #202020; box-shadow: inset 0 0 0 1px rgba(232,186,138,0.34), var(--hi); 6px #E8BA8A dot"
+      }
+    },
+    "agentsAndRoomsWorkspace": {
+      "grid": "248px roster sidebar (.list) + minmax(0, 1fr) thread/composer (.main) + 424px/480px contextual drawer (.ap-pn) + 76px places icon strip (.ap-strip)",
+      "linusHeroCard": "padding: 14px 12px 12px; border-radius: 12px; background: #202020; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); 40x40 orb",
+      "roomsStackedAvatars": ".rstk { width: 32px; height: 32px } with two 66% (21.12px) agent faces positioned top-left (0,0) and bottom-right (0,0)",
+      "approvalCardInChat": "border-radius: 16px; background: #202020; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); inner .bd well: margin 0 18px, padding 4px 14px, border-radius 12px, background #1A1A1A",
+      "liveAgentBrowserPanel": "width: 480px; light web viewport #F7F7F4 with #1C1C1B ink, 2px #3E90E0 loading bar, #EEF5FD + 1.5px #3E90E0 active lead card highlight, and animated SVG cursor + #3E90E0 agent pill",
+      "modelQuotaGauge": "26x26px concentric dual SVG circles (outer r=11.5 weekly quota, inner r=8 5-hour quota, stroke-width 2.1) interpolated in OKLCH between #6FCF97 (>=60%), #E9C46A (25-60%), and #F0715A (<25%)"
+    },
+    "artifactsGallery": {
+      "maxWidth": "1152px, padding: 32px 40px 64px",
+      "tileGrid": "repeat(auto-fill, minmax(240px, 1fr)); column-gap: 20px; row-gap: 32px",
+      "previewFrame": "aspect-ratio: 16 / 10; border-radius: 10px; border: 1px solid rgba(255,255,255,0.075); background: rgba(255,255,255,0.035)",
+      "liveScaledPage": "1280px x 960px HTML sheet scaled dynamically via ResizeObserver (--k = sheetWidth / 1280, ~0.17) inside .ar-sheet (inset: 16px 16px 0 16px, border-radius: 8px 8px 0 0)"
+    },
+    "profileTokenActivityTelemetry": {
+      "statTiles": "repeat(auto-fit, minmax(140px, 1fr)), gap: 8px, padding: 14px 14px 12px, border-radius: 12px, background: #202020, box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05)",
+      "heatmap53Weeks": "grid-template-columns: 26px repeat(53, minmax(7px, 1fr)); gap: 3px; 5 OKLCH intensity stops (fill2, 20%, 40%, 64%, 100% --tx); hovered cell scales 1.45x with dual ring + floating #272727 tooltip"
+    }
+  }
+}

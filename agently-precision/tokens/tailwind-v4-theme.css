@@ -173,12 +173,56 @@
   --ease-knob: cubic-bezier(0.32, 0.72, 0, 1);
 
   --container-agently: 1184px;
+
+  /* ==========================================================================
+     5. Brightfield Agentic CRM Canvas & 6-Lane Gantt Utilities
+     ========================================================================== */
+  --color-crm-frame: #111111;
+  --color-crm-sheet: #1A1A1A;
+  --color-crm-panel: #202020;
+  --color-crm-lead-bg: rgba(255, 255, 255, 0.015);
+  --color-crm-row-hover: rgba(255, 255, 255, 0.035);
+  --color-crm-greeting-dim: #8A8A86;
+  --color-crm-bar-idle: rgba(245, 245, 244, 0.22);
+  --color-crm-bar-peak: #F5F5F4;
+  --color-crm-gauge-track: rgba(255, 255, 255, 0.10);
+  --color-browser-canvas: #F7F7F4;
+  --color-browser-lead: #EEF5FD;
+
+  --radius-crm-panel: 16px;
+  --radius-crm-sheet: 12px;
+  --radius-crm-lead: 10px;
+  --radius-gantt-block: 8px;
+  --radius-artifact: 10px;
+
+  --shadow-crm-panel: inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-crm-sheet: inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.30);
+  --shadow-crm-lead: inset 0 0 0 1px rgba(232, 186, 138, 0.34);
+  --shadow-gantt-halo: 0 0 0 1px #202020;
+
+  --background-image-gantt-hatch: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px);
 }
 
 @utility agently-card {
   background-color: var(--f-card, #202020);
   border-radius: var(--radius-card);
   box-shadow: inset 0 0 0 1px var(--f-line, rgba(255, 255, 255, 0.075));
+}
+
+@utility crm-panel {
+  background-color: var(--crm-panel, #202020);
+  border-radius: var(--radius-crm-panel);
+  box-shadow: var(--crm-panel-ring, var(--shadow-crm-panel));
+}
+
+@utility crm-lead-row {
+  background-color: var(--crm-lead-bg, rgba(255, 255, 255, 0.015));
+  border-radius: var(--radius-crm-lead);
+  box-shadow: var(--crm-lead-ring, var(--shadow-crm-lead));
+}
+
+@utility gantt-future {
+  background-image: var(--gantt-future-hatch, var(--background-image-gantt-hatch));
 }
 
 @utility agently-tray {

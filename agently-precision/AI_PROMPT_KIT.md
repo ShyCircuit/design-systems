@@ -1,13 +1,13 @@
 # Agently Precision — AI Coding-Agent Prompt Kit (`AI_PROMPT_KIT.md`)
 
-> **6 Copy-Pasteable, Forensic-Calibrated Prompt Templates** for **Antigravity, Cursor, Claude Code, Windsurf, GitHub Copilot, v0, and Google Stitch**.  
-> Engineered from the live DOM/CSS forensic teardown of `agently.dev` ([`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md)) to reproduce Agently's exact Retina optical crispness with zero generic dark-mode AI drift.
+> **8 Copy-Pasteable, Forensic-Calibrated Prompt Templates** for **Antigravity, Cursor, Claude Code, Windsurf, GitHub Copilot, v0, and Google Stitch**.  
+> Engineered from the live DOM/Shadow-DOM/CSS forensic teardowns of `agently.dev` and `/app-demo/index.html` ([`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md) & [`CRM_CANVAS_FORENSICS.md`](./CRM_CANVAS_FORENSICS.md)) to reproduce Agently's exact Retina optical crispness and `Brightfield` CRM Canvas architecture with zero generic dark-mode AI drift.
 
 ## Quick Setup
 
 1. Copy [`DESIGN.md`](./DESIGN.md) and [`tokens/tokens.css`](./tokens/tokens.css) (plus [`tokens/tailwind-v4-theme.css`](./tokens/tailwind-v4-theme.css), [`tokens/tailwind.config.js`](./tokens/tailwind.config.js), or [`tokens/shadcn-bridge.css`](./tokens/shadcn-bridge.css) if applicable) into your repository.
 2. Paste **Prompt 1 (Master Crispness System Prompt)** into `.cursorrules`, `CLAUDE.md`, `AGENTS.md`, or your workspace instructions.
-3. Choose from **Prompts 2–6** below and replace `[BRACKETED_PLACEHOLDERS]` with your product details.
+3. Choose from **Prompts 2–8** below and replace `[BRACKETED_PLACEHOLDERS]` with your product details.
 
 ---
 
@@ -181,4 +181,66 @@ Audit and refactor our existing `shadcn/ui` + Tailwind components using `@DESIGN
    - Change `13px–14px` `<Button>`, `<TabsTrigger>`, and sidebar items from `font-medium` (`500`) to fractional `font-[510]`, card/dialog subheadings from `font-semibold` (`600`) to `font-[590]`, and large `48px–96px` display headings from `font-bold` (`700`) to `font-medium` (`500`) with `-0.04em` to `-0.045em` negative tracking. Add `tabular-nums` to all metrics, prices, badges, and tables.
    - Convert primary `<Button>` variants to monochrome `#F5F5F4` (`#121212` text, `:hover` `#FFFFFF`; `rounded-full` `48px`/`36px` on marketing, `rounded-[8px]` `32px` inside dense app workspaces) and secondary buttons to `rgba(118,118,128,0.24)`—reserving champagne-amber `#E8BA8A` strictly for human-approval states.
    - Tune Lucide icons from uniform `2px` stroke to `1.75px` (`20px` icons) and `1.8px` (`16px` app icons).
+```
+
+---
+
+## 7. Brightfield Agentic CRM & Multi-Lane Gantt Executive Dashboard Prompt
+
+> **Best for**: Building an ultra-clean, zero-clutter agentic CRM cockpit, revenue & ops command center, or daily triage workspace modeled 1:1 on [`inspiration/09-brightfield-crm-canvas-user-focus.jpg`](./inspiration/09-brightfield-crm-canvas-user-focus.jpg) and [`inspiration-dashboard.html`](./inspiration-dashboard.html).
+
+```markdown
+Using `@DESIGN.md` (§5 Brightfield CRM Architecture) and `@tokens/tokens.css`, build a 1:1 pixel-crisp **Agentic CRM & Executive Triage Canvas** for **[WORKSPACE_NAME]** (greeting **[USER_FIRST_NAME]**, coordinating agents `Deal desk`, `Prospector`, `Writer`, `Ledger`, `Analyst`, and `[PRIMARY_ORCHESTRATOR_NAME]`).
+
+Enforce all 6 Brightfield anti-clutter optical laws—zero card drop-shadows, zero inner box soup, and strict chromatic restraint:
+
+1. ALMOST-FLUSH MICRO-STEPPED CHROME (`#111111 -> #1A1A1A -> #202020`):
+   - Outer window frame & `58px` left icon rail: `var(--crm-frame)` (`#111111` in Graphite, re-theming across `[data-look="harbor|umber|light"]`) with `40px` titlebar (`12x12px` traffic lights, `28px` `[B] [WORKSPACE_NAME] ▾` switcher, centered `360x28px` `Search or ask [PRIMARY_ORCHESTRATOR_NAME] ⌘K` `<dialog>` omnibar) and `36x36px` (`10px` radius, `1.8px` stroke) rail icons.
+   - Recessed inner `.sheet`: `var(--crm-sheet)` (`#1A1A1A`), `margin: 0 8px 8px 0`, `border-radius: 12px`, `box-shadow: var(--crm-sheet-shadow)`.
+   - Top `52px` Canvas bar (`Canvas` `590 14px` left; `Layout Overview ▾` + `Customize` `32px` buttons right) above a two-tone `30px/34px` (`font-weight: 590`, `-0.025em`) executive greeting: `"Good afternoon, [USER_FIRST_NAME]."` in `#F5F5F4` + `"[NEXT_CALENDAR_EVENT]"` inline in `#8A8A86` (`var(--crm-greeting-dim)`), plus `tabular-nums` live counters (`• 6 need you` with `6px` `#E8BA8A` amber dot, `• 3 working` with pulsing `#F5F5F4` dot, `31 handled today`).
+
+2. 12-COLUMN `grid-auto-flow: row dense` (`gap: 12px`) FLUSH `#202020` WIDGET GRID:
+   - Every widget `.w` uses `background: var(--crm-panel)` (`#202020`), `border-radius: 16px`, **zero drop-shadow**, and `box-shadow: var(--crm-panel-ring)` (`inset 0 0 0 1px rgba(255,255,255,0.075), inset 0 1px 0 rgba(255,255,255,0.04)`), collapsing via `@container` to `6` cols (`<=1060px`) and `2` cols (`<=700px`):
+   - **Widget 1 (`span 5`, `row-span 2`) — `Needs you 6` (SINGLE-BOX TRIAGE RULE)**:
+     - **ONLY Row 1 (`.lead`)** gets a container box (`background: var(--crm-lead-bg)`, `box-shadow: var(--crm-lead-ring)` `inset 0 0 0 1px rgba(232,186,138,0.34)`, `border-radius: 10px`, `padding: 12px 8px`) and `28px` pill CTAs (`[Approve and send]` in `#F5F5F4`/`#121212` + `[Review]` in `rgba(118,118,128,0.24)`).
+     - **Rows 2–6 MUST be completely flat, unboxed, and divider-free** (`padding: 8px; border-radius: 10px; background: transparent; hover: rgba(255,255,255,0.035)`). Clicking any queued row transfers the single amber `.lead` focus ring and action pills to it; clicking `Approve and send` dispatches it live into `Handled`!
+     - Render distinct `28x28px` geometric SVG agent silhouettes (`#3E90E0` folded contract, `#EA7FB4` pen nib, `#0EC6E1` serrated receipt, dark orb, `#0FC1B2` split pie, `#C765A3` lifering) with `#E8BA8A` blush cheeks AND an overlapped bottom-right `14x14px` (`border-radius: 4px; background: #FFFFFF; box-shadow: 0 0 0 1.5px #202020`) app integration badge (`Gmail`, `Slack`, `Stripe`, `HubSpot`, `Slides`, `Linear`).
+   - **Widget 2 (`span 4`, Row 1) — `Working now 3`**: Flat rows with a `2.6s` `250%` `.shimmer` chalk highlight wave sweeping across `#9F9F9C` task subtitles + right `48x4px` `#F5F5F4` progress bars.
+   - **Widget 3 (`span 3`, Row 1) — `Handled 31 All`**: Flat rows with `.s-done` happy curved `^ ^` agent eyes and **muted `#9F9F9C` checkmarks** (never loud green!).
+   - **Widget 4 (`span 4`, Row 2 via `row dense`) — `[S] Revenue`**: `30px` `590` `-0.03em` `tabular-nums` KPI (`$84.2k`), `#8FBF9F` `+9%` delta, and a **12-month stepped vertical bar chart (`N D J F M A M J J A S O`)** (`border-radius: 4px 4px 2px 2px`, inactive bars in `22%` chalk `var(--crm-bar-idle)`, current peak month in solid `#F5F5F4` `var(--crm-bar-peak)`).
+   - **Widget 5 (`span 3`, Row 2 via `row dense`) — `Site health`**: `64x64px` (`r=27`, `stroke-width: 5`) `#F5F5F4` SVG ring gauge (`92`) + muted `✓` checks and one `#E8BA8A` amber diagnostic bullet.
+
+3. FULL-WIDTH `Today` (`span 12`, Row 3) 6-LANE CRM & AGENT GANTT SCHEDULE (`8 am – 7 pm`):
+   - `156px` (`var(--gantt-gutter)`) `Team and calendar` column (`Meetings`, `[PRIMARY_ORCHESTRATOR_NAME]`, `Prospector`, `Deal desk`, `Ledger`, `Writer`), `32px` hourly axis (`8 am`..`7 pm`, omitting the tick nearest the playhead), and `6 x 48px` swimlanes over a `720-minute` (`left% = minSince8am / 720 * 100%`) coordinate space.
+   - **`2:14 pm` Cutout-Halo Playhead & `135deg` Hatched Future Zone**: `20px`-tall `#F5F5F4` (`#121212` ink) inverted time pill above a `2px` `#F5F5F4` vertical playhead with `box-shadow: 0 0 0 1px #202020` cutout halo, shading everything to the right with `var(--gantt-future-hatch)` (`repeating-linear-gradient(135deg, rgba(255,255,255,0.024) 0 6px, transparent 6px 12px)`).
+   - Render all `32px`-tall (`8px` radius) block states—placing narrow block labels `+8px` outside via `.tm-beside` (or right-aligned before via `.tm-beside.pre`): `.meet`, `.done` (agent-hued `22%` mix), `.run` + hollow `0 8px 8px 0` `.est` projected tail, `.wait` (`6%` `#E8BA8A` fill + `rgba(232,186,138,0.34)` ring), and dashed `.sched` future runs—plus Row 4 `Schedules` (`span 5`) and cited `Brain` facts (`span 7`).
+```
+
+---
+
+## 8. CRM Knowledge Graph (`Brain` Sankey), Live Lead Browser & Scaled Deal Quote `Artifacts` Prompt
+
+> **Best for**: Building deep agentic CRM inner views—company memory entity graphs, split chat + live agent browser lead-scraping drawers, and live scaled quote/CSV artifact galleries modeled on [`inspiration/11-crm-brain-entities-view.png`](./inspiration/11-crm-brain-entities-view.png) through [`16-crm-artifacts-live-quotes-and-tables.png`](./inspiration/16-crm-artifacts-live-quotes-and-tables.png).
+
+```markdown
+Using `@DESIGN.md` (§5.6 Multi-View CRM Surfaces) and `@tokens/tokens.css`, build three synchronized inner-app CRM views inside our `#111111 -> #1A1A1A -> #202020` workspace for **[WORKSPACE_NAME]**:
+
+1. VIEW A — `COMPANY BRAIN` CRM ENTITY DIRECTORY & 3-COLUMN ANIMATED SVG SANKEY:
+   - `256px` left directory (`border-right: 1px solid var(--f-line0)`) with `Ask the Brain ⌘K` search pill, `Areas` entity counts (`Business`, `Customers`, `People`, `Voice`, `Playbooks`, `Learnings` in `tabular-nums`), and `Upkeep` (`To review` with `#E8BA8A` amber count pill + `Sources`).
+   - `236px · minmax(0, 1fr) · 236px` (`column-gap: 80px`, `max-width: 1080px`) 3-column Knowledge Flow:
+     - Left **Sources** (`Gmail`, `HubSpot`, `Notion`, `Slack`, `Linear` with `#E8BA8A` reconnect hint).
+     - Center **What it knows** `#202020` `16px`-radius vault (`padding: 6px`, `inset 0 0 0 1px var(--f-line2)`) with `48px` entity rows and `+12 new` pills.
+     - Right **Agents (`This week` read counts)** including external MCP clients (`Claude Code`).
+     - Connect Sources -> Entities -> Agents with `1px` `rgba(255,255,255,0.09)` cubic-bezier SVG `<path>` curves that illuminate (`rgba(255,255,255,0.55)`, animated `stroke-dasharray: 3 5` flow) when hovering any source, entity, or agent, above an `#E8BA8A`-ringed `things to review` action bar.
+
+2. VIEW B — `AGENTS & ROOMS` WITH INLINE QUOTE APPROVAL CARD & LIVE `480px` LEAD BROWSER:
+   - 4-zone grid: `248px` left roster (`Rooms` with `32x32px` diagonally stacked dual-agent avatars + `Agents` list) + `640px` center thread + contextual right drawer (`424px` `Drafts` or `480px` `Browser`) + `76px` right Places icon strip (`2x18px` `#F5F5F4` left active bar).
+   - **Inline Deal Quote Approval Card**: `#202020` `16px`-radius card (`inset 0 0 0 1px var(--f-line2)`) containing a recessed `#1A1A1A` `12px`-radius line-item breakdown (`Team plan, 12 seats | $15,120` / `Billed yearly, 10% off | Dec 1`), `• Needs you` (`#E8BA8A`), `[Review]` (opening the right `Drafts` email editor), and `#F5F5F4` `[Approve and send]`, above a `#272727` `16px`-radius composer with a `26x26px` dual-concentric OKLCH SVG model quota chip.
+   - **Live Embedded Lead Browser Drawer (`480px`)**: Light `#F7F7F4` web viewport (`#1C1C1B` ink) with URL bar + `[Take over]` button, `2px` `#3E90E0` progress line, and `Prospector`'s animated `#3E90E0` cursor highlighting prospect cards (`#EEF5FD` fill + `1.5px` `#3E90E0` ring) in real time.
+
+3. VIEW C — `16:10` LIVE-SCALED CRM `ARTIFACTS` GALLERY & `53-WEEK` OKLCH ACTIVITY HEATMAP:
+   - Filter pills (`Kind: All ▾`, `Made by: Anyone ▾`, concentric `[Grid | List]` toggle) over a `repeat(auto-fill, minmax(240px, 1fr))` (`20px x 32px` gap) grid of `aspect-ratio: 16 / 10` (`10px` radius) tiles rendering:
+     - Live miniature `1280x960` HTML quote sheets (`Quote for Larkspur Clinics $15,120`) and executive slide decks scaled dynamically via `ResizeObserver` inside top-rounded inset sheets (`inset: 16px 16px 0 16px`).
+     - Real 4-column mini CSV data tables (`Toronto founders.csv`, `Overdue, November 23.csv`) and `Made while working` Python scripts (`dedupe_hubspot.py`).
+   - Pair with a `53-week x 7-day` (`gap: 3px`) OKLCH token-activity heatmap (`1.45x` cell hover zoom + floating `#272727` tooltip).
 ```

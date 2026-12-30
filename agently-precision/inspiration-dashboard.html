@@ -3,252 +3,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <title>03 · Desktop App, 4 Looks &amp; Docs Shell — Agently Optical Precision</title>
-  <meta name="description" content="Agently native macOS workspace replica, 4-Look appearance engine (Graphite, Harbor, Umber, Light), multiplayer Generative UI Rooms, and zero-template 3-column documentation shell.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M8 22L23 9M23 9H12M23 9V20' stroke='%23F5F5F4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>03 · Brightfield CRM &amp; 4 Looks — Agently Optical Precision</title>
+  <meta name="description" content="1:1 pixel-faithful interactive replica of Agently's Brightfield Executive CRM Canvas, 6-lane Today Gantt schedule, Brain Sankey knowledge graph, Prospector Lead Browser, 16:10 Artifacts, and 4-Look engine.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Crect x='6' y='6' width='20' height='20' rx='5' fill='%23F5F5F4'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='14' fill='%23121212'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./tokens/tokens.css">
   <link rel="stylesheet" href="./assets/dashboard.css">
 </head>
-<body class="ag-dash-body">
+<body class="crm-page">
 
   <!-- ====================================================================
        SHARED CROSS-PAGE SUITE SWITCHER (.suite-switcher)
        ==================================================================== -->
-  <nav class="suite-switcher" aria-label="Agently Design System Suite">
+  <header class="suite-switcher" role="banner">
     <div class="suite-switcher__inner">
       <div class="suite-switcher__left">
-        <a href="../index.html" class="suite-switcher__hub" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
         <a href="./index.html" class="suite-switcher__brand" aria-label="Agently Design System Home">
-          <span class="suite-switcher__glyph" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 18L18 6M18 6H9M18 6V15"/>
-            </svg>
-          </span>
-          <span>Agently</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#202020"/>
+            <path d="M6.5 17.5L12 6.5l5.5 11h-3.2L12 12.7l-2.3 4.8H6.5z" fill="#F5F5F4"/>
+          </svg>
+          <span>Agently Precision</span>
         </a>
       </div>
 
-      <div class="suite-switcher__links" role="navigation" aria-label="Agently Showcase Pages">
+      <nav class="suite-switcher__links" aria-label="Agently Suite Pages">
         <a href="./index.html" class="suite-switcher__link">01 · Crispness &amp; Component Lab</a>
         <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Agently Stage &amp; Landing</a>
-        <a href="./inspiration-dashboard.html" class="suite-switcher__link is-active active" aria-current="page">03 · Desktop App &amp; 4 Looks</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link is-active active" aria-current="page">03 · Brightfield CRM &amp; 4 Looks</a>
         <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Reference Boards</a>
-      </div>
+      </nav>
 
       <div class="suite-switcher__right">
-        <button type="button" class="suite-cmd-pill" data-open-cmd aria-label="Ask Linus or search commands (Command K)">
-          <span>Ask Linus</span>
-          <kbd>⌘K</kbd>
-        </button>
+        <div class="quick-look-pills" role="group" aria-label="Switch App Look">
+          <button type="button" class="ql-pill is-active" data-look-set="graphite">Graphite</button>
+          <button type="button" class="ql-pill" data-look-set="harbor">Harbor</button>
+          <button type="button" class="ql-pill" data-look-set="umber">Umber</button>
+          <button type="button" class="ql-pill" data-look-set="light">Light</button>
+        </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- ====================================================================
-       HARDWARE MACBOOK NOTCH + OVERHEAD STAGE LAMP + LIVE DROP-PILL
-       ==================================================================== -->
-  <div class="notch-stage" id="notch-stage">
-    <div class="notch-lamp" aria-hidden="true"></div>
-    <div class="notch-grain xg-grain" aria-hidden="true"></div>
-
-    <div class="hw-notch-wrap">
-      <div class="hw-notch" role="region" aria-label="MacBook Hardware Notch Live Activity">
-        <span class="hw-notch__ear hw-notch__ear--l" aria-hidden="true">
-          <svg viewBox="0 0 38 32" width="24" height="38" preserveAspectRatio="none">
-            <path d="M0 0C11.84 0 16 4.16 16 16C16 25.92 24.36 32 38 32V0Z" fill="#000000"/>
-          </svg>
-        </span>
-
-        <div class="hw-notch__left">
-          <span class="linus-eyes" aria-hidden="true">
-            <span></span><span></span>
-          </span>
-          <span class="hw-notch__label">Linus</span>
-        </div>
-
-        <div class="hw-notch__right">
-          <span class="hw-notch__aurora" aria-hidden="true">
-            <i class="au-mint"></i>
-            <i class="au-sky"></i>
-            <i class="au-pink"></i>
-          </span>
-          <button type="button" class="hw-notch__count tabular-nums" id="notch-pending-badge" data-view-jump="canvas" title="Pending human decisions">4</button>
-        </div>
-
-        <span class="hw-notch__ear hw-notch__ear--r" aria-hidden="true">
-          <svg viewBox="0 0 38 32" width="24" height="38" preserveAspectRatio="none">
-            <path d="M38 0C26.16 0 22 4.16 22 16C22 25.92 13.64 32 0 32V0Z" fill="#000000"/>
-          </svg>
-        </span>
+  <!-- Ultra-Slim CRM View Strip + Overhead Specular Stage -->
+  <div class="crm-subbar-wrap">
+    <div class="crm-subbar">
+      <div class="crm-view-tabs" role="tablist" aria-label="Brightfield CRM &amp; Docs Views">
+        <button type="button" role="tab" id="tab-canvas" class="crm-vtab is-active" aria-selected="true" data-view-target="canvas">Canvas</button>
+        <button type="button" role="tab" id="tab-agents" class="crm-vtab" aria-selected="false" data-view-target="agents">Agents &amp; Browser</button>
+        <button type="button" role="tab" id="tab-brain" class="crm-vtab" aria-selected="false" data-view-target="brain">Brain <span class="vtab-cnt tabular-nums">2,418</span></button>
+        <button type="button" role="tab" id="tab-artifacts" class="crm-vtab" aria-selected="false" data-view-target="artifacts">Artifacts</button>
+        <button type="button" role="tab" id="tab-appearance" class="crm-vtab" aria-selected="false" data-view-target="appearance">Appearance &amp; Activity</button>
+        <button type="button" role="tab" id="tab-docs" class="crm-vtab" aria-selected="false" data-view-target="docs">3-Col Docs</button>
       </div>
 
-      <!-- Floating Notch Live Approval Drop-Pill -->
-      <div class="notch-drop-pill" id="notch-drop-pill">
-        <span class="notch-drop-pill__app" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="4" width="20" height="16" rx="3.5" fill="#272727"/>
-            <path d="M4 7.5L12 13L20 7.5" stroke="#EA7FB4" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="notch-drop-pill__text">
-          <strong>Linus</strong>
-          <span id="notch-drop-summary">Send Rosa Bell the Larkspur quote</span>
-        </span>
-        <button type="button" class="pill-approve-btn" id="notch-quick-approve">Approve</button>
-      </div>
-    </div>
-
-    <!-- ==================================================================
-         TOP PATTERN SWITCHER + GLOBAL ⌘K OMNIBAR + QUICK 4-LOOK TOGGLE
-         ================================================================== -->
-    <header class="control-deck" aria-label="Workspace Pattern and Look Controls">
-      <!-- 4-View Pattern Switcher -->
-      <div class="concentric-segs" role="tablist" aria-label="Inner-Product Pattern Views">
-        <button type="button" role="tab" id="tab-canvas" class="seg-btn is-active" aria-selected="true" aria-controls="view-canvas" data-view-target="canvas">
-          <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.6"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.6"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.6"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.6"/>
-          </svg>
-          <span>Canvas</span>
-        </button>
-        <button type="button" role="tab" id="tab-rooms" class="seg-btn" aria-selected="false" aria-controls="view-rooms" data-view-target="rooms">
-          <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="5" r="2.5"/>
-            <circle cx="6" cy="18" r="2.5"/>
-            <circle cx="18" cy="18" r="2.5"/>
-            <path d="M10.7 7.2 7.2 15.8M13.3 7.2l3.5 8.6M8.5 18h7"/>
-          </svg>
-          <span>Rooms</span>
-        </button>
-        <button type="button" role="tab" id="tab-appearance" class="seg-btn" aria-selected="false" aria-controls="view-appearance" data-view-target="appearance">
-          <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" fill-opacity="0.24"/>
-          </svg>
-          <span>Appearance</span>
-        </button>
-        <button type="button" role="tab" id="tab-docs" class="seg-btn" aria-selected="false" aria-controls="view-docs" data-view-target="docs">
-          <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-          <span>3-Col Docs</span>
-        </button>
-      </div>
-
-      <!-- Global Ask-Linus Omnibar Trigger -->
-      <button type="button" class="global-omnibar" data-open-cmd aria-label="Search or ask Linus (Command K)">
-        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="m20 20-3.6-3.6"/>
-        </svg>
-        <span class="global-omnibar__placeholder">Search or ask Linus...</span>
-        <kbd class="kbd-chip">⌘K</kbd>
+      <button type="button" class="subbar-cmd-btn" data-open-cmd aria-label="Open Ask Linus Command Palette (Command K)">
+        <span>Ask Linus</span>
+        <kbd>⌘K</kbd>
       </button>
-
-      <!-- Quick 4-Look Theme Switcher -->
-      <div class="quick-looks" role="group" aria-label="Quick Look Theme Switcher">
-        <span class="quick-looks__label">Look</span>
-        <button type="button" class="look-pill is-active" data-look-set="graphite">
-          <span class="look-swatch look-swatch--graphite"></span>Graphite
-        </button>
-        <button type="button" class="look-pill" data-look-set="harbor">
-          <span class="look-swatch look-swatch--harbor"></span>Harbor
-        </button>
-        <button type="button" class="look-pill" data-look-set="umber">
-          <span class="look-swatch look-swatch--umber"></span>Umber
-        </button>
-        <button type="button" class="look-pill" data-look-set="light">
-          <span class="look-swatch look-swatch--light"></span>Light
-        </button>
-      </div>
-    </header>
+    </div>
   </div>
 
   <!-- ====================================================================
-       MAIN STAGE CONTAINER
+       MAIN STAGE ROOT
        ==================================================================== -->
-  <main class="ag-stage-wrap" id="ag-app-root" data-accent="mono" data-text-scale="default" data-agent-tone="own">
+  <main class="crm-stage" id="crm-app-root" data-accent="own" data-text-scale="default" data-agent-hue="on">
 
     <!-- ==================================================================
-         NATIVE MACOS DESKTOP SHELL (HOUSES VIEWS 1, 2 & 3)
+         BRIGHTFIELD NATIVE MACOS WINDOW (#111111 --crm-frame)
          ================================================================== -->
-    <section class="mac-window" id="mac-window-shell" aria-label="Agently Native macOS Application Window">
-      <div class="mac-window__rim" aria-hidden="true"></div>
+    <section class="win" id="brightfield-win" aria-label="Brightfield Executive CRM Application Window">
+      <div class="xg-rim" aria-hidden="true"></div>
 
-      <!-- 40px macOS Traffic-Light Titlebar -->
-      <div class="mac-titlebar">
-        <div class="mac-titlebar__left">
-          <div class="mac-lights" aria-hidden="true">
-            <span class="mac-light mac-light--close"></span>
-            <span class="mac-light mac-light--min"></span>
-            <span class="mac-light mac-light--max"></span>
+      <!-- 40px macOS Titlebar -->
+      <div class="win-top">
+        <div class="win-top__left">
+          <div class="lights" aria-hidden="true">
+            <i></i><i></i><i></i>
           </div>
 
-          <button type="button" class="ws-switcher" id="ws-switcher-btn" aria-expanded="false">
-            <span class="ws-switcher__badge" id="app-dock-badge">B</span>
-            <span class="ws-switcher__name">Brightfield</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </button>
+          <!-- Brightfield Workspace Switcher Pill + Popover -->
+          <div class="ws-wrap">
+            <button type="button" class="ws-pill" id="ws-menu-btn" aria-expanded="false" aria-controls="ws-popover">
+              <span class="ws-b" id="ws-dock-tile">B</span>
+              <span id="ws-active-name">Brightfield</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+
+            <div class="ws-popover" id="ws-popover" role="menu" hidden>
+              <p class="ws-popover__hd">Workspaces</p>
+              <button type="button" class="ws-item is-on" data-ws-pick="Brightfield" data-ws-tile="B">
+                <span class="ws-b">B</span>
+                <span class="ws-item__tx"><strong>Brightfield</strong><small>Pro · 3 people</small></span>
+                <span class="ws-item__chk">✓</span>
+              </button>
+              <button type="button" class="ws-item" data-ws-pick="Halden Studio" data-ws-tile="H">
+                <span class="ws-b ws-b--muted">H</span>
+                <span class="ws-item__tx"><strong>Halden Studio</strong><small>Free · just you</small></span>
+                <span class="ws-item__chk"></span>
+              </button>
+              <div class="ws-popover__sep"></div>
+              <button type="button" class="ws-act" data-rail-go="appearance">⚙ Workspace settings</button>
+              <button type="button" class="ws-act" id="ws-new-btn">+ New workspace</button>
+            </div>
+          </div>
         </div>
 
-        <button type="button" class="mac-omnibar" data-open-cmd aria-label="Search or ask Linus (Command K)">
+        <!-- Centered 360x28 Omnibar -->
+        <button type="button" class="omni" data-open-cmd aria-label="Search or ask Linus (Command K)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="m20 20-3.5-3.5"/>
           </svg>
-          <span>Search or ask Linus</span>
-          <kbd>⌘K</kbd>
+          <span class="omni__ph">Search or ask Linus</span>
+          <span class="omni__kbd tabular-nums">⌘K</span>
         </button>
 
-        <div class="mac-titlebar__right">
-          <span class="byok-status-pill tabular-nums" title="Running on your own Claude Max subscription">
-            <span class="live-pulse-dot"></span>
-            <span id="titlebar-model-label">Opus 5.5 · 88%</span>
-          </span>
-        </div>
+        <div class="win-top__right"></div>
       </div>
 
-      <!-- macOS Window Body: Narrow Left Icon Rail + Recessed Inner Sheet -->
-      <div class="mac-body">
+      <!-- Window Body: 58px Left Icon Rail + Recessed #1A1A1A .sheet -->
+      <div class="win-body">
 
-        <!-- Narrow 56px Left Icon Rail (5 crisp 1.8px icons + diagnostics/gear/sandstone avatar) -->
-        <aside class="mac-rail" aria-label="macOS App Primary Rail">
-          <div class="mac-rail__group">
-            <button type="button" class="rail-btn" data-open-cmd title="Ask Linus (⌘K)" aria-label="Ask Linus">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 58px Left Icon Rail -->
+        <nav class="rail" aria-label="Brightfield Primary Navigation">
+          <div class="rail__top">
+            <button type="button" class="rail-i" data-rail-go="agents" title="Agents &amp; Rooms" aria-label="Agents and Rooms">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="8" width="16" height="12" rx="4"/>
                 <path d="M12 3v5M9 14h.01M15 14h.01"/>
               </svg>
             </button>
-            <button type="button" class="rail-btn is-active" data-rail-view="canvas" title="Canvas Triage" aria-label="Canvas Triage">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="rail-i is-on" data-rail-go="canvas" title="Canvas" aria-label="Canvas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1.6"/>
                 <rect x="14" y="3" width="7" height="7" rx="1.6"/>
                 <rect x="3" y="14" width="7" height="7" rx="1.6"/>
                 <rect x="14" y="14" width="7" height="7" rx="1.6"/>
               </svg>
             </button>
-            <button type="button" class="rail-btn" data-rail-view="docs" title="Company Brain &amp; Guides" aria-label="Company Brain and Guides">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="rail-i" data-rail-go="brain" title="Brightfield’s Brain" aria-label="Brightfield's Brain">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"/>
                 <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"/>
               </svg>
             </button>
-            <button type="button" class="rail-btn" data-rail-view="rooms" title="Multiplayer Rooms" aria-label="Multiplayer Rooms">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="5" r="2.4"/>
-                <circle cx="6" cy="18" r="2.4"/>
-                <circle cx="18" cy="18" r="2.4"/>
-                <path d="M10.7 7.2 7.2 15.8M13.3 7.2l3.5 8.6M8.4 18h7.2"/>
+            <button type="button" class="rail-i" data-rail-go="artifacts" title="Artifacts" aria-label="Artifacts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l4 7H8l4-7z"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <circle cx="17.5" cy="17.5" r="3.5"/>
               </svg>
             </button>
-            <button type="button" class="rail-btn" id="rail-integrations-btn" title="83 Connected Apps &amp; MCP" aria-label="Connected Apps">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="rail-i" data-rail-go="docs" title="Guides &amp; Marketplace" aria-label="Guides and Docs">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l2.4-5h13.2L21 9"/>
                 <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
                 <path d="M5 12v8h14v-8"/>
@@ -256,580 +166,730 @@
             </button>
           </div>
 
-          <div class="mac-rail__group mac-rail__group--bottom">
-            <button type="button" class="rail-btn" id="rail-audit-btn" title="Inspect Agent Audit Trace" aria-label="Inspect Agent Audit Trace">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <div class="rail__bot">
+            <button type="button" class="rail-i" id="rail-debug-btn" title="Inspect Quote &amp; Audit Drawer" aria-label="Inspect Quote and Audit Drawer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="8" y="6" width="8" height="14" rx="4"/>
                 <path d="M19 7l-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M9 4l1 2M15 4l-1 2"/>
               </svg>
             </button>
-            <button type="button" class="rail-btn" data-rail-view="appearance" title="Appearance &amp; Settings" aria-label="Appearance and Settings">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="rail-i" data-rail-go="appearance" title="Appearance &amp; Settings" aria-label="Appearance and Settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
               </svg>
             </button>
-            <button type="button" class="sandstone-avatar" data-rail-view="appearance" title="Maya Lin · Brightfield" aria-label="Maya Lin profile">M</button>
+            <button type="button" class="rail-me" data-rail-go="appearance" title="Maya Lin · Profile &amp; Activity" aria-label="Maya Lin Profile">M</button>
           </div>
-        </aside>
+        </nav>
 
-        <!-- Recessed Inner Sheet (#1A1A1A Graphite / #FAFAF8 Light) -->
-        <div class="mac-sheet">
+        <!-- Recessed #1A1A1A Workspace Sheet -->
+        <div class="sheet">
 
           <!-- ==============================================================
-               VIEW 1 · CANVAS EXECUTIVE TRIAGE WORKSPACE
+               VIEW 1 · BRIGHTFIELD EXECUTIVE CRM CANVAS (1:1 REPLICA)
                ============================================================== -->
-          <div id="view-canvas" class="app-view is-active" role="tabpanel" aria-labelledby="tab-canvas" data-view-panel="canvas">
-            <div class="canvas-topbar">
-              <span class="canvas-topbar__crumb">Canvas</span>
-              <div class="canvas-topbar__actions">
-                <button type="button" class="app-btn app-btn--quiet" id="layout-density-btn">
-                  <span class="tx-muted">Layout</span>
-                  <strong id="layout-density-label">Overview</strong>
-                  <span aria-hidden="true">▾</span>
-                </button>
-                <button type="button" class="app-btn" data-rail-view="appearance">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <div id="view-canvas" class="crm-view is-on" role="tabpanel" aria-labelledby="tab-canvas" data-view-panel="canvas">
+            <header class="cv-head">
+              <strong class="cv-crumb">Canvas</strong>
+
+              <div class="cv-tools">
+                <div class="layout-menu-wrap">
+                  <button type="button" class="tpl-btn" id="layout-preset-btn" aria-expanded="false">
+                    <small>Layout</small>
+                    <span id="layout-preset-val">Overview</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                  </button>
+                  <div class="layout-pop" id="layout-pop" hidden>
+                    <button type="button" class="layout-opt is-on" data-layout-pick="overview">Overview (All 8 widgets)</button>
+                    <button type="button" class="layout-opt" data-layout-pick="focus">Focus (Triage &amp; Revenue)</button>
+                    <button type="button" class="layout-opt" data-layout-pick="timeline">Timeline (Today Gantt first)</button>
+                  </div>
+                </div>
+
+                <button type="button" class="cv-btn" id="open-customize-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                     <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
                   </svg>
                   <span>Customize</span>
                 </button>
               </div>
-            </div>
+            </header>
 
-            <div class="canvas-hero">
-              <h1 class="canvas-greeting">
-                <span class="canvas-greeting__hi">Good afternoon, Maya.</span>
-                <span class="canvas-greeting__note">Board call at 3.</span>
-              </h1>
-              <div class="canvas-counters tabular-nums">
-                <span class="counter-item">
-                  <i class="counter-dot counter-dot--amber"></i>
-                  <strong id="stat-needs-count">4</strong> need you
-                </span>
-                <span class="counter-item">
-                  <i class="counter-dot counter-dot--chalk"></i>
-                  <strong>3</strong> working
-                </span>
-                <span class="counter-item">
-                  <strong id="stat-handled-count">31</strong> handled today
-                </span>
+            <div class="cv-board">
+              <!-- Two-Tone 30px/34px Weight 590 Greeting + Status Strip -->
+              <div class="greet">
+                <h1>Good afternoon, Maya. <span>Board call at 3.</span></h1>
+                <p class="greet-status tabular-nums">
+                  <span class="st-item"><i class="dot dot--ask"></i><b id="hdr-needs-cnt">6</b> need you</span>
+                  <span class="st-item"><i class="dot dot--live"></i><b>3</b> working</span>
+                  <span class="st-item"><b id="hdr-handled-cnt">31</b> handled today</span>
+                </p>
               </div>
-            </div>
 
-            <!-- 3-Column Triage Board -->
-            <div class="triage-grid" id="triage-grid">
+              <!-- 12-COLUMN ROW-DENSE ASYMMETRIC ZERO-SHADOW #202020 WIDGET GRID -->
+              <div class="cv-grid" id="cv-widget-grid">
 
-              <!-- Column 1: Needs you (Amber-lit expandable decision cards) -->
-              <section class="triage-col" aria-label="Needs you human approvals">
-                <header class="triage-col__head">
-                  <h2 class="triage-col__title">Needs you <span class="triage-col__num tabular-nums" id="col-needs-num">4</span></h2>
-                  <span class="triage-col__meta">One press each</span>
-                </header>
-                <div class="triage-list" id="needs-you-list">
-                  <!-- Populated & hydrated by dashboard.js with initial fallback -->
-                </div>
-              </section>
+                <!-- WIDGET 1: Needs you 6 (span 5, row-span 2) -->
+                <article class="w w--needs" data-widget-key="needs">
+                  <header class="w-hd">
+                    <h3>Needs you <span class="w-cnt tabular-nums" id="w-needs-cnt">6</span></h3>
+                  </header>
+                  <div class="w-bd" id="needs-you-container">
+                    <!-- Hydrated synchronously by dashboard.js with single-box .is-lead + flat unboxed rows 2-6 -->
+                  </div>
+                </article>
 
-              <!-- Column 2: Working now (Live progress bars + blinking agent orbs) -->
-              <section class="triage-col" aria-label="Agents working now">
-                <header class="triage-col__head">
-                  <h2 class="triage-col__title">Working now <span class="triage-col__num tabular-nums">3</span></h2>
-                  <span class="triage-col__meta">Autonomous</span>
-                </header>
+                <!-- WIDGET 2: Working now 3 (span 4, row 1) -->
+                <article class="w w--working" data-widget-key="working">
+                  <header class="w-hd">
+                    <h3>Working now <span class="w-cnt tabular-nums">3</span></h3>
+                  </header>
+                  <div class="w-bd" id="working-now-container"></div>
+                </article>
 
-                <div class="triage-list">
-                  <article class="work-card">
-                    <div class="work-card__row">
-                      <span class="agent-orb agent-orb--linus" aria-hidden="true"><i></i><i></i></span>
-                      <div class="work-card__info">
-                        <p class="work-card__agent">Linus</p>
-                        <p class="work-card__task">Moving Jordan’s call <strong class="tx-chalk">to Friday</strong></p>
+                <!-- WIDGET 3: Handled 31 All (span 3, row 1) -->
+                <article class="w w--handled" data-widget-key="handled">
+                  <header class="w-hd">
+                    <h3>Handled <span class="w-cnt tabular-nums" id="w-handled-cnt">31</span></h3>
+                    <button type="button" class="w-act" id="handled-all-btn">All</button>
+                  </header>
+                  <div class="w-bd" id="handled-container"></div>
+                </article>
+
+                <!-- WIDGET 4 (DOM #4 -> Row 3 Full Width; Row 2 backfilled by row dense!): Today 6-Lane Gantt -->
+                <article class="w w--today" data-widget-key="today" id="widget-today-gantt">
+                  <header class="w-hd">
+                    <h3>Today</h3>
+                    <button type="button" class="w-act" id="gantt-day-toggle">Day ▾</button>
+                  </header>
+                  <div class="w-bd w-bd--gantt">
+                    <div class="gantt-scroll">
+                      <div class="tm" id="crm-gantt">
+                        <!-- 32px Time Axis Header (2 pm intentionally omitted under 2:14 pm pill) -->
+                        <div class="tm-axis">
+                          <div class="tm-corner">Team and calendar</div>
+                          <div class="tm-track">
+                            <span class="tm-tick" style="left: 0%">8 am</span>
+                            <span class="tm-tick" style="left: 8.3333%">9 am</span>
+                            <span class="tm-tick" style="left: 16.6667%">10 am</span>
+                            <span class="tm-tick" style="left: 25%">11 am</span>
+                            <span class="tm-tick" style="left: 33.3333%">12 pm</span>
+                            <span class="tm-tick" style="left: 41.6667%">1 pm</span>
+                            <span class="tm-tag tabular-nums" style="left: 51.9444%">2:14 pm</span>
+                            <span class="tm-tick" style="left: 58.3333%">3 pm</span>
+                            <span class="tm-tick" style="left: 66.6667%">4 pm</span>
+                            <span class="tm-tick" style="left: 75%">5 pm</span>
+                            <span class="tm-tick" style="left: 83.3333%">6 pm</span>
+                            <span class="tm-tick" style="left: 91.6667%">7 pm</span>
+                          </div>
+                        </div>
+
+                        <!-- 6 x 48px Swimlanes + 135deg Future Hatch + 2px Cutout-Halo Playhead -->
+                        <div class="tm-lanes" id="gantt-lanes-root">
+                          <!-- Populated with exact 6-lane blocks, hourly hairlines, future hatch & playhead -->
+                        </div>
                       </div>
-                      <span class="work-bar" aria-label="72% complete"><span style="width: 72%;"></span></span>
-                    </div>
-                  </article>
-
-                  <article class="work-card">
-                    <div class="work-card__row">
-                      <span class="agent-orb agent-orb--prospector" aria-hidden="true"><i></i><i></i></span>
-                      <div class="work-card__info">
-                        <p class="work-card__agent">Prospector</p>
-                        <p class="work-card__task">Enriching 4 Toronto dental clinics in HubSpot</p>
-                      </div>
-                      <span class="work-bar" aria-label="48% complete"><span style="width: 48%;"></span></span>
-                    </div>
-                  </article>
-
-                  <article class="work-card">
-                    <div class="work-card__row">
-                      <span class="agent-orb agent-orb--ledger" aria-hidden="true"><i></i><i></i></span>
-                      <div class="work-card__info">
-                        <p class="work-card__agent">Ledger</p>
-                        <p class="work-card__task">Matching October Stripe payouts to Xero</p>
-                      </div>
-                      <span class="work-bar" aria-label="86% complete"><span style="width: 86%;"></span></span>
-                    </div>
-                  </article>
-                </div>
-
-                <!-- Recessed Pulse Mini-Widgets (Stripe MRR & Company Brain) -->
-                <div class="pulse-pair">
-                  <div class="pulse-tile">
-                    <span class="pulse-tile__label">Stripe Revenue</span>
-                    <div class="pulse-tile__row tabular-nums">
-                      <strong>$84.2k</strong>
-                      <span class="pulse-ok">+9%</span>
-                    </div>
-                    <div class="mini-spark" aria-hidden="true">
-                      <i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:85%"></i><i class="is-hi" style="height:100%"></i>
                     </div>
                   </div>
-                  <div class="pulse-tile">
-                    <span class="pulse-tile__label">Brightfield’s Brain</span>
-                    <div class="pulse-tile__row tabular-nums">
-                      <strong>2,418</strong>
-                      <span class="tx-muted">facts</span>
+                </article>
+
+                <!-- WIDGET 5 (Backfilled into Row 2 Cols 6-9 via grid-auto-flow: row dense!): [S] Revenue -->
+                <article class="w w--revenue" data-widget-key="revenue">
+                  <header class="w-hd">
+                    <h3>
+                      <span class="stripe-s-badge" aria-hidden="true">S</span>
+                      <span>Revenue</span>
+                    </h3>
+                  </header>
+                  <div class="w-bd">
+                    <div class="fig">
+                      <div class="fig-n tabular-nums" id="rev-hero-num">$84.2k</div>
+                      <div class="fig-l">
+                        <span id="rev-sub-lbl">October revenue</span>
+                        <span class="rev-up tabular-nums" id="rev-sub-delta">+9%</span>
+                      </div>
                     </div>
-                    <p class="pulse-tile__sub">83 apps synced · 0 stale</p>
+                    <div class="rev-cols" id="rev-bars" role="group" aria-label="12-month stepped revenue bars">
+                      <!-- 12 stepped bars N D J F M A M J J A S O -->
+                    </div>
                   </div>
-                </div>
-              </section>
+                </article>
 
-              <!-- Column 3: Handled (Timestamped ledger with row-click audit drawer) -->
-              <section class="triage-col" aria-label="Handled today ledger">
-                <header class="triage-col__head">
-                  <h2 class="triage-col__title">Handled <span class="triage-col__num tabular-nums" id="col-handled-num">31</span></h2>
-                  <button type="button" class="link-subtle" id="inspect-latest-audit">All</button>
-                </header>
-                <div class="triage-list" id="handled-list">
-                  <!-- Populated & hydrated by dashboard.js -->
-                </div>
-              </section>
+                <!-- WIDGET 6 (Backfilled into Row 2 Cols 10-12 via row dense!): Site health 92 -->
+                <article class="w w--health" data-widget-key="health">
+                  <header class="w-hd">
+                    <h3>Site health</h3>
+                  </header>
+                  <div class="w-bd">
+                    <div class="health-box">
+                      <div class="ring-64">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                          <circle class="ring-bg" cx="32" cy="32" r="27"/>
+                          <circle class="ring-fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="13.6"/>
+                        </svg>
+                        <b class="tabular-nums">92</b>
+                      </div>
+                      <div class="health-checks">
+                        <div>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Loads in 1.2s</span>
+                        </div>
+                        <div class="is-warn">
+                          <i class="dot dot--ask"></i>
+                          <span>2 images missing alt text</span>
+                        </div>
+                        <div>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Search basics</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
 
+                <!-- WIDGET 7 (Row 4 Cols 1-5): Schedules 4 -->
+                <article class="w w--schedules" data-widget-key="schedules">
+                  <header class="w-hd">
+                    <h3>Schedules <span class="w-cnt tabular-nums">4</span></h3>
+                  </header>
+                  <div class="w-bd" id="schedules-container"></div>
+                </article>
+
+                <!-- WIDGET 8 (Row 4 Cols 6-12): Brain 2,418 -->
+                <article class="w w--brain" data-widget-key="brain">
+                  <header class="w-hd">
+                    <h3>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"/>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"/>
+                      </svg>
+                      <span>Brain</span>
+                    </h3>
+                    <button type="button" class="w-act" data-rail-go="brain">Open</button>
+                  </header>
+                  <div class="w-bd">
+                    <div class="fig">
+                      <div class="fig-n tabular-nums">2,418</div>
+                      <div class="fig-l">things known · 31 new this week</div>
+                    </div>
+                    <div class="brain-facts">
+                      <div class="brain-fact">
+                        <span class="fact-ico" id="fact-gmail-ico"></span>
+                        <span><strong>Sara Lindqvist signs</strong> for Fresh Thyme; Jordan only reviews.</span>
+                      </div>
+                      <div class="brain-fact">
+                        <span class="stripe-s-badge">S</span>
+                        <span><strong>Acme pays 31 days late</strong> on average, every quarter.</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 2 · ROOMS MULTIPLAYER AGENT THREAD & GENERATIVE UI
+               VIEW 2 · AGENTS, SALES ROOM & LIVE LEAD BROWSER (12 & 13 REPLICA)
                ============================================================== -->
-          <div id="view-rooms" class="app-view" role="tabpanel" aria-labelledby="tab-rooms" data-view-panel="rooms" hidden>
-            <div class="rooms-shell">
+          <div id="view-agents" class="crm-view" role="tabpanel" aria-labelledby="tab-agents" data-view-panel="agents" hidden>
+            <div class="ag-3pane">
 
-              <!-- Left Channels & Agent Cast Sidebar -->
-              <aside class="rooms-sidebar" aria-label="Rooms and Agent Cast">
-                <div class="rooms-group">
-                  <p class="rooms-group__title">Rooms</p>
-                  <button type="button" class="room-link is-active" data-room-select="Sales room"># sales-room <span class="room-unread"></span></button>
-                  <button type="button" class="room-link" data-room-select="Q4 renewals"># q4-renewals</button>
-                  <button type="button" class="room-link" data-room-select="Board prep"># board-prep</button>
-                  <button type="button" class="room-link" data-room-select="Help &amp; triage"># support-triage</button>
+              <!-- Zone 1: Left Roster (244px) -->
+              <aside class="ag-roster" aria-label="Rooms and Agents Roster">
+                <div class="linus-hero-card">
+                  <div class="linus-hero-orb" id="roster-linus-orb"></div>
+                  <strong>Linus</strong>
+                  <span class="shimmer">Moving Jordan’s call to Friday</span>
                 </div>
 
-                <div class="rooms-group">
-                  <p class="rooms-group__title">Teammates &amp; Agents</p>
-                  <div class="cast-row"><span class="cast-dot cast-dot--me"></span><span>Maya Lin (You)</span></div>
-                  <div class="cast-row"><span class="cast-dot cast-dot--me"></span><span>Theo Park</span></div>
-                  <div class="cast-row"><span class="cast-dot cast-dot--prospector"></span><span>@Prospector</span></div>
-                  <div class="cast-row"><span class="cast-dot cast-dot--ledger"></span><span>@Ledger</span></div>
-                  <div class="cast-row"><span class="cast-dot cast-dot--writer"></span><span>@Writer</span></div>
-                  <div class="cast-row"><span class="cast-dot cast-dot--claude"></span><span>@Claude</span><span class="mcp-tag">MCP</span></div>
+                <div class="roster-sec">
+                  <div class="roster-sec__hd"><span>Rooms</span><span>+</span></div>
+                  <button type="button" class="roster-row" data-thread-pick="sales">
+                    <span class="roster-av" data-av-agent="prospector"></span>
+                    <span class="roster-tx"><b>Sales</b><small>5 in the room</small></span>
+                    <time>1h</time>
+                  </button>
+                  <button type="button" class="roster-row" data-thread-pick="board">
+                    <span class="roster-av" data-av-agent="analyst"></span>
+                    <span class="roster-tx"><b>Board prep</b><small>Analyst is fixing slide 4</small></span>
+                    <time>now</time>
+                  </button>
+                </div>
+
+                <div class="roster-sec">
+                  <div class="roster-sec__hd"><span>Agents</span><span>+</span></div>
+                  <button type="button" class="roster-row is-on" data-thread-pick="prospector">
+                    <span class="roster-av" data-av-agent="prospector"></span>
+                    <span class="roster-tx"><b>Prospector</b><small>Toronto founders, 12 of 20</small></span>
+                    <time>now</time>
+                  </button>
+                  <button type="button" class="roster-row" data-thread-pick="dealdesk">
+                    <span class="roster-av" data-av-agent="dealdesk"></span>
+                    <span class="roster-tx"><b>Deal desk</b><small>Send Rosa Bell the Larkspur...</small></span>
+                    <time class="is-ask">• 2h</time>
+                  </button>
+                  <button type="button" class="roster-row" data-thread-pick="writer">
+                    <span class="roster-av" data-av-agent="writer"></span>
+                    <span class="roster-tx"><b>Writer</b><small>The weekly update is ready</small></span>
+                    <time class="is-ask">• 3h</time>
+                  </button>
+                  <button type="button" class="roster-row" data-thread-pick="ledger">
+                    <span class="roster-av" data-av-agent="ledger"></span>
+                    <span class="roster-tx"><b>Ledger</b><small>Acme and Globex · $6,050</small></span>
+                    <time class="is-ask">• 5h</time>
+                  </button>
                 </div>
               </aside>
 
-              <!-- Main Multiplayer Thread + Generative UI + BYOK Composer -->
-              <div class="rooms-stage">
-                <header class="rooms-head">
-                  <div>
-                    <h2 class="rooms-head__title" id="active-room-title">Sales room</h2>
-                    <p class="rooms-head__sub">2 teammates · 4 native agents · 1 external MCP agent</p>
+              <!-- Zone 2: Center Chat Thread & Inline Quote Approval + BYOK Composer -->
+              <div class="ag-center">
+                <header class="ag-center__hd">
+                  <div class="ag-center__who">
+                    <span id="thread-hd-av"></span>
+                    <strong id="thread-hd-name">Prospector</strong>
                   </div>
-                  <span class="slack-bridge-pill">Synced with Slack #sales</span>
+                  <button type="button" class="cv-btn" id="toggle-browser-pane" title="Toggle Places Drawer">Browser / Drafts</button>
                 </header>
 
-                <div class="thread-feed" id="rooms-thread-feed">
-                  <!-- Human Message -->
-                  <article class="msg-row">
-                    <span class="msg-avatar msg-avatar--human">T</span>
-                    <div class="msg-content">
-                      <div class="msg-meta"><strong>Theo Park</strong> <time class="tabular-nums">1:52 PM</time></div>
-                      <div class="msg-bubble"><span class="mention-chip">@Prospector</span> who should we call before the 3 pm board check-in?</div>
-                    </div>
-                  </article>
-
-                  <!-- Native Agent Reply -->
-                  <article class="msg-row">
-                    <span class="agent-orb agent-orb--prospector" aria-hidden="true"><i></i><i></i></span>
-                    <div class="msg-content">
-                      <div class="msg-meta"><strong>Prospector</strong> <span class="role-badge">Deal desk</span> <time class="tabular-nums">1:53 PM</time></div>
-                      <div class="msg-bubble"><strong>Dev Anand.</strong> He runs four clinics across Etobicoke and opened the Larkspur clinical pricing sheet twice this morning.</div>
-                    </div>
-                  </article>
-
-                  <!-- External MCP Agent Reply (#D97757) -->
-                  <article class="msg-row">
-                    <span class="msg-avatar msg-avatar--claude">C</span>
-                    <div class="msg-content">
-                      <div class="msg-meta"><strong>Claude</strong> <span class="mcp-tag">OUTSIDE AGENT · MCP</span> <time class="tabular-nums">1:54 PM</time></div>
-                      <div class="msg-bubble">Checked MSA §4.2 in Google Drive: multi-site dental groups qualify for co-termed annual billing with zero onboarding fee if signed before Jan 15.</div>
-                    </div>
-                  </article>
-
-                  <!-- Linus Inline Generative UI Card ($1.06M Dot-Matrix Chart + Citations) -->
-                  <article class="msg-row">
-                    <span class="agent-orb agent-orb--linus" aria-hidden="true"><i></i><i></i></span>
-                    <div class="msg-content msg-content--wide">
-                      <div class="msg-meta"><strong>Linus</strong> <span class="role-badge">Chief of staff</span> <time class="tabular-nums">1:55 PM</time></div>
-
-                      <div class="genui-card">
-                        <div class="genui-card__head">
-                          <div class="genui-card__title-group">
-                            <span class="oklab-tile t-ember" aria-hidden="true">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
-                                <circle cx="12" cy="12" r="3"/>
-                                <path d="M12 3v6M18.5 16.5l-4-2.5M5.5 16.5l4-2.5"/>
-                              </svg>
-                            </span>
-                            <div>
-                              <h3 class="genui-card__title">Every renewal this quarter</h3>
-                              <p class="genui-card__sub">HubSpot · before January 15</p>
-                            </div>
-                          </div>
-                          <span class="genui-status">✓ Started</span>
-                        </div>
-
-                        <div class="genui-kpis tabular-nums">
-                          <div>
-                            <strong class="genui-kpi__num">31</strong>
-                            <span class="genui-kpi__label">renewals</span>
-                          </div>
-                          <div>
-                            <strong class="genui-kpi__num">$1.06M</strong>
-                            <span class="genui-kpi__label">a year</span>
-                          </div>
-                          <div>
-                            <strong class="genui-kpi__num">31</strong>
-                            <span class="genui-kpi__label">started</span>
-                          </div>
-                        </div>
-
-                        <!-- Interactive Dot-Matrix Renewal Schedule -->
-                        <div class="dot-matrix-wrap">
-                          <div class="dot-matrix" id="genui-dot-matrix" role="group" aria-label="Quarterly renewals dot matrix by week">
-                            <!-- Rendered by JS with accessible static fallback -->
-                            <button type="button" class="dm-col" data-dm-week="Nov 23 · 3 renewals ($94k)">
-                              <span class="dm-dots"><i class="is-done"></i><i></i><i></i></span>
-                              <span class="dm-lbl">Nov 23</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Nov 30 · 5 renewals ($168k)">
-                              <span class="dm-dots"><i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Nov 30</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Dec 7 · 4 renewals ($142k)">
-                              <span class="dm-dots"><i class="is-done"></i><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Dec 7</span>
-                            </button>
-                            <button type="button" class="dm-col is-focus" data-dm-week="Dec 14 · 6 renewals ($248k peak)">
-                              <span class="dm-dots"><i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Dec 14</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Dec 21 · 3 renewals ($112k)">
-                              <span class="dm-dots"><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Dec 21</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Dec 28 · 2 renewals ($64k)">
-                              <span class="dm-dots"><i></i><i></i></span>
-                              <span class="dm-lbl">Dec 28</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Jan 4 · 5 renewals ($154k)">
-                              <span class="dm-dots"><i class="is-done"></i><i></i><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Jan 4</span>
-                            </button>
-                            <button type="button" class="dm-col" data-dm-week="Jan 11 · 3 renewals ($78k)">
-                              <span class="dm-dots"><i></i><i></i><i></i></span>
-                              <span class="dm-lbl">Jan 11</span>
-                            </button>
-                          </div>
-                          <p class="dm-readout tabular-nums" id="dm-readout">Selected cohort: Dec 14 · 6 renewals ($248k peak)</p>
-                        </div>
-
-                        <!-- Native <details> Expandable Source Citations -->
-                        <details class="cite-disclosure">
-                          <summary>
-                            <span>3 verified sources (HubSpot, Gmail, Stripe)</span>
-                            <span class="cite-disclosure__icon" aria-hidden="true">+</span>
-                          </summary>
-                          <div class="cite-list">
-                            <div class="cite-item"><strong>HubSpot</strong> · Pipeline view <code>Q4 Clinical Renewals</code> (31 deals synced 2m ago)</div>
-                            <div class="cite-item"><strong>Gmail</strong> · Thread with Rosa Bell (<code>Larkspur 12-seat annual quote</code>)</div>
-                            <div class="cite-item"><strong>Stripe</strong> · Annual recurring schedule <code>sub_sched_brightfield_q4</code></div>
-                          </div>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
+                <div class="ag-stream" id="ag-stream-body">
+                  <!-- Populated dynamically for Prospector / Deal desk ($15,120 Quote Card) / Sales Room ($1.06M Dot-Matrix) -->
                 </div>
 
-                <!-- Bottom Composer + BYOK Subscription Quota Picker -->
-                <div class="composer-zone">
-                  <!-- Concentric 12px -> 8px BYOK Plan Quota Menu -->
-                  <div class="byok-menu" id="byok-menu" role="listbox" aria-label="Your own AI subscriptions" hidden>
-                    <div class="byok-menu__head">
-                      <span>Your own plans</span>
-                      <span class="tx-muted">No Agently credits</span>
-                    </div>
-
-                    <button type="button" class="byok-opt is-selected" data-model-pick="Opus 5.5" data-model-pct="88%">
-                      <span class="byok-opt__left">
-                        <svg class="quota-gauge" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2.1"/>
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="58 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
-                          <circle cx="13" cy="13" r="4" fill="#D97757"/>
-                        </svg>
-                        <span>Claude Max (Opus 5.5)</span>
-                      </span>
-                      <span class="byok-opt__right tabular-nums">88% 5h · 62% week ✓</span>
+                <!-- Composer with 26x26 Dual-Concentric BYOK Quota Gauge -->
+                <div class="ag-cmp-wrap">
+                  <div class="byok-pop" id="byok-pop" hidden>
+                    <div class="byok-pop__hd"><span>Your own plans</span><span>No Agently credits</span></div>
+                    <button type="button" class="byok-row is-on" data-byok-model="Opus" data-byok-pct="88%">
+                      <span>Claude Max (Opus)</span><span class="tabular-nums">88% 5h · 62% wk ✓</span>
                     </button>
-
-                    <button type="button" class="byok-opt" data-model-pick="GPT-5 Pro" data-model-pct="96%">
-                      <span class="byok-opt__left">
-                        <svg class="quota-gauge" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2.1"/>
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="63 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
-                          <circle cx="13" cy="13" r="4" fill="#2DFFAB"/>
-                        </svg>
-                        <span>ChatGPT Pro (GPT-5)</span>
-                      </span>
-                      <span class="byok-opt__right tabular-nums">96% 5h · 81% week</span>
+                    <button type="button" class="byok-row" data-byok-model="Sonnet" data-byok-pct="94%">
+                      <span>Claude Max (Sonnet)</span><span class="tabular-nums">94% 5h · 79% wk</span>
                     </button>
-
-                    <button type="button" class="byok-opt" data-model-pick="Gemini Ultra" data-model-pct="100%">
-                      <span class="byok-opt__left">
-                        <svg class="quota-gauge" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2.1"/>
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="#6FCF97" stroke-width="2.1" stroke-dasharray="66 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
-                          <circle cx="13" cy="13" r="4" fill="#7EC4FF"/>
-                        </svg>
-                        <span>Google AI Ultra (Gemini)</span>
-                      </span>
-                      <span class="byok-opt__right tabular-nums">100% 5h · 93% week</span>
-                    </button>
-
-                    <button type="button" class="byok-opt" data-model-pick="Cursor Low" data-model-pct="12%">
-                      <span class="byok-opt__left">
-                        <svg class="quota-gauge" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2.1"/>
-                          <circle cx="13" cy="13" r="10.5" fill="none" stroke="#F0715A" stroke-width="2.1" stroke-dasharray="10 66" stroke-linecap="round" transform="rotate(-90 13 13)"/>
-                          <circle cx="13" cy="13" r="4" fill="#E8BA8A"/>
-                        </svg>
-                        <span>Cursor Pro</span>
-                      </span>
-                      <span class="byok-opt__right tabular-nums"><em class="tx-amber">12%</em> 5h · 28% week</span>
+                    <button type="button" class="byok-row" data-byok-model="GPT-5" data-byok-pct="96%">
+                      <span>ChatGPT Pro (GPT-5)</span><span class="tabular-nums">96% 5h · 81% wk</span>
                     </button>
                   </div>
 
-                  <form class="composer-bar" id="room-composer-form">
-                    <input type="text" id="room-composer-input" class="composer-bar__input" placeholder="Ask Linus or mention @Prospector, @Ledger, @Claude..." aria-label="Message room">
-                    <button type="button" class="byok-picker-btn" id="byok-picker-btn" aria-expanded="false">
-                      <span class="byok-picker-dot"></span>
-                      <span id="active-model-chip">Opus 5.5</span>
-                      <span aria-hidden="true">▾</span>
+                  <form class="ag-cmp" id="ag-chat-form">
+                    <span class="ag-cmp__plus">+</span>
+                    <input type="text" id="ag-chat-input" placeholder="Message Prospector or ask Linus..." aria-label="Message agent">
+                    <button type="button" class="mchip" id="byok-chip-btn">
+                      <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">
+                        <circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="2"/>
+                        <circle cx="13" cy="13" r="11" fill="none" stroke="#6FCF97" stroke-width="2" stroke-dasharray="58 70" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                        <circle cx="13" cy="13" r="7.5" fill="none" stroke="#6FCF97" stroke-width="2" stroke-dasharray="41 48" stroke-linecap="round" transform="rotate(-90 13 13)"/>
+                      </svg>
+                      <span id="byok-chip-lbl">Opus</span>
+                      <span>▾</span>
                     </button>
-                    <button type="submit" class="composer-send-btn" aria-label="Send message">↑</button>
+                    <button type="submit" class="ag-send-btn" aria-label="Send">↑</button>
                   </form>
                 </div>
               </div>
+
+              <!-- Zone 3: Live Embedded Lead Browser (tailspindata.com/team) & Drafts Panel -->
+              <aside class="ag-places" id="ag-places-pane" aria-label="Live Agent Browser and Drafts">
+                <div class="ap-panel" id="ap-browser-view">
+                  <div class="ap-hd">
+                    <strong>Browser</strong>
+                    <span class="ap-sub">Prospector is using the browser</span>
+                  </div>
+                  <div class="ap-urlbar">
+                    <span class="ap-nav-arrows">‹ › ↻</span>
+                    <div class="ap-url">🔒 tailspindata.com/team</div>
+                    <button type="button" class="takeover-btn" id="browser-takeover-btn">Take over</button>
+                  </div>
+
+                  <!-- Light #F7F7F4 Embedded Web Page Replica (12-crm-agents-roster-view.png) -->
+                  <div class="web-viewport" id="tailspin-viewport">
+                    <div class="web-loadbar"></div>
+                    <div class="web-nav">
+                      <strong>tailspin</strong>
+                      <span>Product &nbsp; Customers &nbsp; <b>Team</b></span>
+                    </div>
+                    <h4 class="web-h1">The people behind Tailspin</h4>
+                    <p class="web-sub">64 people in Toronto and Lisbon.</p>
+
+                    <div class="web-people">
+                      <div class="web-person"><span class="wp-av">MC</span><div><b>Mara Chen</b><small>CEO</small></div></div>
+                      <div class="web-person is-scraped" id="scraped-dev-card">
+                        <span class="wp-av">DA</span>
+                        <div><b>Dev Anand</b><small>Head of Operations</small></div>
+                        <div class="agent-cursor" id="prospector-cursor">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#3E90E0" stroke="#FFFFFF" stroke-width="2"><path d="M4 3l16 7-7 2-2 7L4 3z"/></svg>
+                          <span>Prospector</span>
+                        </div>
+                      </div>
+                      <div class="web-person"><span class="wp-av">IR</span><div><b>Ines Rocha</b><small>CTO</small></div></div>
+                      <div class="web-person"><span class="wp-av">TB</span><div><b>Tom Becker</b><small>Head of Sales</small></div></div>
+                      <div class="web-person"><span class="wp-av">PN</span><div><b>Priya Nair</b><small>Ops lead</small></div></div>
+                      <div class="web-person"><span class="wp-av">SO</span><div><b>Sam Ortiz</b><small>Design</small></div></div>
+                    </div>
+
+                    <p class="web-roles-hd">Open roles</p>
+                    <div class="web-role"><span>Operations lead</span><span>Toronto</span></div>
+                    <div class="web-role"><span>Operations lead</span><span>Lisbon</span></div>
+                    <div class="web-role"><span>Account executive</span><span>Toronto</span></div>
+                  </div>
+                </div>
+
+                <!-- Rightmost 46px Places Icon Strip -->
+                <div class="ap-strip">
+                  <button type="button" class="ap-tab is-on" data-place-tab="browser" title="Live Browser" aria-label="Live Browser">🌐</button>
+                  <button type="button" class="ap-tab" data-place-tab="drafts" title="Drafts (Larkspur Quote)" aria-label="Drafts">✉<i class="ap-badge">1</i></button>
+                </div>
+              </aside>
+
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 3 · APPEARANCE & NOTCH STUDIO (REPLICATING AGENTLY-08)
+               VIEW 3 · BRIGHTFIELD'S BRAIN & SVG SANKEY FLOW (11 REPLICA)
                ============================================================== -->
-          <div id="view-appearance" class="app-view" role="tabpanel" aria-labelledby="tab-appearance" data-view-panel="appearance" hidden>
-            <div class="settings-shell">
+          <div id="view-brain" class="crm-view" role="tabpanel" aria-labelledby="tab-brain" data-view-panel="brain" hidden>
+            <div class="brain-shell">
+              <aside class="brain-nav" aria-label="Brain Entity Areas">
+                <button type="button" class="bn-ask" data-open-cmd>
+                  <span>🔍 Ask the Brain</span><kbd>⌘K</kbd>
+                </button>
+                <button type="button" class="bn-item is-on" data-brain-area="all"><span>Overview</span></button>
 
-              <!-- Left Settings Tree Sidebar -->
-              <aside class="settings-nav" aria-label="Workspace Settings Categories">
-                <div class="settings-search">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="m20 20-3.5-3.5"/>
-                  </svg>
-                  <input type="search" id="settings-filter-input" placeholder="Search settings" aria-label="Search settings">
-                  <kbd>/</kbd>
-                </div>
+                <p class="bn-lbl">Areas</p>
+                <button type="button" class="bn-item" data-brain-area="business"><span>Business</span><em class="tabular-nums">37</em></button>
+                <button type="button" class="bn-item" data-brain-area="customers"><span>Customers</span><em class="tabular-nums">412</em></button>
+                <button type="button" class="bn-item" data-brain-area="people"><span>People</span><em class="tabular-nums">186</em></button>
+                <button type="button" class="bn-item" data-brain-area="voice"><span>Voice</span><em class="tabular-nums">24</em></button>
+                <button type="button" class="bn-item" data-brain-area="playbooks"><span>Playbooks</span><em class="tabular-nums">8</em></button>
+                <button type="button" class="bn-item" data-brain-area="learnings"><span>Learnings</span><em class="tabular-nums">34</em></button>
 
-                <div class="settings-group" data-settings-group>
-                  <p class="settings-group__label">You</p>
-                  <button type="button" class="settings-link" data-settings-item="Profile">Profile</button>
-                  <button type="button" class="settings-link is-active" data-settings-item="Appearance">Appearance</button>
-                  <button type="button" class="settings-link" data-settings-item="Notifications">Notifications</button>
-                  <button type="button" class="settings-link" data-settings-item="Devices">Devices</button>
-                  <button type="button" class="settings-link" data-settings-item="Privacy">Privacy</button>
-                </div>
-
-                <div class="settings-group" data-settings-group>
-                  <p class="settings-group__label">Agents</p>
-                  <button type="button" class="settings-link" data-settings-item="Linus">Linus</button>
-                  <button type="button" class="settings-link" data-settings-item="Notch">Notch</button>
-                  <button type="button" class="settings-link" data-settings-item="Plans and keys">Plans and keys</button>
-                  <button type="button" class="settings-link" data-settings-item="How agents run">How agents run</button>
-                  <button type="button" class="settings-link" data-settings-item="Outside agents">Outside agents</button>
-                </div>
-
-                <div class="settings-group" data-settings-group>
-                  <p class="settings-group__label">Workspace</p>
-                  <button type="button" class="settings-link" data-settings-item="Workspace">
-                    <span>Workspace</span><span class="settings-count tabular-nums">1</span>
-                  </button>
-                  <button type="button" class="settings-link" data-settings-item="Billing">Billing</button>
-                  <button type="button" class="settings-link" data-settings-item="Connections">
-                    <span>Connections</span><span class="settings-count tabular-nums">1</span>
-                  </button>
-                  <button type="button" class="settings-link" data-settings-item="Vault">Vault</button>
-                  <button type="button" class="settings-link" data-settings-item="Experimental">Experimental</button>
-                </div>
+                <p class="bn-lbl">Upkeep</p>
+                <button type="button" class="bn-item" id="brain-review-nav"><span>To review</span><em class="bn-ask-pill tabular-nums">9</em></button>
+                <button type="button" class="bn-item" data-brain-area="all"><span>Sources</span><em class="tabular-nums">10</em></button>
               </aside>
 
-              <!-- Main Appearance Studio Panel -->
-              <div class="appearance-main">
-                <header class="appearance-head">
-                  <h2 class="appearance-title">Appearance</h2>
-                  <p class="appearance-sub">How Agently looks to you, wherever you sign in.</p>
-                </header>
+              <div class="brain-stage">
+                <div class="brain-top">
+                  <div>
+                    <h2 class="brain-h1">Brightfield’s Brain</h2>
+                    <p class="brain-lead">Where it learns, what it knows, and which agents read it.</p>
+                    <p class="brain-meta tabular-nums">2,418 things from 10 sources · 31 new and 1,298 reads this week</p>
+                  </div>
+                  <button type="button" class="cv-btn" id="brain-add-source-btn">+ Add a source</button>
+                </div>
 
-                <!-- 4-Card Look Picker -->
-                <section class="pref-block" aria-labelledby="pref-look-heading">
-                  <h3 class="pref-block__label" id="pref-look-heading">Look</h3>
-                  <div class="look-cards-box">
-                    <button type="button" class="look-card is-active" data-look-set="graphite">
-                      <span class="look-preview look-preview--graphite" aria-hidden="true">
-                        <span class="lp-rail"><i></i><i></i><i></i></span>
-                        <span class="lp-body"><b class="lp-l1"></b><b class="lp-l2"></b><b class="lp-l3"></b><em class="lp-tog"></em></span>
-                      </span>
-                      <strong class="look-card__name">Graphite</strong>
-                      <span class="look-card__desc">Neutral greys</span>
-                    </button>
+                <!-- 3-Column SVG Cubic-Bezier Sankey Knowledge Flow -->
+                <div class="sankey-wrap">
+                  <svg class="sankey-svg" id="brain-sankey-svg" viewBox="0 0 920 350" preserveAspectRatio="none" aria-hidden="true">
+                    <!-- Left Sources -> Center Areas -->
+                    <path class="sk-path is-lit" data-sk="customers" d="M 215 36 C 275 36, 275 88, 335 88"/>
+                    <path class="sk-path is-lit" data-sk="customers" d="M 215 86 C 275 86, 275 88, 335 88"/>
+                    <path class="sk-path" data-sk="people" d="M 215 86 C 275 86, 275 140, 335 140"/>
+                    <path class="sk-path" data-sk="business" d="M 215 136 C 275 136, 275 36, 335 36"/>
+                    <path class="sk-path" data-sk="voice" d="M 215 186 C 275 186, 275 192, 335 192"/>
+                    <path class="sk-path" data-sk="playbooks" d="M 215 236 C 275 236, 275 244, 335 244"/>
+                    <path class="sk-path" data-sk="learnings" d="M 215 286 C 275 286, 275 296, 335 296"/>
+                    <!-- Center Areas -> Right Agents -->
+                    <path class="sk-path" data-sk="business" d="M 585 36 C 645 36, 645 36, 705 36"/>
+                    <path class="sk-path is-lit" data-sk="customers" d="M 585 88 C 645 88, 645 88, 705 88"/>
+                    <path class="sk-path is-lit" data-sk="customers" d="M 585 88 C 645 88, 645 140, 705 140"/>
+                    <path class="sk-path" data-sk="people" d="M 585 140 C 645 140, 645 88, 705 88"/>
+                    <path class="sk-path" data-sk="voice" d="M 585 192 C 645 192, 645 192, 705 192"/>
+                    <path class="sk-path" data-sk="playbooks" d="M 585 244 C 645 244, 645 244, 705 244"/>
+                    <path class="sk-path" data-sk="learnings" d="M 585 296 C 645 296, 645 296, 705 296"/>
+                  </svg>
 
-                    <button type="button" class="look-card" data-look-set="harbor">
-                      <span class="look-preview look-preview--harbor" aria-hidden="true">
-                        <span class="lp-rail"><i></i><i></i><i></i></span>
-                        <span class="lp-body"><b class="lp-l1"></b><b class="lp-l2"></b><b class="lp-l3"></b><em class="lp-tog"></em></span>
-                      </span>
-                      <strong class="look-card__name">Harbor</strong>
-                      <span class="look-card__desc">Cool slate</span>
-                    </button>
+                  <div class="sankey-cols">
+                    <!-- Col 1: Sources -->
+                    <div class="sk-col">
+                      <div class="sk-hd"><span>Sources</span><span>All 10 ›</span></div>
+                      <div class="sk-item"><b>Gmail</b><small>Read live</small></div>
+                      <div class="sk-item"><b>HubSpot</b><small>186 contacts, 41 deals</small></div>
+                      <div class="sk-item"><b>Notion</b><small>412 pages</small></div>
+                      <div class="sk-item"><b>Slack</b><small>6 channels</small></div>
+                      <div class="sk-item"><b>Folders on this Mac</b><small>86 files</small></div>
+                      <div class="sk-item"><b>Linear</b><small class="tx-ask">Sign in again</small></div>
+                    </div>
 
-                    <button type="button" class="look-card" data-look-set="umber">
-                      <span class="look-preview look-preview--umber" aria-hidden="true">
-                        <span class="lp-rail"><i></i><i></i><i></i></span>
-                        <span class="lp-body"><b class="lp-l1"></b><b class="lp-l2"></b><b class="lp-l3"></b><em class="lp-tog"></em></span>
-                      </span>
-                      <strong class="look-card__name">Umber</strong>
-                      <span class="look-card__desc">Warm greys</span>
-                    </button>
+                    <!-- Col 2: What it knows (2,418) -->
+                    <div class="sk-col">
+                      <div class="sk-hd"><span>What it knows</span><span class="tabular-nums">2,418</span></div>
+                      <div class="sk-vault">
+                        <button type="button" class="sk-area" data-brain-area="business"><span>Business</span><span class="sk-new">+3 new</span><b class="tabular-nums">37</b></button>
+                        <button type="button" class="sk-area is-lit" data-brain-area="customers"><span>Customers</span><span class="sk-new">+12 new</span><b class="tabular-nums">412</b></button>
+                        <button type="button" class="sk-area" data-brain-area="people"><span>People</span><span class="sk-new">+8 new</span><b class="tabular-nums">186</b></button>
+                        <button type="button" class="sk-area" data-brain-area="voice"><span>Voice</span><span class="sk-new">+2 new</span><b class="tabular-nums">24</b></button>
+                        <button type="button" class="sk-area" data-brain-area="playbooks"><span>Playbooks</span><span class="sk-new">+2 new</span><b class="tabular-nums">8</b></button>
+                        <button type="button" class="sk-area" data-brain-area="learnings"><span>Learnings</span><span class="sk-new">+4 new</span><b class="tabular-nums">34</b></button>
+                      </div>
+                    </div>
 
-                    <button type="button" class="look-card" data-look-set="light">
-                      <span class="look-preview look-preview--light" aria-hidden="true">
-                        <span class="lp-rail"><i></i><i></i><i></i></span>
-                        <span class="lp-body"><b class="lp-l1"></b><b class="lp-l2"></b><b class="lp-l3"></b><em class="lp-tog"></em></span>
-                      </span>
-                      <strong class="look-card__name">Light</strong>
-                      <span class="look-card__desc">Soft whites</span>
+                    <!-- Col 3: Agents reading -->
+                    <div class="sk-col">
+                      <div class="sk-hd"><span>Agents</span><span>This week</span></div>
+                      <div class="sk-item"><b>Linus</b><small>242 reads</small></div>
+                      <div class="sk-item"><b>Prospector</b><small>410 reads</small></div>
+                      <div class="sk-item"><b>Deal desk</b><small>312 reads</small></div>
+                      <div class="sk-item"><b>Writer</b><small>180 reads</small></div>
+                      <div class="sk-item"><b>Ledger</b><small>96 reads</small></div>
+                      <div class="sk-item"><b>Claude Code</b><small>Over MCP · 58 reads</small></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Amber Review Banner -->
+                <div class="brain-rv-bar">
+                  <div class="brain-rv-bar__tx">
+                    <i class="dot dot--ask"></i>
+                    <span><strong>9 things to review.</strong> 3 facts Linus won’t use until you say so, and 6 files to place.</span>
+                  </div>
+                  <button type="button" class="cv-btn" id="brain-review-btn">Review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 4 · ARTIFACTS 16:10 LIVE SCALED QUOTES & CSV GRID (16)
+               ============================================================== -->
+          <div id="view-artifacts" class="crm-view" role="tabpanel" aria-labelledby="tab-artifacts" data-view-panel="artifacts" hidden>
+            <header class="cv-head">
+              <strong class="cv-crumb">Artifacts</strong>
+            </header>
+
+            <div class="art-stage">
+              <div class="art-toolbar">
+                <div class="art-filters">
+                  <button type="button" class="art-chip is-on" data-art-filter="all">Kind <b>All</b></button>
+                  <button type="button" class="art-chip" data-art-filter="artifact">Quotes &amp; Decks</button>
+                  <button type="button" class="art-chip" data-art-filter="csv">CSV Tables</button>
+                  <button type="button" class="art-chip" data-art-filter="code">Code &amp; Docs</button>
+                </div>
+                <div class="segs-10">
+                  <button type="button" class="segs-10__btn is-on" data-art-mode="grid">Grid</button>
+                  <button type="button" class="segs-10__btn" data-art-mode="list">List</button>
+                </div>
+              </div>
+
+              <div class="art-grid" id="artifacts-grid">
+                <!-- 1. Toronto founders.csv -->
+                <article class="art-tile" data-art-kind="csv" data-art-title="Toronto founders.csv">
+                  <div class="ar-pv">
+                    <table class="ar-tbl">
+                      <thead><tr><th>First</th><th>Last</th><th>Team</th></tr></thead>
+                      <tbody>
+                        <tr><td>Dev</td><td>Anand</td><td>64</td></tr>
+                        <tr><td>Lena</td><td>Park</td><td>40</td></tr>
+                        <tr><td>Chris</td><td>Wu</td><td>120</td></tr>
+                        <tr><td>Jonah</td><td>Reyes</td><td>52</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="ar-meta"><strong>Toronto founders.csv</strong><span>Prospector · csv · just now</span></div>
+                </article>
+
+                <!-- 2. dedupe_hubspot.py -->
+                <article class="art-tile" data-art-kind="code" data-art-title="dedupe_hubspot.py">
+                  <div class="ar-pv ar-pv--code">
+                    <span class="ar-pill">Made while working</span>
+                    <pre><code>seen = {c["email"].lower() for c in hubspot}
+kept = []
+for row in csv.DictReader(f):
+  if row["email"].lower() not in seen:
+    kept.append(row)</code></pre>
+                    <span class="ar-lang">python</span>
+                  </div>
+                  <div class="ar-meta"><strong>dedupe_hubspot.py</strong><span>Prospector · py · 12m ago</span></div>
+                </article>
+
+                <!-- 3. Larkspur Clinics quote ($15,120/yr live scaled paper sheet) -->
+                <article class="art-tile" data-art-kind="artifact" data-art-title="Quote for Larkspur Clinics ($15,120/yr)">
+                  <div class="ar-pv ar-pv--sheet">
+                    <div class="mini-quote">
+                      <div class="mq-top"><b>B Brightfield</b><span>Quote Q-1048</span></div>
+                      <h4>Quote for Larkspur Clinics</h4>
+                      <p>For Rosa Bell · Good until Dec 1</p>
+                      <div class="mq-row"><span>Team plan, 12 seats</span><b>$1,260/mo</b></div>
+                      <div class="mq-row"><span>Billed yearly, 10% off</span><b>Included</b></div>
+                      <div class="mq-row mq-tot"><span>Total</span><b>$15,120 a year</b></div>
+                    </div>
+                  </div>
+                  <div class="ar-meta"><strong>Larkspur Clinics quote</strong><span>Deal desk · artifact · 2h ago</span></div>
+                </article>
+
+                <!-- 4. Overdue, November 23.csv -->
+                <article class="art-tile" data-art-kind="csv" data-art-title="Overdue, November 23.csv">
+                  <div class="ar-pv">
+                    <table class="ar-tbl">
+                      <thead><tr><th>Customer</th><th>Amount</th><th>Late</th></tr></thead>
+                      <tbody>
+                        <tr><td>Acme</td><td>$4,200</td><td>31 days</td></tr>
+                        <tr><td>Globex</td><td>$1,850</td><td>30 days</td></tr>
+                        <tr><td>Northwind</td><td>$960</td><td>8 days</td></tr>
+                        <tr><td>Halden</td><td>$1,280</td><td>7 days</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="ar-meta"><strong>Overdue, November 23.csv</strong><span>Ledger · csv · 5h ago</span></div>
+                </article>
+
+                <!-- 5. Board deck, November -->
+                <article class="art-tile" data-art-kind="artifact" data-art-title="Board deck, November">
+                  <div class="ar-pv ar-pv--sheet">
+                    <div class="mini-deck">
+                      <div class="mq-top"><b>B Brightfield</b><span>Board call · 3 pm</span></div>
+                      <h4>November board update</h4>
+                      <div class="md-kpis tabular-nums">
+                        <div><b>$84.2k</b><small>October rev</small></div>
+                        <div><b>+9%</b><small>vs Sept</small></div>
+                        <div><b>$15,120</b><small>Larkspur</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ar-meta"><strong>Board deck, November</strong><span>Analyst · artifact · 1d ago</span></div>
+                </article>
+
+                <!-- 6. Revenue, last 12 months -->
+                <article class="art-tile" data-art-kind="artifact" data-art-title="Revenue, last 12 months">
+                  <div class="ar-pv ar-pv--sheet">
+                    <div class="mini-quote">
+                      <h4>Revenue, last 12 months</h4>
+                      <p>$84.2k in October, up 9% on September</p>
+                      <div class="mini-rev-bars">
+                        <i style="height:50%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:64%"></i><i style="height:70%"></i><i style="height:75%"></i><i style="height:80%"></i><i style="height:86%"></i><i class="is-pk" style="height:100%"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ar-meta"><strong>Revenue, last 12 months</strong><span>Linus · artifact · 1d ago</span></div>
+                </article>
+
+                <!-- 7. Tailspin Data.md -->
+                <article class="art-tile" data-art-kind="code" data-art-title="Tailspin Data.md">
+                  <div class="ar-pv ar-pv--doc">
+                    <h4>Tailspin Data</h4>
+                    <p>64 people, Toronto and Lisbon</p>
+                    <ul><li>Two ops roles posted this week</li><li>Not in HubSpot yet</li><li>Dev Anand runs operations</li></ul>
+                  </div>
+                  <div class="ar-meta"><strong>Tailspin Data.md</strong><span>Prospector · md · 8m ago</span></div>
+                </article>
+
+                <!-- 8. Board call brief -->
+                <article class="art-tile" data-art-kind="code" data-art-title="Board call brief">
+                  <div class="ar-pv ar-pv--doc">
+                    <h4>Board call brief</h4>
+                    <p>For the 3 pm call. Two-minute read.</p>
+                    <ul><li>Revenue $84.2k, up 9%</li><li>Larkspur decides by Friday</li><li>Slide 4 still says September</li></ul>
+                  </div>
+                  <div class="ar-meta"><strong>Board call brief</strong><span>Linus · doc · 1h ago</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 5 · APPEARANCE 4-LOOK STUDIO & 53-WEEK OKLCH HEATMAP
+               ============================================================== -->
+          <div id="view-appearance" class="crm-view" role="tabpanel" aria-labelledby="tab-appearance" data-view-panel="appearance" hidden>
+            <div class="st-shell">
+              <aside class="st-nav" aria-label="Settings Navigation">
+                <p class="bn-lbl">You</p>
+                <a href="#sec-look-studio" class="bn-item is-on"><span>Appearance</span></a>
+                <a href="#sec-token-heatmap" class="bn-item"><span>Profile &amp; Activity</span></a>
+                <p class="bn-lbl">Agents</p>
+                <a href="#sec-look-studio" class="bn-item"><span>Linus &amp; Notch</span></a>
+                <a href="#sec-token-heatmap" class="bn-item"><span>Plans and keys</span></a>
+                <p class="bn-lbl">Workspace</p>
+                <a href="#sec-look-studio" class="bn-item"><span>Brightfield</span><em class="bn-ask-pill">1</em></a>
+                <a href="#sec-look-studio" class="bn-item"><span>Connections</span><em class="bn-ask-pill">1</em></a>
+              </aside>
+
+              <div class="st-main">
+                <!-- Part A: 4-Look Appearance Studio -->
+                <section id="sec-look-studio">
+                  <h2 class="brain-h1">Appearance</h2>
+                  <p class="brain-lead">How Agently looks to you, wherever you sign in.</p>
+
+                  <h3 class="st-subhd">Look</h3>
+                  <div class="look-grid-4">
+                    <button type="button" class="lk-card is-active" data-look-set="graphite">
+                      <span class="lk-pv lk-pv--graphite"><i></i><b></b><em></em></span>
+                      <strong>Graphite</strong><small>Neutral greys</small>
                     </button>
+                    <button type="button" class="lk-card" data-look-set="harbor">
+                      <span class="lk-pv lk-pv--harbor"><i></i><b></b><em></em></span>
+                      <strong>Harbor</strong><small>Cool slate</small>
+                    </button>
+                    <button type="button" class="lk-card" data-look-set="umber">
+                      <span class="lk-pv lk-pv--umber"><i></i><b></b><em></em></span>
+                      <strong>Umber</strong><small>Warm greys</small>
+                    </button>
+                    <button type="button" class="lk-card" data-look-set="light">
+                      <span class="lk-pv lk-pv--light"><i></i><b></b><em></em></span>
+                      <strong>Light</strong><small>Soft whites</small>
+                    </button>
+                  </div>
+
+                  <h3 class="st-subhd">Colour and text</h3>
+                  <div class="st-card">
+                    <div class="st-row">
+                      <div><b>Accent</b><small>Switches that are on, focus, and what’s live.</small></div>
+                      <div class="sw-dots">
+                        <button type="button" class="sw-dot sw-dot--own is-on" data-acc-set="own" aria-label="Look default"></button>
+                        <button type="button" class="sw-dot sw-dot--sky" data-acc-set="sky" aria-label="Sky"></button>
+                        <button type="button" class="sw-dot sw-dot--lagoon" data-acc-set="lagoon" aria-label="Lagoon"></button>
+                        <button type="button" class="sw-dot sw-dot--rose" data-acc-set="rose" aria-label="Rose"></button>
+                        <button type="button" class="sw-dot sw-dot--steel" data-acc-set="steel" aria-label="Steel"></button>
+                      </div>
+                    </div>
+
+                    <div class="st-row">
+                      <div><b>Agent colours</b><small>Each agent in its own colour, or tinted to the Look.</small></div>
+                      <div class="segs-10">
+                        <button type="button" class="segs-10__btn is-on" data-hue-set="on">Their own</button>
+                        <button type="button" class="segs-10__btn" data-hue-set="off">Tinted</button>
+                      </div>
+                    </div>
+
+                    <div class="st-row">
+                      <div><b>Text size</b><small>Text and spacing across the app.</small></div>
+                      <div class="segs-10">
+                        <button type="button" class="segs-10__btn" data-scale-set="smaller">Smaller</button>
+                        <button type="button" class="segs-10__btn is-on" data-scale-set="default">Default</button>
+                        <button type="button" class="segs-10__btn" data-scale-set="larger">Larger</button>
+                        <button type="button" class="segs-10__btn" data-scale-set="largest">Largest</button>
+                      </div>
+                    </div>
+
+                    <div class="st-specimen tabular-nums">
+                      <b>Ledger</b> sent 4 invoice reminders this morning. Northwind paid $2,400 at 9:12 AM.
+                    </div>
                   </div>
                 </section>
 
-                <!-- Colour and Text Controls Card -->
-                <section class="pref-block" aria-labelledby="pref-colour-heading">
-                  <h3 class="pref-block__label" id="pref-colour-heading">Colour and text</h3>
+                <!-- Part B: Profile 53-Week OKLCH Token Activity Heatmap -->
+                <section id="sec-token-heatmap" class="act-sec">
+                  <h3 class="st-subhd">Activity · Tokens by day (53 weeks)</h3>
+                  <div class="act-kpis tabular-nums">
+                    <div class="act-kpi"><small>Tokens</small><strong>51M</strong><span>Up 14% on last month</span></div>
+                    <div class="act-kpi"><small>Peak day</small><strong>2M</strong><span>Wednesday, Oct 14</span></div>
+                    <div class="act-kpi"><small>Streak</small><strong>12 days</strong><span>Longest 13, Oct 5–17</span></div>
+                    <div class="act-kpi"><small>Messages</small><strong>4,115</strong><span>12.4K tokens each</span></div>
+                  </div>
 
-                  <div class="pref-list-card">
-                    <!-- Row 1: Accent -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">Accent</p>
-                        <p class="pref-row__desc">Switches that are on, focus, and what’s live.</p>
-                      </div>
-                      <div class="accent-dots" role="radiogroup" aria-label="User accent color">
-                        <button type="button" class="accent-dot accent-dot--mono is-active" data-accent-pick="mono" aria-label="Monochrome"></button>
-                        <button type="button" class="accent-dot accent-dot--sky" data-accent-pick="sky" aria-label="Sky #8CC2FF"></button>
-                        <button type="button" class="accent-dot accent-dot--lagoon" data-accent-pick="lagoon" aria-label="Lagoon #72CCE8"></button>
-                        <button type="button" class="accent-dot accent-dot--rose" data-accent-pick="rose" aria-label="Rose #F2A6C2"></button>
-                        <button type="button" class="accent-dot accent-dot--steel" data-accent-pick="steel" aria-label="Steel #AEBDD6"></button>
-                      </div>
+                  <div class="heatmap-card">
+                    <div class="heatmap-hd">
+                      <strong>Tokens by day</strong>
+                      <span class="heatmap-tt tabular-nums" id="heatmap-readout">Wed, Oct 14 · 2.0M tokens · 184 messages</span>
                     </div>
-
-                    <!-- Row 2: App icon -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">App icon</p>
-                        <p class="pref-row__desc">In the Dock and the menu bar.</p>
-                      </div>
-                      <div class="dock-squircles" role="radiogroup" aria-label="Dock icon theme">
-                        <button type="button" class="dock-sq dock-sq--dark is-active" data-dock-pick="dark" aria-label="Obsidian dock icon"></button>
-                        <button type="button" class="dock-sq dock-sq--chalk" data-dock-pick="chalk" aria-label="Chalk dock icon"></button>
-                        <button type="button" class="dock-sq dock-sq--sky" data-dock-pick="sky" aria-label="Sky dock icon"></button>
-                        <button type="button" class="dock-sq dock-sq--sand" data-dock-pick="sand" aria-label="Sandstone dock icon"></button>
-                        <button type="button" class="dock-sq dock-sq--sage" data-dock-pick="sage" aria-label="Sage dock icon"></button>
-                      </div>
+                    <div class="heatmap-scroll">
+                      <div class="heatmap-grid" id="oklch-heatmap" role="grid" aria-label="53-week token activity heatmap"></div>
                     </div>
-
-                    <!-- Row 3: Agent colours (Concentric 10px -> 8px segmented switch) -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">Agent colours</p>
-                        <p class="pref-row__desc">Each agent in its own colour, or tinted to the Look.</p>
-                      </div>
-                      <div class="segs-10" role="group" aria-label="Agent colour mode">
-                        <button type="button" class="segs-10__btn is-active" data-agent-colour="own">Their own</button>
-                        <button type="button" class="segs-10__btn" data-agent-colour="tinted">Tinted</button>
-                      </div>
-                    </div>
-
-                    <!-- Row 4: Text size -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">Text size</p>
-                        <p class="pref-row__desc">Text and spacing across the app.</p>
-                      </div>
-                      <div class="segs-10" role="group" aria-label="Workspace text size">
-                        <button type="button" class="segs-10__btn" data-text-size="smaller">Smaller</button>
-                        <button type="button" class="segs-10__btn is-active" data-text-size="default">Default</button>
-                        <button type="button" class="segs-10__btn" data-text-size="larger">Larger</button>
-                        <button type="button" class="segs-10__btn" data-text-size="largest">Largest</button>
-                      </div>
-                    </div>
-
-                    <!-- Row 5: MacBook Hardware Notch Live Activity Toggle -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">MacBook Notch drop-pill</p>
-                        <p class="pref-row__desc">Drop one-press approvals directly below the hardware notch.</p>
-                      </div>
-                      <button type="button" role="switch" aria-checked="true" class="ag-switch is-on" id="notch-pill-switch" aria-label="Toggle Hardware Notch drop-pill">
-                        <span class="ag-switch__knob"></span>
-                      </button>
-                    </div>
-
-                    <!-- Row 6: Language -->
-                    <div class="pref-row">
-                      <div class="pref-row__copy">
-                        <p class="pref-row__title">Language</p>
-                        <p class="pref-row__desc">Menus, buttons and what Agently writes to you.</p>
-                      </div>
-                      <select class="ag-select" id="pref-lang-select" aria-label="Interface language">
-                        <option>English</option>
-                        <option>English (UK)</option>
-                        <option>Deutsch</option>
-                        <option>Français</option>
-                        <option>日本語</option>
-                      </select>
-                    </div>
-
-                    <!-- Live Typography Specimen Footer (Matches agently-08 bottom bar!) -->
-                    <div class="pref-specimen tabular-nums">
-                      <strong>Ledger</strong> sent 3 reminders this morning. Northwind paid $2,400 at 9:12 AM.
+                    <div class="heatmap-foot">
+                      <span>Claude Max 71% · ChatGPT Pro 22% · Agently 7%</span>
+                      <span class="hm-legend">Fewer <i class="hm-l0"></i><i class="hm-l1"></i><i class="hm-l2"></i><i class="hm-l3"></i><i class="hm-l4"></i> More</span>
                     </div>
                   </div>
                 </section>
@@ -837,18 +897,18 @@
             </div>
           </div>
 
-          <!-- Floating 440px 16px-Radius In-Window Audit Slide-Over Drawer -->
-          <aside class="audit-drawer" id="audit-drawer" aria-label="Handled Action Audit Trace" hidden>
-            <div class="audit-drawer__head">
+          <!-- ==============================================================
+               FLOATING SLIDE-OVER DRAWER (LARKSPUR QUOTE REVIEW / CUSTOMIZE)
+               ============================================================== -->
+          <aside class="crm-drawer" id="crm-drawer" aria-label="Inspector Drawer" hidden>
+            <div class="crm-drawer__hd">
               <div>
-                <span class="role-badge" id="audit-agent-badge">Ledger</span>
-                <h3 class="audit-drawer__title" id="audit-title">Chased 3 overdue invoices</h3>
+                <small id="drawer-eyebrow">Deal desk · Draft review</small>
+                <h3 id="drawer-title">Send Rosa Bell the Larkspur quote</h3>
               </div>
-              <button type="button" class="app-btn app-btn--quiet" id="close-audit-btn" aria-label="Close audit drawer">✕</button>
+              <button type="button" class="w-act" id="drawer-close-btn" aria-label="Close drawer">✕</button>
             </div>
-            <div class="audit-drawer__body" id="audit-body">
-              <!-- Populated on Handled row click -->
-            </div>
+            <div class="crm-drawer__bd" id="drawer-body"></div>
           </aside>
 
         </div>
@@ -856,156 +916,83 @@
     </section>
 
     <!-- ==================================================================
-         VIEW 4 · 3-COLUMN CUSTOM DOCUMENTATION SHELL (AGENTLY-07 REPLICA)
+         VIEW 6 · 3-COLUMN CUSTOM DOCUMENTATION SHELL (AGENTLY-07 REPLICA)
          ================================================================== -->
     <section id="view-docs" class="docs-shell" role="tabpanel" aria-labelledby="tab-docs" data-view-panel="docs" hidden>
-
-      <!-- Left 272px Sticky Navigation (.zd-side) -->
       <aside class="docs-side" aria-label="Documentation Navigation">
-        <div class="docs-nav-group">
-          <p class="docs-nav-group__label">Getting Started</p>
-          <a href="#doc-top" class="docs-nav-link is-active" aria-current="page" data-doc-nav>Welcome to Agently</a>
-          <a href="#doc-different" class="docs-nav-link" data-doc-nav>Getting Started</a>
-          <a href="#doc-who" class="docs-nav-link" data-doc-nav>Core Concepts</a>
-        </div>
-
-        <div class="docs-nav-group">
-          <p class="docs-nav-group__label">How Agently Works</p>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>Meet Linus</a>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>Work &amp; Approvals</a>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>Routines</a>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>Skills</a>
-        </div>
-
-        <div class="docs-nav-group">
-          <p class="docs-nav-group__label">Your Workspace</p>
-          <a href="#doc-who" class="docs-nav-link" data-doc-nav>Company Brain</a>
-          <a href="#doc-ready" class="docs-nav-link" data-doc-nav>83 Integrations</a>
-        </div>
-
-        <div class="docs-nav-group">
-          <p class="docs-nav-group__label">Developers</p>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>MCP Server</a>
-          <a href="#doc-how" class="docs-nav-link" data-doc-nav>MCP Authentication &amp; API</a>
-          <span class="docs-nav-link docs-nav-link--disabled">MCP Tools Reference <em class="soon-pill">Soon</em></span>
-        </div>
+        <p class="bn-lbl">Getting Started</p>
+        <a href="#doc-welcome" class="docs-link is-on" aria-current="page">Welcome to Agently</a>
+        <a href="#doc-diff" class="docs-link">Core Concepts</a>
+        <p class="bn-lbl">Your Workspace</p>
+        <a href="#doc-crm" class="docs-link">Brightfield CRM Canvas</a>
+        <a href="#doc-mcp" class="docs-link">MCP Server &amp; Config</a>
       </aside>
 
-      <!-- Center 60ch (720px) Prose Column (.zp-prose) -->
-      <article class="docs-prose" id="doc-top">
-        <!-- Dual-Corner #FF7AB6 Rose + #2DFFAB Mint Mesh Banner -->
+      <article class="docs-prose" id="doc-welcome">
         <header class="docs-banner">
-          <span class="docs-banner__eyebrow">Getting Started</span>
-          <h1 class="docs-banner__h1">Welcome to Agently</h1>
+          <span>Getting Started</span>
+          <h1>Welcome to Agently</h1>
         </header>
 
-        <p>
-          Agently is your <strong>AI chief of staff</strong>, in a native app on your Mac. At its center is <strong>Linus</strong>, a single coordinating agent that doesn’t just answer questions—it does the work: researches, drafts, schedules, updates your systems, and keeps a company triage board that manages itself. It runs on the Claude, ChatGPT, or Gemini subscription you already pay for, draws on a <a href="#doc-who">company brain</a> that knows your accounts, and acts across <a href="#doc-how">83 tools</a> like Gmail, Slack, HubSpot, Stripe, and Google Calendar.
-        </p>
+        <p>Agently is your <strong>AI chief of staff</strong>, running natively on your Mac. At its center is <strong>Linus</strong>, coordinating specialist agents (<code>Prospector</code>, <code>Deal desk</code>, <code>Ledger</code>, <code>Writer</code>) over a shared <strong>Company Brain</strong> across 83 tools.</p>
 
-        <p>
-          Think of it as a capable operator who already knows your business and only interrupts when a real human judgment call is needed. There is a <strong>free tier</strong> and one flat workspace plan, <strong>Agently Pro at $99/month</strong>.
-        </p>
-
-        <h2 id="doc-different" class="docs-section-heading">What makes Agently different</h2>
-        <p>Most AI tools hand you an empty chat box and leave you to copy-paste between tabs. Agently is engineered around four architectural primitives:</p>
+        <h2 id="doc-diff">What makes the Brightfield CRM Canvas clean</h2>
         <ul>
-          <li><strong>One chief of staff, specialist cast.</strong> Linus plans multi-step work and delegates to <code>@Prospector</code>, <code>@Ledger</code>, <code>@Writer</code>, and outside MCP agents.</li>
-          <li><strong>Hardware-notch approvals.</strong> Routine tasks finish quietly; high-stakes actions drop into your MacBook notch for a single-press review.</li>
-          <li><strong>Zero credit markup (BYOK).</strong> Connect your existing Claude Max, ChatGPT Pro, or Gemini Ultra plan with live 5-hour and weekly quota gauges.</li>
+          <li><strong>Micro-stepped charcoal surfaces:</strong> <code>#111111</code> bezel → <code>#1A1A1A</code> sheet → <code>#202020</code> zero-shadow panels with <code>1px</code> inset rings.</li>
+          <li><strong>Single-box triage focus:</strong> Only the active decision wears a warm <code>#E8BA8A</code> amber focus ring; queued items sit flat and unboxed.</li>
         </ul>
 
-        <h2 id="doc-who" class="docs-section-heading">Who Agently is for</h2>
-        <div class="docs-callout">
-          <strong>Built for high-leverage teams of 2 to 150.</strong> Founders, revenue leads, and operations heads use Agently to run renewals, chase overdue invoices, prep board briefings, and keep CRM records spotless without hiring an army of coordinators.
-        </div>
+        <h2 id="doc-crm">Today 6-Lane Gantt Physics</h2>
+        <p>Every block maps linearly over <code>8:00 am – 8:00 pm</code> (<code>720</code> minutes), sliced at <code>2:14 pm</code> (<code>51.944%</code>) by a <code>2px</code> white playhead with a <code>1px #202020</code> cutout halo and a <code>135deg</code> diagonal future hatch.</p>
 
-        <h2 id="doc-how" class="docs-section-heading">How Agently works with MCP</h2>
-        <p>Expose custom internal tools or connect outside agents like Claude Desktop directly into Agently Rooms using a recessed <code>#111111</code> <code>Geist Mono</code> configuration block:</p>
-
+        <h2 id="doc-mcp">MCP Server Configuration</h2>
         <div class="code-well">
-          <div class="code-well__bar">
+          <div class="code-well__hd">
             <span>~/.config/agently/mcp.json</span>
-            <button type="button" class="copy-code-btn" data-copy-target="mcp-json-code">Copy</button>
+            <button type="button" class="w-act" id="copy-mcp-btn">Copy</button>
           </div>
-          <pre id="mcp-json-code"><code>{
+          <pre id="mcp-code-pre"><code>{
   "mcpServers": {
-    "agently-brain": {
+    "brightfield-crm": {
       "command": "agently",
-      "args": ["mcp", "serve", "--workspace", "brightfield"],
-      "env": { "AGENTLY_APPROVAL_MODE": "notch-hitl" }
+      "args": ["mcp", "serve", "--workspace", "brightfield"]
     }
   }
 }</code></pre>
         </div>
-
-        <h2 id="doc-ready" class="docs-section-heading">Ready to get started?</h2>
-        <p>Jump back into the live interactive macOS workspace or inspect the 7-pillar optical crispness tokens:</p>
-
-        <div class="docs-pager">
-          <button type="button" class="pager-card" data-view-jump="canvas">
-            <span class="pager-card__dir">← Interactive Workspace</span>
-            <strong class="pager-card__title">Open Brightfield macOS Canvas</strong>
-          </button>
-          <a href="./index.html" class="pager-card pager-card--next">
-            <span class="pager-card__dir">Next in Suite →</span>
-            <strong class="pager-card__title">01 · Crispness &amp; Component Lab</strong>
-          </a>
-        </div>
       </article>
 
-      <!-- Right 232px Sticky "On this page" Scroll-Spy TOC (.zd-toc) -->
-      <aside class="docs-toc" aria-label="On this page table of contents">
-        <div class="docs-toc__head">
-          <span>On this page</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
-          </svg>
-        </div>
-        <nav class="docs-toc__list">
-          <a href="#doc-different" class="toc-link is-active" data-toc-link="doc-different">What makes Agently different</a>
-          <a href="#doc-who" class="toc-link" data-toc-link="doc-who">Who Agently is for</a>
-          <a href="#doc-how" class="toc-link" data-toc-link="doc-how">How Agently works</a>
-          <a href="#doc-ready" class="toc-link" data-toc-link="doc-ready">Ready to get started?</a>
-        </nav>
+      <aside class="docs-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#doc-diff">What makes the CRM clean</a>
+        <a href="#doc-crm">Today 6-Lane Gantt Physics</a>
+        <a href="#doc-mcp">MCP Server Configuration</a>
       </aside>
-
     </section>
 
   </main>
 
   <!-- ====================================================================
-       NATIVE <DIALOG> FROSTED ⌘K ASK-LINUS COMMAND PALETTE
+       NATIVE <DIALOG> FROSTED ⌘K ASK-LINUS OMNIBAR PALETTE
        ==================================================================== -->
-  <dialog class="cmd-dialog" id="linus-cmd-dialog" aria-labelledby="cmd-dialog-label">
-    <div class="cmd-dialog__surface">
-      <div class="cmd-dialog__top">
-        <span class="agent-orb agent-orb--linus" aria-hidden="true"><i></i><i></i></span>
-        <input type="text" id="cmd-search-input" class="cmd-dialog__input" placeholder="Ask Linus, switch Look (Graphite/Harbor/Umber/Light), or jump views..." autocomplete="off" aria-label="Ask Linus or filter commands">
-        <button type="button" class="kbd-chip" id="cmd-close-btn">ESC</button>
+  <dialog class="cmd-dialog" id="linus-cmd-dialog" aria-labelledby="cmd-title-sr">
+    <div class="cmd-box">
+      <div class="cmd-top">
+        <span id="cmd-linus-ico"></span>
+        <input type="text" id="cmd-input" placeholder="Search Brightfield CRM, switch Look, or ask Linus..." autocomplete="off" aria-label="Search or ask Linus">
+        <button type="button" class="omni__kbd" id="cmd-esc-btn">ESC</button>
       </div>
-      <p id="cmd-dialog-label" class="sr-only">Ask Linus Command Palette</p>
-
-      <ul class="cmd-results" id="cmd-results-list" role="listbox">
-        <!-- Populated & filtered by dashboard.js -->
-      </ul>
-
-      <div class="cmd-dialog__foot">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> Select</span>
-        <span><kbd>↵</kbd> Run</span>
-        <span><kbd>ESC</kbd> Close</span>
-      </div>
+      <p id="cmd-title-sr" class="sr-only">Ask Linus Command Palette</p>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
     </div>
   </dialog>
 
-  <!-- ====================================================================
-       BOTTOM-CENTER AGENTLY UNDO TOAST PILL ("✓ Look: Light [Undo]")
-       ==================================================================== -->
-  <div class="ag-toast-region" aria-live="polite" aria-atomic="true">
-    <div class="ag-undo-toast" id="ag-undo-toast" hidden>
-      <span class="ag-undo-toast__check" aria-hidden="true">✓</span>
-      <span class="ag-undo-toast__msg" id="ag-toast-msg">Look: Light</span>
-      <button type="button" class="ag-undo-toast__btn" id="ag-toast-undo" hidden>Undo</button>
+  <!-- Floating Bottom-Center Undo Toast ("✓ Look: Light [Undo]") -->
+  <div class="toast-dock" aria-live="polite">
+    <div class="undo-toast" id="undo-toast" hidden>
+      <span class="undo-toast__ok">✓</span>
+      <span id="undo-toast-msg">Sent to Rosa Bell</span>
+      <button type="button" id="undo-toast-btn" hidden>Undo</button>
     </div>
   </div>
 

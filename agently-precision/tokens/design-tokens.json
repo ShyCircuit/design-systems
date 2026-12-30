@@ -196,6 +196,42 @@
       "heroOut": { "$value": [0.16, 1, 0.3, 1], "$type": "cubicBezier", "$description": "Fast hero reveal deceleration curve.", "$extensions": { "com.agently.cssVar": "--xg-ease" } },
       "notchDrop": { "$value": [0.32, 0.08, 0.2, 1], "$type": "cubicBezier", "$description": "Physical hardware notch drop-pill gravity curve.", "$extensions": { "com.agently.cssVar": "--g-lower" } },
       "switchKnob": { "$value": [0.32, 0.72, 0, 1], "$type": "cubicBezier", "$description": "Elastic macOS pill toggle switch curve.", "$extensions": { "com.agently.cssVar": "--app-knob-ease" } }
+    },
+    "brightfieldCrm": {
+      "surfaces": {
+        "frame": { "$value": "#111111", "$type": "color", "$description": "Outer macOS titlebar and 58px left icon rail bezel.", "$extensions": { "com.agently.cssVar": "--crm-frame" } },
+        "sheet": { "$value": "#1A1A1A", "$type": "color", "$description": "Recessed 12px-radius inner CRM workspace sheet.", "$extensions": { "com.agently.cssVar": "--crm-sheet" } },
+        "panel": { "$value": "#202020", "$type": "color", "$description": "Almost-flush +6 RGB unit zero-drop-shadow 16px-radius CRM widget panel.", "$extensions": { "com.agently.cssVar": "--crm-panel" } },
+        "panelRing": { "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04)", "$type": "shadow", "$description": "Dual 1px inset hairline + 4% top specular edge on flush CRM panels.", "$extensions": { "com.agently.cssVar": "--crm-panel-ring" } },
+        "sheetShadow": { "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.30)", "$type": "shadow", "$description": "Recessed CRM workspace sheet ring and depth shadow.", "$extensions": { "com.agently.cssVar": "--crm-sheet-shadow" } }
+      },
+      "triageFocus": {
+        "leadBg": { "$value": "rgba(255, 255, 255, 0.015)", "$type": "color", "$description": "Whisper fill applied exclusively to row 1 (.li.lead) in Needs You while rows 2–6 stay flat.", "$extensions": { "com.agently.cssVar": "--crm-lead-bg" } },
+        "leadRing": { "$value": "inset 0 0 0 1px rgba(232, 186, 138, 0.34)", "$type": "shadow", "$description": "Single-box warm champagne-amber 1px inset focus ring on the active human decision.", "$extensions": { "com.agently.cssVar": "--crm-lead-ring" } },
+        "rowHover": { "$value": "rgba(255, 255, 255, 0.035)", "$type": "color", "$description": "Subtle hover wash on flat, unboxed, zero-divider CRM list rows.", "$extensions": { "com.agently.cssVar": "--crm-row-hover" } },
+        "greetingDim": { "$value": "#8A8A86", "$type": "color", "$description": "Dimmed inline secondary sentence color in two-tone 30px executive greeting ('Board call at 3.').", "$extensions": { "com.agently.cssVar": "--crm-greeting-dim" } },
+        "appBadgeHalo": { "$value": "0 0 0 1.5px #202020", "$type": "shadow", "$description": "1.5px card-matched cutout border separating 14x14 corner integration tiles from 28x28 agent silhouettes.", "$extensions": { "com.agently.cssVar": "--crm-app-badge-halo" } }
+      },
+      "telemetry": {
+        "barIdle": { "$value": "rgba(245, 245, 244, 0.22)", "$type": "color", "$description": "22% chalk fill on historical months N..S in the 12-bar stepped revenue chart.", "$extensions": { "com.agently.cssVar": "--crm-bar-idle" } },
+        "barPeak": { "$value": "#F5F5F4", "$type": "color", "$description": "Full warm chalk highlight on active current month October ($84.2k) bar.", "$extensions": { "com.agently.cssVar": "--crm-bar-peak" } },
+        "barRadius": { "$value": "4px 4px 2px 2px", "$type": "string", "$description": "Asymmetric top/bottom corner radius on 12-month stepped revenue bars.", "$extensions": { "com.agently.cssVar": "--crm-bar-radius" } },
+        "gaugeTrack": { "$value": "rgba(255, 255, 255, 0.10)", "$type": "color", "$description": "64x64 r=27 SVG ring track stroke on Site Health 92 gauge.", "$extensions": { "com.agently.cssVar": "--crm-gauge-track" } }
+      },
+      "ganttSchedule": {
+        "gutter": { "$value": "156px", "$type": "dimension", "$description": "Left Team and calendar swimlane label column width.", "$extensions": { "com.agently.cssVar": "--gantt-gutter" } },
+        "laneHeight": { "$value": "48px", "$type": "dimension", "$description": "Swimlane row height across all 6 Today Gantt lanes.", "$extensions": { "com.agently.cssVar": "--gantt-lane-h" } },
+        "blockHeight": { "$value": "32px", "$type": "dimension", "$description": "Centered timeline event capsule height inside 48px lanes.", "$extensions": { "com.agently.cssVar": "--gantt-block-h" } },
+        "gridLine": { "$value": "rgba(255, 255, 255, 0.05)", "$type": "color", "$description": "1px axis and gutter divider hairline in Today Gantt.", "$extensions": { "com.agently.cssVar": "--gantt-grid-line" } },
+        "futureHatch": { "$value": "repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.024) 0 6px, transparent 6px 12px)", "$type": "gradient", "$description": "135-degree diagonal hatched future-time zone right of the 2:14 pm playhead.", "$extensions": { "com.agently.cssVar": "--gantt-future-hatch" } },
+        "nowHalo": { "$value": "0 0 0 1px #202020", "$type": "shadow", "$description": "1px dark cutout halo flanking the 2px #F5F5F4 vertical playhead line.", "$extensions": { "com.agently.cssVar": "--gantt-now-halo" } }
+      },
+      "sankeyAndArtifacts": {
+        "sankeyEdgeIdle": { "$value": "rgba(255, 255, 255, 0.09)", "$type": "color", "$description": "1px cubic-bezier knowledge graph connector stroke at rest.", "$extensions": { "com.agently.cssVar": "--sankey-edge-idle" } },
+        "sankeyEdgeActive": { "$value": "rgba(255, 255, 255, 0.55)", "$type": "color", "$description": "Animated dashed knowledge flow connector stroke on hover.", "$extensions": { "com.agently.cssVar": "--sankey-edge-active" } },
+        "browserCanvas": { "$value": "#F7F7F4", "$type": "color", "$description": "Warm light web viewport inside Prospector's 480px live lead-scraping browser panel.", "$extensions": { "com.agently.cssVar": "--browser-canvas" } },
+        "artifactRadius": { "$value": "10px", "$type": "dimension", "$description": "16:10 live-scaled CRM quote, deck, and CSV artifact preview frame radius.", "$extensions": { "com.agently.cssVar": "--artifact-radius" } }
+      }
     }
   }
 }

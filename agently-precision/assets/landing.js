@@ -211,19 +211,19 @@
     });
   }
 
-  /* ---------- 5. Embedded macOS Window Live Search & Triage Approval ---------- */
+  /* ---------- 5. Embedded Brightfield CRM Window: Search, Row Focus, Live Approval & Revenue Bars ---------- */
   const omnibarInput = document.getElementById('mac-omnibar-input');
   if (omnibarInput) {
-    const cards = Array.from(document.querySelectorAll('.triage-card[data-search-text]'));
+    const rows = Array.from(document.querySelectorAll('.crm-li[data-search-text]'));
     omnibarInput.addEventListener('input', () => {
       const q = omnibarInput.value.trim().toLowerCase();
-      cards.forEach((card) => {
+      rows.forEach((row) => {
         if (!q) {
-          card.classList.remove('is-search-hidden');
+          row.classList.remove('is-search-hidden');
           return;
         }
-        const hay = (card.getAttribute('data-search-text') || '').toLowerCase();
-        card.classList.toggle('is-search-hidden', !hay.includes(q));
+        const hay = (row.getAttribute('data-search-text') || '').toLowerCase();
+        row.classList.toggle('is-search-hidden', !hay.includes(q));
       });
     });
   }
@@ -235,13 +235,35 @@
   const macHandledEl = document.getElementById('mac-handled-count');
   const colHandledEl = document.getElementById('col-handled-num');
   const macHandledList = document.getElementById('mac-handled-list');
+  const ganttLarkspurBlk = document.getElementById('gantt-larkspur-blk');
+
+  const needsRows = Array.from(document.querySelectorAll('.crm-li[data-needs-row]'));
+
+  function focusNeedsRow(targetRow) {
+    needsRows.forEach((row) => {
+      if (row.dataset.resolved === 'true') {
+        row.classList.remove('is-lead');
+        return;
+      }
+      row.classList.toggle('is-lead', row === targetRow);
+    });
+  }
+
+  needsRows.forEach((row) => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('button') || row.dataset.resolved === 'true') return;
+      focusNeedsRow(row);
+    });
+  });
 
   document.querySelectorAll('.js-mac-approve').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.triage-card');
-      if (!card || card.dataset.resolved === 'true') return;
-      card.dataset.resolved = 'true';
-      const title = btn.getAttribute('data-task-title') || 'Approved task';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('.crm-li');
+      if (!row || row.dataset.resolved === 'true') return;
+      row.dataset.resolved = 'true';
+      const title = row.getAttribute('data-task-title') || btn.getAttribute('data-task-title') || 'Approved task';
+      const agent = row.getAttribute('data-task-agent') || 'Linus';
 
       macNeeds = Math.max(0, macNeeds - 1);
       macHandled += 1;
@@ -250,25 +272,58 @@
       if (macHandledEl) macHandledEl.textContent = String(macHandled);
       if (colHandledEl) colHandledEl.textContent = String(macHandled);
 
-      btn.textContent = '✓ Sent';
-      btn.disabled = true;
-      card.style.opacity = '0.55';
+      if (title.toLowerCase().includes('larkspur') && ganttLarkspurBlk) {
+        ganttLarkspurBlk.classList.remove('tm-blk--wait');
+        ganttLarkspurBlk.classList.add('tm-blk--done-blue');
+        const meta = ganttLarkspurBlk.querySelector('.tm-bm');
+        if (meta) meta.textContent = 'Sent · just now';
+      }
+
+      row.remove();
 
       if (macHandledList) {
-        const doneCard = document.createElement('div');
-        doneCard.className = 'triage-card triage-card--done';
-        doneCard.innerHTML = `
-          <div class="triage-card__row">
-            <span class="handled-badge handled-badge--ok" aria-hidden="true">✓</span>
-            <div class="triage-card__meta">
-              <strong>${title}</strong>
-              <span>Approved by Maya · just now</span>
-            </div>
-          </div>`;
-        macHandledList.prepend(doneCard);
+        const doneRow = document.createElement('div');
+        doneRow.className = 'crm-li';
+        doneRow.innerHTML = `
+          <span class="nv-av" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+              <path d="M11 5h18l10 10v26a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="#3E90E0"/>
+              <path d="M16.5 23q2.6-4 5.2 0M26.3 23q2.6-4 5.2 0" stroke="#141416" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="crm-li__tx">
+            <span class="crm-li__title">${title}</span>
+            <small class="tabular-nums">${agent} · just now</small>
+          </div>
+          <span class="crm-ok-check" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>`;
+        macHandledList.prepend(doneRow);
       }
+
+      const remaining = Array.from(document.querySelectorAll('.crm-li[data-needs-row]'));
+      if (remaining[0]) focusNeedsRow(remaining[0]);
+
       showToast(`Dispatched · ${title}`);
     });
+  });
+
+  /* 12-Bar Stepped Revenue Chart Hover / Click Readout */
+  const revNumEl = document.getElementById('crm-rev-num');
+  const revMonthEl = document.getElementById('crm-rev-month');
+  const revDeltaEl = document.getElementById('crm-rev-delta');
+  const revCols = Array.from(document.querySelectorAll('.crm-col[data-rev-v]'));
+
+  revCols.forEach((col) => {
+    const activateCol = () => {
+      revCols.forEach((c) => c.classList.remove('is-peak'));
+      col.classList.add('is-peak');
+      if (revNumEl) revNumEl.textContent = col.getAttribute('data-rev-v') || '$84.2k';
+      if (revMonthEl) revMonthEl.textContent = col.getAttribute('data-rev-m') || 'October revenue';
+      if (revDeltaEl) revDeltaEl.textContent = col.getAttribute('data-rev-d') || '+9%';
+    };
+    col.addEventListener('click', activateCol);
+    col.addEventListener('mouseenter', activateCol);
   });
 
   /* ---------- 6. Foreground "Needs you" Frosted Approval Tray ---------- */

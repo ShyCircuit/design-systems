@@ -11,7 +11,7 @@ Every design system lives in its own **self-contained directory** (`./<system-sl
 | # | Design System | Domain & Aesthetic | Core Palette | Primary Typeface | Artifacts & Live Surfaces |
 | :- | :--- | :--- | :--- | :--- | :--- |
 | **01** | **[Startive — Luminous Precision](./startive-luminous-precision/)** | Light-First SaaS, FinTech & Executive Analytics | ![#2076FA](./startive-luminous-precision/assets/swatches/2076fa.svg) `#2076FA`<br>![#010514](./startive-luminous-precision/assets/swatches/010514.svg) `#010514`<br>![#5FB85F](./startive-luminous-precision/assets/swatches/5fb85f.svg) `#5FB85F`<br>![#F83129](./startive-luminous-precision/assets/swatches/f83129.svg) `#F83129`<br>![#F1F6FD](./startive-luminous-precision/assets/swatches/f1f6fd.svg) `#F1F6FD` | `SF Pro Display` | [`DESIGN.md`](./startive-luminous-precision/DESIGN.md) · [`AI_PROMPT_KIT.md`](./startive-luminous-precision/AI_PROMPT_KIT.md)<br>[`tokens/`](./startive-luminous-precision/tokens/) · [`inspiration/ (7 Boards)`](./startive-luminous-precision/inspiration/README.md)<br>[`01 · UI Kit`](./startive-luminous-precision/index.html) · [`02 · Landing`](./startive-luminous-precision/inspiration-landing.html) · [`03 · App`](./startive-luminous-precision/inspiration-dashboard.html) · [`04 · Gallery`](./startive-luminous-precision/inspiration-gallery.html) |
-| **02** | **[Agently — Optical Crispness & Notch Stage](./agently-precision/)** | Dark-First AI Agent OS, Hardware-Notch Stage & 4-Look Desktop UI (`0% UI Libs · Bespoke CSS Modules`) | ![#1A1A1A](./agently-precision/assets/swatches/1a1a1a.svg) `#1A1A1A`<br>![#F5F5F4](./agently-precision/assets/swatches/f5f5f4.svg) `#F5F5F4`<br>![#E8BA8A](./agently-precision/assets/swatches/e8ba8a.svg) `#E8BA8A`<br>![#2DFFAB](./agently-precision/assets/swatches/2dffab.svg) `#2DFFAB`<br>![#FF7AB6](./agently-precision/assets/swatches/ff7ab6.svg) `#FF7AB6` | `Inter Variable + Geist Mono` | [`DESIGN.md`](./agently-precision/DESIGN.md) · [`FORENSIC_ANALYSIS.md`](./agently-precision/FORENSIC_ANALYSIS.md) · [`AI_PROMPT_KIT.md`](./agently-precision/AI_PROMPT_KIT.md)<br>[`tokens/`](./agently-precision/tokens/) · [`inspiration/ (8 Boards)`](./agently-precision/inspiration/README.md)<br>[`01 · Crispness Lab`](./agently-precision/index.html) · [`02 · Stage & Landing`](./agently-precision/inspiration-landing.html) · [`03 · App & 4 Looks`](./agently-precision/inspiration-dashboard.html) · [`04 · Forensic Gallery`](./agently-precision/inspiration-gallery.html) |
+| **02** | **[Agently — Optical Crispness & Brightfield CRM](./agently-precision/)** | Agentic CRM Executive Canvas, 6-Lane Gantt, Hardware-Notch Stage & 4-Look Desktop UI (`0% UI Libs · Bespoke CSS Modules`) | ![#1A1A1A](./agently-precision/assets/swatches/1a1a1a.svg) `#1A1A1A`<br>![#F5F5F4](./agently-precision/assets/swatches/f5f5f4.svg) `#F5F5F4`<br>![#E8BA8A](./agently-precision/assets/swatches/e8ba8a.svg) `#E8BA8A`<br>![#2DFFAB](./agently-precision/assets/swatches/2dffab.svg) `#2DFFAB`<br>![#FF7AB6](./agently-precision/assets/swatches/ff7ab6.svg) `#FF7AB6` | `Inter Variable + Geist Mono` | [`DESIGN.md`](./agently-precision/DESIGN.md) · [`CRM_CANVAS_FORENSICS.md`](./agently-precision/CRM_CANVAS_FORENSICS.md) · [`FORENSIC_ANALYSIS.md`](./agently-precision/FORENSIC_ANALYSIS.md) · [`AI_PROMPT_KIT.md`](./agently-precision/AI_PROMPT_KIT.md)<br>[`tokens/`](./agently-precision/tokens/) · [`inspiration/ (17 Captures)`](./agently-precision/inspiration/README.md)<br>[`01 · Crispness Lab`](./agently-precision/index.html) · [`02 · Stage & Landing`](./agently-precision/inspiration-landing.html) · [`03 · Brightfield CRM & 4 Looks`](./agently-precision/inspiration-dashboard.html) · [`04 · Forensic Gallery (17)`](./agently-precision/inspiration-gallery.html) |
 | **—** | **[Starter Blueprint (`_template`)](./_template/README.md)** | Reusable Scaffold for New Systems | Customizable | Customizable | [`_template/README.md`](./_template/README.md) |
 
 ---
@@ -25,12 +25,14 @@ Every design system lives in its own **self-contained directory** (`./<system-sl
 
 ---
 
-### Featured System `02` — Agently ("Optical Crispness & Notch Stage")
+### Featured System `02` — Agently ("Optical Crispness & Brightfield CRM")
 
-[![Agently — Optical Crispness & Hardware-Notch Stage Overview](./agently-precision/inspiration/01-hero-and-navigation.png)](./agently-precision/)
+| Brightfield Agentic CRM Canvas & 6-Lane Gantt (`09`) | MacBook Notch Conic Lamp & Theatrical Hero (`01`) |
+| :---: | :---: |
+| [![Agently Brightfield CRM Executive Canvas and Gantt Schedule](./agently-precision/inspiration/09-brightfield-crm-canvas-user-focus.jpg)](./agently-precision/inspiration-dashboard.html) | [![Agently Hardware-Notch Conic Lamp Stage Overview](./agently-precision/inspiration/01-hero-and-navigation.png)](./agently-precision/inspiration-landing.html) |
 
-> **Visual & Forensic DNA (`0%` shadcn/ui · `0%` Radix · `100%` Bespoke CSS Modules):** Anti-halation warm chalk `#F5F5F4` (`15.1:1` AAA) on `#1A1A1A` charcoal, subpixel `inset 0 0 0 1px` & Retina `0.5px` alpha hairline rings (zero blurry CSS border seams), strict concentric radius math (`28px` `#202020` Bento cards → `20px` `#111111` recessed wells; `22px` frosted tray → `14px` rows), physical `#000000` MacBook hardware-notch conic stage lighting + `0.055` SVG film grain, fractional Variable `Inter` weights (`400/500/510/590/600`) with linear negative tracking (`-0.05em` → `-0.01em`), champagne-amber `#E8BA8A` human-approval signals, OKLab 4-radial app squircles, and 4 built-in desktop Looks (`Graphite`, `Harbor`, `Umber`, `Light`).  
-> **Includes full live DOM/CSS forensic teardown & 8 Retina captures:** [`./agently-precision/FORENSIC_ANALYSIS.md`](./agently-precision/FORENSIC_ANALYSIS.md) · [`./agently-precision/inspiration/README.md`](./agently-precision/inspiration/README.md)
+> **Visual & CRM Forensic DNA (`0%` shadcn/ui · `0%` Radix · `100%` Bespoke CSS Modules):** Almost-flush charcoal elevation (`#111111` bezel → `#1A1A1A` `12px` sheet → zero-shadow `#202020` `16px` panels with `inset 0 0 0 1px rgba(255,255,255,0.075)`), **single-box champagne-amber triage focus** (`ONLY` row 1 boxed in `rgba(232,186,138,0.34)` while queued items stay completely flat & unboxed with expressive SVG agent silhouettes + `14×14px` corner app badges), **6-lane `Today` CRM Gantt schedule** (`2:14 pm` cutout-halo playhead, `135°` diagonal future hatch, outside `.tm-beside` labels), 3-col SVG Brain Sankey, `16:10` live-scaled quote/CSV artifacts, fractional Variable `Inter` (`400/510/590`), and 4 desktop Looks (`Graphite`, `Harbor`, `Umber`, `Light`).  
+> **Includes dual forensic teardowns & all 17 Retina captures:** [`./agently-precision/CRM_CANVAS_FORENSICS.md`](./agently-precision/CRM_CANVAS_FORENSICS.md) · [`./agently-precision/FORENSIC_ANALYSIS.md`](./agently-precision/FORENSIC_ANALYSIS.md) · [`./agently-precision/inspiration/README.md`](./agently-precision/inspiration/README.md)
 
 ---
 
@@ -56,32 +58,29 @@ design-systems/
 │   ├── inspiration-dashboard.html              # 03 · Finlo Flash App Shell & Multi-View Patterns
 │   ├── inspiration-gallery.html                # 04 · Interactive Browser Gallery of All 7 Original Boards
 │   └── assets/                                 # Self-contained vanilla CSS, JS & SVG palette swatches
-└── agently-precision/                          # 02 · Agently ("Optical Crispness & Notch Stage")
+└── agently-precision/                          # 02 · Agently ("Optical Crispness & Brightfield CRM")
+    ├── CRM_CANVAS_FORENSICS.md                 # Pixel-level Brightfield CRM, 6-lane Gantt, Brain Sankey & Artifacts blueprint
     ├── FORENSIC_ANALYSIS.md                    # Live DOM/CSS/bundle forensic teardown & 7-pillar crispness formula
-    ├── DESIGN.md                               # Authoritative specification & A-to-Z component blueprints
-    ├── AI_PROMPT_KIT.md                        # 6 copy-paste prompts (including shadcn/ui -> Agently crispness upgrade)
+    ├── DESIGN.md                               # Authoritative specification & A-to-Z component + CRM blueprints
+    ├── AI_PROMPT_KIT.md                        # 8 copy-paste prompts (including Brightfield CRM & Gantt generators)
     ├── README.md                               # System quickstart, 4-Look theme guide & integration instructions
     ├── tokens/
-    │   ├── tokens.css                          # Canonical :root & [data-look] custom properties (Graphite/Harbor/Umber/Light)
+    │   ├── tokens.css                          # Canonical :root, [data-look] & --crm-* / --gantt-* custom properties
     │   ├── design-tokens.json                  # W3C DTCG JSON export
     │   ├── tailwind.config.js                  # Tailwind CSS v3 preset
     │   ├── tailwind-v4-theme.css               # Tailwind CSS v4 @theme block
     │   ├── shadcn-bridge.css                   # Optional drop-in bridge mapping Agently crispness onto shadcn variables
-    │   └── raw-extracted-tokens.json           # Ground-truth live DOM/stylesheet forensic extraction
+    │   ├── crm-extracted-tokens.json           # Ground-truth Brightfield CRM & Gantt DOM/Shadow-DOM extraction
+    │   └── raw-extracted-tokens.json           # Ground-truth marketing stage DOM/stylesheet extraction
     ├── inspiration/
-    │   ├── README.md                           # Annotated gallery of all 8 @2x/@3x Retina captures
-    │   ├── 01-hero-and-navigation.png
-    │   ├── 02-mega-menu-and-app-workspace.png
-    │   ├── 03-needs-you-focus-stage.png
-    │   ├── 04-company-memory-3d-graph.png
-    │   ├── 05-bento-capabilities-grid.png
-    │   ├── 06-changelog-and-inverted-quote.png
-    │   ├── 07-aurora-cta-and-faq-accordion.png
-    │   └── 08-mobile-responsive-hero.png
-    ├── index.html                              # 01 · Interactive 7-Pillar Crispness Deconstructor & Component Lab
-    ├── inspiration-landing.html                # 02 · Agently Hardware-Notch Theatrical Stage & Marketing Showcase
-    ├── inspiration-dashboard.html              # 03 · Native macOS Workspace, 4-Look Studio & 3-Col Docs Shell
-    ├── inspiration-gallery.html                # 04 · Interactive Browser Gallery of All 8 Forensic Retina Captures
+    │   ├── README.md                           # Annotated gallery of all 17 Retina captures (01..08 Stage + 09..17 CRM)
+    │   ├── 01-hero-and-navigation.png .. 08-mobile-responsive-hero.png
+    │   ├── 09-brightfield-crm-canvas-user-focus.jpg
+    │   └── 10-crm-canvas-gantt-full.png .. 17-crm-marketplace-sales-team-builder.png
+    ├── index.html                              # 01 · Interactive 7-Pillar Crispness Lab & Brightfield CRM Primitives
+    ├── inspiration-landing.html                # 02 · Agently Hardware-Notch Stage & Embedded 1:1 Brightfield CRM Hero
+    ├── inspiration-dashboard.html              # 03 · 1:1 Brightfield CRM Canvas, 6-Lane Gantt, Brain, Browser & 4 Looks
+    ├── inspiration-gallery.html                # 04 · Interactive Browser Gallery of All 17 Forensic & CRM Captures
     └── assets/                                 # Self-contained vanilla CSS, JS & SVG palette swatches
 ```
 
@@ -99,7 +98,7 @@ cd design-systems
 python3 -m http.server 8080
 ```
 
-Open **`http://localhost:8080/`** to launch the **Design Systems Registry**, click live color chips to copy HEX tokens, preview the original reference boards across both Startive and Agently, and launch into any system's Component Lab, Landing Showcase, App Workspace, or Inspiration Gallery.
+Open **`http://localhost:8080/`** to launch the **Design Systems Registry**, click live color chips to copy HEX tokens, preview the original reference boards across both Startive and Agently (including the Brightfield CRM & Gantt captures), and launch into any system's Component Lab, Landing Showcase, CRM/App Workspace, or Inspiration Gallery.
 
 ### GitHub Pages Deployment
 
@@ -115,7 +114,7 @@ Every system ships an LLM-ready `DESIGN.md` and `AI_PROMPT_KIT.md` designed to e
 
 1. Copy `<system-slug>/DESIGN.md` and `<system-slug>/tokens/` into your application repository.
 2. Paste **Prompt 1 (Master System Prompt)** from `<system-slug>/AI_PROMPT_KIT.md` into `.cursorrules`, `CLAUDE.md`, `AGENTS.md`, or your Antigravity workspace instructions.
-3. Use the specialized page prompts (Marketing Homepage, Desktop/SaaS App Workspace, 3-Column Documentation Shell, Subgrid Pricing, or `shadcn/ui` Crispness Upgrade) to generate production UI faithful to the exact token architecture.
+3. Use the specialized page prompts (Marketing Homepage, Brightfield Agentic CRM & 6-Lane Gantt Dashboard, CRM Knowledge Sankey & Scaled Artifacts, 3-Column Documentation Shell, Subgrid Pricing, or `shadcn/ui` Crispness Upgrade) to generate production UI faithful to the exact token architecture.
 
 ---
 

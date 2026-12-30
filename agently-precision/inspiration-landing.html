@@ -418,8 +418,8 @@
         </div>
       </div>
 
-      <!-- Handwritten "Try it ⤵" Callout + Specular-Rim Embedded macOS Window -->
-      <div class="mac-window-stage">
+      <!-- Handwritten "Try it ⤵" Callout + Specular-Rim Embedded Brightfield CRM macOS Window -->
+      <div class="mac-window-stage xg-obj">
         <div class="handwritten-try" aria-hidden="true">
           <span>Try it</span>
           <svg width="26" height="32" viewBox="0 0 26 32" fill="none">
@@ -427,9 +427,10 @@
           </svg>
         </div>
 
-        <div class="mac-window" role="region" aria-label="Embedded Brightfield macOS Workspace">
-          <!-- 1px Top Specular Light Rim Catching the Overhead Notch Lamp -->
-          <div class="mac-window__rim" aria-hidden="true"></div>
+        <div class="mac-window xg-win" role="region" aria-label="Embedded Brightfield CRM Canvas Workspace">
+          <!-- 1px Top Specular Light Rim + Overhead Lamp Wash -->
+          <div class="mac-window__rim xg-rim" aria-hidden="true"></div>
+          <div class="mac-window__wash xg-wash" aria-hidden="true"></div>
 
           <!-- 40px macOS Titlebar -->
           <div class="mac-titlebar">
@@ -439,11 +440,11 @@
                 <span class="mac-light mac-light--min"></span>
                 <span class="mac-light mac-light--max"></span>
               </div>
-              <span class="mac-ws-pill">
+              <button type="button" class="mac-ws-pill" data-toast="Workspace: Brightfield (14 teammates · 6 active agents)">
                 <span class="mac-ws-badge">B</span>
                 <span>Brightfield</span>
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-              </span>
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
 
             <label class="mac-omnibar" for="mac-omnibar-input">
@@ -452,207 +453,667 @@
               <kbd>⌘K</kbd>
             </label>
 
-            <div class="mac-titlebar__right">
-              <span class="mac-layout-label">Layout <strong>Overview</strong> ▾</span>
-              <a href="./inspiration-dashboard.html" class="mac-customize-btn">Customize</a>
-            </div>
+            <div class="mac-titlebar__spacer" aria-hidden="true"></div>
           </div>
 
-          <!-- macOS Workspace Body: 54px Icon Rail + Recessed #1A1A1A Sheet -->
+          <!-- macOS Workspace Body: 58px Icon Rail + Recessed #1A1A1A CRM Sheet -->
           <div class="mac-body">
             <aside class="mac-rail" aria-label="Workspace Views">
-              <button type="button" class="mac-rail-btn" aria-label="Ask Linus" data-toast="Linus Chief of Staff is online">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="13" rx="4"/><circle cx="9.5" cy="12.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.2" fill="currentColor"/><path d="M12 3v3"/></svg>
-              </button>
-              <button type="button" class="mac-rail-btn is-active" aria-label="Canvas Overview">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
-              </button>
-              <button type="button" class="mac-rail-btn" aria-label="Company Memory" data-toast="2,418 indexed company facts across 7 connectors">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
-              </button>
-              <button type="button" class="mac-rail-btn" aria-label="Team Rooms" data-toast="4 active rooms · Sales, Finance, Product, Exec">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><circle cx="6.5" cy="16.5" r="2.8"/><circle cx="17.5" cy="16.5" r="2.8"/></svg>
-              </button>
-              <a href="./inspiration-dashboard.html" class="mac-rail-btn" aria-label="Open Full Desktop App Showcase" title="Open Full Desktop App">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              </a>
+              <div class="mac-rail__top">
+                <button type="button" class="mac-rail-btn" aria-label="Agents and Rooms" data-toast="Agents &amp; Rooms · 6 active specialists">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="4"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor"/><path d="M12 3v4M8 3h8"/></svg>
+                </button>
+                <button type="button" class="mac-rail-btn is-active" aria-label="Canvas Overview">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.5"/></svg>
+                </button>
+                <button type="button" class="mac-rail-btn" aria-label="Brightfield Brain" data-toast="Brightfield’s Brain · 2,418 indexed facts across 10 sources">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
+                </button>
+                <button type="button" class="mac-rail-btn" aria-label="Artifacts" data-toast="Artifacts · Live scaled quotes, board decks &amp; CSVs">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 16.5 11h-9L12 3.5Z"/><circle cx="7.5" cy="17" r="3.2"/><rect x="13.8" y="13.8" width="6.4" height="6.4" rx="1.2"/></svg>
+                </button>
+                <a href="./inspiration-dashboard.html" class="mac-rail-btn" aria-label="Marketplace and Full App" title="Open Full Desktop App">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5a3.2 3.2 0 0 1-5.2 2.2 3.2 3.2 0 0 1-6.6 0 3.2 3.2 0 0 1-5.2-2.2Z"/><path d="M5 12v8h14v-8M10 20v-4.5h4V20"/></svg>
+                </a>
+              </div>
+
+              <div class="mac-rail__bottom">
+                <button type="button" class="mac-rail-btn" aria-label="Report a bug" data-toast="Diagnostics clean · macOS Sequoia 15.4">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="12" rx="5"/><path d="M9.5 7V5.5a2.5 2.5 0 0 1 5 0V7M3.5 13h3.5M17 13h3.5M4.5 8.5l3 1.5M19.5 8.5l-3 1.5M4.5 17.5l3-1.5M19.5 17.5l-3-1.5"/></svg>
+                </button>
+                <a href="./inspiration-dashboard.html" class="mac-rail-btn" aria-label="Appearance Settings">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+                </a>
+                <span class="mac-rail-me" title="Maya Lin · Brightfield">M</span>
+              </div>
             </aside>
 
             <div class="mac-sheet">
-              <div class="mac-sheet__top">
-                <span class="mac-crumb">Canvas</span>
-              </div>
-
-              <div class="mac-greeting">
-                <h2><strong>Good afternoon, Maya.</strong> <span>Board call at 3.</span></h2>
-                <div class="mac-status-line tabular-nums">
-                  <span class="mac-stat mac-stat--ask"><i></i> <strong id="mac-needs-count">6</strong> need you</span>
-                  <span class="mac-stat mac-stat--work"><i></i> <strong>3</strong> working</span>
-                  <span class="mac-stat"><strong id="mac-handled-count">31</strong> handled today</span>
+              <!-- Canvas Top Header Bar (52px) -->
+              <header class="crm-head">
+                <span class="crm-crumb">Canvas</span>
+                <div class="crm-head__tools">
+                  <button type="button" class="crm-layout-btn" data-toast="Layout preset: Executive CRM Overview">
+                    <small>Layout</small>
+                    <span>Overview</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <a href="./inspiration-dashboard.html" class="crm-customize-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#202020"/><circle cx="15" cy="12" r="2" fill="#202020"/><circle cx="10" cy="18" r="2" fill="#202020"/></svg>
+                    <span>Customize</span>
+                  </a>
                 </div>
-              </div>
+              </header>
 
-              <!-- Live Interactive 3-Column Triage Preview -->
-              <div class="mac-triage-grid" id="mac-triage-grid">
+              <!-- Scrollable Executive CRM Board -->
+              <div class="crm-board" id="crm-board">
+                <div class="crm-greet">
+                  <h2><strong>Good afternoon, Maya.</strong> <span>Board call at 3.</span></h2>
+                  <p class="crm-status-strip tabular-nums">
+                    <span class="crm-status-item"><i class="crm-dot crm-dot--ask"></i> <b id="mac-needs-count">6</b> need you</span>
+                    <span class="crm-status-item"><i class="crm-dot crm-dot--live"></i> <b>3</b> working</span>
+                    <span class="crm-status-item"><b id="mac-handled-count">31</b> handled today</span>
+                  </p>
+                </div>
 
-                <!-- Column 1: Needs you 6 -->
-                <section class="triage-col" aria-label="Needs you queue">
-                  <header class="triage-col__head">
-                    <h3>Needs you</h3>
-                    <span class="triage-col__num tabular-nums" id="col-needs-num">6</span>
-                  </header>
+                <!-- 12-Column Asymmetric row-dense CRM Widget Grid (5x2 + 4x1 + 3x1 -> 12x1 -> 5x1 + 7x1) -->
+                <div class="crm-grid" id="mac-triage-grid">
 
-                  <div class="triage-card triage-card--action" data-triage-item="larkspur" data-search-text="send rosa bell the larkspur quote deal desk">
-                    <div class="triage-card__row">
-                      <span class="agent-orb agent-orb--prospector" aria-hidden="true">
-                        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
-                          <rect x="6" y="4" width="36" height="40" rx="11" fill="#3E90E0"/>
-                          <path d="M30 4l12 12H33a3 3 0 0 1-3-3V4z" fill="#95BFED"/>
-                          <ellipse class="orb-eye" cx="19" cy="24" rx="2.3" ry="2.8" fill="#F7F5FF"/>
-                          <ellipse class="orb-eye" cx="29" cy="24" rx="2.3" ry="2.8" fill="#F7F5FF"/>
-                          <circle cx="15" cy="27.5" r="2" fill="#E8BA8A" fill-opacity="0.55"/>
-                          <circle cx="33" cy="27.5" r="2" fill="#E8BA8A" fill-opacity="0.55"/>
-                        </svg>
-                      </span>
-                      <div class="triage-card__meta">
-                        <strong>Send Rosa Bell the Larkspur quote</strong>
-                        <span>Deal desk · Larkspur Clinics · $15,120 a year</span>
+                  <!-- Panel 1 (span 5, row-span 2): Needs you 6 (Single-box amber lead focus + 5 flat unboxed rows) -->
+                  <section class="crm-w crm-w--needs" aria-label="Needs you queue">
+                    <header class="crm-w__hd">
+                      <h3>Needs you <span class="crm-w__count tabular-nums" id="col-needs-num">6</span></h3>
+                    </header>
+                    <div class="crm-w__bd" id="crm-needs-list">
+
+                      <!-- Row 1: Focused .is-lead row (1px rgba(232,186,138,.34) ring + Approve and send / Review) -->
+                      <div class="crm-li is-lead" data-needs-row data-task-title="Sent Rosa Bell the Larkspur quote" data-task-agent="Deal desk" data-search-text="send rosa bell the larkspur quote deal desk larkspur clinics $15,120">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M11 5h18l10 10v26a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="#3E90E0"/>
+                            <path d="M29 5l10 10h-7a3 3 0 0 1-3-3V5Z" fill="#135490"/>
+                            <ellipse class="orb-eye" cx="19" cy="23.5" rx="2.3" ry="3.2" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="28" cy="23.5" rx="2.3" ry="3.2" fill="#141416"/>
+                            <ellipse cx="14.8" cy="28" rx="3.2" ry="2" fill="#E8BA8A"/>
+                            <ellipse cx="32.2" cy="28" rx="3.2" ry="2" fill="#E8BA8A"/>
+                          </svg>
+                          <span class="nv-badge" title="Gmail">
+                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                              <path d="M1.5 4.2L8 9l6.5-4.8V12a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4.2Z" fill="#EA4335"/>
+                              <path d="M1.5 4.2V12h2.4V6.4L1.5 4.2Z" fill="#4285F4"/>
+                              <path d="M14.5 4.2V12h-2.4V6.4l2.4-2.2Z" fill="#34A853"/>
+                            </svg>
+                          </span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <b class="crm-li__title">Send Rosa Bell the Larkspur quote</b>
+                          <small>Deal desk · Larkspur Clinics · $15,120 a year</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Send Rosa Bell the Larkspur quote">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="Quote Q-1048 · Team plan, 12 seats ($15,120/yr, 10% annual discount)">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">2h</time>
                       </div>
-                      <time class="triage-time tabular-nums">2h</time>
-                    </div>
-                    <div class="triage-card__btns">
-                      <button type="button" class="mac-pill-btn mac-pill-btn--primary js-mac-approve" data-task-title="Sent Larkspur quote ($15,120/yr)">Approve and send</button>
-                      <button type="button" class="mac-pill-btn" data-toast="Draft PDF attached · 12 seats @ $105/mo">Review</button>
-                    </div>
-                  </div>
 
-                  <div class="triage-card triage-card--action" data-triage-item="weekly" data-search-text="approve weekly investor metrics writer">
-                    <div class="triage-card__row">
-                      <span class="agent-orb agent-orb--writer" aria-hidden="true">
-                        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
-                          <circle cx="24" cy="24" r="19" fill="#EA7FB4"/>
-                          <ellipse class="orb-eye" cx="19" cy="23" rx="2.2" ry="2.7" fill="#121212"/>
-                          <ellipse class="orb-eye" cx="29" cy="23" rx="2.2" ry="2.7" fill="#121212"/>
-                        </svg>
-                      </span>
-                      <div class="triage-card__meta">
-                        <strong>Approve the weekly board update</strong>
-                        <span>Writer · Notion &amp; #exec-brief</span>
+                      <!-- Row 2: Flat unboxed Writer + Slack badge -->
+                      <div class="crm-li" data-needs-row data-task-title="Published the weekly update to #customers" data-task-agent="Writer" data-search-text="approve the weekly update writer goes to #customers at 4">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 4c7.4 6 13.8 13.4 13.8 21.8C37.8 34.8 31.8 43 24 43S10.2 34.8 10.2 25.8C10.2 17.4 16.6 10 24 4Z" fill="#EA7FB4"/>
+                            <path d="M24 4v11" stroke="#9C4D75" stroke-width="2.2" stroke-linecap="round"/>
+                            <ellipse class="orb-eye" cx="19.2" cy="25" rx="2.3" ry="3.1" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="28.8" cy="25" rx="2.3" ry="3.1" fill="#141416"/>
+                            <ellipse cx="15" cy="29.4" rx="3.1" ry="1.9" fill="#E8BA8A"/>
+                            <ellipse cx="33" cy="29.4" rx="3.1" ry="1.9" fill="#E8BA8A"/>
+                          </svg>
+                          <span class="nv-badge" title="Slack">
+                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                              <path d="M6 2.5v11M10 2.5v11" stroke="#36C5F0" stroke-width="1.8" stroke-linecap="round"/>
+                              <path d="M2.5 6h11" stroke="#2EB67D" stroke-width="1.8" stroke-linecap="round"/>
+                              <path d="M2.5 10h11" stroke="#E01E5A" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                          </span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Approve the weekly update</span>
+                          <small>Writer · goes to #customers at 4</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Approved the weekly update">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="Draft queued for #customers · 3 customer wins included">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">3h</time>
                       </div>
-                      <time class="triage-time tabular-nums">41m</time>
-                    </div>
-                    <div class="triage-card__btns">
-                      <button type="button" class="mac-pill-btn mac-pill-btn--primary js-mac-approve" data-task-title="Published weekly board update">Approve</button>
-                    </div>
-                  </div>
-                </section>
 
-                <!-- Column 2: Working now 3 -->
-                <section class="triage-col" aria-label="Working now">
-                  <header class="triage-col__head">
-                    <h3>Working now</h3>
-                    <span class="triage-col__num tabular-nums">3</span>
-                  </header>
-
-                  <div class="triage-card" data-search-text="linus moving jordan call to friday">
-                    <div class="triage-card__row">
-                      <span class="agent-orb agent-orb--linus" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-                          <defs>
-                            <radialGradient id="linusOrbHero" cx="35%" cy="28%" r="70%">
-                              <stop offset="0%" stop-color="#5CE1FF"/>
-                              <stop offset="45%" stop-color="#4F7BFF"/>
-                              <stop offset="100%" stop-color="#191922"/>
-                            </radialGradient>
-                          </defs>
-                          <circle cx="24" cy="24" r="19" fill="url(#linusOrbHero)"/>
-                          <ellipse class="orb-eye" cx="19.5" cy="24" rx="2.2" ry="2.5" fill="#F7F5FF"/>
-                          <ellipse class="orb-eye" cx="28.5" cy="24" rx="2.2" ry="2.5" fill="#F7F5FF"/>
-                        </svg>
-                      </span>
-                      <div class="triage-card__meta">
-                        <strong>Linus</strong>
-                        <span>Moving Jordan’s call to Friday</span>
+                      <!-- Row 3: Flat unboxed Ledger + Stripe badge -->
+                      <div class="crm-li" data-needs-row data-task-title="Sent 30-day invoice reminders ($6,050)" data-task-agent="Ledger" data-search-text="two invoices are 30 days late ledger acme and globex $6,050">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M10 5h28v37l-4.6-3.6-4.7 3.6-4.7-3.6-4.7 3.6-4.7-3.6L10 42V5Z" fill="#0EC6E1"/>
+                            <ellipse class="orb-eye" cx="19.2" cy="21.5" rx="2.3" ry="3.1" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="28.8" cy="21.5" rx="2.3" ry="3.1" fill="#141416"/>
+                            <ellipse cx="15" cy="26" rx="3.1" ry="1.9" fill="#E8BA8A"/>
+                            <ellipse cx="33" cy="26" rx="3.1" ry="1.9" fill="#E8BA8A"/>
+                          </svg>
+                          <span class="nv-badge nv-badge--dark" title="Stripe">S</span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Two invoices are 30 days late</span>
+                          <small>Ledger · Acme and Globex · $6,050</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Chased Acme &amp; Globex late invoices">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="Acme ($3,650) + Globex ($2,400) · Polite follow-up ready">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">5h</time>
                       </div>
-                      <span class="work-meter" aria-hidden="true"><i></i></span>
-                    </div>
-                  </div>
 
-                  <div class="triage-card" data-search-text="ledger matching stripe payouts">
-                    <div class="triage-card__row">
-                      <span class="agent-orb" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-                          <rect x="8" y="6" width="32" height="36" rx="9" fill="#0EC6E1"/>
-                          <ellipse class="orb-eye" cx="19.5" cy="23" rx="2.1" ry="2.5" fill="#062830"/>
-                          <ellipse class="orb-eye" cx="28.5" cy="23" rx="2.1" ry="2.5" fill="#062830"/>
-                        </svg>
-                      </span>
-                      <div class="triage-card__meta">
-                        <strong>Ledger</strong>
-                        <span>Reconciling 14 Stripe payouts</span>
+                      <!-- Row 4: Flat unboxed Linus + HubSpot badge -->
+                      <div class="crm-li" data-needs-row data-task-title="Submitted Northwind security questionnaire" data-task-agent="Linus" data-search-text="northwind security review linus found last year answers">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                              <radialGradient id="linusOrbAsk" cx="35%" cy="28%" r="70%">
+                                <stop offset="0%" stop-color="#4A5568"/>
+                                <stop offset="55%" stop-color="#1D2028"/>
+                                <stop offset="100%" stop-color="#0D0E12"/>
+                              </radialGradient>
+                            </defs>
+                            <circle cx="24" cy="24" r="19" fill="url(#linusOrbAsk)"/>
+                            <ellipse class="orb-eye" cx="19.2" cy="23" rx="2.4" ry="3.2" fill="#F7F5FF"/>
+                            <ellipse class="orb-eye" cx="28.8" cy="23" rx="2.4" ry="3.2" fill="#F7F5FF"/>
+                            <ellipse cx="15" cy="27.5" rx="3" ry="1.8" fill="#E8BA8A" fill-opacity="0.75"/>
+                            <ellipse cx="33" cy="27.5" rx="3" ry="1.8" fill="#E8BA8A" fill-opacity="0.75"/>
+                          </svg>
+                          <span class="nv-badge" title="HubSpot">
+                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                              <circle cx="8" cy="8.5" r="2.5" stroke="#FF7A59" stroke-width="1.8"/>
+                              <circle cx="12.5" cy="4" r="1.4" fill="#FF7A59"/>
+                              <circle cx="3.5" cy="12" r="1.4" fill="#FF7A59"/>
+                            </svg>
+                          </span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Northwind’s security review</span>
+                          <small>Linus · found last year’s answers</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Sent Northwind security review">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="42/44 SOC 2 controls auto-filled from Notion vault">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">1d</time>
                       </div>
-                      <span class="work-meter" aria-hidden="true"><i></i></span>
-                    </div>
-                  </div>
 
-                  <div class="triage-card" data-search-text="prospector enriching toronto clinics">
-                    <div class="triage-card__row">
-                      <span class="agent-orb" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-                          <circle cx="24" cy="24" r="18" fill="#0FC1B2"/>
-                          <ellipse class="orb-eye" cx="19.5" cy="23.5" rx="2.1" ry="2.5" fill="#062623"/>
-                          <ellipse class="orb-eye" cx="28.5" cy="23.5" rx="2.1" ry="2.5" fill="#062623"/>
-                        </svg>
-                      </span>
-                      <div class="triage-card__meta">
-                        <strong>Analyst</strong>
-                        <span>Refreshing Q4 net retention cohort</span>
+                      <!-- Row 5: Flat unboxed Analyst split-pie + Google Slides badge -->
+                      <div class="crm-li" data-needs-row data-task-title="Updated slide 4 to October revenue ($84.2k)" data-task-agent="Analyst" data-search-text="fix slide 4 before the board call analyst it still shows september">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M23 25V7a18 18 0 1 0 18 18H23Z" fill="#0FC1B2"/>
+                            <path d="M27 21V5a16 16 0 0 1 16 16H27Z" fill="#9BE9DE"/>
+                            <ellipse class="orb-eye" cx="18.5" cy="25" rx="2.2" ry="3" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="27.5" cy="25" rx="2.2" ry="3" fill="#141416"/>
+                            <ellipse cx="14.5" cy="29.2" rx="3" ry="1.8" fill="#E8BA8A"/>
+                            <ellipse cx="31.5" cy="29.2" rx="3" ry="1.8" fill="#E8BA8A"/>
+                          </svg>
+                          <span class="nv-badge" title="Google Slides">
+                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                              <rect x="2.5" y="2" width="11" height="12" rx="2" fill="#F4B400"/>
+                              <rect x="4.5" y="5.5" width="7" height="5" rx="0.8" fill="#FFFFFF"/>
+                            </svg>
+                          </span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Fix slide 4 before the board call</span>
+                          <small>Analyst · it still shows September</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Updated slide 4 with October $84.2k chart">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="Replaces Sep $77.2k figure with Oct $84.2k (+9%)">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">1d</time>
                       </div>
-                      <span class="work-meter" aria-hidden="true"><i></i></span>
+
+                      <!-- Row 6: Flat unboxed Support lifering + Linear badge -->
+                      <div class="crm-li" data-needs-row data-task-title="Escalated 3 customer bugs to Linear sprint" data-task-agent="Support" data-search-text="three customer bugs are open support two came from fresh thyme">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="18" fill="#C765A3"/>
+                            <path d="M11 11l6 6M37 11l-6 6M11 37l6-6M37 37l-6-6" stroke="#E0A7C8" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse class="orb-eye" cx="19" cy="23.5" rx="2.2" ry="3" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="29" cy="23.5" rx="2.2" ry="3" fill="#141416"/>
+                            <ellipse cx="14.8" cy="28" rx="3" ry="1.8" fill="#E8BA8A"/>
+                            <ellipse cx="33.2" cy="28" rx="3" ry="1.8" fill="#E8BA8A"/>
+                          </svg>
+                          <span class="nv-badge" title="Linear">
+                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                              <circle cx="8" cy="8" r="5.5" stroke="#5E6AD2" stroke-width="1.8"/>
+                              <path d="M4.2 11.8L11.8 4.2" stroke="#5E6AD2" stroke-width="1.6"/>
+                            </svg>
+                          </span>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Three customer bugs are open</span>
+                          <small>Support · two came from Fresh Thyme</small>
+                          <div class="crm-li__acts">
+                            <button type="button" class="crm-act-pill crm-act-pill--primary js-mac-approve" data-task-title="Assigned 3 Fresh Thyme bugs in Linear">Approve and send</button>
+                            <button type="button" class="crm-act-pill" data-toast="ENG-412, ENG-415, ENG-419 · Repro steps attached">Review</button>
+                          </div>
+                        </div>
+                        <time class="crm-li__time tabular-nums">2d</time>
+                      </div>
+
                     </div>
-                  </div>
-                </section>
+                  </section>
 
-                <!-- Column 3: Handled 31 -->
-                <section class="triage-col" aria-label="Handled today">
-                  <header class="triage-col__head">
-                    <h3>Handled <span class="triage-col__num tabular-nums" id="col-handled-num">31</span></h3>
-                    <span class="triage-col__all">All</span>
-                  </header>
+                  <!-- Panel 2 (span 4, row 1): Working now 3 (Flat rows + 2.6s shimmer + 48x4px progress bars) -->
+                  <section class="crm-w crm-w--working" aria-label="Working now">
+                    <header class="crm-w__hd">
+                      <h3>Working now <span class="crm-w__count tabular-nums">3</span></h3>
+                    </header>
+                    <div class="crm-w__bd">
+                      <div class="crm-li" data-search-text="linus moving jordan call to friday">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="19" fill="url(#linusOrbAsk)"/>
+                            <ellipse class="orb-eye" cx="20.5" cy="24" rx="2.2" ry="2.8" fill="#F7F5FF"/>
+                            <ellipse class="orb-eye" cx="29.5" cy="24" rx="2.2" ry="2.8" fill="#F7F5FF"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <b class="crm-li__title">Linus</b>
+                          <small class="crm-shimmer">Moving Jordan’s call to Friday</small>
+                        </div>
+                        <span class="crm-bar" aria-hidden="true"><i style="width: 80%;"></i></span>
+                      </div>
 
-                  <div class="handled-list" id="mac-handled-list">
-                    <div class="triage-card triage-card--done" data-search-text="chased 3 overdue invoices ledger">
-                      <div class="triage-card__row">
-                        <span class="handled-badge handled-badge--cyan" aria-hidden="true">✓</span>
-                        <div class="triage-card__meta">
-                          <strong>Chased 3 overdue invoices</strong>
-                          <span>Ledger · 9:10 am</span>
+                      <div class="crm-li" data-search-text="prospector toronto founders 12 of 20">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M31 31l10 10" stroke="#135490" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="22" cy="22" r="15" fill="#3E90E0"/>
+                            <ellipse class="orb-eye" cx="18.5" cy="22" rx="2.2" ry="2.8" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="26.5" cy="22" rx="2.2" ry="2.8" fill="#141416"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <b class="crm-li__title">Prospector</b>
+                          <small class="crm-shimmer tabular-nums">Toronto founders · 12 of 20</small>
+                        </div>
+                        <span class="crm-bar" aria-hidden="true"><i style="width: 60%;"></i></span>
+                      </div>
+
+                      <div class="crm-li" data-search-text="inbox sorting new email 14 of 31">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <rect x="11" y="7" width="26" height="26" rx="5" fill="#C765A3"/>
+                            <path d="M7 27h9l3 4h10l3-4h9v13a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V27Z" fill="#7C3463"/>
+                            <ellipse class="orb-eye" cx="19.5" cy="18.5" rx="2.1" ry="2.7" fill="#141416"/>
+                            <ellipse class="orb-eye" cx="28.5" cy="18.5" rx="2.1" ry="2.7" fill="#141416"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <b class="crm-li__title">Inbox</b>
+                          <small class="crm-shimmer tabular-nums">Sorting new email · 14 of 31</small>
+                        </div>
+                        <span class="crm-bar" aria-hidden="true"><i style="width: 45%;"></i></span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Panel 3 (span 3, row 1): Handled 31 All (Happy ^ ^ eyes + muted #9F9F9C checkmarks) -->
+                  <section class="crm-w crm-w--handled" aria-label="Handled today">
+                    <header class="crm-w__hd">
+                      <h3>Handled <span class="crm-w__count tabular-nums" id="col-handled-num">31</span></h3>
+                      <a href="./inspiration-dashboard.html" class="crm-w__act">All</a>
+                    </header>
+                    <div class="crm-w__bd" id="mac-handled-list">
+                      <div class="crm-li" data-search-text="chased 3 overdue invoices ledger 9:10 am">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <path d="M10 5h28v37l-4.6-3.6-4.7 3.6-4.7-3.6-4.7 3.6-4.7-3.6L10 42V5Z" fill="#0EC6E1"/>
+                            <path d="M16.5 22q2.6-4 5.2 0M26.3 22q2.6-4 5.2 0" stroke="#141416" stroke-width="2.3" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Chased 3 overdue invoices</span>
+                          <small class="tabular-nums">Ledger · 9:10 am</small>
+                        </div>
+                        <span class="crm-ok-check" aria-hidden="true">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                      </div>
+
+                      <div class="crm-li" data-search-text="board call brief in files linus 1:12 pm">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="19" fill="url(#linusOrbAsk)"/>
+                            <path d="M16.5 23q2.6-4 5.2 0M26.3 23q2.6-4 5.2 0" stroke="#F7F5FF" stroke-width="2.2" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Board call brief, in Files</span>
+                          <small class="tabular-nums">Linus · 1:12 pm</small>
+                        </div>
+                        <span class="crm-ok-check" aria-hidden="true">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                      </div>
+
+                      <div class="crm-li" data-search-text="sorted 48 emails drafted 6 inbox 11:30 am">
+                        <span class="nv-av" aria-hidden="true">
+                          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                            <rect x="11" y="7" width="26" height="26" rx="5" fill="#C765A3"/>
+                            <path d="M7 27h9l3 4h10l3-4h9v13a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V27Z" fill="#7C3463"/>
+                            <path d="M16.5 19.5q2.5-3.8 5 0M26.5 19.5q2.5-3.8 5 0" stroke="#141416" stroke-width="2.2" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                        <div class="crm-li__tx">
+                          <span class="crm-li__title">Sorted 48 emails, drafted 6</span>
+                          <small class="tabular-nums">Inbox · 11:30 am</small>
+                        </div>
+                        <span class="crm-ok-check" aria-hidden="true">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Panel 4 (span 4, row 2 via row-dense): [S] Revenue ($84.2k + 12-Bar Stepped N..O Chart) -->
+                  <section class="crm-w crm-w--revenue" aria-label="Stripe Revenue Telemetry">
+                    <header class="crm-w__hd">
+                      <h3>
+                        <span class="stripe-s-tile" aria-hidden="true">S</span>
+                        <span>Revenue</span>
+                      </h3>
+                    </header>
+                    <div class="crm-w__bd crm-rev-bd">
+                      <div class="crm-fig">
+                        <div class="crm-fig__num tabular-nums" id="crm-rev-num">$84.2k</div>
+                        <div class="crm-fig__sub">
+                          <span id="crm-rev-month">October revenue</span>
+                          <em class="crm-rev-delta tabular-nums" id="crm-rev-delta">+9%</em>
+                        </div>
+                      </div>
+
+                      <div class="crm-cols tabular-nums" role="group" aria-label="12-month stepped revenue bars">
+                        <button type="button" class="crm-col" data-rev-m="November revenue" data-rev-v="$52.1k" data-rev-d="+4%"><i style="height: 61.9%;"></i><em>N</em></button>
+                        <button type="button" class="crm-col" data-rev-m="December revenue" data-rev-v="$55.0k" data-rev-d="+6%"><i style="height: 65.3%;"></i><em>D</em></button>
+                        <button type="button" class="crm-col" data-rev-m="January revenue" data-rev-v="$57.8k" data-rev-d="+5%"><i style="height: 68.7%;"></i><em>J</em></button>
+                        <button type="button" class="crm-col" data-rev-m="February revenue" data-rev-v="$58.9k" data-rev-d="+2%"><i style="height: 70.0%;"></i><em>F</em></button>
+                        <button type="button" class="crm-col" data-rev-m="March revenue" data-rev-v="$61.2k" data-rev-d="+4%"><i style="height: 72.7%;"></i><em>M</em></button>
+                        <button type="button" class="crm-col" data-rev-m="April revenue" data-rev-v="$63.0k" data-rev-d="+3%"><i style="height: 74.8%;"></i><em>A</em></button>
+                        <button type="button" class="crm-col" data-rev-m="May revenue" data-rev-v="$66.4k" data-rev-d="+5%"><i style="height: 78.9%;"></i><em>M</em></button>
+                        <button type="button" class="crm-col" data-rev-m="June revenue" data-rev-v="$69.1k" data-rev-d="+4%"><i style="height: 82.1%;"></i><em>J</em></button>
+                        <button type="button" class="crm-col" data-rev-m="July revenue" data-rev-v="$71.5k" data-rev-d="+3%"><i style="height: 84.9%;"></i><em>J</em></button>
+                        <button type="button" class="crm-col" data-rev-m="August revenue" data-rev-v="$74.0k" data-rev-d="+4%"><i style="height: 87.9%;"></i><em>A</em></button>
+                        <button type="button" class="crm-col" data-rev-m="September revenue" data-rev-v="$77.2k" data-rev-d="+4%"><i style="height: 91.7%;"></i><em>S</em></button>
+                        <button type="button" class="crm-col is-peak" data-rev-m="October revenue" data-rev-v="$84.2k" data-rev-d="+9%"><i style="height: 100%;"></i><em>O</em></button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Panel 5 (span 3, row 2 via row-dense): Site health (64x64 SVG Ring Gauge 92) -->
+                  <section class="crm-w crm-w--health" aria-label="Site health">
+                    <header class="crm-w__hd">
+                      <h3>Site health</h3>
+                    </header>
+                    <div class="crm-w__bd crm-health-bd">
+                      <div class="crm-ring" aria-hidden="true">
+                        <svg viewBox="0 0 64 64">
+                          <circle class="crm-ring__bg" cx="32" cy="32" r="27"/>
+                          <circle class="crm-ring__fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="13.6"/>
+                        </svg>
+                        <b class="tabular-nums">92</b>
+                      </div>
+
+                      <div class="crm-checks">
+                        <div>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Loads in 1.2s</span>
+                        </div>
+                        <div class="is-warn">
+                          <i class="crm-dot crm-dot--ask" aria-hidden="true"></i>
+                          <span>2 images missing alt text</span>
+                        </div>
+                        <div>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Search basics</span>
                         </div>
                       </div>
                     </div>
+                  </section>
 
-                    <div class="triage-card triage-card--done" data-search-text="filed signed nda harbour physio">
-                      <div class="triage-card__row">
-                        <span class="handled-badge handled-badge--plum" aria-hidden="true">✓</span>
-                        <div class="triage-card__meta">
-                          <strong>Filed signed NDA from Harbour Physio</strong>
-                          <span>Inbox · 8:42 am</span>
+                  <!-- Panel 6 (span 12, row 3): Full-Width Today (8 am – 7 pm, Day ▾) Multi-Lane CRM Gantt Strip -->
+                  <section class="crm-w crm-w--today" aria-label="Today multi-lane CRM schedule">
+                    <header class="crm-w__hd">
+                      <h3>Today</h3>
+                      <button type="button" class="crm-w__act" data-toast="Viewing Today (8:00 am – 7:00 pm · Live playhead at 2:14 pm)">Day ▾</button>
+                    </header>
+
+                    <div class="crm-gantt-scroll">
+                      <div class="tm">
+                        <!-- 32px Time Axis Header -->
+                        <div class="tm-axis">
+                          <div class="tm-corner">Team and calendar</div>
+                          <div class="tm-track tabular-nums">
+                            <span class="tm-tick" style="left: 0%;">8 am</span>
+                            <span class="tm-tick" style="left: 8.333%;">9 am</span>
+                            <span class="tm-tick" style="left: 16.667%;">10 am</span>
+                            <span class="tm-tick" style="left: 25%;">11 am</span>
+                            <span class="tm-tick" style="left: 33.333%;">12 pm</span>
+                            <span class="tm-tick" style="left: 41.667%;">1 pm</span>
+                            <span class="tm-tag" style="left: 51.944%;">2:14 pm</span>
+                            <span class="tm-tick" style="left: 58.333%;">3 pm</span>
+                            <span class="tm-tick" style="left: 66.667%;">4 pm</span>
+                            <span class="tm-tick" style="left: 75%;">5 pm</span>
+                            <span class="tm-tick" style="left: 83.333%;">6 pm</span>
+                            <span class="tm-tick" style="left: 91.667%;">7 pm</span>
+                          </div>
+                        </div>
+
+                        <!-- 6 x 48px Swimlanes + 2:14 pm Cutout Playhead + 135deg Diagonal Future Hatch -->
+                        <div class="tm-lanes">
+                          <!-- Lane 1: Meetings -->
+                          <div class="tm-lane tm-lane--cal">
+                            <div class="tm-who">
+                              <span class="tm-cal-icon" aria-hidden="true">31</span>
+                              <span>Meetings</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--meet" style="left: 12.5%; width: 2.1%;"></div>
+                              <div class="tm-beside" style="left: calc(14.6% + 8px);">
+                                <span class="tm-bt">Standup</span>
+                              </div>
+
+                              <div class="tm-beside tm-beside--pre" style="right: calc(60.42% + 8px);">
+                                <span class="tm-bt">Northwind call</span>
+                                <span class="tm-bm">Brief ready</span>
+                              </div>
+                              <div class="tm-blk tm-blk--meet" style="left: 39.58%; width: 8.33%;"></div>
+
+                              <div class="tm-blk tm-blk--meet" style="left: 58.33%; width: 9.2%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Board call</span>
+                                  <span class="tm-bm">Brief ready</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Lane 2: Linus -->
+                          <div class="tm-lane">
+                            <div class="tm-who">
+                              <span class="tm-mini-orb tm-mini-orb--linus" aria-hidden="true">••</span>
+                              <span>Linus</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--done" style="left: 0.4%; width: 3.1%;"></div>
+                              <div class="tm-beside" style="left: calc(3.5% + 8px);">
+                                <span class="tm-bt">Morning brief</span>
+                                <span class="tm-bm">Sent to you</span>
+                              </div>
+
+                              <div class="tm-blk tm-blk--done" style="left: 33.33%; width: 10.2%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Board call brief</span>
+                                  <span class="tm-bm">In Files</span>
+                                </div>
+                              </div>
+
+                              <div class="tm-blk tm-blk--run" style="left: 44.6%; width: 7.34%;"></div>
+                              <div class="tm-blk tm-blk--est" style="left: 51.944%; width: 2.6%;"></div>
+                              <div class="tm-beside" style="left: calc(54.55% + 8px);">
+                                <span class="tm-bt">Moving Jordan’s call</span>
+                                <span class="tm-bm">Telling Jordan</span>
+                              </div>
+
+                              <div class="tm-blk tm-blk--sched" style="left: 81.25%; width: 2.5%;"></div>
+                              <div class="tm-beside" style="left: calc(83.75% + 8px);">
+                                <span class="tm-bt tm-bt--muted">Evening wrap</span>
+                                <span class="tm-bm">Every day</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Lane 3: Prospector -->
+                          <div class="tm-lane">
+                            <div class="tm-who">
+                              <span class="tm-mini-orb tm-mini-orb--blue" aria-hidden="true">••</span>
+                              <span>Prospector</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--done-blue" style="left: 8.333%; width: 5.56%;"></div>
+                              <div class="tm-beside" style="left: calc(13.9% + 8px);">
+                                <span class="tm-bt">Lead list refresh</span>
+                                <span class="tm-bm tabular-nums">+8 leads</span>
+                              </div>
+
+                              <div class="tm-blk tm-blk--run-blue" style="left: 47.22%; width: 4.72%;"></div>
+                              <div class="tm-blk tm-blk--est-blue" style="left: 51.944%; width: 4.9%;"></div>
+                              <div class="tm-beside" style="left: calc(56.85% + 8px);">
+                                <span class="tm-bt">20 Toronto founders</span>
+                                <span class="tm-bm tabular-nums">12 of 20</span>
+                              </div>
+
+                              <div class="tm-blk tm-blk--sched-blue" style="left: 75%; width: 4.17%;"></div>
+                              <div class="tm-beside" style="left: calc(79.17% + 8px);">
+                                <span class="tm-bt tm-bt--muted">Follow up on replies</span>
+                                <span class="tm-bm">Every day</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Lane 4: Deal desk -->
+                          <div class="tm-lane">
+                            <div class="tm-who">
+                              <span class="tm-mini-orb tm-mini-orb--blue" aria-hidden="true">••</span>
+                              <span>Deal desk</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--done-blue" style="left: 16.667%; width: 4.86%;"></div>
+                              <div class="tm-beside" style="left: calc(21.53% + 8px);">
+                                <span class="tm-bt">Northwind quote</span>
+                                <span class="tm-bm">Sent</span>
+                              </div>
+
+                              <div class="tm-blk tm-blk--wait" id="gantt-larkspur-blk" style="left: 35.28%; width: 16.66%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Larkspur quote</span>
+                                  <span class="tm-bm tabular-nums">Waiting on you · 2h</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Lane 5: Ledger -->
+                          <div class="tm-lane">
+                            <div class="tm-who">
+                              <span class="tm-mini-orb tm-mini-orb--cyan" aria-hidden="true">••</span>
+                              <span>Ledger</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--done-cyan" style="left: 0.4%; width: 9.4%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Chased 3 invoices</span>
+                                  <span class="tm-bm">A week late</span>
+                                </div>
+                              </div>
+
+                              <div class="tm-blk tm-blk--wait" style="left: 10.8%; width: 41.14%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Acme and Globex</span>
+                                  <span class="tm-bm tabular-nums">Waiting on you · 5h</span>
+                                </div>
+                              </div>
+
+                              <div class="tm-blk tm-blk--sched-cyan" style="left: 83.33%; width: 4.17%;"></div>
+                              <div class="tm-beside" style="left: calc(87.5% + 8px);">
+                                <span class="tm-bt tm-bt--muted">Daily close</span>
+                                <span class="tm-bm">Weekdays</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Lane 6: Writer -->
+                          <div class="tm-lane">
+                            <div class="tm-who">
+                              <span class="tm-mini-orb tm-mini-orb--pink" aria-hidden="true">••</span>
+                              <span>Writer</span>
+                            </div>
+                            <div class="tm-track">
+                              <i class="tm-gl" style="left: 8.333%;"></i><i class="tm-gl" style="left: 16.667%;"></i><i class="tm-gl" style="left: 25%;"></i><i class="tm-gl" style="left: 33.333%;"></i><i class="tm-gl" style="left: 41.667%;"></i><i class="tm-gl" style="left: 50%;"></i><i class="tm-gl" style="left: 58.333%;"></i><i class="tm-gl" style="left: 66.667%;"></i><i class="tm-gl" style="left: 75%;"></i><i class="tm-gl" style="left: 83.333%;"></i><i class="tm-gl" style="left: 91.667%;"></i>
+                              <span class="tm-future" style="left: 51.944%;"></span>
+                              <span class="tm-now" style="left: 51.944%;"></span>
+
+                              <div class="tm-blk tm-blk--done-pink" style="left: 13.89%; width: 11.1%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Customer notes</span>
+                                  <span class="tm-bm tabular-nums">3 drafted</span>
+                                </div>
+                              </div>
+
+                              <div class="tm-blk tm-blk--wait" style="left: 26.94%; width: 25%;">
+                                <div class="tm-in">
+                                  <span class="tm-bt">Weekly update</span>
+                                  <span class="tm-bm tabular-nums">Waiting on you · 3h</span>
+                                </div>
+                              </div>
+
+                              <div class="tm-blk tm-blk--sched-pink" style="left: 66.67%; width: 3.33%;"></div>
+                              <div class="tm-beside" style="left: calc(70% + 8px);">
+                                <span class="tm-bt tm-bt--muted">Post to #customers</span>
+                                <span class="tm-bm">After you approve</span>
+                              </div>
+                            </div>
+                          </div>
+
                         </div>
                       </div>
                     </div>
+                  </section>
 
-                    <div class="triage-card triage-card--done" data-search-text="synced 19 hubspot renewal dates">
-                      <div class="triage-card__row">
-                        <span class="handled-badge handled-badge--blue" aria-hidden="true">✓</span>
-                        <div class="triage-card__meta">
-                          <strong>Synced 19 HubSpot renewal dates</strong>
-                          <span>Deal desk · 8:15 am</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
+                </div>
               </div>
             </div>
           </div>

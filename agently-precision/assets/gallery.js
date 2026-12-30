@@ -135,6 +135,7 @@
     currentIdx = (index + cards.length) % cards.length;
     const card = cards[currentIdx];
     const img = card.querySelector('.ag-board-img');
+    const numBadge = card.querySelector('.ag-board-num');
     const title = card.querySelector('.ag-board-title');
     const desc = card.querySelector('.ag-board-desc');
     const file = card.querySelector('.ag-board-file');
@@ -143,7 +144,8 @@
     lbImg.alt = img ? img.getAttribute('alt') : '';
     lbImg.classList.remove('is-retina-zoom');
     if (lbZoom) lbZoom.textContent = '1:1 Retina';
-    if (lbNum) lbNum.textContent = String(currentIdx + 1).padStart(2, '0') + ' / 0' + cards.length;
+    const boardId = numBadge ? numBadge.textContent.trim() : String(currentIdx + 1).padStart(2, '0');
+    if (lbNum) lbNum.textContent = 'Board ' + boardId + ' · ' + (currentIdx + 1) + '/' + cards.length;
     if (lbTitle && title) lbTitle.textContent = title.textContent;
     if (lbDesc && desc) lbDesc.textContent = desc.textContent;
     if (lbFile && file) lbFile.textContent = file.textContent;

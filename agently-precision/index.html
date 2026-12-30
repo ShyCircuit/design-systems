@@ -31,7 +31,7 @@
       <nav class="suite-switcher__nav" aria-label="Agently System Pages">
         <a href="./index.html" class="suite-switcher__link active is-active" aria-current="page">01 · Crispness &amp; Component Lab</a>
         <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Agently Stage &amp; Landing</a>
-        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Desktop App &amp; 4 Looks</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Brightfield CRM &amp; 4 Looks</a>
         <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Reference Boards</a>
       </nav>
 
@@ -234,6 +234,7 @@
         <a href="#components" class="lab-jump-pill">04 · Buttons &amp; Tray</a>
         <a href="#bento-primitives" class="lab-jump-pill">05 · Quota &amp; Gen-UI</a>
         <a href="#disclosures" class="lab-jump-pill">06 · Native Disclosures</a>
+        <a href="#crm-primitives" class="lab-jump-pill">07 · CRM &amp; Gantt</a>
       </nav>
 
       <div class="ag-segs" role="group" aria-label="Swatch Copy Format">
@@ -1239,7 +1240,7 @@
     <!-- ===================================================================
          06 · Concentric Newsletter Pill, Native <details> FAQ & Native <dialog>
          =================================================================== -->
-    <section id="disclosures" class="ag-section" style="box-shadow: none;" aria-labelledby="title-disclosures">
+    <section id="disclosures" class="ag-section" aria-labelledby="title-disclosures">
       <div class="ag-wrap">
         <div class="ag-section__head">
           <div class="ag-section__copy">
@@ -1347,6 +1348,700 @@
   &lt;summary&gt;Question title &lt;span class="se-pm"&gt;+&lt;/span&gt;&lt;/summary&gt;
   &lt;div class="se-q__body"&gt;Answer content...&lt;/div&gt;
 &lt;/details&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07 · Brightfield CRM & Gantt Primitives
+         =================================================================== -->
+    <section id="crm-primitives" class="ag-section" style="box-shadow: none;" aria-labelledby="title-crm-primitives">
+      <div class="ag-wrap">
+        <div class="ag-section__head">
+          <div class="ag-section__copy">
+            <div class="ag-eyebrow-row">
+              <span class="ag-step-pill">07</span>
+              <span class="ag-eyebrow">Brightfield Executive CRM Forensics</span>
+            </div>
+            <h2 id="title-crm-primitives" class="ag-h2">Brightfield CRM &amp; Gantt Primitives.</h2>
+            <p class="ag-sub">
+              Zero-shadow <code>#202020</code> flush panels, single-box amber triage focus over unboxed rows, distinct geometric agent silhouettes with <code>14×14</code> corner app badges, <code>2:14 pm</code> cutout-halo Gantt swimlanes, and <code>16:10</code> scaled CRM artifacts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Specimen 7A: Single-Box Amber Triage Focus vs Flat Unboxed CRM Rows -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">1 · Single-Box Amber Triage Focus vs Flat Unboxed CRM Rows (.li.lead + 6 Agent Silhouettes)</h3>
+              <span class="comp-panel__badge">--crm-lead-ring · Click any row to focus</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" id="btn-reset-crm-triage" class="ag-app-btn">Reset Triage</button>
+              <button type="button" class="ag-app-btn" data-copy-code="code-crm-triage" data-code-label="CRM Single-Box Triage HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-crm-triage" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well" style="background: var(--f-ground);">
+            <div class="crm-triage-split">
+              <!-- Left: Needs You 6 (Only 1 row boxed in warm amber!) -->
+              <article class="crm-w" aria-label="Needs you 6 Single-Box Triage Specimen">
+                <div class="crm-w__hd">
+                  <h4 class="crm-w__title">
+                    <span>Needs you</span>
+                    <span id="crm-needs-count" class="crm-w__count tabular-nums">6</span>
+                  </h4>
+                  <span class="crm-w__count">Click any unboxed row to transfer focus</span>
+                </div>
+
+                <div class="crm-w__bd">
+                  <!-- Row 1: Deal desk (Folded Contract #3E90E0) + Gmail 14x14 Badge -->
+                  <div class="crm-li is-lead" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <path d="M10 5h19l10 10v27a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3E90E0"/>
+                        <path d="M29 5v10h10z" fill="rgba(10,10,12,0.24)"/>
+                        <ellipse cx="18.5" cy="24" rx="2.4" ry="3.4" fill="#141416"/>
+                        <ellipse cx="27.5" cy="24" rx="2.4" ry="3.4" fill="#141416"/>
+                        <ellipse cx="15" cy="28.5" rx="3.3" ry="2.1" fill="#E8BA8A"/>
+                        <ellipse cx="31" cy="28.5" rx="3.3" ry="2.1" fill="#E8BA8A"/>
+                      </svg>
+                      <span class="nv-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M3 6l9 7 9-7v12H3V6z" stroke="#EA4335" stroke-width="2.6" stroke-linejoin="round"/></svg>
+                      </span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Send Rosa Bell the Larkspur quote</span>
+                      <span class="crm-li__sub">Deal desk · Larkspur Clinics · $15,120 a year</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">2h</time>
+                  </div>
+
+                  <!-- Row 2: Writer (Fountain Pen Nib Teardrop #EA7FB4) + Slack Badge -->
+                  <div class="crm-li" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <path d="M24 3c8 6.5 15 14.5 15 23.5A15 15 0 0 1 9 26.5C9 17.5 16 9.5 24 3z" fill="#EA7FB4"/>
+                        <line x1="24" y1="4" x2="24" y2="15" stroke="rgba(10,10,12,0.28)" stroke-width="2"/>
+                        <ellipse cx="19.5" cy="26" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="28.5" cy="26" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="16" cy="30.2" rx="3.2" ry="2" fill="#E8BA8A"/>
+                        <ellipse cx="32" cy="30.2" rx="3.2" ry="2" fill="#E8BA8A"/>
+                      </svg>
+                      <span class="nv-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="#36C5F0"/><circle cx="16" cy="8" r="3" fill="#2EB67D"/><circle cx="8" cy="16" r="3" fill="#E01E5A"/><circle cx="16" cy="16" r="3" fill="#ECB22E"/></svg>
+                      </span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Approve the weekly update</span>
+                      <span class="crm-li__sub">Writer · goes to #customers at 4</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">3h</time>
+                  </div>
+
+                  <!-- Row 3: Ledger (Serrated Receipt #0EC6E1) + Stripe 'S' Badge -->
+                  <div class="crm-li" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <path d="M10 5h28a2 2 0 0 1 2 2v36l-4.5-3.5L31 43l-4.5-3.5L22 43l-4.5-3.5L13 43l-5-3.5V7a2 2 0 0 1 2-2z" fill="#0EC6E1"/>
+                        <ellipse cx="19.5" cy="22" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="28.5" cy="22" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="16" cy="26.5" rx="3.2" ry="2" fill="#E8BA8A"/>
+                        <ellipse cx="32" cy="26.5" rx="3.2" ry="2" fill="#E8BA8A"/>
+                      </svg>
+                      <span class="nv-badge nv-badge--dark" style="font-size: 9px; font-weight: 700;">S</span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Two invoices are 30 days late</span>
+                      <span class="crm-li__sub">Ledger · Acme and Globex · $6,050</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">5h</time>
+                  </div>
+
+                  <!-- Row 4: Linus (Dark Iridescent Orb + #F7F5FF Eyes) + HubSpot Badge -->
+                  <div class="crm-li" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="19" fill="#141418" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                        <ellipse cx="19.5" cy="23" rx="2.5" ry="3.5" fill="#F7F5FF"/>
+                        <ellipse cx="28.5" cy="23" rx="2.5" ry="3.5" fill="#F7F5FF"/>
+                        <ellipse cx="15.5" cy="27.5" rx="3.2" ry="2" fill="#E8BA8A"/>
+                        <ellipse cx="32.5" cy="27.5" rx="3.2" ry="2" fill="#E8BA8A"/>
+                      </svg>
+                      <span class="nv-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#FF7A59"/></svg>
+                      </span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Northwind’s security review</span>
+                      <span class="crm-li__sub">Linus · found last year’s answers</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">1d</time>
+                  </div>
+
+                  <!-- Row 5: Analyst (270deg Pie Circle #0FC1B2 + Detached Slice) + Slides Badge -->
+                  <div class="crm-li" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <path d="M23 25V7a18 18 0 1 0 18 18H23z" fill="#0FC1B2"/>
+                        <path d="M27 21V5a16 16 0 0 1 16 16H27z" fill="#9BE9DE"/>
+                        <ellipse cx="18.5" cy="26" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="27" cy="26" rx="2.3" ry="3.2" fill="#141416"/>
+                      </svg>
+                      <span class="nv-badge">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #F4B400;"></span>
+                      </span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Fix slide 4 before the board call</span>
+                      <span class="crm-li__sub">Analyst · it still shows September</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">1d</time>
+                  </div>
+
+                  <!-- Row 6: Support (Lifering Donut #C765A3) + Linear Badge -->
+                  <div class="crm-li" data-crm-triage-row role="button" tabindex="0">
+                    <span class="nv-av" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="18" fill="#C765A3"/>
+                        <path d="M11 11l6 6m14 14l6 6M37 11l-6 6M17 31l-6 6" stroke="#E0A7C8" stroke-width="3.2"/>
+                        <ellipse cx="19.5" cy="24" rx="2.3" ry="3.2" fill="#141416"/>
+                        <ellipse cx="28.5" cy="24" rx="2.3" ry="3.2" fill="#141416"/>
+                      </svg>
+                      <span class="nv-badge">
+                        <span style="width: 8px; height: 8px; border-radius: 99px; background: #5E6AD2;"></span>
+                      </span>
+                    </span>
+                    <div class="crm-li__tx">
+                      <span class="crm-li__title">Three customer bugs are open</span>
+                      <span class="crm-li__sub">Support · two came from Fresh Thyme</span>
+                      <div class="crm-li__acts">
+                        <button type="button" class="crm-pill-btn crm-pill-btn--primary" data-crm-approve>Approve and send</button>
+                        <button type="button" class="crm-pill-btn crm-pill-btn--secondary" data-crm-review>Review</button>
+                      </div>
+                    </div>
+                    <time class="crm-li__time tabular-nums">2d</time>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Right Companion: Working Now (Shimmer + 48x4 Bar) & Handled (Happy ^ ^ Eyes + Muted Check) -->
+              <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <article class="crm-w" aria-label="Working now 3 Shimmer Specimen">
+                  <div class="crm-w__hd">
+                    <h4 class="crm-w__title"><span>Working now</span><span class="crm-w__count tabular-nums">3</span></h4>
+                  </div>
+                  <div class="crm-w__bd">
+                    <div class="crm-li" style="cursor: default;">
+                      <span class="nv-av" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 48 48">
+                          <circle cx="24" cy="24" r="18" fill="#141418" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                          <ellipse cx="21" cy="24" rx="2.4" ry="3.3" fill="#F7F5FF"/>
+                          <ellipse cx="30" cy="24" rx="2.4" ry="3.3" fill="#F7F5FF"/>
+                        </svg>
+                      </span>
+                      <div class="crm-li__tx">
+                        <span class="crm-li__title" style="font-weight: 510;">Linus</span>
+                        <span class="crm-li__sub crm-shimmer">Moving Jordan’s call to Friday</span>
+                      </div>
+                      <span class="crm-pbar" aria-hidden="true"><i style="width: 80%;"></i></span>
+                    </div>
+
+                    <div class="crm-li" style="cursor: default;">
+                      <span class="nv-av" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 48 48">
+                          <circle cx="22" cy="22" r="15" fill="#3E90E0"/>
+                          <path d="M33 33l9 9" stroke="#135490" stroke-width="6" stroke-linecap="round"/>
+                          <ellipse cx="19" cy="22" rx="2.2" ry="3" fill="#141416"/>
+                          <ellipse cx="26.5" cy="22" rx="2.2" ry="3" fill="#141416"/>
+                        </svg>
+                      </span>
+                      <div class="crm-li__tx">
+                        <span class="crm-li__title" style="font-weight: 510;">Prospector</span>
+                        <span class="crm-li__sub crm-shimmer">Toronto founders · 12 of 20</span>
+                      </div>
+                      <span class="crm-pbar" aria-hidden="true"><i style="width: 60%;"></i></span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="crm-w" aria-label="Handled 31 Happy Eyes Specimen">
+                  <div class="crm-w__hd">
+                    <h4 class="crm-w__title"><span>Handled</span><span class="crm-w__count tabular-nums">31</span></h4>
+                    <span class="crm-w__act">All</span>
+                  </div>
+                  <div class="crm-w__bd">
+                    <div class="crm-li" style="cursor: default;">
+                      <span class="nv-av" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 48 48">
+                          <path d="M10 5h28a2 2 0 0 1 2 2v36l-5-4-5 4-5-4-5 4-5-4-5 4V7a2 2 0 0 1 2-2z" fill="#0EC6E1"/>
+                          <path d="M16.9 21q2.6-4 5.2 0M25.9 21q2.6-4 5.2 0" fill="none" stroke="#141416" stroke-width="2.3" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <div class="crm-li__tx">
+                        <span class="crm-li__title">Chased 3 overdue invoices</span>
+                        <span class="crm-li__sub">Ledger · 9:10 am</span>
+                      </div>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--f-tx3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-crm-triage" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Single-Box Amber Lead Focus (.crm-li.is-lead) + Overlapped 14×14 App Badge</span>
+              <span>Zero inner-card clutter</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-crm-triage">&lt;!-- ONLY the top blocking item gets the warm champagne-amber 1px inset ring --&gt;
+&lt;div class="crm-li is-lead"&gt;
+  &lt;span class="nv-av"&gt;
+    &lt;!-- 28x28 Agent Silhouette SVG + 14x14 App Integration Corner Badge --&gt;
+    &lt;span class="nv-badge"&gt;M&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;div class="crm-li__tx"&gt;
+    &lt;span class="crm-li__title"&gt;Send Rosa Bell the Larkspur quote&lt;/span&gt;
+    &lt;span class="crm-li__sub"&gt;Deal desk · Larkspur Clinics · $15,120 a year&lt;/span&gt;
+    &lt;div class="crm-li__acts"&gt;
+      &lt;button class="crm-pill-btn crm-pill-btn--primary"&gt;Approve and send&lt;/button&gt;
+      &lt;button class="crm-pill-btn crm-pill-btn--secondary"&gt;Review&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;time class="crm-li__time tabular-nums"&gt;2h&lt;/time&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Specimen 7B: CRM Executive Telemetry Pair ([S] Revenue $84.2k + Site Health 92) -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">2 · CRM Executive Telemetry Pair ([S] Revenue $84.2k 12-Bar Chart + Site Health 92 Gauge)</h3>
+              <span class="comp-panel__badge">22% Chalk Bars → #F5F5F4 Peak</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" class="ag-app-btn" data-copy-code="code-crm-telemetry" data-code-label="CRM Revenue &amp; Site Health HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-crm-telemetry" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well" style="background: var(--f-ground);">
+            <div class="crm-telemetry-grid">
+              <!-- [S] Revenue $84.2k Stepped 12-Bar Chart -->
+              <article class="crm-w" aria-label="Stripe Revenue Stepped 12-Month Chart">
+                <div class="crm-w__hd">
+                  <h4 class="crm-w__title">
+                    <span style="width: 16px; height: 16px; border-radius: 4px; background: #3A3A38; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;">S</span>
+                    <span>Revenue</span>
+                  </h4>
+                </div>
+                <div class="crm-w__bd">
+                  <div class="crm-fig">
+                    <span id="crm-rev-num" class="crm-fig__num tabular-nums">$84.2k</span>
+                    <div class="crm-fig__sub">
+                      <span id="crm-rev-sub">October revenue</span>
+                      <span class="crm-fig__up tabular-nums">+9%</span>
+                    </div>
+                  </div>
+
+                  <div class="crm-rev-cols" role="group" aria-label="12-Month Stepped Revenue Bars">
+                    <button type="button" class="crm-rev-col" data-rev-month="November revenue" data-rev-val="$52.1k"><span class="crm-rev-bar" style="height: 61.9%;"></span><span class="crm-rev-lbl">N</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="December revenue" data-rev-val="$55.0k"><span class="crm-rev-bar" style="height: 65.3%;"></span><span class="crm-rev-lbl">D</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="January revenue" data-rev-val="$57.8k"><span class="crm-rev-bar" style="height: 68.7%;"></span><span class="crm-rev-lbl">J</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="February revenue" data-rev-val="$58.9k"><span class="crm-rev-bar" style="height: 70.0%;"></span><span class="crm-rev-lbl">F</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="March revenue" data-rev-val="$61.2k"><span class="crm-rev-bar" style="height: 72.7%;"></span><span class="crm-rev-lbl">M</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="April revenue" data-rev-val="$63.0k"><span class="crm-rev-bar" style="height: 74.8%;"></span><span class="crm-rev-lbl">A</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="May revenue" data-rev-val="$66.4k"><span class="crm-rev-bar" style="height: 78.9%;"></span><span class="crm-rev-lbl">M</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="June revenue" data-rev-val="$69.1k"><span class="crm-rev-bar" style="height: 82.1%;"></span><span class="crm-rev-lbl">J</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="July revenue" data-rev-val="$71.5k"><span class="crm-rev-bar" style="height: 84.9%;"></span><span class="crm-rev-lbl">J</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="August revenue" data-rev-val="$74.0k"><span class="crm-rev-bar" style="height: 87.9%;"></span><span class="crm-rev-lbl">A</span></button>
+                    <button type="button" class="crm-rev-col" data-rev-month="September revenue" data-rev-val="$77.2k"><span class="crm-rev-bar" style="height: 91.7%;"></span><span class="crm-rev-lbl">S</span></button>
+                    <button type="button" class="crm-rev-col is-peak" data-rev-month="October revenue" data-rev-val="$84.2k"><span class="crm-rev-bar" style="height: 100%;"></span><span class="crm-rev-lbl">O</span></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Site Health 92 SVG Ring Gauge (64x64, r=27) -->
+              <article class="crm-w" aria-label="Site Health 92 Ring Gauge">
+                <div class="crm-w__hd">
+                  <h4 class="crm-w__title">Site health</h4>
+                </div>
+                <div class="crm-health-body">
+                  <div class="crm-ring-64">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                      <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5"/>
+                      <circle cx="32" cy="32" r="27" fill="none" stroke="var(--f-tx)" stroke-width="5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="13.6"/>
+                    </svg>
+                    <span class="crm-ring-64__val tabular-nums">92</span>
+                  </div>
+
+                  <div class="crm-checks">
+                    <div class="crm-checks__row">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--f-tx3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span>Loads in 1.2s</span>
+                    </div>
+                    <div class="crm-checks__row crm-checks__warn">
+                      <span style="width: 6px; height: 6px; border-radius: 99px; background: var(--f-ask); margin-inline: 4px;" aria-hidden="true"></span>
+                      <span>2 images missing alt text</span>
+                    </div>
+                    <div class="crm-checks__row">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--f-tx3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span>Search basics</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="drawer-crm-telemetry" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Stepped 12-Bar Revenue Chart &amp; 64×64 (r=27) Site Health Gauge Markup</span>
+              <span>border-radius: 4px 4px 2px 2px</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-crm-telemetry">&lt;!-- 64x64 r=27 SVG Ring Gauge (C = 169.646, 92% = dashoffset 13.6) --&gt;
+&lt;div class="crm-ring-64"&gt;
+  &lt;svg viewBox="0 0 64 64"&gt;
+    &lt;circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/&gt;
+    &lt;circle cx="32" cy="32" r="27" fill="none" stroke="var(--f-tx)" stroke-width="5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="13.6"/&gt;
+  &lt;/svg&gt;
+  &lt;span class="crm-ring-64__val tabular-nums"&gt;92&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Specimen 7C: Multi-Lane CRM Gantt Swimlane Specimen (Today · 8 am – 7 pm) -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">3 · Multi-Lane CRM Gantt Swimlane (Today · 8 am – 7 pm · 2:14 pm Cutout Playhead &amp; 135° Hatch)</h3>
+              <span class="comp-panel__badge">156px Gutter · 6 × 48px Lanes</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" id="btn-toggle-gantt-hue" class="ag-app-btn" aria-pressed="true">Agent colours: Their own</button>
+              <button type="button" class="ag-app-btn" data-copy-code="code-crm-gantt" data-code-label="CRM 6-Lane Gantt HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-crm-gantt" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well" style="background: var(--f-ground); padding: 1rem;">
+            <article class="crm-w" aria-label="Today 6-Lane CRM and Agent Gantt Schedule">
+              <div class="crm-w__hd">
+                <h4 class="crm-w__title">Today</h4>
+                <span class="crm-w__act">Day ▾</span>
+              </div>
+
+              <div class="crm-gantt-scroll">
+                <div id="crm-gantt-board" class="tm-board" data-hue="on">
+                  <!-- 32px Time Axis (8 am -> 7 pm, 12-hour = 720-minute space) -->
+                  <div class="tm-axis">
+                    <div class="tm-corner">Team and calendar</div>
+                    <div class="tm-track tabular-nums">
+                      <span class="tm-tick" style="left: 0%;">8 am</span>
+                      <span class="tm-tick" style="left: 8.333%;">9 am</span>
+                      <span class="tm-tick" style="left: 16.667%;">10 am</span>
+                      <span class="tm-tick" style="left: 25%;">11 am</span>
+                      <span class="tm-tick" style="left: 33.333%;">12 pm</span>
+                      <span class="tm-tick" style="left: 41.667%;">1 pm</span>
+                      <span class="tm-tag-now" style="left: 51.944%;">2:14 pm</span>
+                      <span class="tm-tick" style="left: 58.333%;">3 pm</span>
+                      <span class="tm-tick" style="left: 66.667%;">4 pm</span>
+                      <span class="tm-tick" style="left: 75%;">5 pm</span>
+                      <span class="tm-tick" style="left: 83.333%;">6 pm</span>
+                      <span class="tm-tick" style="left: 91.667%;">7 pm</span>
+                    </div>
+                  </div>
+
+                  <!-- 6 x 48px Swimlanes -->
+                  <div class="tm-lanes">
+                    <div class="tm-future-overlay" aria-hidden="true"></div>
+                    <div class="tm-now-line" aria-hidden="true"></div>
+
+                    <!-- Lane 1: Meetings -->
+                    <div class="tm-lane tm-lane--cal">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 4px; background: #3E90E0; color: #FFFFFF; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;">31</span>
+                        <span>Meetings</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--meet" style="left: 12.5%; width: 2.2%;"></div>
+                        <div class="tm-beside" style="left: 15.3%;"><span class="tm-bt">Standup</span></div>
+
+                        <div class="tm-beside tm-beside--pre" style="left: 39.6%;"><span class="tm-bt">Northwind call</span><span class="tm-bm">Brief ready</span></div>
+                        <div class="tm-blk tm-blk--meet" style="left: 39.6%; width: 8.33%;"></div>
+
+                        <div class="tm-blk tm-blk--meet" style="left: 58.33%; width: 8.33%;">
+                          <span class="tm-bt">Board call</span><span class="tm-bm">Brief ready</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Lane 2: Linus -->
+                    <div class="tm-lane">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 99px; background: #141418; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); display: inline-flex; align-items: center; justify-content: center; font-size: 8px; color: #F7F5FF;">••</span>
+                        <span>Linus</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--done" style="left: 0%; width: 2.8%;"></div>
+                        <div class="tm-beside" style="left: 3.5%;"><span class="tm-bt">Morning brief</span><span class="tm-bm">Sent to you</span></div>
+
+                        <div class="tm-blk tm-blk--done" style="left: 33.33%; width: 10%;">
+                          <span class="tm-bt">Board call brief</span><span class="tm-bm">In Files</span>
+                        </div>
+
+                        <div class="tm-blk tm-blk--run" style="left: 44.44%; width: 7.5%;"></div>
+                        <div class="tm-blk tm-blk--est" style="left: 51.944%; width: 2.3%;"></div>
+                        <div class="tm-beside" style="left: 55%;"><span class="tm-bt">Moving Jordan’s call</span><span class="tm-bm">Telling Jordan</span></div>
+
+                        <div class="tm-blk tm-blk--sched" style="left: 81.25%; width: 2.2%;"></div>
+                        <div class="tm-beside" style="left: 84.2%;"><span class="tm-bt">Evening wrap</span><span class="tm-bm">Every day</span></div>
+                      </div>
+                    </div>
+
+                    <!-- Lane 3: Prospector (#3E90E0) -->
+                    <div class="tm-lane">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 99px; background: #3E90E0; display: inline-block;"></span>
+                        <span>Prospector</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--done tm-blk--blue-done" style="left: 8.33%; width: 5.55%;"></div>
+                        <div class="tm-beside" style="left: 14.6%;"><span class="tm-bt">Lead list refresh</span><span class="tm-bm">+8 leads</span></div>
+
+                        <div class="tm-blk tm-blk--run tm-blk--blue-run" style="left: 47.22%; width: 4.72%;"></div>
+                        <div class="tm-blk tm-blk--est tm-blk--blue-est" style="left: 51.944%; width: 5%;"></div>
+                        <div class="tm-beside" style="left: 57.6%;"><span class="tm-bt">20 Toronto founders</span><span class="tm-bm tabular-nums">12 of 20</span></div>
+
+                        <div class="tm-blk tm-blk--sched tm-blk--blue-sched" style="left: 75%; width: 4.16%;"></div>
+                        <div class="tm-beside" style="left: 79.9%;"><span class="tm-bt">Follow up on replies</span><span class="tm-bm">Every day</span></div>
+                      </div>
+                    </div>
+
+                    <!-- Lane 4: Deal desk (#3E90E0 + Amber .wait) -->
+                    <div class="tm-lane">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 4px; background: #3E90E0; display: inline-block;"></span>
+                        <span>Deal desk</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--done tm-blk--blue-done" style="left: 16.67%; width: 4.86%;"></div>
+                        <div class="tm-beside" style="left: 22.3%;"><span class="tm-bt">Northwind quote</span><span class="tm-bm">Sent</span></div>
+
+                        <div class="tm-blk tm-blk--wait" style="left: 35.28%; width: 16.66%;">
+                          <span class="tm-bt">Larkspur quote</span><span class="tm-bm tabular-nums">Waiting on you · 2h</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Lane 5: Ledger (#0EC6E1 + Amber .wait) -->
+                    <div class="tm-lane">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 4px; background: #0EC6E1; display: inline-block;"></span>
+                        <span>Ledger</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--done tm-blk--cyan-done" style="left: 0%; width: 9.72%;">
+                          <span class="tm-bt">Chased 3 invoices</span><span class="tm-bm">A week late</span>
+                        </div>
+
+                        <div class="tm-blk tm-blk--wait" style="left: 10.28%; width: 41.66%;">
+                          <span class="tm-bt">Acme and Globex</span><span class="tm-bm tabular-nums">Waiting on you · 5h</span>
+                        </div>
+
+                        <div class="tm-blk tm-blk--sched tm-blk--cyan-sched" style="left: 83.33%; width: 4.16%;"></div>
+                        <div class="tm-beside" style="left: 88.2%;"><span class="tm-bt">Daily close</span><span class="tm-bm">Weekdays</span></div>
+                      </div>
+                    </div>
+
+                    <!-- Lane 6: Writer (#EA7FB4 + Amber .wait) -->
+                    <div class="tm-lane">
+                      <div class="tm-who">
+                        <span style="width: 18px; height: 18px; border-radius: 99px; background: #EA7FB4; display: inline-block;"></span>
+                        <span>Writer</span>
+                      </div>
+                      <div class="tm-track">
+                        <div class="tm-blk tm-blk--done tm-blk--rose-done" style="left: 13.89%; width: 11.11%;">
+                          <span class="tm-bt">Customer notes</span><span class="tm-bm tabular-nums">3 drafted</span>
+                        </div>
+
+                        <div class="tm-blk tm-blk--wait" style="left: 26.94%; width: 25%;">
+                          <span class="tm-bt">Weekly update</span><span class="tm-bm tabular-nums">Waiting on you · 3h</span>
+                        </div>
+
+                        <div class="tm-blk tm-blk--sched tm-blk--rose-sched" style="left: 66.67%; width: 2.8%;"></div>
+                        <div class="tm-beside" style="left: 70.2%;"><span class="tm-bt">Post to #customers</span><span class="tm-bm">After you approve</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div id="drawer-crm-gantt" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>Multi-Lane CRM Gantt Playhead Halo, 135° Hatched Future Zone &amp; Outside Labels</span>
+              <span>left% = (minutesSince8am / 720) * 100%</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-crm-gantt">&lt;!-- 2:14 pm Inverted Playhead Pill + 2px Cutout-Halo Vertical Line + 135deg Future Hatch --&gt;
+&lt;span class="tm-tag-now" style="left: 51.944%;"&gt;2:14 pm&lt;/span&gt;
+&lt;div class="tm-future-overlay"&gt;&lt;/div&gt;
+&lt;div class="tm-now-line"&gt;&lt;/div&gt;
+
+&lt;!-- Human-Blocking Amber .wait Block --&gt;
+&lt;div class="tm-blk tm-blk--wait" style="left: 35.28%; width: 16.66%;"&gt;
+  &lt;span class="tm-bt"&gt;Larkspur quote&lt;/span&gt;
+  &lt;span class="tm-bm"&gt;Waiting on you · 2h&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Specimen 7D: 16:10 Live-Scaled CRM Artifact Cards & 53-Week OKLCH Activity Heatmap -->
+        <div class="comp-panel">
+          <div class="comp-panel__head">
+            <div class="comp-panel__title-group">
+              <h3 class="comp-panel__title">4 · 16:10 Live-Scaled CRM Artifact Tiles &amp; 53-Week OKLCH Token Activity Heatmap</h3>
+              <span class="comp-panel__badge">Larkspur Quote + CSV + 371-Day Matrix</span>
+            </div>
+            <div class="comp-panel__actions">
+              <button type="button" class="ag-app-btn" data-copy-code="code-crm-artifacts" data-code-label="CRM Artifacts &amp; Heatmap HTML">Copy HTML</button>
+              <button type="button" class="ag-app-btn" data-toggle-drawer="drawer-crm-artifacts" aria-expanded="false">HTML / CSS ▾</button>
+            </div>
+          </div>
+
+          <div class="comp-panel__well" style="background: var(--f-ground);">
+            <!-- Pair of 16:10 CRM Artifact Cards -->
+            <div class="crm-artifacts-pair">
+              <!-- Tile 1: Larkspur Clinics Quote ($15,120/yr) -->
+              <div class="ar-tile">
+                <div class="ar-pv">
+                  <div class="ar-quote-sheet">
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #757572; margin-bottom: 0.35rem;">
+                        <strong>Brightfield</strong>
+                        <span class="tabular-nums">Quote Q-1048</span>
+                      </div>
+                      <strong style="display: block; font-size: 0.92rem; letter-spacing: -0.02em; color: #141413;">Quote for Larkspur Clinics</strong>
+                      <span style="display: block; font-size: 0.62rem; color: #686865; margin-bottom: 0.45rem;">For Rosa Bell · November 23, 2026 · good until Dec 1</span>
+                    </div>
+
+                    <div class="tabular-nums">
+                      <div class="ar-quote-row"><span>Team plan, 12 seats</span><strong>$1,260 a month</strong></div>
+                      <div class="ar-quote-row"><span>Billed yearly, 10% off</span><span>Included</span></div>
+                      <div class="ar-quote-row" style="color: #141413; font-weight: 600;"><span>Total</span><strong>$15,120 a year</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ar-meta">
+                  <div>
+                    <span class="ar-meta__title">Larkspur Clinics quote</span>
+                    <span class="ar-meta__sub">
+                      <span style="width: 10px; height: 10px; border-radius: 2px; background: #3E90E0; display: inline-block;"></span>
+                      <span>artifact · 2h ago</span>
+                    </span>
+                  </div>
+                  <span class="ag-kbd">$15,120/yr</span>
+                </div>
+              </div>
+
+              <!-- Tile 2: Overdue, November 23.csv -->
+              <div class="ar-tile">
+                <div class="ar-pv">
+                  <table class="ar-csv-table tabular-nums">
+                    <thead>
+                      <tr><th>Customer</th><th>Amount</th><th>Late</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Acme</td><td>$4,200</td><td>31 days</td></tr>
+                      <tr><td>Globex</td><td>$1,850</td><td>30 days</td></tr>
+                      <tr><td>Northwind</td><td>$960</td><td>8 days</td></tr>
+                      <tr><td>Halden</td><td>$1,280</td><td>7 days</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ar-meta">
+                  <div>
+                    <span class="ar-meta__title">Overdue, November 23.csv</span>
+                    <span class="ar-meta__sub">
+                      <span style="width: 10px; height: 10px; border-radius: 2px; background: #0EC6E1; display: inline-block;"></span>
+                      <span>csv · 5h ago</span>
+                    </span>
+                  </div>
+                  <span class="ag-kbd">4 accounts</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 53-Week x 7-Day OKLCH Token Activity Heatmap -->
+            <div class="heatmap-card" aria-label="53-Week OKLCH Token Activity Heatmap">
+              <div class="heatmap-card__top">
+                <strong style="font-size: var(--f-t-ui); font-weight: 590;">Tokens by day · 53-Week Activity Matrix (51M total)</strong>
+                <span id="crm-heatmap-readout" class="heatmap-tooltip-pill tabular-nums" aria-live="polite">
+                  Wed, Oct 14 (Peak) · 2.0M tokens · 184 messages · Ledger &amp; 2 more
+                </span>
+              </div>
+
+              <div class="heatmap-scroll">
+                <div class="heatmap-grid-wrap">
+                  <div class="heatmap-days" aria-hidden="true">
+                    <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span>
+                  </div>
+                  <div id="crm-heatmap-matrix" class="heatmap-matrix" role="group" aria-label="Daily token usage dots across 53 weeks"></div>
+                </div>
+              </div>
+
+              <div class="heatmap-legend" aria-hidden="true">
+                <span>Fewer</span>
+                <span class="hm-dot" style="cursor: default;"></span>
+                <span class="hm-dot" data-lv="1" style="cursor: default;"></span>
+                <span class="hm-dot" data-lv="2" style="cursor: default;"></span>
+                <span class="hm-dot" data-lv="3" style="cursor: default;"></span>
+                <span class="hm-dot" data-lv="4" style="cursor: default;"></span>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawer-crm-artifacts" class="code-drawer" hidden>
+            <div class="code-drawer__top">
+              <span>16:10 Live-Scaled CRM Artifact Frame &amp; 53×7 Token Activity Matrix Markup</span>
+              <span>aspect-ratio: 16 / 10</span>
+            </div>
+            <pre class="code-drawer__pre"><code id="code-crm-artifacts">&lt;div class="ar-tile"&gt;
+  &lt;div class="ar-pv"&gt;
+    &lt;div class="ar-quote-sheet"&gt;
+      &lt;strong&gt;Quote for Larkspur Clinics&lt;/strong&gt;
+      &lt;div class="ar-quote-row"&gt;&lt;span&gt;Total&lt;/span&gt;&lt;strong&gt;$15,120 a year&lt;/strong&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;span class="ar-meta__title"&gt;Larkspur Clinics quote&lt;/span&gt;
+&lt;/div&gt;</code></pre>
           </div>
         </div>
 

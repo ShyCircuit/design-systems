@@ -674,6 +674,7 @@ body.ag-lab {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  white-space: nowrap;
   cursor: pointer;
   background: var(--f-fill2);
   color: var(--f-tx);
@@ -885,10 +886,10 @@ body.ag-lab {
 .lab-jump-pill {
   display: inline-flex;
   align-items: center;
-  height: var(--f-h-pill); /* 32px */
-  padding: 0 0.78rem;
+  height: 1.85rem;
+  padding: 0 0.56rem;
   border-radius: var(--f-r-pill);
-  font-size: var(--f-t-meta);
+  font-size: var(--f-t-micro);
   font-weight: var(--fw-app-med);
   letter-spacing: -0.01em;
   color: var(--f-tx3);
@@ -1685,6 +1686,7 @@ body.ag-lab {
 
 .comp-panel__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
 }
@@ -2226,6 +2228,843 @@ body.ag-lab {
 
 .ag-dialog__inner {
   padding: 1.4rem;
+}
+
+/* ---------- 07 · Brightfield CRM & Gantt Primitives ---------- */
+.crm-triage-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+/* Canonical Zero-Shadow #202020 Flush CRM Panel (.crm-w) */
+.crm-w {
+  background: var(--f-card);
+  border-radius: var(--f-r-drawer); /* 16px */
+  box-shadow: inset 0 0 0 1px var(--f-line), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.crm-w__hd {
+  height: 3rem;
+  padding: 0 0.75rem 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.crm-w__title {
+  margin: 0;
+  font-size: var(--f-t-ui);
+  font-weight: var(--fw-app-semi); /* 590 */
+  letter-spacing: -0.006em;
+  color: var(--f-tx);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crm-w__count {
+  font-size: var(--f-t-micro);
+  font-weight: var(--fw-regular);
+  color: var(--f-tx4);
+}
+
+.crm-w__act {
+  font-size: var(--f-t-meta);
+  font-weight: var(--fw-app-med);
+  color: var(--f-tx3);
+}
+
+.crm-w__bd {
+  padding: 0 0.5rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single-Box Amber Lead Focus vs Flat Unboxed Zero-Divider CRM Rows */
+.crm-li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem;
+  border-radius: var(--sgm-tile-r); /* 10px */
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms var(--f-ease), box-shadow 150ms var(--f-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crm-li:not(.is-lead):hover {
+    background: var(--f-fill);
+  }
+}
+
+.crm-li.is-lead {
+  align-items: start;
+  padding: 0.75rem 0.55rem;
+  margin-bottom: 0.25rem;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--f-ask) 38%, transparent);
+}
+
+.crm-li.is-resolved {
+  opacity: 0.48;
+}
+
+.crm-li__tx {
+  min-width: 0;
+  font-size: var(--f-t-ui);
+  line-height: 1.42;
+}
+
+.crm-li__title {
+  display: block;
+  font-weight: var(--fw-regular);
+  color: var(--f-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-li.is-lead .crm-li__title {
+  font-weight: var(--fw-app-med); /* 510 */
+}
+
+.crm-li__sub {
+  display: block;
+  font-size: var(--f-t-micro);
+  line-height: 1.35;
+  color: var(--f-tx3);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-li__time {
+  font-size: var(--f-t-micro);
+  color: var(--f-tx4);
+}
+
+.crm-li__acts {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.crm-li.is-lead .crm-li__acts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.crm-pill-btn {
+  appearance: none;
+  border: 0;
+  height: 1.75rem; /* 28px */
+  padding: 0 0.78rem;
+  border-radius: var(--f-r-pill);
+  font-family: var(--f-font);
+  font-size: var(--f-t-meta);
+  font-weight: var(--fw-app-semi); /* 590 */
+  cursor: pointer;
+  transition: filter 140ms ease, transform 90ms ease;
+}
+
+.crm-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.crm-pill-btn--primary {
+  background: var(--f-inv);
+  color: var(--f-on-inv);
+}
+
+.crm-pill-btn--secondary {
+  background: var(--f-sys);
+  color: var(--f-tx);
+}
+
+/* 28x28 Agent Character Silhouette + Overlapped 14x14 Bottom-Right App Badge */
+.nv-av {
+  position: relative;
+  width: 1.75rem; /* 28px */
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nv-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 0.875rem; /* 14px */
+  height: 0.875rem;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1.5px var(--f-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nv-badge--dark {
+  background: #3A3A38;
+  color: #FFFFFF;
+}
+
+/* Working Now Text Shimmer Wave (2.6s) & 48x4px Progress Bar */
+.crm-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--f-tx3) 0%,
+    var(--f-tx3) 38%,
+    var(--f-tx) 50%,
+    var(--f-tx3) 62%,
+    var(--f-tx3) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: crmShimmer 2.6s linear infinite;
+}
+
+@keyframes crmShimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: -150% 0; }
+}
+
+.crm-pbar {
+  width: 3rem; /* 48px */
+  height: 4px;
+  border-radius: var(--f-r-pill);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.crm-pbar > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--f-r-pill);
+  background: var(--f-tx);
+}
+
+/* Telemetry Pair: [S] Revenue $84.2k 12-Bar Chart & Site Health 92 Ring Gauge */
+.crm-telemetry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 0.85rem;
+}
+
+.crm-fig {
+  padding: 0.15rem 0.55rem 0;
+}
+
+.crm-fig__num {
+  display: block;
+  font-size: 1.875rem; /* 30px */
+  font-weight: var(--fw-app-semi); /* 590 */
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--f-tx);
+}
+
+.crm-fig__sub {
+  margin-top: 0.4rem;
+  font-size: var(--f-t-meta);
+  color: var(--f-tx3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crm-fig__up {
+  color: var(--ok);
+  font-size: var(--f-t-micro);
+  font-weight: var(--fw-app-med);
+}
+
+.crm-rev-cols {
+  height: 7.25rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px;
+  padding: 0.9rem 0.55rem 0.15rem;
+}
+
+.crm-rev-col {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.crm-rev-bar {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--f-tx) 22%, transparent);
+  transition: background-color 150ms var(--f-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crm-rev-col:hover .crm-rev-bar {
+    background: color-mix(in srgb, var(--f-tx) 42%, transparent);
+  }
+}
+
+.crm-rev-col.is-peak .crm-rev-bar {
+  background: var(--f-tx);
+}
+
+.crm-rev-lbl {
+  font-size: 0.6875rem;
+  color: var(--f-tx4);
+}
+
+.crm-rev-col.is-peak .crm-rev-lbl {
+  color: var(--f-tx);
+  font-weight: var(--fw-app-semi);
+}
+
+.crm-health-body {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.5rem 0.75rem 0.95rem;
+}
+
+.crm-ring-64 {
+  position: relative;
+  width: 4rem; /* 64px */
+  height: 4rem;
+  flex-shrink: 0;
+}
+
+.crm-ring-64 svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.crm-ring-64__val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem; /* 20px */
+  font-weight: var(--fw-app-semi); /* 590 */
+  letter-spacing: -0.02em;
+  color: var(--f-tx);
+}
+
+.crm-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--f-t-meta);
+  color: var(--f-tx2);
+  min-width: 0;
+}
+
+.crm-checks__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crm-checks__warn {
+  color: var(--f-ask);
+}
+
+/* Multi-Lane CRM Gantt Swimlane Specimen (Today · 8 am – 7 pm) */
+.crm-gantt-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tm-board {
+  min-width: 54rem; /* 864px minimum so 12h coordinate labels stay razor-crisp on 390px mobile */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--f-line0);
+}
+
+.tm-axis,
+.tm-lane {
+  display: grid;
+  grid-template-columns: 9.75rem minmax(0, 1fr); /* 156px gutter */
+}
+
+.tm-axis {
+  height: 2rem; /* 32px */
+  border-bottom: 1px solid var(--f-line0);
+}
+
+.tm-corner {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem 0 1rem;
+  font-size: var(--f-t-micro);
+  color: var(--f-tx4);
+}
+
+.tm-track {
+  position: relative;
+  min-width: 0;
+}
+
+.tm-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-app-med);
+  color: var(--f-tx4);
+}
+
+.tm-tag-now {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  height: 1.25rem; /* 20px */
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--f-inv);
+  color: var(--f-on-inv);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-app-semi);
+  display: inline-flex;
+  align-items: center;
+  z-index: 4;
+}
+
+.tm-lanes {
+  position: relative;
+}
+
+.tm-lane {
+  height: 3rem; /* 48px */
+  border-bottom: 1px solid var(--f-fill);
+}
+
+.tm-lane:last-child {
+  border-bottom: 0;
+}
+
+.tm-lane--cal {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.tm-who {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.75rem 0 1rem;
+  font-size: var(--f-t-meta);
+  font-weight: var(--fw-app-med);
+  color: var(--f-tx);
+  border-right: 1px solid var(--f-line0);
+}
+
+/* 135deg 6px/12px Diagonal Hatched Future Zone */
+.tm-future-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(9.75rem + (100% - 9.75rem) * 0.51944);
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.025) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* 2px White Playhead Line with 1px #202020 Cutout Halo */
+.tm-now-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(9.75rem + (100% - 9.75rem) * 0.51944);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--f-tx);
+  box-shadow: 0 0 0 1px var(--f-card);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tm-gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--f-fill);
+  pointer-events: none;
+}
+
+/* 32px Event Blocks & States (.meet, .done, .run, .est, .wait, .sched) */
+.tm-blk {
+  position: absolute;
+  top: 50%;
+  height: 2rem; /* 32px */
+  transform: translateY(-50%);
+  border-radius: var(--sm-r-tile); /* 8px */
+  padding: 0 0.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 6px;
+  z-index: 2;
+}
+
+.tm-bt {
+  font-size: var(--f-t-micro);
+  font-weight: var(--fw-app-med);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-bm {
+  font-size: 0.65rem;
+  line-height: 1.15;
+  color: var(--f-tx3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-blk--meet {
+  background: var(--f-fill2);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+}
+
+.tm-blk--done {
+  background: var(--f-raise);
+  color: var(--f-tx2);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+}
+
+.tm-blk--run {
+  background: color-mix(in srgb, var(--f-tx) 15%, transparent);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px var(--f-line2);
+  border-radius: 8px 0 0 8px;
+}
+
+.tm-blk--est {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Agent-Hued Blocks (Prospector/Deal desk #3E90E0, Ledger #0EC6E1, Writer #EA7FB4) */
+.tm-board[data-hue="on"] .tm-blk--blue-done {
+  background: rgba(62, 144, 224, 0.2);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px rgba(62, 144, 224, 0.38);
+}
+
+.tm-board[data-hue="on"] .tm-blk--blue-run {
+  background: rgba(62, 144, 224, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(62, 144, 224, 0.72);
+}
+
+.tm-board[data-hue="on"] .tm-blk--blue-est {
+  box-shadow: inset 0 0 0 1px rgba(62, 144, 224, 0.35);
+}
+
+.tm-board[data-hue="on"] .tm-blk--blue-sched {
+  border-color: rgba(62, 144, 224, 0.55);
+}
+
+.tm-board[data-hue="on"] .tm-blk--cyan-done {
+  background: rgba(14, 198, 225, 0.2);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px rgba(14, 198, 225, 0.38);
+}
+
+.tm-board[data-hue="on"] .tm-blk--cyan-sched {
+  border-color: rgba(14, 198, 225, 0.55);
+}
+
+.tm-board[data-hue="on"] .tm-blk--rose-done {
+  background: rgba(234, 127, 180, 0.2);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px rgba(234, 127, 180, 0.38);
+}
+
+.tm-board[data-hue="on"] .tm-blk--rose-sched {
+  border-color: rgba(234, 127, 180, 0.55);
+}
+
+.tm-blk--wait {
+  background: color-mix(in srgb, var(--f-ask) 8%, transparent);
+  color: var(--f-tx);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--f-ask) 42%, transparent);
+}
+
+.tm-blk--wait .tm-bm {
+  color: var(--f-ask);
+}
+
+.tm-blk--sched {
+  background: transparent;
+  color: var(--f-tx3);
+  border: 1px dashed var(--f-line2);
+}
+
+/* Outside .tm-beside & .tm-beside--pre Labels */
+.tm-beside {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.tm-beside--pre {
+  transform: translate(-100%, -50%);
+  text-align: right;
+  padding-right: 0.45rem;
+}
+
+/* 16:10 Live-Scaled CRM Artifact Cards & 53-Week OKLCH Activity Heatmap */
+.crm-artifacts-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.ar-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ar-pv {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--sgm-tile-r); /* 10px */
+  background: var(--f-fill);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  overflow: hidden;
+  padding: 0.85rem 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-quote-sheet {
+  flex: 1;
+  background: #FFFFFF;
+  color: #141413;
+  border-radius: 8px 8px 0 0;
+  padding: 0.75rem 0.9rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  overflow: hidden;
+}
+
+.ar-quote-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.24rem 0;
+  border-top: 1px solid rgba(20, 20, 19, 0.09);
+  color: #41413F;
+}
+
+.ar-csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  background: var(--f-card);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--f-line);
+}
+
+.ar-csv-table th,
+.ar-csv-table td {
+  padding: 0.38rem 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid var(--f-line0);
+}
+
+.ar-csv-table th {
+  background: var(--f-fill2);
+  color: var(--f-tx3);
+  font-weight: var(--fw-app-med);
+}
+
+.ar-csv-table td {
+  color: var(--f-tx2);
+}
+
+.ar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ar-meta__title {
+  display: block;
+  font-size: var(--f-t-ui);
+  font-weight: var(--fw-app-med);
+  color: var(--f-tx);
+}
+
+.ar-meta__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--f-t-micro);
+  color: var(--f-tx3);
+}
+
+/* 53-Week x 7-Day OKLCH Token Activity Heatmap */
+.heatmap-card {
+  background: var(--f-card);
+  border-radius: var(--f-r-drawer);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  padding: 1rem 1.15rem;
+}
+
+.heatmap-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.heatmap-tooltip-pill {
+  font-size: var(--f-t-micro);
+  color: var(--f-tx2);
+  background: var(--f-raise);
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--f-r-pill);
+  box-shadow: inset 0 0 0 1px var(--f-line2);
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 0.25rem;
+}
+
+.heatmap-grid-wrap {
+  min-width: 38rem;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.heatmap-days {
+  display: grid;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  font-size: 0.62rem;
+  color: var(--f-tx4);
+  align-items: center;
+}
+
+.heatmap-matrix {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(7px, 1fr));
+  grid-template-rows: repeat(7, 10px);
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.hm-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--f-fill2);
+  cursor: pointer;
+  transition: transform 100ms ease;
+}
+
+.hm-dot[data-lv="1"] { background: color-mix(in srgb, var(--f-tx) 18%, transparent); }
+.hm-dot[data-lv="2"] { background: color-mix(in srgb, var(--f-tx) 36%, transparent); }
+.hm-dot[data-lv="3"] { background: color-mix(in srgb, var(--f-tx) 62%, transparent); }
+.hm-dot[data-lv="4"] { background: var(--f-tx); }
+
+.hm-dot.is-peak-day {
+  background: var(--f-tx);
+  box-shadow: 0 0 0 2px var(--f-card), 0 0 0 3.5px var(--f-tx);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-dot:hover {
+    transform: scale(1.35);
+  }
+}
+
+.heatmap-legend {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: var(--f-tx4);
+}
+
+@media (width < 62em) {
+  .crm-triage-split,
+  .crm-telemetry-grid,
+  .crm-artifacts-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Dual-Corner Rose-to-Mint Closing Banner & Footer ---------- */

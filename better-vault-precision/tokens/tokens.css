@@ -1,0 +1,942 @@
+/**
+ * ============================================================================
+ * BETTER-VAULT DESIGN SYSTEM (System 03 · better-vault-precision)
+ * Dual-World Token Architecture:
+ *   World A — Ultramarine Chromatic Editorial & Pixel-Night (.marketing)
+ *   World B — Panel UI (@base-ui/react) & Fumadocs Zero-Chroma Perceptual OKLCH
+ *
+ * Forensic Source: https://www.better-vault.dev/ (v0.15.0)
+ * Open-Source Repo: https://github.com/better-vault/better-vault
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+   0. Metric-Matched Local Fallback @font-face Rules (Zero-CLS Offline Support)
+   ---------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Gabarito Fallback";
+  src: local("Arial");
+  ascent-override: 94.81%;
+  descent-override: 26.22%;
+  line-gap-override: 0%;
+  size-adjust: 99.15%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Canonical :root Contract (Typography, World A, World B Light, Geometry)
+   ---------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* --- Quad-Font Optical Stack --- */
+  --font-display: "Gabarito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-pixel: "Pixelify Sans", "Geist Mono", ui-monospace, monospace;
+  --font-hand: "Excalifont", "Aref Ruqaa", "Geist", system-ui, sans-serif;
+
+  /* --- Fluid & Fixed Computed Typography Scale (1440px -> 390px) --- */
+  --text-compare-h1: clamp(44px, 5.2vw, 74.88px);
+  --text-hero-h1: clamp(44px, 5.1vw, 73.44px);
+  --text-subpage-h1: clamp(42px, 4.7vw, 67.68px);
+  --text-pricing-h1: clamp(44px, 4.5vw, 64.8px);
+  --text-plugins-h2: clamp(40px, 4.2vw, 60.5px);
+  --text-usage-num: clamp(44px, 4.5vw, 59px);
+  --text-price-num: clamp(48px, 4.5vw, 53px);
+  --text-section-h2: clamp(34px, 3.3vw, 47.5px);
+  --text-note-h2: clamp(24px, 2.1vw, 29.5px);
+  --text-docs-h1: 28px;
+  --text-bento-h3: 27px;
+  --text-docs-h2: 24px;
+  --text-flashcard: 23px;
+  --text-subhead-h3: 22.5px;
+  --text-lead: 18px;
+  --text-vault-body: 17px;
+  --text-body: 16px;
+  --text-mono-lg: 15px;
+  --text-nav: 14px;
+  --text-btn-sm: 13.5px;
+  --text-code: 13px;
+  --text-micro: 12.5px;
+
+  /* --- Sub-Unit Optical Leading & Tracking Physics --- */
+  --leading-price: 0.90;
+  --leading-subpage: 0.93;
+  --leading-hero: 0.95;
+  --leading-compare: 0.96;
+  --leading-section: 1.00;
+  --leading-bento: 1.03;
+  --leading-note: 1.10;
+  --leading-btn: 1.20;
+  --leading-docs-h2: 1.333;
+  --leading-shiki: 1.43;
+  --leading-body: 1.50;
+  --leading-vault: 1.60;
+  --leading-mcp: 2.00;
+
+  --tracking-usage: -0.04em;
+  --tracking-price: -0.03em;
+  --tracking-note: -0.025em;
+  --tracking-display: -0.02em;
+  --tracking-audio: -0.015em;
+  --tracking-logo: -0.01em;
+  --tracking-answer: -0.005em;
+  --tracking-normal: 0em;
+
+  /* --- World A: Marketing Chromatic Editorial & Pixel-Night Palette --- */
+  --color-ground: #FDFDFD;
+  --color-white: #FFFFFF;
+  --color-surface: #F7F7F7;
+
+  --color-pad: #E3E0FF;
+  --color-lilac: #E3E0FF;
+  --color-pad-deep: #CFCBFF;
+
+  --color-sky: #CFEBFF;
+  --color-ice: #E6F8FF;
+  --color-bird-ice: #CDF6FF;
+  --color-peach: #FFE1D6;
+
+  --color-bird-indigo: #17115C;
+  --color-on-pad: #17115C;
+  --color-night: #150F66;
+  --color-night-deep: #0E0A47;
+
+  --color-ink: #111111;
+  --color-site-muted: #666666;
+  --color-line: #E5E5E5;
+
+  --color-bird-blue: #2B3CFF;
+  --color-bird-azure: #2F8BFF;
+  --color-bird-cyan: #34D6FF;
+
+  --color-night-label: #B9B4FF;
+  --color-night-line: #6A66E0;
+
+  --color-site-success: #0E9F6E;
+  --color-host-green: #0B8A5F;
+  --color-host-green-ink: #0C7B56;
+  --color-host-violet: #6D3FE0;
+  --color-lamp: #FFC23D;
+  --lamp: #FFC23D;
+  --color-sign-ink: #4A2F06;
+  --sign-ink: #4A2F06;
+
+  /* --- World B: Panel UI & Fumadocs Zero-Chroma Perceptual OKLCH (Light Default) --- */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --frame: oklch(0.973 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --panel: oklch(1 0 0);
+  --panel-line: oklch(0.946 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --info: oklch(0.623 0.214 259.815);
+  --info-foreground: oklch(0.985 0 0);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+
+  --chart-1: #262626;
+  --chart-2: #3B82F6;
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #8B5CF6;
+
+  /* Frosted Glass Vault Folder Tokens (Light) */
+  --vault-sheet: oklch(1 0 0);
+  --vault-sheet-ink: oklch(0.556 0 0);
+  --vault-sheet-edge: oklch(0 0 0 / 0.14);
+  --vault-back: oklch(0.145 0 0 / 0.10);
+  --vault-front-from: oklch(0.8 0 0 / 0.74);
+  --vault-front-to: oklch(0.62 0 0 / 0.86);
+  --vault-glass: 62%;
+  --vault-glass-deep: 78%;
+
+  /* Static Reference Palette for All 7 Panel UI User Accents (Light & Dark) */
+  --accent-blue-light: oklch(0.546 0.215 262.9);
+  --accent-blue-dark: oklch(0.707 0.165 254.6);
+  --accent-violet-light: oklch(0.541 0.247 293);
+  --accent-violet-dark: oklch(0.702 0.183 293.5);
+  --accent-teal-light: oklch(0.511 0.096 186.4);
+  --accent-teal-dark: oklch(0.777 0.134 181.9);
+  --accent-green-light: oklch(0.527 0.137 150.1);
+  --accent-green-dark: oklch(0.792 0.191 151.7);
+  --accent-amber-light: oklch(0.555 0.146 49);
+  --accent-amber-dark: oklch(0.828 0.171 81.5);
+  --accent-orange-light: oklch(0.577 0.2 41.1);
+  --accent-orange-dark: oklch(0.75 0.183 55.9);
+  --accent-rose-light: oklch(0.586 0.222 17.6);
+  --accent-rose-dark: oklch(0.712 0.194 13.4);
+
+  /* Fumadocs UI (--color-fd-*) Automatic Bridge onto Panel UI OKLCH */
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--accent);
+  --color-fd-accent-foreground: var(--accent-foreground);
+  --color-fd-ring: var(--ring);
+
+  /* --- Dual-Rail Overhang Layout & Bento Grid --- */
+  --page-inset: max(86px, calc((100vw - 1200px) / 2));
+  --page-frame: max(18px, calc((100vw - 1320px) / 2));
+  --bento-gap: 17px;
+
+  --container-prose: 1200px;
+  --container-stage: 1320px;
+  --rail-overhang: 60px;
+  --docs-sidebar-w: 268px;
+  --docs-subnav-h: 56px;
+  --docs-article-max: 860px;
+  --suite-max-w: 86rem;
+
+  /* --- Concentric Architectural & Panel UI Radii --- */
+  --radius: 0.625rem;
+  --radius-stage: 33px;
+  --radius-plan: 30px;
+  --radius-bento: 27px;
+  --radius-4xl: 26px;
+  --radius-3xl: 22px;
+  --radius-note-bleed: 21px 0 0 0;
+  --radius-flashcard: 20px;
+  --radius-popover: 19px;
+  --radius-2xl: 18px;
+  --radius-bento-bleed: 18px 0 0 0;
+  --radius-mobile-nav: 17px;
+  --radius-panel: 16px;
+  --radius-xl: 14px;
+  --radius-btn-lg: 14px;
+  --radius-toolbar: 12px;
+  --radius-lg: 10px;
+  --radius-badge: 9px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-code: 5px;
+  --radius-mark: 4px;
+  --radius-pixel: 0px;
+  --radius-pill: 9999px;
+
+  /* --- Surgical Hairlines --- */
+  --hairline-1: 1px;
+  --hairline-retina: 1.5px;
+  --graph-halo-stroke: 6px;
+
+  /* --- Indigo-Tinted Editorial & Panel UI Specular Shadows --- */
+  --shadow-indigo-popover: 0 18px 44px -22px color-mix(in srgb, #17115C 45%, transparent);
+  --shadow-indigo-toolbar: 0 8px 20px -10px color-mix(in srgb, #17115C 45%, transparent);
+  --shadow-mobile-nav: 0 12px 28px color-mix(in srgb, #150F66 16%, transparent);
+  --shadow-note-tab: 0 1px 3px color-mix(in srgb, #111111 10%, transparent);
+  --shadow-panel-btn: 0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --shadow-panel-menu: 0 0 0 1px var(--border), 0 12px 32px -8px oklch(0 0 0 / 0.35);
+
+  /* --- Motion, Quantized Steps & Z-Index Scale --- */
+  --ease-vault-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-crisp: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-bot-sway: 3400ms;
+  --duration-hero-flight: 4100ms;
+
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-nav: 40;
+  --z-topbar: 60;
+  --z-popover: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+/* Responsive Dual-Rail Breakpoints (Forensic Ground Truth) */
+@media (max-width: 1100px) {
+  :root {
+    --page-inset: 40px;
+    --page-frame: 20px;
+    --bento-gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-inset: 20px;
+    --page-frame: 12px;
+    --bento-gap: 12px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   2. Explicit World A Scope (.marketing)
+   ---------------------------------------------------------------------------- */
+.marketing {
+  color-scheme: light;
+  background-color: var(--color-ground);
+  color: var(--color-bird-indigo);
+  font-family: var(--font-sans);
+}
+
+/* ----------------------------------------------------------------------------
+   3. Explicit World B Light Scope ([data-theme="light"], .light)
+   ---------------------------------------------------------------------------- */
+[data-theme="light"],
+.light {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --frame: oklch(0.973 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --panel: oklch(1 0 0);
+  --panel-line: oklch(0.946 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --info: oklch(0.623 0.214 259.815);
+  --info-foreground: oklch(0.985 0 0);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+
+  --chart-1: #262626;
+  --chart-2: #3B82F6;
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #8B5CF6;
+
+  --vault-sheet: oklch(1 0 0);
+  --vault-sheet-ink: oklch(0.556 0 0);
+  --vault-sheet-edge: oklch(0 0 0 / 0.14);
+  --vault-back: oklch(0.145 0 0 / 0.10);
+  --vault-front-from: oklch(0.8 0 0 / 0.74);
+  --vault-front-to: oklch(0.62 0 0 / 0.86);
+  --vault-glass: 62%;
+  --vault-glass-deep: 78%;
+
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--accent);
+  --color-fd-accent-foreground: var(--accent-foreground);
+  --color-fd-ring: var(--ring);
+}
+
+/* ----------------------------------------------------------------------------
+   4. World B Dark Scope (.dark, [data-theme="dark"])
+   ---------------------------------------------------------------------------- */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --frame: oklch(0.145 0 0);
+  --sidebar: oklch(0.175 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --panel: oklch(0.178 0 0);
+  --panel-line: oklch(0.218 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --info: oklch(0.623 0.214 259.815);
+  --info-foreground: oklch(0.985 0 0);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+
+  --chart-1: #FAFAFA;
+  --chart-2: #60A5FA;
+  --chart-3: #34D399;
+  --chart-4: #FBBF24;
+  --chart-5: #A78BFA;
+
+  --vault-sheet: oklch(0.97 0 0);
+  --vault-sheet-ink: oklch(0.8 0 0);
+  --vault-sheet-edge: oklch(1 0 0 / 0.12);
+  --vault-back: oklch(1 0 0 / 0.06);
+  --vault-front-from: oklch(0.56 0 0 / 0.72);
+  --vault-front-to: oklch(0.29 0 0 / 0.86);
+  --vault-glass: 74%;
+  --vault-glass-deep: 84%;
+
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--accent);
+  --color-fd-accent-foreground: var(--accent-foreground);
+  --color-fd-ring: var(--ring);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Panel UI User Accent Presets ([data-accent="blue"|...|"rose"])
+      Supports accent attribute on root, theme wrapper, or nested preview!
+   ---------------------------------------------------------------------------- */
+
+/* Light Mode User Accents */
+[data-accent="blue"],
+[data-theme="light"][data-accent="blue"],
+[data-theme="light"] [data-accent="blue"],
+[data-accent="blue"] [data-theme="light"] {
+  --primary: oklch(0.546 0.215 262.9);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.546 0.215 262.9);
+  --sidebar-primary: oklch(0.546 0.215 262.9);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="violet"],
+[data-theme="light"][data-accent="violet"],
+[data-theme="light"] [data-accent="violet"],
+[data-accent="violet"] [data-theme="light"] {
+  --primary: oklch(0.541 0.247 293);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.541 0.247 293);
+  --sidebar-primary: oklch(0.541 0.247 293);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="teal"],
+[data-theme="light"][data-accent="teal"],
+[data-theme="light"] [data-accent="teal"],
+[data-accent="teal"] [data-theme="light"] {
+  --primary: oklch(0.511 0.096 186.4);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.511 0.096 186.4);
+  --sidebar-primary: oklch(0.511 0.096 186.4);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="green"],
+[data-theme="light"][data-accent="green"],
+[data-theme="light"] [data-accent="green"],
+[data-accent="green"] [data-theme="light"] {
+  --primary: oklch(0.527 0.137 150.1);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.527 0.137 150.1);
+  --sidebar-primary: oklch(0.527 0.137 150.1);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="amber"],
+[data-theme="light"][data-accent="amber"],
+[data-theme="light"] [data-accent="amber"],
+[data-accent="amber"] [data-theme="light"] {
+  --primary: oklch(0.555 0.146 49);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.555 0.146 49);
+  --sidebar-primary: oklch(0.555 0.146 49);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="orange"],
+[data-theme="light"][data-accent="orange"],
+[data-theme="light"] [data-accent="orange"],
+[data-accent="orange"] [data-theme="light"] {
+  --primary: oklch(0.577 0.2 41.1);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.577 0.2 41.1);
+  --sidebar-primary: oklch(0.577 0.2 41.1);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+[data-accent="rose"],
+[data-theme="light"][data-accent="rose"],
+[data-theme="light"] [data-accent="rose"],
+[data-accent="rose"] [data-theme="light"] {
+  --primary: oklch(0.586 0.222 17.6);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.586 0.222 17.6);
+  --sidebar-primary: oklch(0.586 0.222 17.6);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+/* Dark Mode User Accents */
+:is(.dark, [data-theme="dark"])[data-accent="blue"],
+:is(.dark, [data-theme="dark"]) [data-accent="blue"],
+[data-accent="blue"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.707 0.165 254.6);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.707 0.165 254.6);
+  --sidebar-primary: oklch(0.707 0.165 254.6);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="violet"],
+:is(.dark, [data-theme="dark"]) [data-accent="violet"],
+[data-accent="violet"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.702 0.183 293.5);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.702 0.183 293.5);
+  --sidebar-primary: oklch(0.702 0.183 293.5);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="teal"],
+:is(.dark, [data-theme="dark"]) [data-accent="teal"],
+[data-accent="teal"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.777 0.134 181.9);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.777 0.134 181.9);
+  --sidebar-primary: oklch(0.777 0.134 181.9);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="green"],
+:is(.dark, [data-theme="dark"]) [data-accent="green"],
+[data-accent="green"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.792 0.191 151.7);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.792 0.191 151.7);
+  --sidebar-primary: oklch(0.792 0.191 151.7);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="amber"],
+:is(.dark, [data-theme="dark"]) [data-accent="amber"],
+[data-accent="amber"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.828 0.171 81.5);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.828 0.171 81.5);
+  --sidebar-primary: oklch(0.828 0.171 81.5);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="orange"],
+:is(.dark, [data-theme="dark"]) [data-accent="orange"],
+[data-accent="orange"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.75 0.183 55.9);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.75 0.183 55.9);
+  --sidebar-primary: oklch(0.75 0.183 55.9);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+:is(.dark, [data-theme="dark"])[data-accent="rose"],
+:is(.dark, [data-theme="dark"]) [data-accent="rose"],
+[data-accent="rose"] :is(.dark, [data-theme="dark"]) {
+  --primary: oklch(0.712 0.194 13.4);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.712 0.194 13.4);
+  --sidebar-primary: oklch(0.712 0.194 13.4);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Base Reset, Crisp Subpixel Physics & Focus Ring
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  text-rendering: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bird-azure);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Canonical Better-Vault Optical & Pixel Helpers
+   ---------------------------------------------------------------------------- */
+.site-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.page-panel {
+  background-color: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-panel);
+}
+
+/* ----------------------------------------------------------------------------
+   8. Shared Cross-Page Suite Switcher (.suite-switcher)
+      Zero-specificity (:where) base so page stylesheets can extend freely;
+      enforces single-row desktop (max-width: 86rem; flex-wrap: nowrap)
+      and overflow-safe mobile responsiveness (scrollWidth <= innerWidth).
+   ---------------------------------------------------------------------------- */
+:where(.suite-switcher) {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  width: 100%;
+  background: color-mix(in srgb, var(--color-night-deep) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-pad-deep) 20%, transparent);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+:where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+  width: 100%;
+  max-width: var(--suite-max-w);
+  margin-inline: auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+@media (min-width: 1180px) {
+  :where(.suite-switcher) {
+    flex-wrap: nowrap;
+  }
+
+  :where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+    max-width: 86rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    padding-inline: 20px;
+  }
+}
+
+:where(
+  .suite-switcher__left,
+  .suite-switcher-left,
+  .suite-switcher__right,
+  .suite-switcher-right,
+  .suite-switcher__actions,
+  .suite-switcher-actions
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+:where(
+  .suite-switcher__hub-link,
+  .suite-switcher-hub-link,
+  .suite-switcher__back,
+  .suite-switcher-back
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--color-night-line) 55%, transparent);
+  background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  color: var(--color-pad);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-crisp),
+              color var(--duration-fast) var(--ease-crisp),
+              border-color var(--duration-fast) var(--ease-crisp);
+}
+
+:where(
+  .suite-switcher__hub-link:hover,
+  .suite-switcher-hub-link:hover,
+  .suite-switcher__back:hover,
+  .suite-switcher-back:hover
+) {
+  background: var(--color-bird-blue);
+  border-color: var(--color-bird-blue);
+  color: var(--color-white);
+}
+
+:where(.suite-switcher__brand, .suite-switcher-brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:where(.suite-switcher__brand-mark, .suite-switcher-brand-mark) {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-bird-ice);
+  color: var(--color-bird-indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:where(.suite-switcher__version, .suite-switcher-version, .suite-switcher__badge) {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-bird-blue) 32%, transparent);
+  color: var(--color-bird-ice);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+:where(.suite-switcher__nav, .suite-switcher-nav, .suite-switcher__links) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:where(.suite-switcher__nav, .suite-switcher-nav, .suite-switcher__links)::-webkit-scrollbar {
+  display: none;
+}
+
+:where(.suite-switcher__link, .suite-switcher-link, .suite-switcher nav a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  color: var(--color-pad);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-crisp),
+              color var(--duration-fast) var(--ease-crisp);
+}
+
+:where(.suite-switcher__link:hover, .suite-switcher-link:hover, .suite-switcher nav a:hover) {
+  background: color-mix(in srgb, var(--color-white) 10%, transparent);
+  color: var(--color-white);
+}
+
+:where(
+  .suite-switcher__link.is-active,
+  .suite-switcher__link.active,
+  .suite-switcher__link[aria-current="page"],
+  .suite-switcher-link.is-active,
+  .suite-switcher-link.active,
+  .suite-switcher-link[aria-current="page"],
+  .suite-switcher nav a[aria-current="page"]
+) {
+  background: var(--color-bird-blue);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  :where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+    padding: 7px 12px;
+    gap: 6px 8px;
+  }
+
+  :where(.suite-switcher__left, .suite-switcher-left) {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   9. Accessibility — Reduced Motion Fallbacks
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

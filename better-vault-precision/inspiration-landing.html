@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>better-vault — A shared brain for you and your agents | Pixel-Sky &amp; Bento Landing</title>
+  <meta name="description" content="Flagship Better-Vault marketing showcase: Bayer-dithered pixel-art night sky with interactive paper-plane flight, overhanging 3-pane Vault Note workspace, Nib &amp; swaying bots, 12-column flat chromatic Bento grid, 3-tier pricing, and 0px pixel-night OS radio footer.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317115C'/%3E%3Cpath d='M7 24v-6.5C7 11.7 11.5 7 17.2 7c3.6 0 6.4 1.8 7.8 4.4l-3.6 1.1 4.2 2.7c-1.8 1.5-4.1 2.1-6.5 1.8v7H7z' fill='%23FFFFFF'/%3E%3Ccircle cx='18.5' cy='11.5' r='1.3' fill='%2317115C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/landing.css">
+</head>
+<body class="marketing bv-body">
+
+  <!-- Shared Single-Row Desktop Suite Switcher -->
+  <nav class="suite-switcher" aria-label="Better-Vault Design System Suite Switcher">
+    <div class="suite-switcher__inner">
+      <a href="../index.html" class="suite-switcher__hub-link">← All Systems</a>
+      <div class="suite-switcher__links" role="list">
+        <a href="./index.html" class="suite-switcher__link" role="listitem">01 · Crispness &amp; Panel UI Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link is-active" aria-current="page" role="listitem">02 · Pixel-Sky &amp; Bento Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link" role="listitem">03 · Vault Studio, App &amp; Docs</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link" role="listitem">04 · Forensic &amp; Retina Boards</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="site-page" data-home="true">
+
+    <!-- Sticky Marketing Navbar (Transparent over #150F66 Pixel Night Hero, Frosted Night Glass on Scroll) -->
+    <header class="site-nav" id="site-nav">
+      <div class="site-nav-inner">
+        <a href="./inspiration-landing.html" class="site-brand" aria-label="better-vault home">
+          <svg class="site-brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 26.5v-7.8C5 11.4 10.2 6.5 16.8 6.5c4.1 0 7.4 2 9.2 4.8l-4.4 1.1 5.4 3.1c-2.2 1.7-5 2.2-7.8 1.7-.9 2.9-.8 6.1-.4 9.3H5Z" fill="currentColor"/>
+            <circle cx="18.6" cy="11.6" r="1.45" fill="#150F66"/>
+          </svg>
+          <span class="site-brand-text">better-vault</span>
+        </a>
+
+        <nav class="site-nav-links" aria-label="Primary marketing navigation">
+          <a href="./inspiration-dashboard.html">Docs</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#bento-showcase">Roadmap</a>
+          <a href="#footer-download">Download</a>
+          <a href="#privacy-vault">Plugins</a>
+        </nav>
+
+        <div class="site-nav-actions">
+          <a href="#bento-agents" class="site-nav-stars" aria-label="172 GitHub stars">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+            </svg>
+            <span class="tabular-nums">172</span>
+          </a>
+
+          <a href="#footer-download" class="site-button site-nav-start">Get started</a>
+
+          <!-- Zero-JS Native <details> Mobile Navigation Menu (<=760px) -->
+          <details class="site-nav-menu">
+            <summary aria-label="Toggle navigation menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </summary>
+            <div class="site-nav-popover">
+              <a href="./inspiration-dashboard.html">Docs &amp; Studio App</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#bento-showcase">Roadmap &amp; Features</a>
+              <a href="#footer-download">Download</a>
+              <a href="#privacy-vault">Local-First Privacy</a>
+              <div class="site-nav-popover-foot">
+                <a href="#bento-agents" class="site-nav-popover-gh">
+                  <span>GitHub Repository</span>
+                  <strong class="tabular-nums">★ 172</strong>
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+
+      <!-- =====================================================================
+           SECTION 1: DITHERED #150F66 PIXEL-ART NIGHT HERO & <HeroFlight />
+           ===================================================================== -->
+      <section class="landing-hero" id="hero-stage" aria-labelledby="hero-heading">
+        <!-- Crisp 480x280 Bayer-Dithered Pixel Night Sky Canvas (image-rendering: pixelated) -->
+        <canvas id="hero-pixel-canvas" class="hero-pixel-canvas pixelated" width="480" height="280" aria-hidden="true"></canvas>
+
+        <!-- Interactive <HeroFlight /> Click Trigger & Live Paper-Plane Layer -->
+        <button type="button" class="hero-flight-trigger" id="hero-flight-trigger" aria-label="Click anywhere in the night sky to launch a pixel paper plane into Nib's observatory vault"></button>
+        <div class="hero-flight-layer" id="hero-flight-layer" aria-hidden="true"></div>
+
+        <!-- Centered Editorial Hero Copy & Dual 14px-Radius CTAs -->
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-h1-group">
+            <span class="site-display hero-title">
+              <span>A shared brain</span>
+              <span>for you and your agents</span>
+            </span>
+            <span class="hero-tagline">Open-source NotebookLM alternative</span>
+          </h1>
+
+          <p class="hero-description">
+            Turn your documents into knowledge, connect your ideas, and give your AI agents a memory that lasts. All on your own device.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#footer-download" class="site-button-large site-button-white">
+              Download for macOS
+            </a>
+            <a href="#bento-agents" class="site-button-large hero-github">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.33L12 17.29l-5.68 2.99 1.09-6.33-4.6-4.48 6.35-.92L12 2.8z"/>
+              </svg>
+              <span>Star us on GitHub</span>
+              <span class="hero-stars tabular-nums">172</span>
+            </a>
+          </div>
+        </div>
+
+        <span class="sr-only" id="hero-flight-live" aria-live="polite"></span>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 2: OVERHANGING 1320px LILAC .note-stage & 3-PANE VAULT WORKSPACE
+           ===================================================================== -->
+      <section class="note-stage" aria-label="Interactive Vault Note Workspace">
+        <!-- Left Perched Nib Blue-Cyan Bird Mascot -->
+        <div class="note-nib-wrap" aria-hidden="true">
+          <svg class="nib-mascot-svg" viewBox="0 0 260 360" fill="none">
+            <defs>
+              <linearGradient id="nibBodyGrad" x1="40" y1="35" x2="185" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6"/>
+                <stop offset="35%" stop-color="#2B3CFF"/>
+                <stop offset="78%" stop-color="#1A1480"/>
+                <stop offset="100%" stop-color="#140E5E"/>
+              </linearGradient>
+              <linearGradient id="nibWingGrad" x1="65" y1="100" x2="205" y2="205" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="55%" stop-color="#34D6FF"/>
+                <stop offset="100%" stop-color="#CDF6FF"/>
+              </linearGradient>
+              <linearGradient id="nibTailGrad" x1="215" y1="215" x2="35" y2="335" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#16106B"/>
+                <stop offset="48%" stop-color="#2B3CFF"/>
+                <stop offset="82%" stop-color="#34D6FF"/>
+                <stop offset="100%" stop-color="#CDF6FF"/>
+              </linearGradient>
+              <linearGradient id="nibBellyGrad" x1="88" y1="95" x2="152" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34D6FF"/>
+                <stop offset="50%" stop-color="#2B3CFF"/>
+                <stop offset="100%" stop-color="#17115C"/>
+              </linearGradient>
+            </defs>
+            <!-- Talons & Perched Legs -->
+            <path d="M98 228l-8 26m0 0h-14m14 0l9 2m22-26l-5 24m0 0h-13m13 0l10 2" stroke="#17115C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Sweeping Plumed Cyan-Tipped Tail Curving Underneath -->
+            <path d="M155 198c44 18 76 58 64 98-12 41-68 58-126 45-25-6-45-16-58-29 22 4 49-1 75-16 36-20 55-52 45-98Z" fill="url(#nibTailGrad)"/>
+            <path d="M174 214c32 22 48 56 35 88-11 28-46 43-88 41 31-10 56-31 61-60 4-23-1-46-8-69Z" fill="#17115C" opacity="0.42"/>
+            <!-- Main Torso & Crown -->
+            <path d="M62 84c-8-14-4-34 14-44 21-12 52-9 68 9 12 13 13 31 6 45 14 20 26 52 18 85-7 29-32 48-61 46-32-2-55-31-53-68 1-25 11-44 22-56-6-5-11-10-14-17Z" fill="url(#nibBodyGrad)"/>
+            <!-- Crest Feathers -->
+            <path d="M58 62c-10 2-17 9-20 17 8-2 15-1 21 3-5 4-9 10-10 17 8-4 15-4 22-1" fill="#2B3CFF"/>
+            <!-- Luminous Breast Highlight -->
+            <path d="M98 92c24 8 46 34 48 67 2 27-14 48-36 51-18 2-34-12-36-35-3-30 9-62 24-83Z" fill="url(#nibBellyGrad)"/>
+            <!-- Layered Cyan Wing (Animated gentle breath) -->
+            <g class="nib-wing-group">
+              <path d="M84 108c32 2 76 22 108 55-18 6-37 6-55 1 13 10 26 19 41 25-28 5-62-4-86-26-15-14-20-36-8-55Z" fill="url(#nibWingGrad)"/>
+              <path d="M88 124c25 7 55 23 80 46-21 2-43-4-62-17-12-8-19-18-18-29Z" fill="#2B3CFF" opacity="0.32"/>
+            </g>
+            <!-- Curved Ultramarine Beak -->
+            <path d="M145 66c18 5 34 18 42 33-15-3-30-7-44-13-3-7-1-14 2-20Z" fill="#17115C"/>
+            <path d="M146 66c15 4 28 13 36 25-12-1-24-4-36-9V66Z" fill="#281F8F"/>
+            <!-- Expressive Eye + Blink Lid -->
+            <circle cx="131" cy="64" r="6.5" fill="#0E0A47"/>
+            <circle cx="133" cy="62" r="2.3" fill="#CDF6FF"/>
+            <ellipse class="nib-blink-lid" cx="131" cy="64" rx="7" ry="0.1" fill="#2B3CFF"/>
+          </svg>
+        </div>
+
+        <!-- Top-Right 3 Swaying Helper Bots (Juniper, Scholar, Podcaster) -->
+        <div class="note-bots-cast" aria-hidden="true">
+          <!-- Bot 1: Juniper (Green Knit Beanie) -->
+          <svg class="helper-bot helper-bot--juniper" viewBox="0 0 84 106" fill="none">
+            <circle cx="42" cy="11" r="7" fill="#4ADE80"/>
+            <path d="M17 34c0-13 11-22 25-22s25 9 25 22H17Z" fill="#16A34A"/>
+            <rect x="14" y="30" width="56" height="9" rx="4.5" fill="#4ADE80"/>
+            <rect x="14" y="36" width="56" height="38" rx="19" fill="#22C55E"/>
+            <rect x="21" y="42" width="42" height="25" rx="12.5" fill="#FFFFFF"/>
+            <rect x="31" y="49" width="5.5" height="11" rx="2.75" fill="#15803D"/>
+            <rect x="47.5" y="49" width="5.5" height="11" rx="2.75" fill="#15803D"/>
+            <rect x="23" y="73" width="38" height="22" rx="11" fill="#16A34A"/>
+            <ellipse cx="30" cy="95" rx="9" ry="7" fill="#4ADE80"/>
+            <ellipse cx="54" cy="95" rx="9" ry="7" fill="#4ADE80"/>
+          </svg>
+
+          <!-- Bot 2: Scholar (Blue Graduation Mortarboard) -->
+          <svg class="helper-bot helper-bot--scholar" viewBox="0 0 88 106" fill="none">
+            <polygon points="44,8 78,20 44,31 10,20" fill="#1E40AF"/>
+            <path d="M24 24v10c0 4 9 7 20 7s20-3 20-7V24" fill="#2563EB"/>
+            <path d="M72 21v16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="72" cy="38" r="3" fill="#93C5FD"/>
+            <rect x="16" y="35" width="56" height="39" rx="19.5" fill="#2563EB"/>
+            <rect x="23" y="42" width="42" height="25" rx="12.5" fill="#FFFFFF"/>
+            <rect x="33" y="49" width="5.5" height="11" rx="2.75" fill="#1D4ED8"/>
+            <rect x="49.5" y="49" width="5.5" height="11" rx="2.75" fill="#1D4ED8"/>
+            <rect x="25" y="73" width="38" height="22" rx="11" fill="#1D4ED8"/>
+            <polygon points="36,75 44,79 36,83" fill="#DBEAFE"/>
+            <polygon points="52,75 44,79 52,83" fill="#DBEAFE"/>
+            <ellipse cx="32" cy="95" rx="9" ry="7" fill="#60A5FA"/>
+            <ellipse cx="56" cy="95" rx="9" ry="7" fill="#60A5FA"/>
+          </svg>
+
+          <!-- Bot 3: Podcaster (Purple Studio Headphones & Glasses) -->
+          <svg class="helper-bot helper-bot--podcaster" viewBox="0 0 92 106" fill="none">
+            <path d="M15 52C15 31 28 18 46 18s31 13 31 34" stroke="#6D28D9" stroke-width="6" stroke-linecap="round"/>
+            <rect x="8" y="43" width="11" height="22" rx="5.5" fill="#5B21B6"/>
+            <rect x="73" y="43" width="11" height="22" rx="5.5" fill="#5B21B6"/>
+            <rect x="18" y="35" width="56" height="39" rx="19.5" fill="#8B5CF6"/>
+            <rect x="25" y="42" width="42" height="25" rx="12.5" fill="#FFFFFF"/>
+            <circle cx="37" cy="54.5" r="7.5" stroke="#7C3AED" stroke-width="2.2"/>
+            <circle cx="55" cy="54.5" r="7.5" stroke="#7C3AED" stroke-width="2.2"/>
+            <line x1="44.5" y1="54.5" x2="47.5" y2="54.5" stroke="#7C3AED" stroke-width="2.2"/>
+            <rect x="35" y="50.5" width="4" height="8" rx="2" fill="#5B21B6"/>
+            <rect x="53" y="50.5" width="4" height="8" rx="2" fill="#5B21B6"/>
+            <rect x="27" y="73" width="38" height="22" rx="11" fill="#7C3AED"/>
+            <ellipse cx="34" cy="95" rx="9" ry="7" fill="#C4B5FD"/>
+            <ellipse cx="58" cy="95" rx="9" ry="7" fill="#C4B5FD"/>
+          </svg>
+        </div>
+
+        <!-- Bottom-Right Bleeding 3-Pane #FFFFFF .note-window (21px 0 0 0) -->
+        <div class="note-window" role="region" aria-label="Vault Note Editor and Multi-Agent Activity">
+          <!-- Left #F7F7F7 Notes Sidebar -->
+          <aside class="note-sidebar" aria-label="Vault notes list">
+            <div class="note-sidebar-heading">Notes</div>
+            <ul class="note-list" id="vault-note-list">
+              <li>
+                <button type="button" class="note-tab is-active" data-note-id="shipping-fridays" aria-pressed="true">
+                  Shipping on Fridays
+                </button>
+              </li>
+              <li>
+                <button type="button" class="note-tab" data-note-id="release-checklist" aria-pressed="false">
+                  Release checklist
+                </button>
+              </li>
+              <li>
+                <button type="button" class="note-tab" data-note-id="what-users-asked" aria-pressed="false">
+                  What users asked for
+                </button>
+              </li>
+              <li>
+                <button type="button" class="note-tab" data-note-id="pricing-ideas" aria-pressed="false">
+                  Pricing ideas
+                </button>
+              </li>
+              <li>
+                <button type="button" class="note-tab" data-note-id="reading-list" aria-pressed="false">
+                  Reading list
+                </button>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Center Markdown Note Editor -->
+          <article class="note-example" id="vault-note-editor" aria-live="polite">
+            <div class="note-author" id="vault-note-author">
+              <svg class="note-author-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93M7.5 3.5l9 17M3.5 16.5l17-9" stroke="#D97757" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span id="vault-note-author-text">By Claude</span>
+            </div>
+
+            <h2 id="vault-note-title">Shipping on Fridays</h2>
+
+            <div class="note-prose" id="vault-note-body">
+              <p>
+                We stopped after the <button type="button" class="inline-wikilink" data-jump-note="november-outage">November outage</button>. Small fixes are fine before noon; anything that touches <button type="button" class="inline-wikilink" data-jump-note="the-database">the database</button> waits for Monday.
+              </p>
+              <p>
+                Nora wants a <button type="button" class="inline-wikilink" data-jump-note="release-checklist">Release checklist</button> every agent reads first. It is linked from each project now, so nobody has to ask again.
+              </p>
+              <p>Open question: do preview builds count?</p>
+            </div>
+
+            <div class="note-backlink-toast" id="vault-backlink-toast" hidden></div>
+          </article>
+
+          <!-- Right "Today in this vault" Multi-Agent Provenance Rail -->
+          <aside class="note-activity" aria-label="Today in this vault">
+            <h3 class="note-activity-title">Today in this vault</h3>
+            <ul class="note-activity-list" id="vault-activity-list">
+              <li class="note-activity-item is-highlighted" data-actor="claude">
+                <span class="activity-avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5v19M5.2 5.2l13.6 13.6M2.5 12h19M5.2 18.8L18.8 5.2" stroke="#D97757" stroke-width="2.1" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="activity-meta">
+                  <strong>Claude Code</strong>
+                  <span id="activity-claude-detail">read 3 notes, edited 1</span>
+                </div>
+              </li>
+              <li class="note-activity-item" data-actor="juniper">
+                <span class="activity-avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="4" r="2" fill="#22C55E"/>
+                    <rect x="5" y="7" width="14" height="11" rx="5.5" fill="#16A34A"/>
+                    <rect x="7.5" y="9.5" width="9" height="6" rx="3" fill="#FFFFFF"/>
+                    <circle cx="10" cy="12.5" r="1.1" fill="#15803D"/>
+                    <circle cx="14" cy="12.5" r="1.1" fill="#15803D"/>
+                  </svg>
+                </span>
+                <div class="activity-meta">
+                  <strong>Juniper</strong>
+                  <span id="activity-juniper-detail">added 2 events</span>
+                </div>
+              </li>
+              <li class="note-activity-item" data-actor="codex">
+                <span class="activity-avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="#17115C" stroke-width="1.6"/>
+                    <path d="M8.5 9.5L12 7l3.5 2.5v5L12 17l-3.5-2.5v-5Z" stroke="#17115C" stroke-width="1.5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="activity-meta">
+                  <strong>Codex</strong>
+                  <span id="activity-codex-detail">saved a skill</span>
+                </div>
+              </li>
+              <li class="note-activity-item" data-actor="you">
+                <span class="activity-avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round">
+                    <circle cx="12" cy="8.5" r="3.5"/>
+                    <path d="M5.5 19.5c1.4-3 4-4.5 6.5-4.5s5.1 1.5 6.5 4.5"/>
+                  </svg>
+                </span>
+                <div class="activity-meta">
+                  <strong>You</strong>
+                  <span id="activity-you-detail">added a PDF</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 3: DUAL-RAIL 1200px SHARED MEMORY ARCHITECTURE DIAGRAM
+           ===================================================================== -->
+      <section class="landing-memory" id="shared-memory" aria-labelledby="memory-heading">
+        <h2 id="memory-heading" class="site-display">You and your agents, one memory</h2>
+        <p class="landing-memory-lead">
+          You add what you know. Agents read it, use it and write back what they learn. Nobody starts from a blank page.
+        </p>
+
+        <div class="memory-grid">
+          <!-- Left Column: You put in -->
+          <div class="memory-col">
+            <h3>You put in</h3>
+            <ul class="memory-list">
+              <li>
+                <button type="button" class="memory-chip is-selected" data-memory-trace="vault.ingest('Attention-Is-All-You-Need.pdf') → 42 indexed passages">
+                  <span class="memory-chip-label">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#17115C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+                      <path d="M14 3v5h5M9 14h6M9 17h4"/>
+                    </svg>
+                    <span>PDFs and EPUBs</span>
+                  </span>
+                  <code>.pdf</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="vault.link_note('Shipping on Fridays.md') → 4 bi-directional [[wiki-links]]">
+                  <span class="memory-chip-label">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#17115C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Z"/>
+                      <path d="M8 8h8M8 12h8M8 16h5"/>
+                    </svg>
+                    <span>Markdown notes</span>
+                  </span>
+                  <code>[[md]]</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="vault.clip_url('https://modelcontextprotocol.io') → clean snapshot + transcript">
+                  <span class="memory-chip-label">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#17115C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 14a3.5 3.5 0 0 0 5 0l4-4a3.536 3.536 0 0 0-5-5l-1.5 1.5"/>
+                      <path d="M14 10a3.5 3.5 0 0 0-5 0l-4 4a3.536 3.536 0 0 0 5 5L11.5 17.5"/>
+                    </svg>
+                    <span>Web links &amp; YouTube</span>
+                  </span>
+                  <code>url</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="vault.save_skill('release-audit.md') → available to every connected MCP client">
+                  <span class="memory-chip-label">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#17115C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 4V2m0 14v-2M8 9h2m10 0h2m-4.2-3.8L19 4m-8.2 8.2L4 19m13.8-4.2L19 16M12.2 6.8 11 5.5"/>
+                      <circle cx="15" cy="9" r="2"/>
+                    </svg>
+                    <span>Reusable skills</span>
+                  </span>
+                  <code>skill</code>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Centerpiece: Nib Sheltering Bots & Local Vault Core -->
+          <div class="memory-center" aria-hidden="true">
+            <svg class="memory-center-svg" viewBox="0 0 460 270" fill="none">
+              <defs>
+                <linearGradient id="memWingL" x1="40" y1="60" x2="225" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#CDF6FF"/>
+                  <stop offset="45%" stop-color="#34D6FF"/>
+                  <stop offset="100%" stop-color="#2B3CFF"/>
+                </linearGradient>
+                <linearGradient id="memWingR" x1="420" y1="60" x2="235" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#CDF6FF"/>
+                  <stop offset="45%" stop-color="#34D6FF"/>
+                  <stop offset="100%" stop-color="#2B3CFF"/>
+                </linearGradient>
+              </defs>
+              <!-- Dashed Flow Connectors Left -> Core -> Right -->
+              <path class="memory-flow-line" d="M6 72 C75 72, 95 135, 165 135" stroke="#CFCBFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path class="memory-flow-line" d="M6 198 C75 198, 95 145, 165 145" stroke="#CFCBFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path class="memory-flow-line" d="M295 135 C365 135, 385 72, 454 72" stroke="#2B3CFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path class="memory-flow-line" d="M295 145 C365 145, 385 198, 454 198" stroke="#2B3CFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- Soft Lilac Ground Shadow Pad -->
+              <ellipse cx="230" cy="232" rx="146" ry="20" fill="#E3E0FF"/>
+
+              <!-- Nib Protective Outstretched Wings -->
+              <path d="M214 96C155 78 86 96 52 156c35-10 66-7 93 6-18 11-34 25-44 41 42-6 82-24 113-57V96Z" fill="url(#memWingL)"/>
+              <path d="M246 96c59-18 128 0 162 60-35-10-66-7-93 6 18 11 34 25 44 41-42-6-82-24-113-57V96Z" fill="url(#memWingR)"/>
+
+              <!-- Nib Central Head & Torso -->
+              <path d="M196 92c0-25 16-44 38-44 21 0 36 17 36 41v82c0 24-16 41-37 41s-37-17-37-41V92Z" fill="#17115C"/>
+              <path d="M206 105c0-18 11-31 25-31s25 13 25 31v58c0 18-11 30-25 30s-25-12-25-30v-58Z" fill="#2B3CFF"/>
+              <path d="M254 68l26 14-26 7V68Z" fill="#17115C"/>
+              <circle cx="244" cy="70" r="4.5" fill="#0E0A47"/>
+              <circle cx="245.5" cy="68.8" r="1.7" fill="#CDF6FF"/>
+
+              <!-- Sheltered Mini Bots Left & Right under Nib's Wings -->
+              <!-- Juniper Left -->
+              <circle cx="152" cy="158" r="5" fill="#4ADE80"/>
+              <rect x="132" y="164" width="40" height="44" rx="18" fill="#22C55E"/>
+              <rect x="138" y="172" width="28" height="17" rx="8.5" fill="#FFFFFF"/>
+              <rect x="145" y="177" width="3.8" height="7" rx="1.9" fill="#15803D"/>
+              <rect x="155" y="177" width="3.8" height="7" rx="1.9" fill="#15803D"/>
+              <ellipse cx="143" cy="212" rx="7" ry="5" fill="#4ADE80"/>
+              <ellipse cx="161" cy="212" rx="7" ry="5" fill="#4ADE80"/>
+
+              <!-- Scholar Right -->
+              <polygon points="308,154 332,162 308,170 284,162" fill="#1E40AF"/>
+              <rect x="288" y="167" width="40" height="42" rx="18" fill="#2563EB"/>
+              <rect x="294" y="174" width="28" height="17" rx="8.5" fill="#FFFFFF"/>
+              <rect x="301" y="179" width="3.8" height="7" rx="1.9" fill="#1D4ED8"/>
+              <rect x="311" y="179" width="3.8" height="7" rx="1.9" fill="#1D4ED8"/>
+              <ellipse cx="299" cy="212" rx="7" ry="5" fill="#60A5FA"/>
+              <ellipse cx="317" cy="212" rx="7" ry="5" fill="#60A5FA"/>
+
+              <!-- Glowing Shared Vault Core Badge -->
+              <rect x="195" y="196" width="70" height="28" rx="9" fill="#FFFFFF" stroke="#CFCBFF" stroke-width="1.5"/>
+              <circle cx="210" cy="210" r="4.5" fill="#2B3CFF"/>
+              <text x="221" y="214" fill="#17115C" font-family="Geist Mono, monospace" font-size="11.5" font-weight="600">MCP</text>
+            </svg>
+          </div>
+
+          <!-- Right Column: Agents use -->
+          <div class="memory-col">
+            <h3>Agents use</h3>
+            <ul class="memory-list">
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="claude → read_note('Shipping on Fridays') · 4 linked notes resolved">
+                  <span class="memory-chip-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3v18M5.6 5.6l12.8 12.8M3 12h18M5.6 18.4L18.4 5.6" stroke="#D97757" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Claude Code</span>
+                  </span>
+                  <code>read_note</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="codex → write_note('Release checklist') · awaits human Allow">
+                  <span class="memory-chip-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" stroke="#17115C" stroke-width="1.6"/>
+                      <path d="M8.5 9.5L12 7l3.5 2.5v5L12 17l-3.5-2.5v-5Z" stroke="#17115C" stroke-width="1.5"/>
+                    </svg>
+                    <span>Codex</span>
+                  </span>
+                  <code>write_note</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="cursor → search_vault('database migration freeze') · 3 cited chunks">
+                  <span class="memory-chip-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 4l14 7.5-6.2 1.8L10.5 19 5 4Z" stroke="#17115C" stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Cursor</span>
+                  </span>
+                  <code>search_vault</code>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="memory-chip" data-memory-trace="mcp://localhost:4318 → JSON-RPC stdio &amp; SSE over your local vault">
+                  <span class="memory-chip-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B3CFF" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                      <circle cx="7" cy="12" r="3"/>
+                      <circle cx="17" cy="7" r="3"/>
+                      <circle cx="17" cy="17" r="3"/>
+                      <path d="M9.7 10.7l4.6-2.4m-4.6 5l4.6 2.4"/>
+                    </svg>
+                    <span>Any MCP client</span>
+                  </span>
+                  <code>run_skill</code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Live Interactive Memory Bus Telemetry Bar -->
+        <div class="memory-telemetry" id="memory-telemetry" aria-live="polite">
+          <span class="memory-telemetry-dot" aria-hidden="true"></span>
+          <code id="memory-telemetry-code">vault.ingest('Attention-Is-All-You-Need.pdf') → 42 indexed passages</code>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 4: 12-COLUMN (17px GAP) FLAT CHROMATIC BENTO GRID
+           (Zero Gradients, Zero Outer Borders, Bottom-Right 18px 0 0 0 Bleed Wells)
+           ===================================================================== -->
+      <section class="landing-bento" id="bento-showcase" aria-label="Better-Vault Capabilities Bento Grid">
+
+        <!-- ROW 1, CELL 1 (span 7, Sky #CFEBFF): Answers with the passage attached -->
+        <article class="bento-card bento-span-7" data-tone="sky">
+          <div class="bento-copy">
+            <h3 class="site-display">Answers with the passage attached</h3>
+            <p>Hover or click a number to read the exact lines it came from.</p>
+          </div>
+
+          <div class="bento-ui demo-answer-well">
+            <div class="demo-question">So what happens if there's no oxygen?</div>
+
+            <p class="demo-answer">
+              The electron transport chain stops, because nothing takes the electrons at its end
+              <button type="button" class="demo-citation" data-cite="7" data-active="true" aria-pressed="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+                </svg>
+                <span>7</span>
+              </button>.
+              Glycolysis carries on alone and yields only two ATP
+              <button type="button" class="demo-citation" data-cite="4" data-active="false" aria-pressed="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+                </svg>
+                <span>4</span>
+              </button>.
+            </p>
+
+            <!-- Indigo-Shadowed 19px Passage Popover with #CDF6FF <mark> -->
+            <div class="demo-popover demo-passage" id="citation-popover" role="status" aria-live="polite">
+              <div class="demo-passage-head">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+                </svg>
+                <strong id="citation-popover-title">7 Chapter 9, page 14</strong>
+              </div>
+              <p id="citation-popover-body">
+                At the end of the chain, <mark>oxygen accepts the electrons</mark> and joins with protons to form water.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROW 1, CELL 2 (span 5, Lilac #E3E0FF): Link anything -->
+        <article class="bento-card bento-span-5" data-tone="lilac">
+          <div class="bento-copy">
+            <h3 class="site-display">Link anything</h3>
+            <p>Type [[ to reach a note, a notebook or a source.</p>
+          </div>
+
+          <div class="bento-ui demo-links">
+            <h4>Cellular respiration</h4>
+            <p class="demo-links-prose">
+              Sugar is split in <span class="demo-wikilink">Glycolysis</span>, then finished off in the
+              <button type="button" class="demo-wikilink-trigger" id="wikilink-token" title="Click an option below or click to reset [[Kre]]">[[<span class="demo-wikilink-inner" id="wikilink-token-text">Kre</span>]]</button>
+            </p>
+
+            <!-- Live-Interactive [[Kre]] Autocomplete Popover -->
+            <div class="demo-popover demo-link-results" role="listbox" aria-label="Wiki-link suggestions">
+              <button type="button" class="demo-link-option is-active" role="option" aria-selected="true" data-link-label="Krebs cycle">
+                <span class="demo-link-name"><b>Kre</b>bs cycle</span>
+                <span class="demo-link-kind">Biology</span>
+              </button>
+              <button type="button" class="demo-link-option" role="option" aria-selected="false" data-link-label="Hans Krebs">
+                <span class="demo-link-name">Hans <b>Kre</b>bs</span>
+                <span class="demo-link-kind">People</span>
+              </button>
+              <button type="button" class="demo-link-option" role="option" aria-selected="false" data-link-label="The Krebs paper, 1937">
+                <span class="demo-link-name">The <b>Kre</b>bs paper, 1937</span>
+                <span class="demo-link-kind">Source in How cells make energy</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROW 2, CELL 3 (span 5, Indigo #17115C, Tall 524px): See how it connects -->
+        <article class="bento-card bento-span-5 bento-tall" data-tone="indigo">
+          <div class="bento-copy">
+            <h3 class="site-display">See how it connects</h3>
+            <p>The graph draws itself from your links. Click any node.</p>
+          </div>
+
+          <div class="bento-ui bento-night-well demo-graph-wrap">
+            <svg class="demo-graph-svg" id="knowledge-graph-svg" viewBox="0 0 440 370" aria-label="Interactive Vault Knowledge Graph">
+              <!-- #6A66E0 1.5px Graph Edges -->
+              <g class="graph-edges" id="graph-edges">
+                <line data-from="hub" data-to="glycolysis" x1="214" y1="226" x2="128" y2="146"/>
+                <line data-from="hub" data-to="krebs" x1="214" y1="226" x2="310" y2="154"/>
+                <line data-from="hub" data-to="bridge" x1="214" y1="226" x2="222" y2="112"/>
+                <line data-from="hub" data-to="atp" x1="214" y1="226" x2="136" y2="294"/>
+                <line data-from="hub" data-to="oxygen" x1="214" y1="226" x2="322" y2="286"/>
+                <line data-from="hub" data-to="ferment" x1="214" y1="226" x2="88" y2="256"/>
+
+                <line data-from="glycolysis" data-to="bridge" x1="128" y1="146" x2="222" y2="112"/>
+                <line data-from="glycolysis" data-to="n1" x1="128" y1="146" x2="74" y2="96"/>
+                <line data-from="glycolysis" data-to="n2" x1="128" y1="146" x2="64" y2="184"/>
+                <line data-from="n1" data-to="n2" x1="74" y1="96" x2="64" y2="184"/>
+
+                <line data-from="bridge" data-to="krebs" x1="222" y1="112" x2="310" y2="154"/>
+                <line data-from="bridge" data-to="n3" x1="222" y1="112" x2="180" y2="54"/>
+                <line data-from="bridge" data-to="n4" x1="222" y1="112" x2="272" y2="54"/>
+
+                <line data-from="krebs" data-to="n5" x1="310" y1="154" x2="372" y2="104"/>
+                <line data-from="krebs" data-to="n6" x1="310" y1="154" x2="380" y2="190"/>
+                <line data-from="n6" data-to="oxygen" x1="380" y1="190" x2="322" y2="286"/>
+                <line data-from="n6" data-to="n7" x1="380" y1="190" x2="368" y2="282"/>
+
+                <line data-from="atp" data-to="oxygen" x1="136" y1="294" x2="322" y2="286"/>
+                <line data-from="atp" data-to="n8" x1="136" y1="294" x2="198" y2="334"/>
+                <line data-from="oxygen" data-to="n8" x1="322" y1="286" x2="198" y2="334"/>
+              </g>
+
+              <!-- Secondary #CFCBFF Nodes (r=5.5) -->
+              <g class="graph-nodes">
+                <circle class="graph-node" data-node="n1" cx="74" cy="96" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n2" cx="64" cy="184" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n3" cx="180" cy="54" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n4" cx="272" cy="54" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n5" cx="372" cy="104" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n6" cx="380" cy="190" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n7" cx="368" cy="282" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="n8" cx="198" cy="334" r="5.5" fill="#CFCBFF"/>
+                <circle class="graph-node" data-node="ferment" cx="88" cy="256" r="5.5" fill="#CFCBFF"/>
+
+                <!-- Primary #34D6FF Cyan Nodes (r=9) -->
+                <circle class="graph-node is-primary" data-node="glycolysis" tabindex="0" role="button" aria-label="Glycolysis node" cx="128" cy="146" r="9" fill="#34D6FF"/>
+                <circle class="graph-node is-primary" data-node="bridge" tabindex="0" role="button" aria-label="Pyruvate oxidation node" cx="222" cy="112" r="9" fill="#34D6FF"/>
+                <circle class="graph-node is-primary" data-node="krebs" tabindex="0" role="button" aria-label="Krebs cycle node" cx="310" cy="154" r="9" fill="#34D6FF"/>
+                <circle class="graph-node is-primary" data-node="atp" tabindex="0" role="button" aria-label="ATP synthase node" cx="136" cy="294" r="8.5" fill="#34D6FF"/>
+                <circle class="graph-node is-primary" data-node="oxygen" tabindex="0" role="button" aria-label="Electron chain node" cx="322" cy="286" r="8.5" fill="#34D6FF"/>
+
+                <!-- Central #FFFFFF Hub Node (r=15) -->
+                <circle class="graph-node is-hub is-selected" data-node="hub" tabindex="0" role="button" aria-label="Cellular respiration central hub" cx="214" cy="226" r="15" fill="#FFFFFF"/>
+              </g>
+
+              <!-- 6px #150F66 paint-order: stroke Halo Labels -->
+              <g class="graph-labels">
+                <text data-label="glycolysis" x="128" y="173" text-anchor="middle">Glycolysis</text>
+                <text data-label="bridge" x="222" y="92" text-anchor="middle">Pyruvate</text>
+                <text data-label="krebs" x="310" y="182" text-anchor="middle">Krebs cycle</text>
+                <text data-label="hub" x="214" y="259" text-anchor="middle">Cellular respiration</text>
+                <text data-label="atp" x="136" y="319" text-anchor="middle">ATP synthase</text>
+                <text data-label="oxygen" x="322" y="311" text-anchor="middle">Electron chain</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- ROW 2, CELL 4 (span 7, Peach #FFE1D6, Tall 524px): Listen to your sources -->
+        <article class="bento-card bento-span-7 bento-tall" data-tone="peach">
+          <div class="bento-copy">
+            <h3 class="site-display">Listen to your sources</h3>
+            <p>Two hosts or one narrator, with every line cited.</p>
+          </div>
+
+          <!-- Dual-Host Podcast Studio Art (Green Maya Bot + Nib + Purple Julian Bot at Microphones) -->
+          <div class="podcast-stage-art" id="podcast-stage-art" data-playing="false" aria-hidden="true">
+            <svg class="podcast-svg" viewBox="0 0 360 175" fill="none">
+              <!-- Nib Sweeping Plume Behind Studio Desk -->
+              <path d="M108 32c52-24 148-16 178 36 17 30 6 68-22 80 6-34-12-66-54-78-36-10-76-14-102-38Z" fill="url(#nibTailGrad)"/>
+              <!-- Left Green Headphone Host Bot (Maya) -->
+              <g class="podcast-host-maya">
+                <path d="M62 96c0-21 14-34 33-34s33 13 33 34" stroke="#065F46" stroke-width="6" stroke-linecap="round"/>
+                <rect x="55" y="88" width="11" height="22" rx="5.5" fill="#064E3B"/>
+                <rect x="124" y="88" width="11" height="22" rx="5.5" fill="#064E3B"/>
+                <rect x="65" y="76" width="60" height="44" rx="22" fill="#10B981"/>
+                <rect x="73" y="84" width="44" height="27" rx="13.5" fill="#FFFFFF"/>
+                <rect x="84" y="91" width="5.5" height="10" rx="2.75" fill="#065F46"/>
+                <rect x="100.5" y="91" width="5.5" height="10" rx="2.75" fill="#065F46"/>
+                <ellipse class="host-mouth-maya" cx="95" cy="105.5" rx="4.5" ry="2.6" fill="#0B8A5F"/>
+                <rect x="73" y="119" width="44" height="28" rx="14" fill="#059669"/>
+              </g>
+
+              <!-- Center Perched Nib Moderator -->
+              <g class="podcast-nib-center">
+                <path d="M156 76c0-18 13-30 29-30 15 0 26 11 26 27v46c0 16-12 28-28 28s-27-12-27-28V76Z" fill="#2B3CFF"/>
+                <path d="M160 88c18 4 38 16 50 32-16 3-33-2-46-12-5-4-6-12-4-20Z" fill="#34D6FF"/>
+                <path d="M204 64l20 11-20 6V64Z" fill="#17115C"/>
+                <circle cx="195" cy="66" r="3.8" fill="#0E0A47"/>
+                <circle cx="196.2" cy="65" r="1.4" fill="#CDF6FF"/>
+              </g>
+
+              <!-- Right Purple Headphone Host Bot (Julian) -->
+              <g class="podcast-host-julian">
+                <path d="M234 96c0-21 14-34 33-34s33 13 33 34" stroke="#4C1D95" stroke-width="6" stroke-linecap="round"/>
+                <rect x="227" y="88" width="11" height="22" rx="5.5" fill="#3B0764"/>
+                <rect x="296" y="88" width="11" height="22" rx="5.5" fill="#3B0764"/>
+                <rect x="237" y="76" width="60" height="44" rx="22" fill="#7C3AED"/>
+                <rect x="245" y="84" width="44" height="27" rx="13.5" fill="#FFFFFF"/>
+                <rect x="256" y="91" width="5.5" height="10" rx="2.75" fill="#4C1D95"/>
+                <rect x="272.5" y="91" width="5.5" height="10" rx="2.75" fill="#4C1D95"/>
+                <ellipse class="host-mouth-julian" cx="267" cy="105.5" rx="4" ry="1.8" fill="#6D3FE0"/>
+                <rect x="245" y="119" width="44" height="28" rx="14" fill="#6D28D9"/>
+              </g>
+
+              <!-- Golden Studio Condenser Microphones -->
+              <rect x="131" y="113" width="12" height="19" rx="6" fill="#FFC23D"/>
+              <path d="M128 123a9 9 0 0 0 18 0M137 132v13m-7 0h14" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="218" y="113" width="12" height="19" rx="6" fill="#FFC23D"/>
+              <path d="M215 123a9 9 0 0 0 18 0M224 132v13m-7 0h14" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Deep Indigo Studio Desk -->
+              <rect x="64" y="145" width="232" height="20" rx="10" fill="#17115C"/>
+              <rect x="76" y="148" width="208" height="4" rx="2" fill="#2B3CFF" opacity="0.45"/>
+            </svg>
+          </div>
+
+          <div class="bento-ui demo-audio">
+            <div class="demo-audio-meta">
+              <span class="demo-audio-speaker" id="audio-speaker-name" data-host="maya">Maya</span>
+              <span class="demo-audio-cite">PDF 7 · p. 14</span>
+              <div class="demo-audio-host-pills" role="group" aria-label="Switch active podcast turn">
+                <button type="button" class="audio-turn-btn is-active" data-turn="maya">Maya</button>
+                <button type="button" class="audio-turn-btn" data-turn="julian">Julian</button>
+              </div>
+            </div>
+
+            <p class="demo-audio-transcript" id="audio-transcript">
+              <span class="transcript-spoken">Right, glycolysis nets just two ATP.</span>
+              <span class="transcript-upcoming"> The real payoff is in the inner membrane where oxygen waits.</span>
+            </p>
+
+            <div class="demo-audio-player">
+              <button type="button" class="demo-audio-play" id="audio-play-toggle" aria-label="Play cited audio overview" aria-pressed="false">
+                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 5.5v13l11-6.5-11-6.5z"/>
+                </svg>
+                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.5"/>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.5"/>
+                </svg>
+              </button>
+
+              <svg class="demo-soundwave" id="audio-soundwave" viewBox="0 0 360 40" role="slider" aria-label="Audio overview waveform progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" tabindex="0"></svg>
+
+              <span class="demo-audio-time tabular-nums" id="audio-time-label">01:14</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROW 3, CELL 5 (span 7, Lilac #E3E0FF): Ten ways to show what you know -->
+        <article class="bento-card bento-span-7" data-tone="lilac">
+          <div class="bento-copy">
+            <h3 class="site-display">Ten ways to show what you know</h3>
+            <p>Made from the sources you pick.</p>
+          </div>
+
+          <div class="bento-ui demo-studio">
+            <!-- All 10 Studio Tool Pills -->
+            <nav class="demo-studio-pills" id="studio-pill-nav" aria-label="Studio output formats">
+              <button type="button" class="studio-pill is-active" data-tool="flashcards">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2.5"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v11a1.5 1.5 0 0 1-1.5 1.5H17"/></svg>
+                <span>Flashcards</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="audio">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/></svg>
+                <span>Audio</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="slides">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg>
+                <span>Slides</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="quiz">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.5 2c-.8.5-1.3 1-1.3 2"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>
+                <span>Quiz</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="mindmap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9.5" width="5" height="5" rx="1.5"/><rect x="16" y="4" width="5" height="5" rx="1.5"/><rect x="16" y="15" width="5" height="5" rx="1.5"/><path d="M8 12h4m0 0V6.5h4M12 12v5.5h4"/></svg>
+                <span>Mind map</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="report">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+                <span>Report</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="table">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 5v14M15 5v14"/></svg>
+                <span>Table</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="infographic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 17l5-4.5 3.5 3 4-4.5 3.5 4"/></svg>
+                <span>Infographic</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="anatomy">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                <span>Anatomy</span>
+              </button>
+              <button type="button" class="studio-pill" data-tool="whiteboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>Whiteboard</span>
+              </button>
+            </nav>
+
+            <!-- Live Flippable ATP Flashcard & Dynamic Studio Preview Stage -->
+            <div class="demo-flashcard" id="studio-preview-card" data-flipped="false" tabindex="0" role="button" aria-label="Click to flip flashcard">
+              <div class="demo-flashcard-badge" id="studio-card-kicker" hidden></div>
+              <p id="studio-card-prompt">How many ATP does glycolysis net from one glucose?</p>
+              <div class="demo-flashcard-foot">
+                <span class="demo-flashcard-action" id="studio-card-action">Flip</span>
+                <span class="demo-flashcard-count tabular-nums" id="studio-card-meta">3 of 12</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROW 3, CELL 6 (span 5, Ice #E6F8FF, Bare Canvas): Think out loud -->
+        <article class="bento-card bento-span-5 bento-bare" data-tone="ice">
+          <div class="bento-copy">
+            <h3 class="site-display">Think out loud</h3>
+            <p>Draw on the whiteboard, or ask AI to sketch it.</p>
+          </div>
+
+          <div class="demo-whiteboard-stage">
+            <!-- Nib Painting Blue Rectangle -> Orange Circle on Easel -->
+            <svg class="whiteboard-easel-svg" id="whiteboard-easel-svg" viewBox="0 0 430 295" fill="none" aria-label="Nib painting diagrams on whiteboard easel">
+              <!-- Easel Legs -->
+              <path d="M196 226l-10 42m172-42l10 42" stroke="#17115C" stroke-width="9" stroke-linecap="round"/>
+              <!-- Easel Board Frame (#CFEBFF rim + #FFFFFF canvas) -->
+              <rect x="156" y="22" width="246" height="206" rx="16" fill="#CFEBFF"/>
+              <rect x="167" y="33" width="224" height="184" rx="10" fill="#FFFFFF"/>
+
+              <!-- Sketched Blue Rounded Rectangle -> Arrow -> Coral-Orange Circle -->
+              <rect id="wb-shape-rect" class="wb-shape is-highlighted" x="195" y="64" width="66" height="48" rx="13" stroke="#2B3CFF" stroke-width="6"/>
+              <path id="wb-shape-arrow" class="wb-shape" d="M275 88h36m0 0l-11-11m11 11l-11 11" stroke="#2B3CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="wb-shape-circle" class="wb-shape" cx="348" cy="88" r="25" stroke="#F47B56" stroke-width="6"/>
+              <path id="wb-shape-wave" class="wb-shape" d="M212 152c16-12 28 12 44 0s28-12 44 0 26 10 42-4" stroke="#2B3CFF" stroke-width="6" stroke-linecap="round"/>
+              <text id="wb-shape-text" class="wb-shape" x="200" y="192" fill="#17115C" font-family="Geist Mono, monospace" font-size="13" font-weight="600" opacity="0.0">glucose → 2 pyruvate + 2 ATP</text>
+
+              <!-- Nib Artist Mascot on Left Holding Brush + Ink Drop Tail -->
+              <path d="M98 202l-6 20m-10 0h18m12-20l-3 20m-9 0h18" stroke="#17115C" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M62 198c-18 32 10 72 68 78 55 6 122-14 175-35 9-3 18 4 21 15-10-5-22-4-34 2-46 24-118 44-182 30-54-12-80-52-48-90Z" fill="url(#nibTailGrad)"/>
+              <!-- Dripping Blue Ink Drop at Tail Tip -->
+              <path d="M328 258c0 5-4 9-9 9s-9-4-9-9c0-6 9-15 9-15s9 9 9 15Z" fill="#2B3CFF"/>
+              <ellipse cx="326" cy="274" rx="18" ry="4.5" fill="#2B3CFF"/>
+
+              <!-- Nib Body & Brush Arm -->
+              <path d="M46 82c-5-14 3-31 19-39 20-10 46-5 59 12 10 13 9 29 3 41 12 19 18 47 9 75-8 24-30 39-55 37-28-2-48-27-46-59 1-22 9-38 19-50-4-5-7-11-8-17Z" fill="url(#nibBodyGrad)"/>
+              <path d="M126 66l31 24-30-5-1-19Z" fill="#17115C"/>
+              <circle cx="112" cy="64" r="5.5" fill="#0E0A47"/>
+              <circle cx="113.8" cy="62.4" r="2" fill="#CDF6FF"/>
+              <!-- Paintbrush Held in Cyan Wing -->
+              <path d="M142 178l64-36" stroke="#17115C" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M203 143l11-7c3 4 1 9-4 11l-7-4Z" fill="#34D6FF"/>
+              <path d="M74 108c22 6 58 26 84 52-18 11-44 12-67-2-16-10-23-31-17-50Z" fill="url(#nibWingGrad)"/>
+            </svg>
+
+            <!-- Interactive Concentric 12px -> 8px Whiteboard Tool Palette -->
+            <div class="demo-toolbar" id="whiteboard-toolbar" role="toolbar" aria-label="Whiteboard drawing tools">
+              <button type="button" class="toolbar-btn" data-wb-tool="select" aria-label="Select tool" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4l13 7-5.8 1.7L9.8 19 5 4z"/></svg>
+              </button>
+              <button type="button" class="toolbar-btn is-active" data-wb-tool="rect" aria-label="Rectangle tool" aria-pressed="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="3"/></svg>
+              </button>
+              <button type="button" class="toolbar-btn" data-wb-tool="circle" aria-label="Circle tool" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>
+              </button>
+              <button type="button" class="toolbar-btn" data-wb-tool="arrow" aria-label="Connector arrow tool" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9 6h9v9"/></svg>
+              </button>
+              <button type="button" class="toolbar-btn" data-wb-tool="text" aria-label="Annotation text tool" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M12 6v13"/></svg>
+              </button>
+              <button type="button" class="toolbar-btn" data-wb-tool="ai" aria-label="Ask AI to sketch" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROW 4, CELL 7 (span 12, Indigo #17115C): Agents that remember yesterday -->
+        <article class="bento-card bento-span-12 bento-agents" id="bento-agents" data-tone="indigo">
+          <div class="bento-agents-copy">
+            <h3 class="site-display">Agents that remember yesterday</h3>
+            <p>
+              An MCP server on your own computer. Agents share your notes and skills, and you decide what they may change.
+            </p>
+          </div>
+
+          <div class="bento-agents-right">
+            <!-- Green Juniper + Blue Scholar Bots Peeking onto #150F66 Terminal -->
+            <div class="bento-agents-bots" aria-hidden="true">
+              <svg width="58" height="72" viewBox="0 0 84 106" fill="none">
+                <circle cx="42" cy="11" r="7" fill="#4ADE80"/>
+                <path d="M17 34c0-13 11-22 25-22s25 9 25 22H17Z" fill="#16A34A"/>
+                <rect x="14" y="30" width="56" height="9" rx="4.5" fill="#4ADE80"/>
+                <rect x="14" y="36" width="56" height="38" rx="19" fill="#22C55E"/>
+                <rect x="21" y="42" width="42" height="25" rx="12.5" fill="#FFFFFF"/>
+                <rect x="31" y="49" width="5.5" height="11" rx="2.75" fill="#15803D"/>
+                <rect x="47.5" y="49" width="5.5" height="11" rx="2.75" fill="#15803D"/>
+                <rect x="23" y="73" width="38" height="22" rx="11" fill="#16A34A"/>
+                <ellipse cx="30" cy="95" rx="9" ry="7" fill="#4ADE80"/>
+                <ellipse cx="54" cy="95" rx="9" ry="7" fill="#4ADE80"/>
+              </svg>
+              <svg width="60" height="72" viewBox="0 0 88 106" fill="none">
+                <polygon points="44,8 78,20 44,31 10,20" fill="#1E40AF"/>
+                <path d="M24 24v10c0 4 9 7 20 7s20-3 20-7V24" fill="#2563EB"/>
+                <rect x="16" y="35" width="56" height="39" rx="19.5" fill="#2563EB"/>
+                <rect x="23" y="42" width="42" height="25" rx="12.5" fill="#FFFFFF"/>
+                <rect x="33" y="49" width="5.5" height="11" rx="2.75" fill="#1D4ED8"/>
+                <rect x="49.5" y="49" width="5.5" height="11" rx="2.75" fill="#1D4ED8"/>
+                <rect x="25" y="73" width="38" height="22" rx="11" fill="#1D4ED8"/>
+                <polygon points="36,75 44,79 36,83" fill="#DBEAFE"/>
+                <polygon points="52,75 44,79 52,83" fill="#DBEAFE"/>
+                <ellipse cx="32" cy="95" rx="9" ry="7" fill="#60A5FA"/>
+                <ellipse cx="56" cy="95" rx="9" ry="7" fill="#60A5FA"/>
+              </svg>
+            </div>
+
+            <!-- Recessed #150F66 Geist Mono MCP Terminal + 19px White Human Approval Card -->
+            <div class="bento-agents-ui demo-agents">
+              <div class="mcp-trace" id="mcp-trace-log">
+                <div class="mcp-line"><span class="mcp-actor">claude</span> <span class="mcp-cmd">search_notes</span></div>
+                <div class="mcp-line"><span class="mcp-actor">claude</span> <span class="mcp-cmd">read_note</span> <span class="mcp-arg">"Shipping on Fridays"</span></div>
+                <div class="mcp-line"><span class="mcp-actor">vault </span> <span class="mcp-meta">1 note, 4 backlinks</span></div>
+                <div class="mcp-line"><span class="mcp-actor">claude</span> <span class="mcp-cmd">write_note</span> <span class="mcp-arg">"Release checklist"</span></div>
+                <div class="mcp-line mcp-approved-line" id="mcp-approved-line" hidden><span class="mcp-actor">vault </span> <span class="mcp-arg">saved "Release checklist" (+3 lines, backlinked)</span></div>
+              </div>
+
+              <div class="demo-approval" id="mcp-approval-card">
+                <div class="demo-approval-copy">
+                  <strong id="mcp-approval-title">Change Release checklist?</strong>
+                  <span id="mcp-approval-sub">Claude Code wants to add 3 lines</span>
+                </div>
+                <button type="button" class="demo-approval-btn" id="mcp-allow-btn">Allow</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- =====================================================================
+           SECTION 5: CHROMATIC 3-TIER PRICING ($0 / $12 / $29) + SKY 59px
+           CREDIT USAGE ESTIMATOR + LOCAL-FIRST PRIVACY CARD + NATIVE <details> FAQ
+           ===================================================================== -->
+      <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="pricing-intro">
+          <h2 id="pricing-heading" class="site-display">
+            Free with your keys.<br>A plan when you'd rather not.
+          </h2>
+          <p>
+            better-vault is open source and works fully with your own API keys. Pro and Max add Better Vault AI, so you can ask without one.
+          </p>
+        </div>
+
+        <!-- 3-Tier Chromatic Plan Cards (30px radius, 53px/0.90 Gabarito 800 numerals) -->
+        <div class="plan-grid">
+          <!-- Tier 1: Free (#E6F8FF Ice, $0) -->
+          <article class="plan-card" data-plan="free">
+            <div class="plan-art" aria-hidden="true">
+              <svg width="136" height="118" viewBox="0 0 150 130" fill="none">
+                <path d="M98 78c20 8 34 26 26 42-8 14-38 16-66 6-14-5-24-12-30-20 18 4 42-2 54-16 6-7 11-11 16-12Z" fill="url(#nibTailGrad)"/>
+                <path d="M46 42c0-17 13-28 29-28 15 0 26 10 26 25v43c0 16-12 27-27 27S46 98 46 82V42Z" fill="#2B3CFF"/>
+                <path d="M54 52c16 4 34 15 44 29-14 4-30 0-40-9-5-5-6-12-4-20Z" fill="#34D6FF"/>
+                <path d="M94 28l19 10-19 6V28Z" fill="#17115C"/>
+                <circle cx="85" cy="30" r="3.5" fill="#0E0A47"/>
+                <circle cx="86.2" cy="29" r="1.3" fill="#CDF6FF"/>
+                <!-- Golden Local Key -->
+                <rect x="44" y="88" width="38" height="6" rx="3" fill="#FFC23D"/>
+                <circle cx="86" cy="91" r="9" stroke="#FFC23D" stroke-width="5"/>
+                <rect x="48" y="94" width="5" height="7" rx="1.5" fill="#FFC23D"/>
+                <rect x="57" y="94" width="5" height="5" rx="1.5" fill="#FFC23D"/>
+              </svg>
+            </div>
+            <div class="plan-body">
+              <h3>Free</h3>
+              <div class="plan-price">
+                <b class="tabular-nums">$0</b>
+                <span>forever</span>
+              </div>
+              <p class="plan-summary">Everything in better-vault, with your own API keys.</p>
+              <a href="#footer-download" class="plan-cta plan-cta--white">Download</a>
+              <ul class="plan-features">
+                <li>Notebooks, cited answers and every Studio tool</li>
+                <li>Notes with links, graph and canvas</li>
+                <li>Any provider with your own key, or a local model</li>
+                <li>Your data stays on your device</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Tier 2: Pro (#17115C Indigo + #E3E0FF Lilac Art Header, $12) -->
+          <article class="plan-card" data-plan="pro">
+            <div class="plan-art plan-art--lilac" aria-hidden="true">
+              <svg width="144" height="118" viewBox="0 0 160 130" fill="none">
+                <path d="M44 40c0-16 12-27 27-27 14 0 24 10 24 24v44c0 15-11 26-26 26S44 96 44 81V40Z" fill="#2B3CFF"/>
+                <path d="M88 28l18 10-18 5V28Z" fill="#17115C"/>
+                <circle cx="80" cy="29" r="3.4" fill="#0E0A47"/>
+                <circle cx="81" cy="28" r="1.2" fill="#CDF6FF"/>
+                <!-- Glowing Cyan Alchemist Flask -->
+                <path d="M96 54h14v14l18 26c4 6-1 15-8 15H86c-7 0-12-9-8-15l18-26V54Z" fill="#FFFFFF" opacity="0.88"/>
+                <path d="M83 93h40l4 7c2 4-1 8-6 8H85c-5 0-8-4-6-8l4-7Z" fill="#34D6FF"/>
+                <circle cx="102" cy="84" r="3.5" fill="#34D6FF"/>
+                <circle cx="109" cy="75" r="2.2" fill="#2B3CFF"/>
+                <path d="M52 54c16 3 33 11 45 22-14 4-29 1-41-7-4-4-5-9-4-15Z" fill="#34D6FF"/>
+              </svg>
+            </div>
+            <div class="plan-body">
+              <h3>Pro</h3>
+              <div class="plan-price">
+                <b class="tabular-nums">$12</b>
+                <span>a month</span>
+              </div>
+              <p class="plan-summary">Better Vault AI, without an API key.</p>
+              <button type="button" class="plan-cta plan-cta--white" data-select-credits="1250">Get Pro</button>
+              <ul class="plan-features">
+                <li>Everything in Free</li>
+                <li>1,250 AI credits a month</li>
+                <li>20 GB of Better Vault Cloud for backups and exports</li>
+                <li>Skills and plugins on every device</li>
+                <li>Extra usage when you want it, capped by you</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Tier 3: Max (#FFE1D6 Peach, $29) -->
+          <article class="plan-card" data-plan="max">
+            <div class="plan-art" aria-hidden="true">
+              <svg width="156" height="118" viewBox="0 0 175 130" fill="none">
+                <!-- Colorful Notebook Binders Shelf -->
+                <rect x="82" y="58" width="14" height="44" rx="3" fill="#34D6FF"/>
+                <rect x="98" y="54" width="14" height="48" rx="3" fill="#2B3CFF"/>
+                <rect x="114" y="58" width="14" height="44" rx="3" fill="#F97316"/>
+                <rect x="130" y="55" width="14" height="47" rx="3" fill="#17115C"/>
+                <!-- Nib Archivist -->
+                <path d="M34 40c0-16 12-27 27-27 14 0 25 10 25 24v44c0 15-11 26-26 26S34 96 34 81V40Z" fill="#2B3CFF"/>
+                <path d="M79 27l18 10-18 5V27Z" fill="#17115C"/>
+                <circle cx="71" cy="29" r="3.4" fill="#0E0A47"/>
+                <circle cx="72" cy="28" r="1.2" fill="#CDF6FF"/>
+                <path d="M44 54c18 2 36 10 48 22-15 5-32 2-44-7-4-4-5-9-4-15Z" fill="#34D6FF"/>
+                <path d="M62 96c28 12 76 12 94-10 4 18-16 32-52 32-28 0-48-9-56-22h14Z" fill="url(#nibTailGrad)"/>
+              </svg>
+            </div>
+            <div class="plan-body">
+              <h3>Max</h3>
+              <div class="plan-price">
+                <b class="tabular-nums">$29</b>
+                <span>a month</span>
+              </div>
+              <p class="plan-summary">For heavy use and big libraries.</p>
+              <button type="button" class="plan-cta plan-cta--blue" data-select-credits="3500">Get Max</button>
+              <ul class="plan-features">
+                <li>Everything in Pro</li>
+                <li>3,500 AI credits a month</li>
+                <li>50 GB of Better Vault Cloud</li>
+                <li>Deep research runs &amp; batch Audio Overviews</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sky #CFEBFF 59px Credit Usage Estimator + Indigo Guarantees Bento -->
+        <div class="pricing-bento">
+          <!-- Left 7-col Sky Credit Usage Estimator -->
+          <article class="bento-card pricing-usage-card" data-tone="sky">
+            <div class="bento-copy">
+              <div class="usage-tier-header">
+                <h3 class="site-display">How far credits go</h3>
+                <div class="usage-tier-pills" role="group" aria-label="Select credit pool">
+                  <button type="button" class="usage-tier-pill is-active" data-pool="1250">Pro · 1,250</button>
+                  <button type="button" class="usage-tier-pill" data-pool="3500">Max · 3,500</button>
+                </div>
+              </div>
+              <p>One transparent pool across cited Q&amp;A, Studio flashcards, and dual-host audio overviews.</p>
+            </div>
+
+            <div class="bento-ui plan-usage">
+              <div class="plan-usage-top">
+                <b class="tabular-nums" id="usage-credits-num">1,250</b>
+                <span class="plan-usage-unit">AI credits / month</span>
+              </div>
+
+              <div class="plan-usage-meter-track" aria-label="Estimated monthly credit utilization">
+                <div class="plan-usage-meter" id="usage-meter-fill" style="width: 68%"></div>
+              </div>
+
+              <div class="plan-usage-breakdown" id="usage-breakdown">
+                <div class="usage-stat">
+                  <strong class="tabular-nums" id="usage-chats-count">~420</strong>
+                  <span>cited answers</span>
+                </div>
+                <div class="usage-stat">
+                  <strong class="tabular-nums" id="usage-podcasts-count">18</strong>
+                  <span>audio overviews</span>
+                </div>
+                <div class="usage-stat">
+                  <strong class="tabular-nums" id="usage-decks-count">35</strong>
+                  <span>Studio decks</span>
+                </div>
+              </div>
+
+              <div class="plan-usage-cap">
+                <div class="plan-usage-cap-copy">
+                  <strong>Hard monthly spend cap</strong>
+                  <span id="usage-cap-status">Extra usage paused at $0.00 unless enabled</span>
+                </div>
+                <button type="button" class="plan-toggle" id="usage-cap-toggle" role="switch" aria-checked="true" aria-label="Toggle hard monthly spend cap">
+                  <span class="plan-toggle-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right 5-col Indigo Guarantees Card -->
+          <article class="bento-card pricing-guarantees-card" data-tone="indigo">
+            <div class="bento-copy">
+              <h3 class="site-display">What stays with you</h3>
+              <p>Switching plans or cancelling never locks a single note or citation.</p>
+            </div>
+            <dl class="guarantees-ledger">
+              <div>
+                <dt>Vault storage</dt>
+                <dd>Plain .md + SQLite</dd>
+              </div>
+              <div>
+                <dt>BYOK API keys</dt>
+                <dd>OS Keychain only</dd>
+              </div>
+              <div>
+                <dt>Local models</dt>
+                <dd>Ollama &amp; LM Studio</dd>
+              </div>
+              <div>
+                <dt>Model training</dt>
+                <dd>Zero · never shared</dd>
+              </div>
+              <div>
+                <dt>Core license</dt>
+                <dd>MIT open source</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- Local-First Split Privacy Vault Card (1320px, 33px radius) -->
+      <section class="landing-privacy" id="privacy-vault" aria-labelledby="privacy-heading">
+        <div class="privacy-split-card">
+          <div class="privacy-copy">
+            <h2 id="privacy-heading" class="site-display">Nobody else gets the key</h2>
+            <p>
+              Notebooks stay on your device. Your API keys go straight to the model provider you pick — or nowhere at all when you run local models offline.
+            </p>
+            <dl class="privacy-dl">
+              <div>
+                <dt>Where notebooks live</dt>
+                <dd>On your computer</dd>
+              </div>
+              <div>
+                <dt>MCP write access</dt>
+                <dd>Gated by Allow prompt</dd>
+              </div>
+              <div>
+                <dt>Plugin sandbox</dt>
+                <dd>Zero network by default</dd>
+              </div>
+              <div>
+                <dt>Telemetry</dt>
+                <dd>None · verify the source</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="privacy-art" aria-hidden="true">
+            <svg class="privacy-nib-svg" viewBox="0 0 380 300" fill="none">
+              <!-- Armored Vault Escutcheon -->
+              <rect x="218" y="62" width="112" height="176" rx="30" fill="#17115C"/>
+              <rect x="230" y="74" width="88" height="152" rx="22" fill="#150F66" stroke="#6A66E0" stroke-width="1.5"/>
+              <circle cx="274" cy="134" r="18" fill="#34D6FF"/>
+              <path d="M266 144l-5 34h26l-5-34h-16Z" fill="#34D6FF"/>
+              <!-- Nib Guarding the Golden Key -->
+              <path d="M104 218l-6 24m-11 0h19m16-24l-3 24m-10 0h19" stroke="#17115C" stroke-width="6" stroke-linecap="round"/>
+              <path d="M138 192c34 18 58 48 44 74-12 22-56 26-98 11-20-7-35-18-44-31 20 6 48 2 70-12 18-11 27-25 28-42Z" fill="url(#nibTailGrad)"/>
+              <path d="M72 86c-6-16 3-34 21-43 22-11 50-5 64 13 11 14 10 32 3 45 14 21 20 51 10 81-9 27-33 43-60 41-31-2-52-30-50-65 1-24 10-42 20-54-4-6-7-12-8-18Z" fill="url(#nibBodyGrad)"/>
+              <path d="M158 68l30 16-30 8V68Z" fill="#17115C"/>
+              <circle cx="144" cy="68" r="6" fill="#0E0A47"/>
+              <circle cx="146" cy="66.2" r="2.1" fill="#CDF6FF"/>
+              <path d="M96 114c26 6 62 24 88 50-20 11-48 11-72-3-16-10-22-29-16-47Z" fill="url(#nibWingGrad)"/>
+              <!-- Golden Master Key Held Between Wing & Vault -->
+              <rect x="148" y="152" width="76" height="10" rx="5" fill="#FFC23D"/>
+              <circle cx="140" cy="157" r="16" stroke="#FFC23D" stroke-width="8"/>
+              <rect x="202" y="162" width="8" height="13" rx="2" fill="#FFC23D"/>
+              <rect x="214" y="162" width="8" height="9" rx="2" fill="#FFC23D"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zero-JS Native <details> FAQ -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="site-display">Questions, answered</h2>
+
+        <div class="site-faq">
+          <details open>
+            <summary>How is better-vault different from Google NotebookLM?</summary>
+            <p>
+              better-vault runs locally on your computer with plain Markdown notes, bi-directional <code>[[wiki-links]]</code>, ten Studio formats, and a built-in Model Context Protocol (MCP) server so Claude Code, Cursor, and Codex share the same cited memory. You can bring any cloud API key or run 100% offline with Ollama and LM Studio.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an account or subscription to use the desktop app?</summary>
+            <p>
+              No. Every notebook, Studio tool, whiteboard, audio overview, and MCP server feature is free and MIT-licensed when you connect your own provider keys or a local model. Optional Pro ($12/mo) and Max ($29/mo) plans bundle zero-config Better Vault AI credits and encrypted cloud backup.
+            </p>
+          </details>
+          <details>
+            <summary>Can AI agents edit my notes without asking?</summary>
+            <p>
+              Never by default. Read and search tools can run seamlessly while any mutating MCP call (<code>write_note</code>, <code>create_skill</code>, <code>delete_note</code>) pauses for your explicit one-click <strong>Allow</strong> approval inside the vault.
+            </p>
+          </details>
+          <details>
+            <summary>Is there a desktop app?</summary>
+            <p>
+              Yes — native builds ship for macOS (Apple silicon &amp; Intel <code>.dmg</code>), Windows 10/11 (<code>.exe</code>), and Linux (<code>.AppImage</code> &amp; <code>.deb</code>), or you can self-host from source with Node and pnpm.
+            </p>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =======================================================================
+         SECTION 6: 7-LAYER #150F66 / #0E0A47 PIXEL-ART NIGHT FOOTER
+         & PURE-CSS <input type="radio"> 0px-SHARP-CORNER OS INSTALLER SWITCHER
+         ======================================================================= -->
+    <footer class="site-footer" id="footer-download">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <h2 class="site-display">Open your vault</h2>
+          <p>Running in a minute, on your own computer.</p>
+        </div>
+
+        <!-- Pure-CSS <input type="radio"> 0px-Sharp-Corner OS Installer Switcher -->
+        <div class="footer-downloads">
+          <input class="sr-only" type="radio" name="footer-system" id="footer-mac" checked>
+          <input class="sr-only" type="radio" name="footer-system" id="footer-win">
+          <input class="sr-only" type="radio" name="footer-system" id="footer-linux">
+          <input class="sr-only" type="radio" name="footer-system" id="footer-source">
+
+          <div class="footer-tabs" role="tablist" aria-label="Choose operating system">
+            <label for="footer-mac">macOS</label>
+            <label for="footer-win">Windows</label>
+            <label for="footer-linux">Linux</label>
+            <label for="footer-source">From source</label>
+          </div>
+
+          <div class="footer-files">
+            <div class="footer-file-panel" data-system="mac">
+              <div class="footer-file">
+                <span>better-vault-0.15.0-mac-arm64.dmg</span>
+                <span class="tabular-nums">148 MB</span>
+              </div>
+              <div class="footer-cli">
+                <code id="cli-cmd-mac">brew install --cask better-vault</code>
+                <button type="button" class="footer-copy-btn" data-copy-cmd="brew install --cask better-vault">Copy</button>
+              </div>
+            </div>
+
+            <div class="footer-file-panel" data-system="win">
+              <div class="footer-file">
+                <span>better-vault-0.15.0-win-x64-setup.exe</span>
+                <span class="tabular-nums">141 MB</span>
+              </div>
+              <div class="footer-cli">
+                <code id="cli-cmd-win">winget install better-vault.app</code>
+                <button type="button" class="footer-copy-btn" data-copy-cmd="winget install better-vault.app">Copy</button>
+              </div>
+            </div>
+
+            <div class="footer-file-panel" data-system="linux">
+              <div class="footer-file">
+                <span>better-vault-0.15.0-linux-x86_64.AppImage</span>
+                <span class="tabular-nums">153 MB</span>
+              </div>
+              <div class="footer-cli">
+                <code id="cli-cmd-linux">yay -S better-vault-bin</code>
+                <button type="button" class="footer-copy-btn" data-copy-cmd="yay -S better-vault-bin">Copy</button>
+              </div>
+            </div>
+
+            <div class="footer-file-panel" data-system="source">
+              <div class="footer-file">
+                <span>git clone github.com/better-vault/better-vault</span>
+                <span>MIT</span>
+              </div>
+              <div class="footer-cli">
+                <code id="cli-cmd-source">pnpm install &amp;&amp; pnpm setup</code>
+                <button type="button" class="footer-copy-btn" data-copy-cmd="pnpm install && pnpm setup">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <a href="#footer-download" class="footer-btn-download" id="footer-primary-dl">Download</a>
+            <a href="#hero-stage" class="footer-btn-github">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.33L12 17.29l-5.68 2.99 1.09-6.33-4.6-4.48 6.35-.92L12 2.8z"/>
+              </svg>
+              <span>Star us on GitHub</span>
+              <b class="tabular-nums">172</b>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Layer Animated Pixel-Art Night Diorama Band (image-rendering: pixelated) -->
+      <div class="footer-scene" aria-hidden="true">
+        <!-- Layer 1: Bayer-Dithered Night Sky Canvas -->
+        <canvas id="footer-pixel-canvas" class="footer-pixel-canvas pixelated" width="480" height="128"></canvas>
+        <!-- Layer 2: Pulsing 2-Frame Pixel Moon & Halo -->
+        <div class="footer-moon"></div>
+        <!-- Layer 3: Twinkling #CDF6FF Pixel Stars -->
+        <span class="footer-star footer-star--1"></span>
+        <span class="footer-star footer-star--2"></span>
+        <span class="footer-star footer-star--3"></span>
+        <span class="footer-star footer-star--4"></span>
+        <!-- Layer 4: Drifting Pixel Wind Streaks -->
+        <div class="footer-wind-band"></div>
+        <!-- Layer 5 & 6: Glowing Vault Window Pulse -->
+        <div class="footer-vault-glow"></div>
+        <!-- Layer 7: Staggered Pixel Paper Pages Gliding into the Vault -->
+        <span class="footer-flying-page footer-flying-page--1"></span>
+        <span class="footer-flying-page footer-flying-page--2"></span>
+        <span class="footer-flying-page footer-flying-page--3"></span>
+      </div>
+
+      <!-- 5-Column Sitemap -->
+      <div class="footer-links">
+        <div class="footer-brand-col">
+          <a href="#hero-stage" class="site-brand">
+            <svg class="site-brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 26.5v-7.8C5 11.4 10.2 6.5 16.8 6.5c4.1 0 7.4 2 9.2 4.8l-4.4 1.1 5.4 3.1c-2.2 1.7-5 2.2-7.8 1.7-.9 2.9-.8 6.1-.4 9.3H5Z" fill="#FFFFFF"/>
+              <circle cx="18.6" cy="11.6" r="1.45" fill="#150F66"/>
+            </svg>
+            <span class="site-brand-text">better-vault</span>
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#footer-download">Download</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#privacy-vault">Plugins</a></li>
+            <li><a href="#bento-showcase">Roadmap</a></li>
+            <li><a href="./inspiration-gallery.html">Changelog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="./inspiration-dashboard.html">Quickstart</a></li>
+            <li><a href="./inspiration-dashboard.html">Sources</a></li>
+            <li><a href="#bento-showcase">Chat</a></li>
+            <li><a href="#bento-showcase">Studio</a></li>
+            <li><a href="#shared-memory">Notes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Setup</h3>
+          <ul>
+            <li><a href="./inspiration-dashboard.html">AI providers</a></li>
+            <li><a href="#footer-download">Desktop app</a></li>
+            <li><a href="#bento-agents">MCP for agents</a></li>
+            <li><a href="#footer-download">Self-hosting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>About</h3>
+          <ul>
+            <li><a href="#hero-stage">NotebookLM alternative</a></li>
+            <li><a href="#privacy-vault">Run it locally</a></li>
+            <li><a href="./index.html">Crispness &amp; Panel UI</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy-vault">Privacy</a></li>
+            <li><a href="./inspiration-gallery.html">Forensic boards</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- #0E0A47 Bottom Status Strip with 0px #CDF6FF Brand Badge -->
+      <div class="footer-status">
+        <div class="footer-status-left">
+          <a href="./inspiration-landing.html" class="footer-status-badge">better-vault</a>
+          <span class="tabular-nums">0.15.0</span>
+          <span>MIT</span>
+        </div>
+        <div class="footer-status-right">
+          © 2026 the better-vault contributors
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="./assets/landing.js" defer></script>
+</body>
+</html>

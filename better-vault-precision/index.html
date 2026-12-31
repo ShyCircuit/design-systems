@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Better-Vault Crispness, Dual-World Palette &amp; Panel UI Lab · System 03 (better-vault-precision)</title>
+  <meta name="description" content="Interactive 7-Pillar Crispness Deconstructor, Dual-World Editorial &amp; Perceptual OKLCH Palettes, Quad-Font Typography Playground, and Bespoke Marketing + Panel UI (@panelui / @base-ui/react) Component Specimens from better-vault.dev.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23150F66'/%3E%3Cpath d='M9 22c0-6.5 4.2-11 10.5-11 1.6 0 3 .4 4.5 1.2l-2.4 1.8c.9.9 1.4 2.1 1.4 3.5 0 3.1-2.5 5.5-5.8 5.5H9z' fill='%23FFFFFF'/%3E%3Ccircle cx='18.5' cy='14.5' r='1.3' fill='%23150F66'/%3E%3Crect x='23' y='7' width='3' height='3' fill='%2334D6FF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/kit.css">
+</head>
+<body class="bv-lab marketing">
+
+  <!-- =====================================================================
+       Single-Row Desktop Suite Switcher + Live Panel UI Preview Mode Toggle
+       ===================================================================== -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Better-Vault Precision Home">
+          <span class="suite-switcher__mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18c0-6 4-10.5 9.8-10.5 1.5 0 2.9.4 4.2 1.2l-2.2 1.7c.8.9 1.2 2 1.2 3.2 0 2.7-2.2 4.4-5.2 4.4H5Z"/>
+            </svg>
+          </span>
+          <span>Better-Vault</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Better-Vault System Pages">
+        <a href="./index.html" class="suite-switcher__link active is-active" aria-current="page">01 · Crispness &amp; Panel UI Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Pixel-Sky &amp; Bento Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Vault Studio, App &amp; Docs</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Retina Boards</a>
+      </nav>
+
+      <div class="panel-mode-bar" role="group" aria-label="Live Panel UI OKLCH Mode and Accent Toggle">
+        <div class="panel-mode-bar__theme">
+          <button type="button" class="panel-mode-btn" data-set-panel-theme="dark" aria-pressed="true" title="OKLCH Dark #0A0A0A">Dark #0A0A0A</button>
+          <button type="button" class="panel-mode-btn" data-set-panel-theme="light" aria-pressed="false" title="OKLCH Light #FFFFFF">Light #FFF</button>
+        </div>
+        <div class="panel-accent-dots" role="group" aria-label="7 OKLCH User Accents">
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="neutral" aria-pressed="true" aria-label="Neutral OKLCH Monochrome" title="Neutral OKLCH" style="background: linear-gradient(135deg, #FAFAFA 50%, #262626 50%);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="blue" aria-pressed="false" aria-label="Blue OKLCH Accent" title="Blue OKLCH" style="background: oklch(0.707 0.165 254.6);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="violet" aria-pressed="false" aria-label="Violet OKLCH Accent" title="Violet OKLCH" style="background: oklch(0.702 0.183 293.5);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="teal" aria-pressed="false" aria-label="Teal OKLCH Accent" title="Teal OKLCH" style="background: oklch(0.777 0.134 181.9);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="green" aria-pressed="false" aria-label="Green OKLCH Accent" title="Green OKLCH" style="background: oklch(0.792 0.191 151.7);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="amber" aria-pressed="false" aria-label="Amber OKLCH Accent" title="Amber OKLCH" style="background: oklch(0.828 0.171 81.5);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="orange" aria-pressed="false" aria-label="Orange OKLCH Accent" title="Orange OKLCH" style="background: oklch(0.75 0.183 55.9);"></button>
+          <button type="button" class="accent-dot-btn" data-set-panel-accent="rose" aria-pressed="false" aria-label="Rose OKLCH Accent" title="Rose OKLCH" style="background: oklch(0.712 0.194 13.4);"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         Hero: Pixel-Night Stage Hero (#150F66) & Export Actions
+         =================================================================== -->
+    <div class="hero-stage-outer">
+      <section class="pixel-night-hero" aria-labelledby="lab-hero-title">
+        <canvas id="pixel-sky-canvas" class="pixel-sky-canvas pixelated" aria-hidden="true"></canvas>
+
+        <!-- Ambient + Interactive Flying [reading] Paper-Plane Layer -->
+        <div id="hero-planes-layer" class="hero-planes-layer" aria-hidden="true">
+          <div class="flying-plane" style="left: 25%; top: 61%;">
+            <span class="flying-plane__chip">reading</span>
+            <svg class="flying-plane__sprite" viewBox="0 0 14 8" fill="none" shape-rendering="crispEdges">
+              <rect x="2" y="3" width="10" height="2" fill="#FFFFFF"/>
+              <rect x="4" y="1" width="7" height="2" fill="#CDF6FF"/>
+              <rect x="0" y="5" width="7" height="2" fill="#CFCBFF"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pixel-night-hero__content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+            <span>SYSTEM 03 · BETTER-VAULT v0.15.0 FORENSIC LABORATORY</span>
+          </div>
+
+          <h1 id="lab-hero-title" class="hero-title site-display">
+            Ultramarine Editorial &amp; OKLCH Panel Precision
+          </h1>
+
+          <p class="hero-lead">
+            Live optical deconstruction of <strong>better-vault.dev</strong>: flat pastel pads &amp; <code>#17115C</code> ultramarine ink on <code>#FDFDFD</code> paper for storytelling, paired with zero-chroma perceptual OKLCH <strong>Panel UI</strong> (<code>@base-ui/react</code>) &amp; <strong>Fumadocs</strong> chrome.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="btn-copy-root-css" class="site-button-large site-button-white">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2.5"/>
+                <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>
+              </svg>
+              <span>Copy :root &amp; OKLCH CSS</span>
+            </button>
+
+            <button type="button" id="btn-copy-components-json" class="hero-github">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/>
+              </svg>
+              <span>Copy panelui/shadcn components.json</span>
+              <span class="hero-stars tabular-nums">3 registries</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <button type="button" id="btn-launch-plane" class="plane-launcher-btn">
+            <span>✈ Launch [reading → linking → remembered] Plane</span>
+          </button>
+
+          <nav class="hero-jump-pills" aria-label="Laboratory Sections">
+            <a href="#crispness-deconstructor" class="hero-jump-pill">01 · 7-Pillar Crispness</a>
+            <a href="#dual-world-colors" class="hero-jump-pill">02 · Dual-World Colors</a>
+            <a href="#quad-font-typography" class="hero-jump-pill">03 · Quad-Font Type</a>
+            <a href="#component-specimens" class="hero-jump-pill">04 · Marketing &amp; Panel UI</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         Interactive 3-Registry Forensic Stack Verdict Matrix
+         =================================================================== -->
+    <section class="verdict-section" aria-labelledby="verdict-heading">
+      <div class="verdict-shell">
+        <div class="verdict-header">
+          <div>
+            <div class="section-kicker">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>
+              <span>Definitive Component Library Verdict · Repo + Live DOM Verified</span>
+            </div>
+            <h2 id="verdict-heading" class="verdict-title">3-Surface, 3-Registry Bifurcated Stack Matrix</h2>
+          </div>
+
+          <div class="verdict-filter-pills" role="group" aria-label="Filter Stack Surfaces">
+            <button type="button" class="filter-pill" data-verdict-filter="all" aria-pressed="true">
+              <span>All Surfaces</span>
+              <span class="filter-pill__count">3</span>
+            </button>
+            <button type="button" class="filter-pill" data-verdict-filter="marketing" aria-pressed="false">
+              <span>1 · Marketing</span>
+              <span class="filter-pill__count">0% JS UI</span>
+            </button>
+            <button type="button" class="filter-pill" data-verdict-filter="app" aria-pressed="false">
+              <span>2 · Product App</span>
+              <span class="filter-pill__count">@panelui</span>
+            </button>
+            <button type="button" class="filter-pill" data-verdict-filter="docs" aria-pressed="false">
+              <span>3 · Docs</span>
+              <span class="filter-pill__count">Fumadocs</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="verdict-grid">
+          <!-- Surface 1: Marketing -->
+          <article class="verdict-card verdict-card--marketing" data-verdict-surface="marketing">
+            <div class="verdict-card__top">
+              <span class="verdict-badge">Surface 1 · Marketing</span>
+              <span class="verdict-route">/ · /pricing · /plugins · /download</span>
+            </div>
+            <h3>100% Bespoke Semantic HTML &amp; Hand-Authored CSS</h3>
+            <p>
+              <code>site.css</code>, <code>landing.css</code>, <code>pages.css</code>, and <code>marketing-tokens.css</code> (1,327 lines). Zero headless JS primitives on the homepage DOM — menus, FAQs, and OS installers run natively in HTML/CSS.
+            </p>
+            <ul class="verdict-facts">
+              <li><span>DOM Headless Footprint on <code>/</code></span> <code>0 data-radix-* · 0 data-slot</code></li>
+              <li><span>Mobile Menu &amp; FAQ Accordion</span> <code>&lt;details&gt; &amp; &lt;summary&gt;</code></li>
+              <li><span>Pixel Footer OS Switcher</span> <code>&lt;input type="radio"&gt; (0px)</code></li>
+              <li><span>Scroll &amp; Character Motion</span> <code>animation-timeline: view() + WebGL2</code></li>
+            </ul>
+          </article>
+
+          <!-- Surface 2: Product App -->
+          <article class="verdict-card verdict-card--app" data-verdict-surface="app">
+            <div class="verdict-card__top">
+              <span class="verdict-badge">Surface 2 · Product App</span>
+              <span class="verdict-route">components/panelui · ui · kloq</span>
+            </div>
+            <h3>Panel UI (<code>@panelui</code>) on Base UI + shadcn v4 + kloq</h3>
+            <p>
+              Explicitly governed 3-registry hierarchy in <code>components.json</code>: primary <strong>Panel UI</strong> components on <code>@base-ui/react ^1.9.0</code>, <code>shadcn base-nova</code> fallbacks, and Coss <code>@kloq</code> calendar.
+            </p>
+            <ul class="verdict-facts">
+              <li><span>Primary Registry (26 Components)</span> <code>@panelui + @base-ui/react</code></li>
+              <li><span>Fallback Registry (11 Primitives)</span> <code>shadcn v4 "style": "base-nova"</code></li>
+              <li><span>Calendar &amp; Schedule Registry</span> <code>@kloq (coss.com/kloq/r/*)</code></li>
+              <li><span>Unified Iconography</span> <code>@hugeicons/react 24×24 (1.5px)</code></li>
+            </ul>
+          </article>
+
+          <!-- Surface 3: Docs -->
+          <article class="verdict-card verdict-card--docs" data-verdict-surface="docs">
+            <div class="verdict-card__top">
+              <span class="verdict-badge">Surface 3 · Documentation</span>
+              <span class="verdict-route">/docs/** (Dark &amp; Light)</span>
+            </div>
+            <h3>Fumadocs UI 16.17.8 Mapped onto Panel UI OKLCH</h3>
+            <p>
+              Uses <code>fumadocs-ui/layouts/notebook</code> with <code>@import "fumadocs-ui/css/shadcn.css"</code> wired 1:1 onto Panel UI's zero-chroma perceptual OKLCH <code>tokens.css</code> across Dark &amp; Light modes.
+            </p>
+            <ul class="verdict-facts">
+              <li><span>Layout &amp; Navigation</span> <code>#nd-subnav + 268px #nd-sidebar</code></li>
+              <li><span>Shared Dark / Light Canvas</span> <code>#0A0A0A (0.145) / #FFFFFF (1.0)</code></li>
+              <li><span>Code &amp; Collapsible Engine</span> <code>Shiki 13px Geist Mono + Radix</code></li>
+              <li><span>Concentric Product Frames</span> <code>14px rounded-xl → 10px p-1</code></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01 · Interactive 7-Pillar "Crispness Deconstructor" (Live A/B Toggles)
+         =================================================================== -->
+    <section id="crispness-deconstructor" class="lab-section" aria-labelledby="sec01-title">
+      <div class="inset-rail">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 · Optical Engineering Laboratory</div>
+            <h2 id="sec01-title" class="section-head__title site-display">7-Pillar Crispness Deconstructor</h2>
+            <p class="section-head__desc">
+              Toggle Better-Vault's signature optical rules OFF and ON in real time to witness why its typography, pastel Bento wells, <code>1.5px</code> Retina hairlines, and <code>60px</code> overhanging stages never look muddy.
+            </p>
+          </div>
+          <div class="crisp-preset-bar">
+            <span id="crisp-score-pill" class="crisp-score-pill">7/7 Crispness Pillars Active · Better-Vault Signature</span>
+            <button type="button" id="btn-crisp-all-on" class="filter-pill" aria-pressed="true">All Crisp (ON)</button>
+            <button type="button" id="btn-crisp-all-off" class="filter-pill">Generic SaaS (OFF)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame-rail">
+        <div class="deconstructor-grid">
+          <!-- Left: 4 Live A/B Toggles -->
+          <div class="toggle-stack">
+            <div class="pillar-toggle-card" data-enabled="true">
+              <div class="pillar-toggle-card__row">
+                <h3 class="pillar-toggle-card__title">1. Voice-Separated Ink Contrast</h3>
+                <button type="button" role="switch" class="bv-switch" data-pillar-toggle="ink" aria-checked="true" aria-label="Toggle Voice-Separated Ink Contrast"></button>
+              </div>
+              <p class="pillar-toggle-card__desc">
+                <code>#17115C</code> Ultramarine editorial ink (<code>15.8:1</code> AAA) on <code>#FDFDFD</code> paper + <code>#111111</code> embedded white-well UI ink vs flat <code>#000000</code> glare everywhere.
+              </p>
+              <code class="pillar-diff-chip">ground: #FDFDFD · voice: #17115C (15.8:1) · well: #111111</code>
+            </div>
+
+            <div class="pillar-toggle-card" data-enabled="true">
+              <div class="pillar-toggle-card__row">
+                <h3 class="pillar-toggle-card__title">2. Flat Pastel Pad + Bottom-Right Bleed Well</h3>
+                <button type="button" role="switch" class="bv-switch" data-pillar-toggle="pad" aria-checked="true" aria-label="Toggle Flat Chromatic Pastel Pad and Bottom-Right Bleed Well"></button>
+              </div>
+              <p class="pillar-toggle-card__desc">
+                <code>0%</code> background gradient and <code>0px</code> outer card border; <code>.bento-ui</code> crops flush bottom-right (<code>border-radius: 18px 0 0 0</code>), eliminating 3 of 4 seams.
+              </p>
+              <code class="pillar-diff-chip">bg: #CFEBFF flat (0% gradient, 0 border) · bleed: 18px 0 0 0</code>
+            </div>
+
+            <div class="pillar-toggle-card" data-enabled="true">
+              <div class="pillar-toggle-card__row">
+                <h3 class="pillar-toggle-card__title">3. Sub-Unit Gabarito 800 Tight Leading (0.94)</h3>
+                <button type="button" role="switch" class="bv-switch" data-pillar-toggle="leading" aria-checked="true" aria-label="Toggle Sub-Unit Gabarito 800 Tight Leading"></button>
+              </div>
+              <p class="pillar-toggle-card__desc">
+                Sub-1.0 display leading (<code>0.90–0.95</code>) with <code>-0.02em</code> tracking locks multi-line headlines into stamped typographic blocks vs loose <code>1.30</code> browser default.
+              </p>
+              <code class="pillar-diff-chip">Gabarito 800 · line-height: 0.94 · tracking: -0.02em</code>
+            </div>
+
+            <div class="pillar-toggle-card" data-enabled="true">
+              <div class="pillar-toggle-card__row">
+                <h3 class="pillar-toggle-card__title">4. 1.5px #CFCBFF (3px @2x) &amp; Indigo Shadow</h3>
+                <button type="button" role="switch" class="bv-switch" data-pillar-toggle="border" aria-checked="true" aria-label="Toggle 1.5px Retina Hairlines and Indigo-Tinted Shadow"></button>
+              </div>
+              <p class="pillar-toggle-card__desc">
+                <code>1.5px</code> <code>#CFCBFF</code> borders rasterize to an exact <code>3px</code> on <code>@2x</code> Retina, while floating popovers cast <code>color-mix(in srgb, #17115C 45%, transparent)</code>.
+              </p>
+              <code class="pillar-diff-chip">border: 1.5px #CFCBFF (3px @2x) · shadow: color-mix(#17115C 45%)</code>
+            </div>
+          </div>
+
+          <!-- Right: Live Reacting Specimen Stage -->
+          <div id="deconstructor-stage" class="ab-live-stage" data-pillar-ink="on" data-pillar-pad="on" data-pillar-leading="on" data-pillar-border="on">
+            <div class="ab-stage-editorial">
+              <h3 class="ab-stage-headline">A shared brain for your notes.</h3>
+              <span class="ab-arch-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span>Apple silicon <small>DMG, 148 MB</small></span>
+              </span>
+            </div>
+
+            <div class="ab-bento-pad">
+              <div class="ab-bento-pad__copy">
+                <h4>Answers with the passage attached</h4>
+                <p>Hover a number to read the exact lines it came from.</p>
+              </div>
+
+              <div class="ab-bento-well">
+                <p class="demo-answer">
+                  The electron transport chain stops, because nothing takes the electrons at its end
+                  <span class="demo-citation" data-active="true">PDF 7</span>. Glycolysis carries on alone and yields two ATP.
+                </p>
+
+                <div class="ab-popover">
+                  <strong>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    <span>7 · Chapter 9, page 14</span>
+                  </strong>
+                  At the end of the chain, <mark>oxygen accepts the electrons</mark> and joins with protons to form water.
+                </div>
+              </div>
+            </div>
+
+            <div class="ab-telemetry-strip">
+              <span class="ab-telemetry-tag">Editorial Ink: #17115C</span>
+              <span class="ab-telemetry-tag">Well Ink: #111111</span>
+              <span class="ab-telemetry-tag">Outer Card Radius: 27px</span>
+              <span class="ab-telemetry-tag">Inner Bleed: 18px 0 0 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Visualizer 5: Dual-Rail 60px Bilateral Overhang -->
+        <div class="overhang-visualizer">
+          <div class="overhang-toolbar">
+            <div>
+              <div class="section-kicker" style="margin-bottom: 4px;">Pillar 5 · Dual-Rail Layout Math &amp; Concentric Radii</div>
+              <strong id="overhang-math-readout" style="display: block; font-family: var(--font-mono); font-size: 13px; color: var(--color-bird-indigo);">
+                @1440px → Prose: 1200px · Stage: 1320px · Bilateral Overhang: 60px each side
+              </strong>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="preset-chip" data-sim-vp="1440" aria-pressed="true">1440px Desktop</button>
+              <button type="button" class="preset-chip" data-sim-vp="1280" aria-pressed="false">1280px Laptop</button>
+              <button type="button" class="preset-chip" data-sim-vp="1100" aria-pressed="false">1100px Tablet</button>
+              <button type="button" class="preset-chip" data-sim-vp="390" aria-pressed="false">390px Mobile</button>
+              <button type="button" id="btn-toggle-overhang" class="filter-pill" aria-pressed="true">60px Overhang: ON (1320px &gt; 1200px)</button>
+            </div>
+          </div>
+
+          <div id="overhang-canvas" class="overhang-canvas" data-overhang="on">
+            <div class="overhang-rail-inset">
+              <span class="overhang-rail-label">--page-inset · 1200px Prose &amp; Navbar Rail</span>
+              <div class="site-display" style="font-size: clamp(22px, 2.3vw, 31px); color: var(--color-bird-indigo);">
+                You and your agents, one memory
+              </div>
+              <div style="font-size: 14px; color: var(--color-site-muted); margin-top: 4px;">
+                Centered prose column sits cleanly inside the wider 1320px chromatic stage below.
+              </div>
+            </div>
+
+            <div class="overhang-stage-frame">
+              <span id="overhang-left-tag" class="overhang-callout overhang-callout--left">← 60px</span>
+              <span id="overhang-right-tag" class="overhang-callout overhang-callout--right">60px →</span>
+
+              <div class="overhang-note-bleed">
+                <div style="background: var(--color-surface); border-radius: 10px; padding: 10px; font-size: 12px;">
+                  <div style="color: var(--color-site-muted); margin-bottom: 6px; font-weight: 500;">Notes</div>
+                  <div style="background: #FFFFFF; padding: 5px 8px; border-radius: 7px; font-weight: 600; box-shadow: var(--shadow-note-tab);">Shipping on Fridays</div>
+                </div>
+                <div>
+                  <span style="display: inline-block; background: var(--color-lilac); color: var(--color-bird-indigo); font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 9px; margin-bottom: 6px;">✳ By Claude</span>
+                  <div style="font-weight: 600; font-size: 17px; letter-spacing: -0.02em;">--page-frame (1320px · 33px outer → 21px 0 0 0 inner bleed)</div>
+                  <div style="font-size: 13.5px; color: var(--color-site-muted); margin-top: 4px;">
+                    Concentric hierarchy: <code>33px → 21px</code> stage, <code>14px → 9px</code> GitHub stars, <code>14px → 10px</code> Docs screenshot, <code>0px</code> pixel footer.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillars 6 & 7 Interactive Mini-Inspectors -->
+          <div class="pillars-67-grid">
+            <div class="mini-pillar-card">
+              <div class="mini-pillar-card__head">
+                <h4>Pillar 6 · Nearest-Neighbor Pixel Dither + steps()</h4>
+                <button type="button" id="btn-toggle-p6" class="code-tab-btn" aria-selected="true">pixelated (ON)</button>
+              </div>
+              <p style="margin: 0; font-size: 13.5px; color: var(--color-pad-deep);">
+                <code>image-rendering: pixelated</code> keeps <code>480×280</code> Bayer dither dots &amp; flying planes razor-sharp at <code>@2x</code> Retina without bilinear upscale blur.
+              </p>
+              <div class="pixel-compare-box">
+                <canvas id="pillar6-canvas" class="pixel-zoom-canvas"></canvas>
+                <span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-bird-ice);">4.8× Zoom · 0 Blur</span>
+              </div>
+            </div>
+
+            <div class="mini-pillar-card">
+              <div class="mini-pillar-card__head">
+                <h4>Pillar 7 · SVG paint-order: stroke Graph Halos</h4>
+                <button type="button" id="btn-toggle-p7" class="code-tab-btn" aria-selected="true">6px Stroke Halo (ON)</button>
+              </div>
+              <p style="margin: 0; font-size: 13.5px; color: var(--color-pad-deep);">
+                <code>paint-order: stroke; stroke: #150F66; stroke-width: 6px</code> knocks out <code>#6A66E0</code> graph edges behind labels cleanly without boxy pills.
+              </p>
+              <svg id="pillar7-svg" class="halo-graph-svg" data-halo="on" viewBox="0 0 320 84" aria-label="SVG paint-order stroke halo specimen">
+                <line x1="20" y1="68" x2="295" y2="18" stroke="#6A66E0" stroke-width="1.8"/>
+                <line x1="75" y1="14" x2="245" y2="72" stroke="#6A66E0" stroke-width="1.8"/>
+                <circle cx="98" cy="34" r="7" fill="#34D6FF"/>
+                <circle cx="176" cy="42" r="11" fill="#FFFFFF"/>
+                <circle cx="255" cy="26" r="5.5" fill="#CFCBFF"/>
+                <text x="176" y="67" text-anchor="middle">Cellular respiration</text>
+                <text x="98" y="21" text-anchor="middle">Glycolysis</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · Dual-World Color Architecture (Click-to-Copy var / HEX / OKLCH)
+         =================================================================== -->
+    <section id="dual-world-colors" class="lab-section" aria-labelledby="sec02-title">
+      <div class="inset-rail">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 · Bifurcated Chromatic vs Perceptual Zero-Chroma Tokens</div>
+            <h2 id="sec02-title" class="section-head__title site-display">Dual-World Color Architecture</h2>
+            <p class="section-head__desc">
+              Click any swatch to copy its token in your chosen format. <strong>World A</strong> uses expressive ultramarine &amp; flat pastel pads; <strong>World B</strong> uses zero-chroma perceptual OKLCH ramps plus 7 user accents.
+            </p>
+          </div>
+
+          <div class="copy-format-segmented" role="group" aria-label="Swatch Copy Format">
+            <button type="button" class="copy-format-btn" data-copy-format="var" aria-pressed="true">CSS var()</button>
+            <button type="button" class="copy-format-btn" data-copy-format="hex" aria-pressed="false">HEX</button>
+            <button type="button" class="copy-format-btn" data-copy-format="oklch" aria-pressed="false">OKLCH / RGB</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame-rail">
+        <!-- World A: Marketing Chromatic Editorial & Pixel-Night Swatches -->
+        <div class="world-block">
+          <div class="world-block__header">
+            <h3 class="world-block__title">World A · Marketing Editorial, Pastel Pads &amp; Pixel-Night (<code>.marketing</code>)</h3>
+            <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--color-site-muted);">color-scheme: light · 0% surface gradients</span>
+          </div>
+
+          <div class="swatch-grid">
+            <button type="button" class="swatch-card" data-swatch-var="--color-ground" data-swatch-hex="#FDFDFD" data-swatch-oklch="rgb(253, 253, 253)">
+              <span class="swatch-card__chip" style="background: #FDFDFD; color: #17115C;"><span>#FDFDFD</span><span>Paper</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Paper Ground</span>
+                <span class="swatch-card__var">--color-ground</span>
+                <span class="swatch-card__role">Warm cotton paper canvas (.site-page)</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-bird-indigo" data-swatch-hex="#17115C" data-swatch-oklch="rgb(23, 17, 92)">
+              <span class="swatch-card__chip" style="background: #17115C; color: #FFFFFF;"><span>#17115C</span><span>15.8:1 AAA</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Bird Indigo</span>
+                <span class="swatch-card__var">--color-bird-indigo</span>
+                <span class="swatch-card__role">Editorial display/body ink &amp; dark Bento cards</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-bird-blue" data-swatch-hex="#2B3CFF" data-swatch-oklch="rgb(43, 60, 255)">
+              <span class="swatch-card__chip" style="background: #2B3CFF; color: #FFFFFF;"><span>#2B3CFF</span><span>6.3:1</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Electric Bird Blue</span>
+                <span class="swatch-card__var">--color-bird-blue</span>
+                <span class="swatch-card__role">Primary CTAs, [[wiki-links]], active OS tabs</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-bird-cyan" data-swatch-hex="#34D6FF" data-swatch-oklch="rgb(52, 214, 255)">
+              <span class="swatch-card__chip" style="background: #34D6FF; color: #0E0A47;"><span>#34D6FF</span><span>10.3:1</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Bird Cyan</span>
+                <span class="swatch-card__var">--color-bird-cyan</span>
+                <span class="swatch-card__role">Graph hub nodes &amp; MCP string arguments</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-lilac" data-swatch-hex="#E3E0FF" data-swatch-oklch="rgb(227, 224, 255)">
+              <span class="swatch-card__chip" style="background: #E3E0FF; color: #17115C;"><span>#E3E0FF</span><span>Pad</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Lilac Pad</span>
+                <span class="swatch-card__var">--color-lilac</span>
+                <span class="swatch-card__role">.note-stage, Flashcards, Wiki-link Bento</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-pad-deep" data-swatch-hex="#CFCBFF" data-swatch-oklch="rgb(207, 203, 255)">
+              <span class="swatch-card__chip" style="background: #CFCBFF; color: #17115C;"><span>#CFCBFF</span><span>1.5px @2x</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Pad Deep</span>
+                <span class="swatch-card__var">--color-pad-deep</span>
+                <span class="swatch-card__role">1.5px Retina control borders &amp; night labels</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-sky" data-swatch-hex="#CFEBFF" data-swatch-oklch="rgb(207, 235, 255)">
+              <span class="swatch-card__chip" style="background: #CFEBFF; color: #17115C;"><span>#CFEBFF</span><span>Pad</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Sky Pad</span>
+                <span class="swatch-card__var">--color-sky</span>
+                <span class="swatch-card__role">Cited Q&amp;A Bento &amp; Pricing credit meter</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-ice" data-swatch-hex="#E6F8FF" data-swatch-oklch="rgb(230, 248, 255)">
+              <span class="swatch-card__chip" style="background: #E6F8FF; color: #17115C;"><span>#E6F8FF</span><span>Pad</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Ice Pad</span>
+                <span class="swatch-card__var">--color-ice</span>
+                <span class="swatch-card__role">Whiteboard Bento, Free $0 Plan, CTA hover</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-bird-ice" data-swatch-hex="#CDF6FF" data-swatch-oklch="rgb(205, 246, 255)">
+              <span class="swatch-card__chip" style="background: #CDF6FF; color: #111111;"><span>#CDF6FF</span><span>&lt;mark&gt;</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Bird-Ice Highlight</span>
+                <span class="swatch-card__var">--color-bird-ice</span>
+                <span class="swatch-card__role">Cited PDF &lt;mark&gt;, pixel stars, status chip</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-peach" data-swatch-hex="#FFE1D6" data-swatch-oklch="rgb(255, 225, 214)">
+              <span class="swatch-card__chip" style="background: #FFE1D6; color: #17115C;"><span>#FFE1D6</span><span>Pad</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Peach Pad</span>
+                <span class="swatch-card__var">--color-peach</span>
+                <span class="swatch-card__role">Dual-Host Podcast Bento &amp; Max $9.99 Plan</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-night" data-swatch-hex="#150F66" data-swatch-oklch="rgb(21, 15, 102)">
+              <span class="swatch-card__chip" style="background: #150F66; color: #FFFFFF;"><span>#150F66</span><span>15.9:1</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Pixel Night</span>
+                <span class="swatch-card__var">--color-night</span>
+                <span class="swatch-card__role">Twilight hero/footer sky &amp; MCP terminal well</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-night-deep" data-swatch-hex="#0E0A47" data-swatch-oklch="rgb(14, 10, 71)">
+              <span class="swatch-card__chip" style="background: #0E0A47; color: #FFFFFF;"><span>#0E0A47</span><span>17.8:1</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Night Deep</span>
+                <span class="swatch-card__var">--color-night-deep</span>
+                <span class="swatch-card__role">Bottom .footer-status strip &amp; GitHub hover</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-lamp" data-swatch-hex="#FFC23D" data-swatch-oklch="rgb(255, 194, 61)">
+              <span class="swatch-card__chip" style="background: #FFC23D; color: #17115C;"><span>#FFC23D</span><span>Lamp</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">Pixel Vault Lamp</span>
+                <span class="swatch-card__var">--color-lamp</span>
+                <span class="swatch-card__role">Golden local-key glint &amp; warm pixel lamp</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-swatch-var="--color-ink" data-swatch-hex="#111111" data-swatch-oklch="rgb(17, 17, 17)">
+              <span class="swatch-card__chip" style="background: #111111; color: #FFFFFF;"><span>#111111</span><span>18.8:1 AAA</span></span>
+              <span class="swatch-card__meta">
+                <span class="swatch-card__name">White-Well UI Ink</span>
+                <span class="swatch-card__var">--color-ink</span>
+                <span class="swatch-card__role">App replica ink inside #FFFFFF product wells</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- World B: Zero-Chroma Perceptual OKLCH Dark & Light Ramps + 7 User Accents -->
+        <div class="panel-scope oklch-world-shell dark" data-theme="dark" data-accent="neutral">
+          <div class="world-block__header">
+            <div>
+              <span class="section-kicker" style="color: var(--info);">World B · Panel UI &amp; Fumadocs Perceptual OKLCH (chroma = 0)</span>
+              <h3 class="world-block__title" style="margin-top: 2px;">Zero-Chroma Dark &amp; Light Ramps + 7 OKLCH User Accents</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="pui-btn pui-btn--outline" data-set-panel-theme="dark" aria-pressed="true">Preview Dark #0A0A0A</button>
+              <button type="button" class="pui-btn pui-btn--outline" data-set-panel-theme="light" aria-pressed="false">Preview Light #FFFFFF</button>
+            </div>
+          </div>
+
+          <div class="oklch-ramps-stack">
+            <!-- Dark Ramp -->
+            <div>
+              <div class="oklch-ramp-label">
+                <span>.dark Ramp — #0A0A0A (0.145) → #262626 (0.269) → oklch(1 0 0 / 10%) → #FAFAFA (0.985)</span>
+                <span>Click step to copy</span>
+              </div>
+              <div class="oklch-ramp-grid">
+                <button type="button" class="oklch-step-btn" style="background: #0A0A0A; color: #FAFAFA;" data-swatch-var="--background" data-swatch-hex="#0A0A0A" data-swatch-oklch="oklch(0.145 0 0)">
+                  <strong>--background</strong><span>#0A0A0A · 0.145</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #101010; color: #FAFAFA;" data-swatch-var="--sidebar" data-swatch-hex="#101010" data-swatch-oklch="oklch(0.175 0 0)">
+                  <strong>--sidebar</strong><span>#101010 · 0.175</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #111111; color: #FAFAFA;" data-swatch-var="--panel" data-swatch-hex="#111111" data-swatch-oklch="oklch(0.178 0 0)">
+                  <strong>--panel</strong><span>#111111 · 0.178</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #171717; color: #FAFAFA;" data-swatch-var="--card" data-swatch-hex="#171717" data-swatch-oklch="oklch(0.205 0 0)">
+                  <strong>--card / popover</strong><span>#171717 · 0.205</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #262626; color: #FAFAFA;" data-swatch-var="--secondary" data-swatch-hex="#262626" data-swatch-oklch="oklch(0.269 0 0)">
+                  <strong>--secondary</strong><span>#262626 · 0.269</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #1A1A1A; color: #FAFAFA; border-color: rgba(255,255,255,0.22);" data-swatch-var="--border" data-swatch-hex="rgba(255,255,255,0.10)" data-swatch-oklch="oklch(1 0 0 / 10%)">
+                  <strong>--border (10%)</strong><span>oklch(1 0 0 / 10%)</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #A1A1A1; color: #0A0A0A;" data-swatch-var="--muted-foreground" data-swatch-hex="#A1A1A1" data-swatch-oklch="oklch(0.708 0 0)">
+                  <strong>--muted-fg</strong><span>#A1A1A1 · 0.708</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #FAFAFA; color: #0A0A0A;" data-swatch-var="--foreground" data-swatch-hex="#FAFAFA" data-swatch-oklch="oklch(0.985 0 0)">
+                  <strong>--foreground</strong><span>#FAFAFA · 0.985</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Light Ramp -->
+            <div>
+              <div class="oklch-ramp-label">
+                <span>:root Light Ramp — #FFFFFF (1.0) → #F5F5F5 (0.97) → #E5E5E5 (0.922) → #0A0A0A (0.145)</span>
+                <span>Shared by /docs &amp; App</span>
+              </div>
+              <div class="oklch-ramp-grid">
+                <button type="button" class="oklch-step-btn" style="background: #FFFFFF; color: #0A0A0A;" data-swatch-var="--background" data-swatch-hex="#FFFFFF" data-swatch-oklch="oklch(1 0 0)">
+                  <strong>--background</strong><span>#FFFFFF · 1.000</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #FAFAFA; color: #0A0A0A;" data-swatch-var="--sidebar" data-swatch-hex="#FAFAFA" data-swatch-oklch="oklch(0.985 0 0)">
+                  <strong>--sidebar</strong><span>#FAFAFA · 0.985</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #F6F6F6; color: #0A0A0A;" data-swatch-var="--frame" data-swatch-hex="#F6F6F6" data-swatch-oklch="oklch(0.973 0 0)">
+                  <strong>--frame</strong><span>#F6F6F6 · 0.973</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #F5F5F5; color: #0A0A0A;" data-swatch-var="--secondary" data-swatch-hex="#F5F5F5" data-swatch-oklch="oklch(0.97 0 0)">
+                  <strong>--secondary</strong><span>#F5F5F5 · 0.970</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #EDEDED; color: #0A0A0A;" data-swatch-var="--panel-line" data-swatch-hex="#EDEDED" data-swatch-oklch="oklch(0.946 0 0)">
+                  <strong>--panel-line</strong><span>#EDEDED · 0.946</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #E5E5E5; color: #0A0A0A;" data-swatch-var="--border" data-swatch-hex="#E5E5E5" data-swatch-oklch="oklch(0.922 0 0)">
+                  <strong>--border</strong><span>#E5E5E5 · 0.922</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #737373; color: #FFFFFF;" data-swatch-var="--muted-foreground" data-swatch-hex="#737373" data-swatch-oklch="oklch(0.556 0 0)">
+                  <strong>--muted-fg</strong><span>#737373 · 0.556</span>
+                </button>
+                <button type="button" class="oklch-step-btn" style="background: #0A0A0A; color: #FAFAFA;" data-swatch-var="--foreground" data-swatch-hex="#0A0A0A" data-swatch-oklch="oklch(0.145 0 0)">
+                  <strong>--foreground</strong><span>#0A0A0A · 0.145</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 OKLCH User Accents -->
+          <div class="oklch-ramp-label" style="margin-top: 22px; margin-bottom: 0;">
+            <span>7 Perceptual OKLCH User Accents (accents.css — click to copy OKLCH &amp; apply live to Panel UI Deck)</span>
+          </div>
+          <div class="accents-7-grid">
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="blue" data-copy-oklch="oklch(0.707 0.165 254.6)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.546 0.215 262.9);"></span><span style="background: oklch(0.707 0.165 254.6);"></span></span>
+              <strong style="font-size: 13px;">Blue</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.546 / 0.707 H255</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="violet" data-copy-oklch="oklch(0.702 0.183 293.5)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.541 0.247 293);"></span><span style="background: oklch(0.702 0.183 293.5);"></span></span>
+              <strong style="font-size: 13px;">Violet</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.541 / 0.702 H293</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="teal" data-copy-oklch="oklch(0.777 0.134 181.9)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.511 0.096 186.4);"></span><span style="background: oklch(0.777 0.134 181.9);"></span></span>
+              <strong style="font-size: 13px;">Teal</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.511 / 0.777 H182</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="green" data-copy-oklch="oklch(0.792 0.191 151.7)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.527 0.137 150.1);"></span><span style="background: oklch(0.792 0.191 151.7);"></span></span>
+              <strong style="font-size: 13px;">Green</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.527 / 0.792 H152</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="amber" data-copy-oklch="oklch(0.828 0.171 81.5)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.555 0.146 49);"></span><span style="background: oklch(0.828 0.171 81.5);"></span></span>
+              <strong style="font-size: 13px;">Amber</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.555 / 0.828 H81.5</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="orange" data-copy-oklch="oklch(0.75 0.183 55.9)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.577 0.2 41.1);"></span><span style="background: oklch(0.75 0.183 55.9);"></span></span>
+              <strong style="font-size: 13px;">Orange</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.577 / 0.750 H55.9</span>
+            </button>
+
+            <button type="button" class="accent-swatch-btn" data-set-panel-accent="rose" data-copy-oklch="oklch(0.712 0.194 13.4)" aria-pressed="false">
+              <span class="accent-swatch-btn__bar"><span style="background: oklch(0.586 0.222 17.6);"></span><span style="background: oklch(0.712 0.194 13.4);"></span></span>
+              <strong style="font-size: 13px;">Rose</strong>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground);">0.586 / 0.712 H13.4</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · Quad-Font Optical Typography Playground & Computed Scale Matrix
+         =================================================================== -->
+    <section id="quad-font-typography" class="lab-section" aria-labelledby="sec03-title">
+      <div class="inset-rail">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 · Quad-Font Role Assignment</div>
+            <h2 id="sec03-title" class="section-head__title site-display">Optical Typography Playground</h2>
+            <p class="section-head__desc">
+              Four variable/pixel fonts assigned to strict optical domains under <code>-webkit-font-smoothing: antialiased</code>: <strong>Gabarito 800</strong> sub-unit display headlines, <strong>Geist</strong> UI &amp; notebook prose, <strong>Geist Mono</strong> machine truth, and <strong>Pixelify Sans</strong> vault onboarding signs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame-rail">
+        <div class="type-playground">
+          <div class="type-controls-top">
+            <div class="font-family-tabs" role="group" aria-label="Select Font Family">
+              <button type="button" class="filter-pill" data-set-font="display" aria-pressed="true">Gabarito (Display 700/800)</button>
+              <button type="button" class="filter-pill" data-set-font="sans" aria-pressed="false">Geist (UI &amp; Prose 400–700)</button>
+              <button type="button" class="filter-pill" data-set-font="mono" aria-pressed="false">Geist Mono (Citations &amp; MCP)</button>
+              <button type="button" class="filter-pill" data-set-font="pixel" aria-pressed="false">Pixelify Sans (Vault Sign)</button>
+            </div>
+
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+              <button type="button" class="preset-chip" data-type-surface="paper">Paper #FDFDFD</button>
+              <button type="button" class="preset-chip" data-type-surface="night">Night #150F66</button>
+              <button type="button" class="preset-chip" data-type-surface="lilac">Lilac #E3E0FF</button>
+              <button type="button" class="preset-chip" data-type-surface="oklch-dark">OKLCH #0A0A0A</button>
+            </div>
+          </div>
+
+          <div class="type-preset-row" role="group" aria-label="Computed Scale Presets">
+            <button type="button" class="preset-chip" data-type-preset="hero" data-p-font="display" data-p-size="73.44" data-p-lh="0.95" data-p-track="-0.02" data-p-weight="800" data-p-surface="night" data-p-sample="A shared brain for you and your agents" aria-pressed="true">Hero H1 · 73.44px / 0.95</button>
+            <button type="button" class="preset-chip" data-type-preset="subpage" data-p-font="display" data-p-size="67.68" data-p-lh="0.93" data-p-track="-0.02" data-p-weight="800" data-p-surface="lilac" data-p-sample="Free with your keys. A plan when you'd rather not." aria-pressed="false">Subpage H1 · 67.68px / 0.93</button>
+            <button type="button" class="preset-chip" data-type-preset="price" data-p-font="display" data-p-size="53" data-p-lh="0.90" data-p-track="-0.03" data-p-weight="800" data-p-surface="paper" data-p-sample="$4.99 a month · 1,250 AI credits" aria-pressed="false">Plan Numeral · 53px / 0.90</button>
+            <button type="button" class="preset-chip" data-type-preset="noteh2" data-p-font="sans" data-p-size="29.5" data-p-lh="1.10" data-p-track="-0.025" data-p-weight="600" data-p-surface="paper" data-p-sample="Shipping on Fridays — linked from Release checklist" aria-pressed="false">Vault Note H2 · 29.5px / 1.10</button>
+            <button type="button" class="preset-chip" data-type-preset="prose" data-p-font="sans" data-p-size="17" data-p-lh="1.60" data-p-track="-0.005" data-p-weight="400" data-p-surface="paper" data-p-sample="We stopped after the November outage. Small fixes are fine before noon; anything that touches the database waits for Monday." aria-pressed="false">Vault Prose · 17px / 1.60</button>
+            <button type="button" class="preset-chip" data-type-preset="mcp" data-p-font="mono" data-p-size="13" data-p-lh="1.75" data-p-track="0" data-p-weight="500" data-p-surface="night" data-p-sample="claude write_note &quot;Release checklist&quot; · [PDF 7] Chapter 9, p. 14" aria-pressed="false">Citation &amp; MCP · 13px Mono</button>
+            <button type="button" class="preset-chip" data-type-preset="pixel" data-p-font="pixel" data-p-size="28" data-p-lh="1.15" data-p-track="0.02" data-p-weight="600" data-p-surface="night" data-p-sample="OPEN YOUR LOCAL VAULT · v0.15.0 MIT" aria-pressed="false">Pixelify Sign · 28px</button>
+          </div>
+
+          <div class="type-sliders-bar">
+            <div class="slider-field">
+              <label for="type-size-range"><span>Font Size</span><span id="val-type-size">73.44px</span></label>
+              <input type="range" id="type-size-range" min="12" max="76" step="0.5" value="73.44">
+            </div>
+            <div class="slider-field">
+              <label for="type-lh-range"><span>Line-Height</span><span id="val-type-lh">0.95</span></label>
+              <input type="range" id="type-lh-range" min="0.88" max="1.85" step="0.01" value="0.95">
+            </div>
+            <div class="slider-field">
+              <label for="type-track-range"><span>Tracking</span><span id="val-type-track">-0.02em</span></label>
+              <input type="range" id="type-track-range" min="-0.04" max="0.05" step="0.005" value="-0.02">
+            </div>
+            <div class="slider-field">
+              <label for="type-weight-range"><span>Weight</span><span id="val-type-weight">800</span></label>
+              <input type="range" id="type-weight-range" min="400" max="800" step="100" value="800">
+            </div>
+          </div>
+
+          <div id="type-specimen-canvas" class="type-specimen-canvas" data-surface="night">
+            <p id="editable-specimen" class="editable-specimen" contenteditable="true" spellcheck="false">A shared brain for you and your agents</p>
+            <div class="type-specimen-footer">
+              <span id="type-css-readout">font: 800 73.44px/0.95 "Gabarito"; letter-spacing: -0.02em;</span>
+              <button type="button" id="btn-copy-type-css" class="code-tab-btn" aria-selected="true">Copy CSS Rule</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Borderless Top-Rule Computed Typography Scale Matrix -->
+      <div class="inset-rail">
+        <div class="type-table-wrap">
+          <table class="bv-editorial-table">
+            <thead>
+              <tr>
+                <th>Role &amp; Live Selector</th>
+                <th>Font</th>
+                <th>Desktop 1440px</th>
+                <th>Mobile 390px</th>
+                <th>Wt / Leading / Track</th>
+                <th>Optical Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Homepage Hero H1</strong> <code>.hero-title</code></td>
+                <td>Gabarito</td>
+                <td class="tabular-nums">73.44px</td>
+                <td class="tabular-nums">43.68px</td>
+                <td class="tabular-nums">800 · 0.95 · -0.02em</td>
+                <td>Sub-unit tight block over #150F66 pixel sky</td>
+              </tr>
+              <tr>
+                <td><strong>Subpage Marketing H1</strong> <code>.marketing-hero h1</code></td>
+                <td>Gabarito</td>
+                <td class="tabular-nums">67.68px</td>
+                <td class="tabular-nums">42.00px</td>
+                <td class="tabular-nums">800 · 0.93 · -0.02em</td>
+                <td>Stamped #17115C ink on Sky/Lilac 33px stage</td>
+              </tr>
+              <tr>
+                <td><strong>Credit Usage Readout</strong> <code>.plan-usage &gt; b</code></td>
+                <td>Geist</td>
+                <td class="tabular-nums">59.00px</td>
+                <td class="tabular-nums">50.00px</td>
+                <td class="tabular-nums">700 · 0.90 · -0.04em</td>
+                <td>High-density #111111 tabular counter</td>
+              </tr>
+              <tr>
+                <td><strong>Plan Price Numeral</strong> <code>.plan-price b</code></td>
+                <td>Gabarito</td>
+                <td class="tabular-nums">53.00px</td>
+                <td class="tabular-nums">58.50px</td>
+                <td class="tabular-nums">800 · 0.90 · -0.03em</td>
+                <td>$0, $4.99, $9.99 inside 30px PlanCards</td>
+              </tr>
+              <tr>
+                <td><strong>Section Display H2</strong> <code>.landing-memory &gt; h2</code></td>
+                <td>Gabarito</td>
+                <td class="tabular-nums">47.50px</td>
+                <td class="tabular-nums">34.00px</td>
+                <td class="tabular-nums">800 · 1.00 · -0.02em</td>
+                <td>text-wrap: balance on 1200px prose rail</td>
+              </tr>
+              <tr>
+                <td><strong>Embedded Vault Note H2</strong> <code>.note-example h2</code></td>
+                <td>Geist</td>
+                <td class="tabular-nums">29.50px</td>
+                <td class="tabular-nums">24.00px</td>
+                <td class="tabular-nums">600 · 1.10 · -0.025em</td>
+                <td>#111111 product UI voice inside white well</td>
+              </tr>
+              <tr>
+                <td><strong>Fumadocs Article H1</strong> <code>article h1</code></td>
+                <td>Geist</td>
+                <td class="tabular-nums">28.00px</td>
+                <td class="tabular-nums">28.00px</td>
+                <td class="tabular-nums">600 · 1.50 · normal</td>
+                <td>#FAFAFA Dark / #0A0A0A Light OKLCH</td>
+              </tr>
+              <tr>
+                <td><strong>Bento Card H3</strong> <code>.bento-copy h3</code></td>
+                <td>Gabarito</td>
+                <td class="tabular-nums">27.00px</td>
+                <td class="tabular-nums">27.50px</td>
+                <td class="tabular-nums">800 · 1.03 · -0.02em</td>
+                <td>Compact header inside 27px flat pastel card</td>
+              </tr>
+              <tr>
+                <td><strong>Vault Note &amp; Cited Prose</strong> <code>.demo-answer</code></td>
+                <td>Geist</td>
+                <td class="tabular-nums">17.0px–17.5px</td>
+                <td class="tabular-nums">17.00px</td>
+                <td class="tabular-nums">400 · 1.55 · -0.005em</td>
+                <td>Effortless notebook reading + #2B3CFF links</td>
+              </tr>
+              <tr>
+                <td><strong>Citations, MCP &amp; Shiki Code</strong> <code>pre code</code></td>
+                <td>Geist Mono</td>
+                <td class="tabular-nums">13.0px–15.0px</td>
+                <td class="tabular-nums">13.00px</td>
+                <td class="tabular-nums">500 · 1.43–2.0 · 0em</td>
+                <td>[PDF 7], claude write_note, 148 MB, OS tabs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · Marketing & Panel UI Component Specimens (with HTML / CSS ▾)
+         =================================================================== -->
+    <section id="component-specimens" class="lab-section" aria-labelledby="sec04-title">
+      <div class="inset-rail">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 · Copy-Ready Production Blueprints</div>
+            <h2 id="sec04-title" class="section-head__title site-display">Marketing &amp; Panel UI Specimen Decks</h2>
+            <p class="section-head__desc">
+              Every interactive component from both worlds — bespoke zero-JS marketing controls, embedded Vault Bento popovers, and live Dark/Light OKLCH <strong>Panel UI</strong> (<code>@panelui</code> / <code>@base-ui/react</code>) primitives — complete with copyable <code>HTML / CSS ▾</code> drawers.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame-rail">
+        <!-- ===============================================================
+             Deck 4A: Bespoke Marketing Pills, CTAs & 0px Pixel-Night OS Tabs
+             =============================================================== -->
+        <div class="deck-subhead">
+          <h3>Deck A · Marketing Buttons, 1.5px Retina Pills &amp; 0px Pixel-Night OS Radio Tabs</h3>
+        </div>
+
+        <div class="specimens-grid-2">
+          <!-- Specimen A1: Marketing Buttons & 1.5px #CFCBFF Pills -->
+          <article class="specimen-card specimen-card--lilac">
+            <div class="specimen-card__copy">
+              <h4>CTAs, Concentric Star Pill &amp; 1.5px #CFCBFF Controls</h4>
+              <p><code>14px → 9px</code> concentric GitHub star badge + <code>1.5px</code> (<code>3px @2x</code>) download &amp; plugin filter pills.</p>
+            </div>
+            <div class="specimen-stage">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <button type="button" class="site-button-large site-button-white">Download for macOS</button>
+                <button type="button" class="site-button-large site-button-blue">Get Pro · $4.99</button>
+                <button type="button" id="demo-star-github" class="hero-github">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Star us on GitHub</span>
+                  <span class="hero-stars tabular-nums">172</span>
+                </button>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center;">
+                <button type="button" class="filter-pill" data-demo-plugin-pill aria-pressed="true"><span>All</span><span class="filter-pill__count">4</span></button>
+                <button type="button" class="filter-pill" data-demo-plugin-pill aria-pressed="false"><span>Studio tools</span><span class="filter-pill__count">2</span></button>
+                <button type="button" class="filter-pill" data-demo-plugin-pill aria-pressed="false"><span>Themes</span><span class="filter-pill__count">2</span></button>
+                <span class="ab-arch-pill">Intel <small>DMG, 156 MB</small></span>
+              </div>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>14px → 9px Concentric &amp; 1.5px #CFCBFF</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;a class="site-button-large site-button-white" href="/download"&gt;Download for macOS&lt;/a&gt;
+&lt;a class="hero-github" href="https://github.com/better-vault/better-vault"&gt;
+  Star us on GitHub &lt;span class="hero-stars tabular-nums"&gt;172&lt;/span&gt;
+&lt;/a&gt;
+&lt;button class="filter-pill" aria-pressed="true"&gt;All &lt;span&gt;4&lt;/span&gt;&lt;/button&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.site-button-large { min-height: 46px; padding-inline: 20px; border-radius: 14px; font: 600 16px/1.2 var(--font-sans); }
+.hero-github { min-height: 46px; padding-inline: 18px 8px; border-radius: 14px; background: #17115C; color: #FFF; }
+.hero-stars { height: 29px; padding-inline: 10px; border-radius: 9px; background: #2B3CFF; font: 600 13.5px var(--font-mono); }
+.filter-pill { min-height: 35px; border: 1.5px solid #CFCBFF; border-radius: 12px; background: #FFF; color: #17115C; }</pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- Specimen A2: 0px Square Pixel-Night OS Radio Tabs -->
+          <article class="specimen-card specimen-card--indigo">
+            <div class="specimen-card__copy">
+              <h4>0px Sharp-Corner Pixel-Night OS Radio Installer</h4>
+              <p>Pure CSS <code>&lt;input type="radio"&gt;</code> switcher with <code>border-radius: 0px</code> locked to the pixel-art grid.</p>
+            </div>
+            <div class="specimen-stage">
+              <div class="pixel-os-stage">
+                <div class="footer-downloads">
+                  <input type="radio" name="kit-os" id="os-mac" checked>
+                  <input type="radio" name="kit-os" id="os-win">
+                  <input type="radio" name="kit-os" id="os-linux">
+                  <input type="radio" name="kit-os" id="os-src">
+
+                  <div class="footer-tabs" role="tablist" aria-label="Operating System Installer">
+                    <label for="os-mac">macOS</label>
+                    <label for="os-win">Windows</label>
+                    <label for="os-linux">Linux</label>
+                    <label for="os-src">From source</label>
+                  </div>
+
+                  <div class="footer-file" data-os="mac">
+                    <span>better-vault-0.15.0-mac-arm64.dmg</span>
+                    <span>148 MB</span>
+                  </div>
+                  <div class="footer-file" data-os="win">
+                    <span>better-vault-setup-0.15.0-x64.exe</span>
+                    <span>141 MB</span>
+                  </div>
+                  <div class="footer-file" data-os="linux">
+                    <span>better-vault-0.15.0-x86_64.AppImage</span>
+                    <span>153 MB</span>
+                  </div>
+                  <div class="footer-file" data-os="src">
+                    <span>git clone https://github.com/better-vault/better-vault &amp;&amp; npm run setup</span>
+                    <span>MIT</span>
+                  </div>
+
+                  <div class="footer-actions">
+                    <button type="button" class="pixel-btn-white">Download</button>
+                    <button type="button" class="pixel-btn-ghost">
+                      <span>☆ Star us on GitHub</span>
+                      <span style="color: var(--color-night-label); font-family: var(--font-mono);">172</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>Zero-JS Radio Tabs · border-radius: 0px</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;div class="footer-downloads"&gt;
+  &lt;input type="radio" name="os" id="os-mac" checked&gt;
+  &lt;input type="radio" name="os" id="os-win"&gt;
+  &lt;div class="footer-tabs"&gt;&lt;label for="os-mac"&gt;macOS&lt;/label&gt;&lt;label for="os-win"&gt;Windows&lt;/label&gt;&lt;/div&gt;
+  &lt;div class="footer-file" data-os="mac"&gt;better-vault-0.15.0-mac-arm64.dmg · 148 MB&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.footer-tabs label, .footer-file, .pixel-btn-white { border-radius: 0px; }
+#os-mac:checked ~ .footer-tabs label[for="os-mac"] { background: #2B3CFF; color: #FFF; }
+#os-mac:checked ~ .footer-file[data-os="mac"] { display: flex; background: #2B3CFF; font-family: var(--font-mono); }
+.pixel-btn-ghost { box-shadow: inset 0 0 0 1.5px #6A66E0; border-radius: 0px; }</pre>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- ===============================================================
+             Deck 4B: Embedded Vault & Chromatic Bento Interactive Widgets
+             =============================================================== -->
+        <div class="deck-subhead">
+          <h3>Deck B · Cited PDF Popover, [[Wiki-Link]] Menu, 20px Flashcard &amp; MCP Approval</h3>
+        </div>
+
+        <div class="specimens-grid-2">
+          <!-- Specimen B1: Cited Q&A [PDF 7] + Indigo-Shadowed Passage Popover -->
+          <article class="specimen-card specimen-card--sky">
+            <div class="specimen-card__copy">
+              <h4>Cited Q&amp;A [PDF 7] + #CDF6FF Passage Popover</h4>
+              <p>Click <code>[PDF 7]</code> or <code>[PDF 4]</code> to inspect the indigo-shadowed <code>19px</code> source passage.</p>
+            </div>
+            <div class="bento-ui-bleed">
+              <div class="demo-question">So what happens if there's no oxygen?</div>
+              <p class="demo-answer">
+                The electron transport chain stops, because nothing takes the electrons at its end
+                <button type="button" class="demo-citation" data-cite-id="7" data-active="true">PDF 7</button>.
+                Glycolysis carries on alone and yields only two ATP
+                <button type="button" class="demo-citation" data-cite-id="4" data-active="false">PDF 4</button>.
+              </p>
+              <div class="ab-popover">
+                <strong id="cite-popover-head">7 · Chapter 9, page 14</strong>
+                <span id="cite-popover-body">At the end of the chain, <mark>oxygen accepts the electrons</mark> and joins with protons to form water.</span>
+              </div>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>18px 0 0 0 Bleed + Indigo color-mix Shadow</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;button class="demo-citation" data-active="true"&gt;PDF 7&lt;/button&gt;
+&lt;div class="demo-popover"&gt;
+  &lt;strong&gt;7 · Chapter 9, page 14&lt;/strong&gt;
+  At the end of the chain, &lt;mark&gt;oxygen accepts the electrons&lt;/mark&gt;...
+&lt;/div&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.demo-citation { height: 22px; padding: 0 8px; border: 1px solid #E5E5E5; border-radius: 8px; font: 500 13px var(--font-mono); }
+.demo-citation[data-active="true"] { background: #111111; color: #FFFFFF; }
+.demo-popover { border: 1px solid #E5E5E5; border-radius: 19px; box-shadow: 0 18px 44px -22px color-mix(in srgb, #17115C 45%, transparent); }
+.demo-popover mark { background: #CDF6FF; border-radius: 4px; padding: 1px 4px; }</pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- Specimen B2: [[Kre]] Obsidian Wiki-Link Autocomplete Popover -->
+          <article class="specimen-card specimen-card--lilac">
+            <div class="specimen-card__copy">
+              <h4>[[Kre]] Obsidian Wiki-Link Autocomplete</h4>
+              <p>Click any matching vault entity to resolve the live <code>#2B3CFF</code> inline link.</p>
+            </div>
+            <div class="bento-ui-bleed">
+              <div style="font-size: 21px; font-weight: 600; letter-spacing: -0.02em;">Cellular respiration</div>
+              <p class="demo-answer" style="font-size: 16px;">
+                Sugar is split in <span class="wikilink-trigger">Glycolysis</span>, then finished off in the
+                <span id="wikilink-live-token" class="wikilink-trigger">[[Kre]]</span>
+              </p>
+
+              <div class="demo-link-results" role="listbox" aria-label="Wiki-link suggestions">
+                <button type="button" class="wikilink-option" data-wikilink-pick="Krebs cycle" data-active="true">
+                  <strong>Krebs cycle</strong>
+                  <span>Biology</span>
+                </button>
+                <button type="button" class="wikilink-option" data-wikilink-pick="Hans Krebs" data-active="false">
+                  <strong>Hans Krebs</strong>
+                  <span>People</span>
+                </button>
+                <button type="button" class="wikilink-option" data-wikilink-pick="The Krebs paper, 1937" data-active="false">
+                  <strong>The Krebs paper, 1937</strong>
+                  <span>Source in How cells make energy</span>
+                </button>
+              </div>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>19px Outer → 13px Active Row (#E3E0FF)</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;div class="demo-link-results"&gt;
+  &lt;button class="wikilink-option" data-active="true"&gt;
+    &lt;strong&gt;Krebs cycle&lt;/strong&gt;&lt;span&gt;Biology&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.demo-link-results { padding: 8px; border-radius: 19px; border: 1px solid #E5E5E5; background: #FFF; box-shadow: var(--shadow-indigo-popover); }
+.wikilink-option { padding: 8px 13px; border-radius: 13px; }
+.wikilink-option[data-active="true"] { background: #E3E0FF; }</pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- Specimen B3: Flippable 20px Lilac Flashcard & Studio Pills -->
+          <article class="specimen-card specimen-card--lilac">
+            <div class="specimen-card__copy">
+              <h4>Studio Tool Pills &amp; Flippable 20px Lilac Flashcard</h4>
+              <p>Click the flashcard to flip between question &amp; cited answer, or cycle cards.</p>
+            </div>
+            <div class="bento-ui-bleed">
+              <div class="studio-pills-nav">
+                <button type="button" class="studio-tool-pill" data-studio-pill aria-pressed="true">Flashcards</button>
+                <button type="button" class="studio-tool-pill" data-studio-pill aria-pressed="false">Audio</button>
+                <button type="button" class="studio-tool-pill" data-studio-pill aria-pressed="false">Quiz</button>
+                <button type="button" class="studio-tool-pill" data-studio-pill aria-pressed="false">Mind map</button>
+                <button type="button" id="btn-next-flashcard" class="preset-chip" style="margin-left: auto;">Next Card →</button>
+              </div>
+
+              <button type="button" id="demo-flashcard-btn" class="demo-flashcard">
+                <p id="flashcard-text" class="demo-flashcard__q">How many ATP does glycolysis net from one glucose?</p>
+                <span class="demo-flashcard__foot">
+                  <span id="flashcard-flip-label">Flip</span>
+                  <span id="flashcard-index" class="tabular-nums" style="font-weight: 500; opacity: 0.78;">1 of 12</span>
+                </span>
+              </button>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>14px Studio Pills + 20px Lilac Flashcard</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;button class="studio-tool-pill" aria-pressed="true"&gt;Flashcards&lt;/button&gt;
+&lt;button class="demo-flashcard"&gt;
+  &lt;p&gt;How many ATP does glycolysis net from one glucose?&lt;/p&gt;
+  &lt;footer&gt;&lt;span&gt;Flip&lt;/span&gt;&lt;span&gt;3 of 12&lt;/span&gt;&lt;/footer&gt;
+&lt;/button&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.studio-tool-pill { min-height: 36px; padding-inline: 13px; border-radius: 14px; background: #F7F7F7; color: #111111; }
+.studio-tool-pill[aria-pressed="true"] { background: #111111; color: #FFFFFF; }
+.demo-flashcard { padding: 24px 26px; border-radius: 20px; background: #E3E0FF; color: #17115C; }</pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- Specimen B4: #150F66 MCP Terminal + White 19px Allow Human-Approval Card -->
+          <article class="specimen-card specimen-card--indigo">
+            <div class="specimen-card__copy">
+              <h4>#150F66 MCP Agent Terminal &amp; 19px Allow Card</h4>
+              <p>Local MCP server trace with Juniper &amp; Scholar bots + human-in-the-loop write approval.</p>
+            </div>
+            <div class="mcp-terminal-bleed">
+              <div class="mcp-bots-row" aria-hidden="true">
+                <!-- Inline SVG Juniper (green beanie) & Scholar (blue grad cap) bots -->
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="11" width="24" height="19" rx="9.5" fill="#E6FFF4"/>
+                  <path d="M7 14c0-5 4.8-9 11-9s11 4 11 9H7z" fill="#0E9F6E"/>
+                  <circle cx="18" cy="4" r="2.2" fill="#34D399"/>
+                  <rect x="13" y="17" width="3" height="5" rx="1.5" fill="#0B8A5F"/>
+                  <rect x="20" y="17" width="3" height="5" rx="1.5" fill="#0B8A5F"/>
+                </svg>
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="12" width="24" height="18" rx="9" fill="#EEF2FF"/>
+                  <polygon points="18,4 31,9.5 18,14 5,9.5" fill="#2B3CFF"/>
+                  <rect x="13" y="18" width="3" height="5" rx="1.5" fill="#17115C"/>
+                  <rect x="20" y="18" width="3" height="5" rx="1.5" fill="#17115C"/>
+                </svg>
+                <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--color-night-label);">stdio://better-vault mcp</span>
+              </div>
+
+              <div class="mcp-trace">
+                <div><span class="actor">claude</span> search_notes</div>
+                <div><span class="actor">claude</span> read_note <span class="arg">"Shipping on Fridays"</span></div>
+                <div><span class="actor">vault </span> 1 note, 4 backlinks</div>
+                <div><span class="actor">claude</span> write_note <span class="arg">"Release checklist"</span></div>
+                <div id="mcp-live-result" style="color: var(--color-night-label); font-size: 12px;">vault  awaiting local human approval...</div>
+              </div>
+
+              <div class="demo-approval">
+                <div class="demo-approval__meta">
+                  <strong>Change Release checklist?</strong>
+                  <span>Claude Code wants to add 3 lines</span>
+                </div>
+                <button type="button" id="btn-mcp-allow" class="demo-allow-btn" data-approved="false">Allow</button>
+              </div>
+            </div>
+
+            <details class="code-drawer">
+              <summary><span>HTML / CSS ▾</span><span>19px Approval Card → 12px Concentric Allow Pill</span></summary>
+              <div class="code-drawer__panel">
+                <div class="code-drawer__tabs">
+                  <div class="code-tab-group">
+                    <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                    <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                  </div>
+                  <button type="button" class="code-copy-btn">Copy</button>
+                </div>
+                <pre class="code-pre" data-code-pane="html">&lt;div class="mcp-trace"&gt;
+  &lt;span class="actor"&gt;claude&lt;/span&gt; write_note &lt;span class="arg"&gt;"Release checklist"&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="demo-approval"&gt;
+  &lt;div&gt;&lt;strong&gt;Change Release checklist?&lt;/strong&gt;&lt;span&gt;Claude Code wants to add 3 lines&lt;/span&gt;&lt;/div&gt;
+  &lt;button class="demo-allow-btn"&gt;Allow&lt;/button&gt;
+&lt;/div&gt;</pre>
+                <pre class="code-pre" data-code-pane="css" hidden>.mcp-terminal-bleed { background: #150F66; border-radius: 18px 0 0 0; font: 14px/2 var(--font-mono); }
+.mcp-trace .actor { color: #CFCBFF; } .mcp-trace .arg { color: #34D6FF; }
+.demo-approval { border-radius: 19px; padding: 14px 14px 14px 17px; background: #FFF; color: #111; }
+.demo-allow-btn { height: 36px; padding-inline: 16px; border-radius: 12px; background: #111; color: #FFF; }</pre>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- ===============================================================
+             Deck 4C: Panel UI (@panelui / @base-ui/react) Dark/Light Deck
+             =============================================================== -->
+        <div class="panel-scope panel-deck-shell dark" data-theme="dark" data-accent="neutral">
+          <div class="panel-deck-toolbar">
+            <div>
+              <span class="section-kicker" style="color: var(--info); margin-bottom: 4px;">Deck C · World B Live Specimen Deck (@panelui + @base-ui/react + Fumadocs)</span>
+              <h3 style="margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 800;">Panel UI Zero-Chroma OKLCH Primitives</h3>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span id="panel-live-readout" class="panel-slot-tag">Mode: DARK (#0A0A0A oklch(0.145 0 0)) · Accent: neutral</span>
+              <button type="button" class="pui-btn pui-btn--outline" data-set-panel-theme="dark" aria-pressed="true">Dark #0A0A0A</button>
+              <button type="button" class="pui-btn pui-btn--outline" data-set-panel-theme="light" aria-pressed="false">Light #FFFFFF</button>
+            </div>
+          </div>
+
+          <div class="panel-deck-grid">
+            <!-- Panel Specimen 1: Specular Buttons & ButtonGroup -->
+            <article class="panel-card">
+              <div class="panel-card__head">
+                <h4>Specular Primary, Outline &amp; ButtonGroup</h4>
+                <span class="panel-slot-tag">data-slot="button"</span>
+              </div>
+              <div class="panel-card__body">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <button type="button" class="pui-btn pui-btn--primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>New notebook</span>
+                  </button>
+                  <button type="button" class="pui-btn pui-btn--outline">Copy Markdown</button>
+                  <button type="button" class="pui-btn pui-btn--secondary">History</button>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <div class="pui-btn-group" role="group" aria-label="Workspace Controls">
+                    <button type="button">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+                      <span>Settings</span>
+                    </button>
+                    <button type="button">
+                      <span>+ Create</span>
+                    </button>
+                  </div>
+                  <span style="font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground);">inset 0 1px 0 rgb(255 255 255 / 0.12)</span>
+                </div>
+              </div>
+
+              <details class="code-drawer">
+                <summary><span>HTML / CSS ▾</span><span>@panelui/button + --shadow-panel-btn</span></summary>
+                <div class="code-drawer__panel">
+                  <div class="code-drawer__tabs">
+                    <div class="code-tab-group">
+                      <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                      <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                    </div>
+                    <button type="button" class="code-copy-btn">Copy</button>
+                  </div>
+                  <pre class="code-pre" data-code-pane="html">&lt;button data-slot="button" class="pui-btn pui-btn--primary"&gt;New notebook&lt;/button&gt;
+&lt;div data-slot="button-group" class="pui-btn-group"&gt;
+  &lt;button&gt;Settings&lt;/button&gt;&lt;button&gt;+ Create&lt;/button&gt;
+&lt;/div&gt;</pre>
+                  <pre class="code-pre" data-code-pane="css" hidden>.pui-btn--primary {
+  background: var(--primary); color: var(--primary-foreground); border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.pui-btn--outline { background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-panel-btn); }</pre>
+                </div>
+              </details>
+            </article>
+
+            <!-- Panel Specimen 2: Frosted Glass Vault Folder Tiles -->
+            <article class="panel-card">
+              <div class="panel-card__head">
+                <h4>Frosted Glass Vault Folder Tiles</h4>
+                <span class="panel-slot-tag">.vault-frame · hover spring</span>
+              </div>
+              <div class="panel-card__body">
+                <div class="vault-folders-row">
+                  <div class="vault-folder-tile">
+                    <div class="vault-frame">
+                      <div class="vault-sheet">
+                        <span class="vault-sheet__line" style="width: 68%;"></span>
+                        <span class="vault-sheet__line" style="width: 90%;"></span>
+                        <span class="vault-sheet__line" style="width: 52%;"></span>
+                      </div>
+                      <div class="vault-pocket">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span style="font-family: var(--font-mono); font-size: 10.5px;">LOCAL</span>
+                      </div>
+                    </div>
+                    <div class="vault-folder-meta">
+                      <strong>How cells make energy</strong>
+                      <span>5 sources · 12 flashcards</span>
+                    </div>
+                  </div>
+
+                  <div class="vault-folder-tile">
+                    <div class="vault-frame">
+                      <div class="vault-sheet">
+                        <span class="vault-sheet__line" style="width: 76%;"></span>
+                        <span class="vault-sheet__line" style="width: 60%;"></span>
+                        <span class="vault-sheet__line" style="width: 84%;"></span>
+                      </div>
+                      <div class="vault-pocket vault-pocket--accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4"/></svg>
+                        <span style="font-family: var(--font-mono); font-size: 10.5px;">ACCENT</span>
+                      </div>
+                    </div>
+                    <div class="vault-folder-meta">
+                      <strong>Agent Skills &amp; MCP</strong>
+                      <span>8 notes · Follows OKLCH accent</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <details class="code-drawer">
+                <summary><span>HTML / CSS ▾</span><span>--vault-sheet + cubic-bezier(0.34, 1.56, 0.64, 1)</span></summary>
+                <div class="code-drawer__panel">
+                  <div class="code-drawer__tabs">
+                    <div class="code-tab-group">
+                      <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                      <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                    </div>
+                    <button type="button" class="code-copy-btn">Copy</button>
+                  </div>
+                  <pre class="code-pre" data-code-pane="html">&lt;div class="vault-folder-tile"&gt;
+  &lt;div class="vault-frame"&gt;
+    &lt;div class="vault-sheet"&gt;&lt;/div&gt;
+    &lt;div class="vault-pocket"&gt;LOCAL&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+                  <pre class="code-pre" data-code-pane="css" hidden>.vault-sheet { background: var(--vault-sheet); transform: rotate(-2.2deg); transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.vault-folder-tile:hover .vault-sheet { transform: translateY(-9px) rotate(-0.8deg); }
+.vault-pocket { background: linear-gradient(180deg, var(--vault-front-from), var(--vault-front-to)); backdrop-filter: blur(10px); }</pre>
+                </div>
+              </details>
+            </article>
+
+            <!-- Panel Specimen 3: @panelui/model-picker Popover -->
+            <article class="panel-card">
+              <div class="panel-card__head">
+                <h4>BYOK Model Picker Popover</h4>
+                <span class="panel-slot-tag">@panelui/model-picker</span>
+              </div>
+              <div class="panel-card__body">
+                <div class="model-picker-menu" role="listbox" aria-label="Select AI Model">
+                  <div class="model-picker-group-label">Cloud BYOK &amp; Better Vault AI</div>
+                  <button type="button" class="model-option-btn" data-model-pick="Claude Sonnet 4.5" aria-selected="true">
+                    <span>Claude Sonnet 4.5</span>
+                    <span class="model-badge">Anthropic · BYOK</span>
+                  </button>
+                  <button type="button" class="model-option-btn" data-model-pick="GPT-5.4 Thinking" aria-selected="false">
+                    <span>GPT-5.4 Thinking</span>
+                    <span class="model-badge">OpenAI · BYOK</span>
+                  </button>
+                  <div class="model-picker-group-label">On-Device Zero-Network</div>
+                  <button type="button" class="model-option-btn" data-model-pick="Ollama · Qwen3 14B" aria-selected="false">
+                    <span>Ollama · Qwen3 14B</span>
+                    <span class="model-badge">127.0.0.1 · Local</span>
+                  </button>
+                </div>
+              </div>
+
+              <details class="code-drawer">
+                <summary><span>HTML / CSS ▾</span><span>--popover + --shadow-panel-menu</span></summary>
+                <div class="code-drawer__panel">
+                  <div class="code-drawer__tabs">
+                    <div class="code-tab-group">
+                      <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                      <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                    </div>
+                    <button type="button" class="code-copy-btn">Copy</button>
+                  </div>
+                  <pre class="code-pre" data-code-pane="html">&lt;div class="model-picker-menu" role="listbox"&gt;
+  &lt;button class="model-option-btn" aria-selected="true"&gt;Claude Sonnet 4.5&lt;/button&gt;
+  &lt;button class="model-option-btn"&gt;Ollama · Qwen3 14B&lt;/button&gt;
+&lt;/div&gt;</pre>
+                  <pre class="code-pre" data-code-pane="css" hidden>.model-picker-menu {
+  background: var(--popover); border-radius: 12px; padding: 6px;
+  box-shadow: 0 0 0 1px var(--border), 0 12px 32px -8px oklch(0 0 0 / 0.35);
+}
+.model-option-btn[aria-selected="true"] { background: var(--secondary); }</pre>
+                </div>
+              </details>
+            </article>
+
+            <!-- Panel Specimen 4: @panelui/prompt Composer + soundwave & rolling-number -->
+            <article class="panel-card">
+              <div class="panel-card__head">
+                <h4>Prompt Composer, Soundwave &amp; Rolling Credits</h4>
+                <span class="panel-slot-tag">@panelui/prompt · soundwave · rolling-number</span>
+              </div>
+              <div class="panel-card__body">
+                <div class="pui-prompt-box">
+                  <textarea class="pui-prompt-input" rows="2" aria-label="Ask your vault sources">Ask across 3 PDFs and 14 linked vault notes...</textarea>
+                  <div class="pui-prompt-bar">
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                      <span class="panel-slot-tag js-active-model-label">Claude Sonnet 4.5</span>
+                      <span class="panel-slot-tag">Sources · 3</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <div id="pui-soundwave" class="pui-soundwave" data-listening="true" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <button type="button" id="btn-toggle-soundwave" class="pui-btn pui-btn--outline" aria-pressed="true" style="height: 28px; font-size: 12px;">Listening...</button>
+                      <button type="button" class="pui-btn pui-btn--primary" style="height: 28px; padding: 0 10px;" aria-label="Send prompt">↑</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- @panelui/rolling-number Credit Counter -->
+                <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px;">
+                  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <div class="rolling-counter-display">
+                      <div id="rolling-credits-digits" class="rolling-digits">1,250</div>
+                      <span style="font-size: 13px; color: var(--muted-foreground);">AI credits left</span>
+                    </div>
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                      <button type="button" class="pui-btn pui-btn--outline" data-credit-delta="-45" style="height: 27px; font-size: 11.5px;">-45 Audio</button>
+                      <button type="button" class="pui-btn pui-btn--outline" data-credit-delta="250" style="height: 27px; font-size: 11.5px;">+250</button>
+                      <button type="button" class="pui-btn pui-btn--secondary" data-credit-delta="max" style="height: 27px; font-size: 11.5px;">Max 3,500</button>
+                    </div>
+                  </div>
+                  <div class="usage-meter-track">
+                    <div id="rolling-meter-fill" class="usage-meter-fill" style="width: 36%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <details class="code-drawer">
+                <summary><span>HTML / CSS ▾</span><span>16px Prompt Box + Soundwave + Rolling Digits</span></summary>
+                <div class="code-drawer__panel">
+                  <div class="code-drawer__tabs">
+                    <div class="code-tab-group">
+                      <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                      <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                    </div>
+                    <button type="button" class="code-copy-btn">Copy</button>
+                  </div>
+                  <pre class="code-pre" data-code-pane="html">&lt;div class="pui-prompt-box"&gt;
+  &lt;textarea class="pui-prompt-input"&gt;&lt;/textarea&gt;
+  &lt;div class="pui-soundwave" data-listening="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="rolling-digits tabular-nums"&gt;1,250&lt;/div&gt;</pre>
+                  <pre class="code-pre" data-code-pane="css" hidden>.pui-prompt-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+.rolling-digits { font: 700 46px/1 var(--font-sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rolling-digit-track { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }</pre>
+                </div>
+              </details>
+            </article>
+
+            <!-- Panel Specimen 5 (Span 2): Concentric 14px -> 10px Fumadocs <Screenshot> Frame -->
+            <article class="panel-card panel-card--span-2">
+              <div class="panel-card__head">
+                <h4>Concentric 14px → 10px Fumadocs &lt;Screenshot&gt; Dual-Theme Frame</h4>
+                <span id="screenshot-theme-badge" class="panel-slot-tag">studio-dark.webp (active)</span>
+              </div>
+              <div class="panel-card__body">
+                <div class="docs-screenshot-frame">
+                  <div class="docs-screenshot-inner">
+                    <div>
+                      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                        <strong style="font-size: 13px;">Studio</strong>
+                        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground);">12 tools</span>
+                      </div>
+                      <div class="mini-studio-grid">
+                        <div class="mini-studio-chip"><span>Audio</span></div>
+                        <div class="mini-studio-chip"><span>Reports</span></div>
+                        <div class="mini-studio-chip"><span>Flashcards</span></div>
+                        <div class="mini-studio-chip"><span>Quiz</span></div>
+                        <div class="mini-studio-chip"><span>Anatomy</span><span class="mini-new-tag">New</span></div>
+                        <div class="mini-studio-chip"><span>Canvas</span><span class="mini-new-tag">New</span></div>
+                      </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border-left: 1px solid var(--border); padding-left: 14px;">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-size: 12.5px; font-weight: 600;">How cells make energy ▾</span>
+                        <span class="panel-slot-tag">Chat · Sources 3 · Studio</span>
+                      </div>
+                      <p style="margin: 0; font-size: 13px; line-height: 1.55; color: var(--foreground);">
+                        The Krebs cycle loads electrons onto NADH and FADH₂ <span class="panel-slot-tag">1</span>. Across the inner mitochondrial membrane, <strong>ATP synthase</strong> turns like a rotor to synthesize ATP <span class="panel-slot-tag">2</span>.
+                      </p>
+                      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground);">
+                        R_outer (14px rounded-xl) − Padding (4px p-1) = R_inner (10px rounded-lg) · Swaps Dark/Light live!
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <details class="code-drawer">
+                <summary><span>HTML / CSS ▾</span><span>Concentric R_inner = R_outer (14px) - Padding (4px) = 10px</span></summary>
+                <div class="code-drawer__panel">
+                  <div class="code-drawer__tabs">
+                    <div class="code-tab-group">
+                      <button type="button" class="code-tab-btn" data-code-tab="html" aria-selected="true">HTML</button>
+                      <button type="button" class="code-tab-btn" data-code-tab="css" aria-selected="false">CSS</button>
+                    </div>
+                    <button type="button" class="code-copy-btn">Copy</button>
+                  </div>
+                  <pre class="code-pre" data-code-pane="html">&lt;figure class="docs-screenshot-frame"&gt;
+  &lt;div class="docs-screenshot-inner"&gt;...&lt;/div&gt;
+&lt;/figure&gt;</pre>
+                  <pre class="code-pre" data-code-pane="css" hidden>.docs-screenshot-frame { border-radius: 14px; border: 1px solid var(--border); background: var(--card); padding: 4px; }
+.docs-screenshot-inner { border-radius: 10px; background: var(--background); border: 1px solid var(--panel-line); }</pre>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Pixel-Night Deep Status Footer & Floating Copy Toast
+       ===================================================================== -->
+  <footer class="lab-footer">
+    <div class="lab-footer__brand">
+      <span class="lab-footer__chip">better-vault</span>
+      <span>0.15.0 · MIT · System 03 Laboratory</span>
+    </div>
+    <nav class="lab-footer__links" aria-label="System Cross-Links">
+      <a href="../index.html">← Monorepo Hub</a>
+      <a href="./inspiration-landing.html">02 · Pixel-Sky Landing →</a>
+      <a href="./inspiration-dashboard.html">03 · Vault Studio &amp; Docs →</a>
+      <a href="./inspiration-gallery.html">04 · 14 Retina Boards →</a>
+    </nav>
+  </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/kit.js" defer></script>
+</body>
+</html>

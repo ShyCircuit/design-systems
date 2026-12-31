@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design Systems Registry · ShyCircuit/design-systems</title>
   <meta name="description" content="Multi-design-system monorepo registry and interactive launcher for ShyCircuit/design-systems — portable DESIGN.md specifications, forensic UI teardowns, W3C &amp; Tailwind tokens, AI prompt kits, live showcases, and archived reference boards.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23F5F5F4'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%232DFFAB'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23E8BA8A'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23F5F5F4'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%232DFFAB'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23E3E0FF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #F7F9FC;
@@ -752,6 +755,172 @@
       box-shadow: inset 0 0 0 1px rgba(45, 255, 171, 0.35);
     }
 
+    /* ---------- 03 · Better-Vault Chromatic Editorial & Pixel-Night Styling ---------- */
+    .system-card--better-vault {
+      background: #FDFDFD;
+      border: 1.5px solid #CFCBFF;
+      border-radius: 27px;
+      color: #17115C;
+      box-shadow: 0 18px 44px -22px rgba(23, 17, 92, 0.24);
+    }
+
+    .preview-stage--bv-night {
+      background: #150F66;
+      border-color: #6A66E0;
+      box-shadow: inset 0 0 0 1px rgba(106, 102, 224, 0.35);
+    }
+
+    .preview-stage--bv-night .preview-stage__main {
+      background: #0E0A47;
+      border-color: rgba(106, 102, 224, 0.5);
+    }
+
+    .preview-stage--bv-night .preview-stage__badge {
+      background: rgba(14, 10, 71, 0.9);
+      color: #CDF6FF;
+      border: 1px solid rgba(106, 102, 224, 0.5);
+    }
+
+    .preview-stage--bv-night .filmstrip-thumb {
+      background: #0E0A47;
+      border-color: rgba(106, 102, 224, 0.3);
+    }
+
+    .preview-stage--bv-night .filmstrip-thumb:hover {
+      border-color: #CDF6FF;
+    }
+
+    .preview-stage--bv-night .filmstrip-thumb.is-active {
+      border-color: #34D6FF;
+      box-shadow: 0 0 0 2px rgba(52, 214, 255, 0.28);
+    }
+
+    .system-index-badge--bv {
+      background: #E3E0FF;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-slug {
+      background: #E3E0FF;
+      color: #17115C;
+      border-color: #CFCBFF;
+    }
+
+    .system-card--better-vault .system-title {
+      font-family: "Gabarito", var(--font-sans);
+      font-weight: 800;
+      letter-spacing: -0.024em;
+      line-height: 1.02;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-desc {
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 0.08rem 0.34rem;
+      border-radius: 5px;
+      background: #E3E0FF;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-tag {
+      background: #E3E0FF;
+      border-color: #CFCBFF;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-tag--sky {
+      background: #CFEBFF;
+      border-color: #A8DBFF;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .system-tag--oklch {
+      background: #17115C;
+      border-color: #17115C;
+      color: #CDF6FF;
+    }
+
+    .system-card--better-vault .block-label {
+      color: #666666;
+    }
+
+    .system-card--better-vault .swatch-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CFCBFF;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .swatch-btn:hover {
+      background: #E3E0FF;
+      border-color: #2B3CFF;
+      color: #2B3CFF;
+    }
+
+    .launch-btn--bv-blue {
+      background: #2B3CFF;
+      color: #FFFFFF;
+      border-radius: 14px;
+    }
+
+    .launch-btn--bv-blue:hover {
+      background: #1F2EE6;
+    }
+
+    .launch-btn--bv-indigo {
+      background: #17115C;
+      color: #FFFFFF;
+      border-radius: 14px;
+    }
+
+    .launch-btn--bv-indigo:hover {
+      background: #0E0A47;
+    }
+
+    .launch-btn--bv-lilac {
+      background: #E3E0FF;
+      color: #17115C;
+      border-color: #CFCBFF;
+      border-radius: 14px;
+    }
+
+    .launch-btn--bv-lilac:hover {
+      background: #D5D0FF;
+      border-color: #2B3CFF;
+    }
+
+    .launch-btn--bv-sky {
+      background: #CFEBFF;
+      color: #17115C;
+      border-color: #B4E0FF;
+      border-radius: 14px;
+    }
+
+    .launch-btn--bv-sky:hover {
+      background: #BCE3FF;
+      border-color: #2B3CFF;
+    }
+
+    .system-card--better-vault .artifact-links {
+      border-top-color: #E5E5E5;
+    }
+
+    .system-card--better-vault .artifact-link {
+      background: #F7F7F7;
+      border-color: #E5E5E5;
+      color: #17115C;
+    }
+
+    .system-card--better-vault .artifact-link:hover {
+      background: #E3E0FF;
+      border-color: #2B3CFF;
+      color: #2B3CFF;
+    }
+
     /* ---------- 03 · Blueprint Card (_template) ---------- */
     .blueprint-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #F3F7FD 100%);
@@ -904,7 +1073,7 @@
         <span class="hub-repo-path">
           ShyCircuit<span class="hub-repo-slash">/</span><strong>design-systems</strong>
         </span>
-        <span class="hub-count-pill tabular-nums">02 Active · _template Ready</span>
+        <span class="hub-count-pill tabular-nums">03 Active · _template Ready</span>
       </a>
 
       <div class="hub-topbar__actions">
@@ -938,8 +1107,8 @@
       </div>
 
       <div class="hub-filter-pills" role="group" aria-label="Filter Registry Entries">
-        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (3)</button>
-        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (2)</button>
+        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (4)</button>
+        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (3)</button>
         <button type="button" class="hub-filter-pill" data-hub-filter="blueprint">Starter Blueprint (1)</button>
       </div>
     </div>
@@ -1318,11 +1487,207 @@
     </article>
 
     <!-- ===================================================================
-         03 · Next Design System Starter Blueprint (_template)
+         03 · Better-Vault — Chromatic Editorial & OKLCH Panel Precision
+         =================================================================== -->
+    <article class="system-card system-card--better-vault" data-entry-type="system" data-search-text="03 better-vault better vault precision chromatic editorial oklch panel ui @panelui base-ui @base-ui/react shadcn base-nova hugeicons kloq fumadocs shiki gabarito 800 geist mono pixelify sans ultramarine lilac sky peach pixel night 17115c 2b3cff e3e0ff cfebff 150f66 0a0a0a fdfdfD mcp agents notebooklm obsidian local-first">
+      <div class="system-card__layout">
+
+        <!-- Left Column: Recessed #150F66 Pixel-Night Stage + 10 Featured Retina Thumbnails -->
+        <div class="preview-stage preview-stage--bv-night" data-filmstrip-stage>
+          <a href="./better-vault-precision/inspiration-landing.html" class="preview-stage__main" aria-label="Launch Better-Vault Pixel-Sky &amp; Chromatic Bento Showcase">
+            <img
+              data-stage-preview
+              src="./better-vault-precision/inspiration/01-hero-pixel-sky-and-flight.png"
+              alt="Better-Vault Pixel-Art Night Sky Hero with 73.44px Gabarito 800 H1, Dual 14px CTAs, Nib Observatory Dome, and Live Paper-Plane Flight"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="preview-stage__img"
+            >
+            <span class="preview-stage__badge" data-stage-caption>01 / 14 · Pixel-Art Night Hero &amp; Paper-Plane Flight</span>
+          </a>
+
+          <!-- Interactive 10-Slide (5×2) Dual-World Retina Filmstrip -->
+          <div class="preview-filmstrip preview-filmstrip--10" role="group" aria-label="Preview Better-Vault Editorial, Bento, and Panel UI OKLCH Retina captures">
+            <button
+              type="button"
+              class="filmstrip-thumb is-active"
+              data-preview-src="./better-vault-precision/inspiration/01-hero-pixel-sky-and-flight.png"
+              data-preview-caption="01 / 14 · Pixel-Art Night Hero &amp; Paper-Plane Flight"
+              aria-label="Preview Better-Vault Capture 01: Pixel-Art Night Hero">
+              <img src="./better-vault-precision/inspiration/01-hero-pixel-sky-and-flight.png" alt="Better-Vault Capture 01 Hero thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/02-embedded-vault-notes-and-bots.png"
+              data-preview-caption="02 / 14 · 1320px Lilac Stage, 3-Pane Vault Notes &amp; Bots"
+              aria-label="Preview Better-Vault Capture 02: 3-Pane Vault Notes and Bots">
+              <img src="./better-vault-precision/inspiration/02-embedded-vault-notes-and-bots.png" alt="Better-Vault Capture 02 Vault Notes thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/03-bento-citations-wikilinks-and-graph.png"
+              data-preview-caption="03 / 14 · Cited [PDF 7] Popover, [[Wiki-Links]] &amp; Graph"
+              aria-label="Preview Better-Vault Capture 03: Chromatic Bento Citations and Graph">
+              <img src="./better-vault-precision/inspiration/03-bento-citations-wikilinks-and-graph.png" alt="Better-Vault Capture 03 Bento Citations thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/04-bento-studio-whiteboard-and-mcp-agents.png"
+              data-preview-caption="04 / 14 · 10-Tool Studio, Whiteboard &amp; MCP Approval"
+              aria-label="Preview Better-Vault Capture 04: Studio Tools and MCP Approval">
+              <img src="./better-vault-precision/inspiration/04-bento-studio-whiteboard-and-mcp-agents.png" alt="Better-Vault Capture 04 Studio and MCP thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/05-plugins-and-local-first-privacy.png"
+              data-preview-caption="05 / 14 · Sandboxed Plugins &amp; Local-First Privacy Vault"
+              aria-label="Preview Better-Vault Capture 05: Plugins and Local-First Privacy">
+              <img src="./better-vault-precision/inspiration/05-plugins-and-local-first-privacy.png" alt="Better-Vault Capture 05 Plugins and Privacy thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/06-faq-and-pixel-night-footer.png"
+              data-preview-caption="06 / 14 · 7-Layer Pixel Night Footer &amp; 0px Radio OS Tabs"
+              aria-label="Preview Better-Vault Capture 06: Pixel Night Footer">
+              <img src="./better-vault-precision/inspiration/06-faq-and-pixel-night-footer.png" alt="Better-Vault Capture 06 Pixel Footer thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/07-pricing-plans-and-credits.png"
+              data-preview-caption="07 / 14 · Chromatic Free / Pro / Max Plans ($0–$9.99)"
+              aria-label="Preview Better-Vault Capture 07: Chromatic Pricing Plans">
+              <img src="./better-vault-precision/inspiration/07-pricing-plans-and-credits.png" alt="Better-Vault Capture 07 Pricing Plans thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/08-plugins-gallery-and-filters.png"
+              data-preview-caption="08 / 14 · Plugins Directory, 1.5px Filters &amp; Permissions"
+              aria-label="Preview Better-Vault Capture 08: Plugins Gallery and Filters">
+              <img src="./better-vault-precision/inspiration/08-plugins-gallery-and-filters.png" alt="Better-Vault Capture 08 Plugins Gallery thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/11-docs-dark-mode-and-studio-app.png"
+              data-preview-caption="11 / 14 · Fumadocs OKLCH Dark + Panel UI Studio App"
+              aria-label="Preview Better-Vault Capture 11: Fumadocs Dark Mode and Panel UI Studio">
+              <img src="./better-vault-precision/inspiration/11-docs-dark-mode-and-studio-app.png" alt="Better-Vault Capture 11 Docs Dark Studio thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./better-vault-precision/inspiration/12-docs-light-mode-and-studio-app.png"
+              data-preview-caption="12 / 14 · Fumadocs OKLCH Light + Panel UI Studio App"
+              aria-label="Preview Better-Vault Capture 12: Fumadocs Light Mode and Panel UI Studio">
+              <img src="./better-vault-precision/inspiration/12-docs-light-mode-and-studio-app.png" alt="Better-Vault Capture 12 Docs Light Studio thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Dual-World Metadata, Swatches, 4 Direct Launchers & Specs -->
+        <div class="system-info">
+          <div class="system-info__top">
+            <div class="system-header-row">
+              <span class="system-index-badge system-index-badge--bv">03 · Dual-World Editorial &amp; OKLCH System</span>
+              <code class="system-slug">./better-vault-precision/</code>
+            </div>
+
+            <h2 class="system-title">Better-Vault — Chromatic Editorial &amp; OKLCH Panel Precision</h2>
+            <p class="system-desc">
+              Open-source cross-verified codification of <code>better-vault.dev</code> (<code>v0.15.0</code>): <code>#17115C</code> Ultramarine editorial ink on <code>#FDFDFD</code> paper, sub-unit <code>Gabarito 800</code> display leading, zero-gradient pastel pads (<code>#E3E0FF</code>, <code>#CFEBFF</code>, <code>#FFE1D6</code>) with bottom-right bleed UI wells, <code>image-rendering: pixelated</code> <code>#150F66</code> night scenes, and zero-chroma perceptual OKLCH <code>Panel UI</code> + <code>Fumadocs</code> workspaces.
+            </p>
+
+            <div class="system-tags" aria-label="Better-Vault Stack and Crispness Characteristics">
+              <span class="system-tag system-tag--oklch">Panel UI · @base-ui/react · shadcn base-nova · Hugeicons · Fumadocs</span>
+              <span class="system-tag system-tag--sky">Gabarito 800 + Geist + Geist Mono</span>
+              <span class="system-tag tabular-nums">Dual-World · 14 Retina Captures</span>
+            </div>
+          </div>
+
+          <!-- Click-to-Copy Palette Strip -->
+          <div class="palette-block">
+            <span class="block-label">Canonical Dual-World Primitives (Click to Copy HEX)</span>
+            <div class="palette-strip">
+              <button type="button" class="swatch-btn" data-copy-cmd="#17115C" title="Copy Ultramarine Bird Indigo #17115C">
+                <span class="swatch-dot" style="background:#17115C;"></span>
+                <span>#17115C</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#2B3CFF" title="Copy Electric Bird Blue CTA #2B3CFF">
+                <span class="swatch-dot" style="background:#2B3CFF;"></span>
+                <span>#2B3CFF</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#E3E0FF" title="Copy Lilac Chromatic Pad #E3E0FF">
+                <span class="swatch-dot" style="background:#E3E0FF;"></span>
+                <span>#E3E0FF</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#CFEBFF" title="Copy Sky Chromatic Pad #CFEBFF">
+                <span class="swatch-dot" style="background:#CFEBFF;"></span>
+                <span>#CFEBFF</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#150F66" title="Copy Pixel-Night Stage #150F66">
+                <span class="swatch-dot" style="background:#150F66;"></span>
+                <span>#150F66</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#0A0A0A" title="Copy Panel UI OKLCH Dark Canvas #0A0A0A">
+                <span class="swatch-dot" style="background:#0A0A0A;"></span>
+                <span>#0A0A0A</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Direct Interactive Suite Launch Buttons -->
+          <div class="palette-block">
+            <span class="block-label">Interactive Browser Surfaces</span>
+            <div class="launch-grid">
+              <a href="./better-vault-precision/index.html" class="launch-btn launch-btn--bv-blue">
+                <span>01 · Crispness &amp; Panel UI Lab</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./better-vault-precision/inspiration-landing.html" class="launch-btn launch-btn--bv-indigo">
+                <span>02 · Pixel-Sky &amp; Bento Landing</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./better-vault-precision/inspiration-dashboard.html" class="launch-btn launch-btn--bv-lilac">
+                <span>03 · Vault Studio, App &amp; Docs</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./better-vault-precision/inspiration-gallery.html" class="launch-btn launch-btn--bv-sky">
+                <span>04 · Forensic &amp; Retina Boards (14)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Forensic, Spec & 3-Registry Preset Exports -->
+          <div class="artifact-links" aria-label="Better-Vault Forensic, Specification, and Token Files">
+            <a href="./better-vault-precision/FORENSIC_ANALYSIS.md" class="artifact-link">FORENSIC_ANALYSIS.md</a>
+            <a href="./better-vault-precision/DESIGN.md" class="artifact-link">DESIGN.md</a>
+            <a href="./better-vault-precision/AI_PROMPT_KIT.md" class="artifact-link">AI_PROMPT_KIT.md</a>
+            <a href="./better-vault-precision/tokens/tokens.css" class="artifact-link">tokens/tokens.css</a>
+            <a href="./better-vault-precision/tokens/panelui-shadcn-preset.json" class="artifact-link">panelui-shadcn-preset.json</a>
+            <a href="./better-vault-precision/tokens/raw-extracted-tokens.json" class="artifact-link">raw-extracted-tokens.json</a>
+            <a href="./better-vault-precision/inspiration/README.md" class="artifact-link">inspiration/README.md</a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================
+         04 · Next Design System Starter Blueprint (_template)
          =================================================================== -->
     <article class="blueprint-card" data-entry-type="blueprint" data-search-text="template starter blueprint next design system scaffold onboarding checklist w3c tailwind">
       <div>
-        <span class="blueprint-badge">03 · Extensible Monorepo Blueprint</span>
+        <span class="blueprint-badge">04 · Extensible Monorepo Blueprint</span>
         <h2 class="blueprint-title">Next Design System (<code>./_template/</code>)</h2>
         <p class="blueprint-desc">
           Ready-to-clone architectural contract for adding future design systems to <code>ShyCircuit/design-systems</code>. Standardized around portable <code>DESIGN.md</code> specs, AI coding prompts, W3C &amp; Tailwind token exports, interactive offline HTML previews, and numbered source reference boards.
@@ -1357,6 +1722,7 @@
         <a href="./README.md">Monorepo README.md</a>
         <a href="./startive-luminous-precision/index.html">01 · Startive Suite</a>
         <a href="./agently-precision/index.html">02 · Agently Precision</a>
+        <a href="./better-vault-precision/index.html">03 · Better-Vault Precision</a>
         <a href="./_template/README.md">_template Guide</a>
       </div>
     </div>

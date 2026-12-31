@@ -1,0 +1,179 @@
+/**
+ * Better-Vault Design System (System 03 · better-vault-precision)
+ * Native Tailwind CSS v4 (@tailwindcss/postcss & @tailwindcss/vite) @theme Layer
+ *
+ * Matches Better-Vault v0.15.0 (Next.js 16.4.6 site/ + Vite 8.3.5 src/styles/globals.css).
+ *
+ * Usage in globals.css:
+ *   @import "tailwindcss";
+ *   @import "./tokens/tokens.css";
+ *   @import "./tokens/tailwind-v4-theme.css";
+ */
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* ==========================================================================
+     1. Quad-Font Optical Stack
+     ========================================================================== */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-pixel: var(--font-pixel);
+  --font-hand: var(--font-hand);
+
+  /* ==========================================================================
+     2. World B — Panel UI, shadcn base-nova & Fumadocs Zero-Chroma OKLCH
+     ========================================================================== */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-frame: var(--frame);
+  --color-panel: var(--panel);
+  --color-panel-line: var(--panel-line);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-vault-sheet: var(--vault-sheet);
+  --color-vault-sheet-ink: var(--vault-sheet-ink);
+  --color-vault-sheet-edge: var(--vault-sheet-edge);
+  --color-vault-back: var(--vault-back);
+  --color-vault-front-from: var(--vault-front-from);
+  --color-vault-front-to: var(--vault-front-to);
+
+  /* ==========================================================================
+     3. World A — Marketing Chromatic Editorial & Pixel-Night Tokens
+     ========================================================================== */
+  --color-bv-ground: var(--color-ground);
+  --color-bv-white: var(--color-white);
+  --color-bv-surface: var(--color-surface);
+  --color-bv-pad: var(--color-pad);
+  --color-bv-lilac: var(--color-lilac);
+  --color-bv-pad-deep: var(--color-pad-deep);
+  --color-bv-sky: var(--color-sky);
+  --color-bv-ice: var(--color-ice);
+  --color-bv-bird-ice: var(--color-bird-ice);
+  --color-bv-peach: var(--color-peach);
+  --color-bv-bird-indigo: var(--color-bird-indigo);
+  --color-bv-night: var(--color-night);
+  --color-bv-night-deep: var(--color-night-deep);
+  --color-bv-ink: var(--color-ink);
+  --color-bv-muted: var(--color-site-muted);
+  --color-bv-line: var(--color-line);
+  --color-bv-bird-blue: var(--color-bird-blue);
+  --color-bv-bird-azure: var(--color-bird-azure);
+  --color-bv-bird-cyan: var(--color-bird-cyan);
+  --color-bv-night-label: var(--color-night-label);
+  --color-bv-night-line: var(--color-night-line);
+  --color-bv-success: var(--color-site-success);
+  --color-bv-host-green: var(--color-host-green);
+  --color-bv-host-violet: var(--color-host-violet);
+  --color-bv-lamp: var(--color-lamp);
+
+  /* ==========================================================================
+     4. Typography Scale, Concentric Radii, Shadows & Springs
+     ========================================================================== */
+  --text-hero-h1: var(--text-hero-h1);
+  --text-subpage-h1: var(--text-subpage-h1);
+  --text-price-num: var(--text-price-num);
+  --text-usage-num: var(--text-usage-num);
+  --text-section-h2: var(--text-section-h2);
+  --text-note-h2: var(--text-note-h2);
+  --text-bento-h3: var(--text-bento-h3);
+  --text-docs-h1: var(--text-docs-h1);
+  --text-docs-h2: var(--text-docs-h2);
+  --text-lead: var(--text-lead);
+  --text-vault-body: var(--text-vault-body);
+  --text-body: var(--text-body);
+  --text-nav: var(--text-nav);
+  --text-code: var(--text-code);
+  --text-micro: var(--text-micro);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-panel: var(--radius-panel);
+  --radius-stage: var(--radius-stage);
+  --radius-plan: var(--radius-plan);
+  --radius-bento: var(--radius-bento);
+  --radius-flashcard: var(--radius-flashcard);
+  --radius-popover: var(--radius-popover);
+  --radius-btn-lg: var(--radius-btn-lg);
+  --radius-toolbar: var(--radius-toolbar);
+  --radius-badge: var(--radius-badge);
+  --radius-mark: var(--radius-mark);
+  --radius-pixel: var(--radius-pixel);
+
+  --shadow-indigo-popover: var(--shadow-indigo-popover);
+  --shadow-indigo-toolbar: var(--shadow-indigo-toolbar);
+  --shadow-note-tab: var(--shadow-note-tab);
+  --shadow-panel-btn: var(--shadow-panel-btn);
+  --shadow-panel-menu: var(--shadow-panel-menu);
+
+  --ease-vault-spring: var(--ease-vault-spring);
+  --ease-crisp: var(--ease-crisp);
+}
+
+/* ============================================================================
+   Better-Vault Tailwind v4 Custom Utilities (from src/styles/globals.css)
+   ============================================================================ */
+@utility page-panel {
+  background-color: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-panel);
+}
+
+@utility site-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+}

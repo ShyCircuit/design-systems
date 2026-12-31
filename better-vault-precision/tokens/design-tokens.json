@@ -1,0 +1,480 @@
+{
+  "$description": "Better-Vault Design System (System 03 · better-vault-precision) — Dual-World W3C Design Tokens Community Group (DTCG) Specification v1.0",
+  "$extensions": {
+    "com.better-vault.metadata": {
+      "systemNumber": "03",
+      "systemSlug": "better-vault-precision",
+      "name": "Better-Vault Design System",
+      "aesthetic": "Ultramarine Chromatic Editorial & Achromatic OKLCH Panel Precision",
+      "productVersion": "0.15.0",
+      "sourceUrl": "https://www.better-vault.dev/",
+      "repository": "https://github.com/better-vault/better-vault",
+      "architecture": {
+        "worldA": "Marketing Chromatic Editorial & Pixel-Night (.marketing — bespoke semantic HTML/CSS, #FDFDFD warm paper, #17115C ultramarine ink, 5 flat pastel pads, #150F66/#0E0A47 pixel night stages)",
+        "worldB": "Panel UI (@panelui on @base-ui/react + tailwind-variants), shadcn/ui v4 (base-nova + hugeicons), @kloq calendar, and Fumadocs UI 16.17.8 mapped onto zero-chroma perceptual OKLCH tokens across Dark and Light modes"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": ["Gabarito", "Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        "$description": "Geometric display typeface (weight 800 on .site-display, 700 on subheads) with tight sub-unit leading.",
+        "$extensions": { "com.better-vault.cssVar": "--font-display" }
+      },
+      "sans": {
+        "$value": ["Geist", "Inter", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        "$description": "Primary UI, prose, embedded Vault notebook, Panel UI app, and Fumadocs body typeface.",
+        "$extensions": { "com.better-vault.cssVar": "--font-sans" }
+      },
+      "mono": {
+        "$value": ["Geist Mono", "SF Mono", "ui-monospace", "Menlo", "Consolas", "monospace"],
+        "$description": "Machine-truth monospace for [PDF 7] citations, MCP tool logs, GitHub star counts, OS radio tabs, byte sizes, and 13px Shiki code blocks.",
+        "$extensions": { "com.better-vault.cssVar": "--font-mono" }
+      },
+      "pixel": {
+        "$value": ["Pixelify Sans", "Geist Mono", "ui-monospace", "monospace"],
+        "$description": "Pixel display accent typeface used in onboarding vault signage and pixel scenes.",
+        "$extensions": { "com.better-vault.cssVar": "--font-pixel" }
+      },
+      "hand": {
+        "$value": ["Excalifont", "Aref Ruqaa", "Geist", "system-ui", "sans-serif"],
+        "$description": "Hand-drawn Whiteboard & Studio diagram annotation font stack.",
+        "$extensions": { "com.better-vault.cssVar": "--font-hand" }
+      }
+    },
+    "fontSize": {
+      "$type": "dimension",
+      "compareHeroH1": {
+        "$value": "clamp(44px, 5.2vw, 74.88px)",
+        "$description": "Comparison page hero H1 (74.88px @ 1440px, line-height 0.96, tracking -0.02em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-compare-h1" }
+      },
+      "heroH1": {
+        "$value": "clamp(44px, 5.1vw, 73.44px)",
+        "$description": "Flagship pixel-night hero H1 (73.44px @ 1440px, line-height 0.95, tracking -0.02em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-hero-h1" }
+      },
+      "subpageH1": {
+        "$value": "clamp(42px, 4.7vw, 67.68px)",
+        "$description": "Subpage marketing hero H1 on Sky/Lilac 33px cards (67.68px @ 1440px, line-height 0.93).",
+        "$extensions": { "com.better-vault.cssVar": "--text-subpage-h1" }
+      },
+      "pricingH1": {
+        "$value": "clamp(44px, 4.5vw, 64.8px)",
+        "$description": "Pricing page display H1 (64.8px @ 1440px, line-height 0.93).",
+        "$extensions": { "com.better-vault.cssVar": "--text-pricing-h1" }
+      },
+      "pluginsH2": {
+        "$value": "clamp(40px, 4.2vw, 60.5px)",
+        "$description": "Plugins intro H2 with scroll wipe reveal (60.5px @ 1440px, line-height 0.95).",
+        "$extensions": { "com.better-vault.cssVar": "--text-plugins-h2" }
+      },
+      "usageNum": {
+        "$value": "clamp(44px, 4.5vw, 59px)",
+        "$description": "Geist 700 credit usage numeral inside Pricing Usage Bento (59px @ 1440px, line-height 0.90, tracking -0.04em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-usage-num" }
+      },
+      "priceNum": {
+        "$value": "clamp(48px, 4.5vw, 53px)",
+        "$description": "Gabarito 800 plan price numeral ($0, $4.99, $9.99 at 53px, line-height 0.90, tracking -0.03em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-price-num" }
+      },
+      "sectionH2": {
+        "$value": "clamp(34px, 3.3vw, 47.5px)",
+        "$description": "Marketing section display H2 (47.5px @ 1440px, line-height 1.00, tracking -0.02em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-section-h2" }
+      },
+      "noteH2": {
+        "$value": "clamp(24px, 2.1vw, 29.5px)",
+        "$description": "Embedded Vault Note document title in Geist 600 (29.5px @ 1440px, line-height 1.10, tracking -0.025em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-note-h2" }
+      },
+      "docsH1": {
+        "$value": "28px",
+        "$description": "Fumadocs MDX article H1 in Geist 600 (line-height 1.50 / 42px).",
+        "$extensions": { "com.better-vault.cssVar": "--text-docs-h1" }
+      },
+      "bentoH3": {
+        "$value": "27px",
+        "$description": "Bento feature card H3 in Gabarito 800 (line-height 1.03 / 27.81px, tracking -0.02em).",
+        "$extensions": { "com.better-vault.cssVar": "--text-bento-h3" }
+      },
+      "docsH2": {
+        "$value": "24px",
+        "$description": "Fumadocs MDX section H2 in Geist 600 (line-height 1.333 / 32px).",
+        "$extensions": { "com.better-vault.cssVar": "--text-docs-h2" }
+      },
+      "flashcard": {
+        "$value": "23px",
+        "$description": "Embedded Studio Flashcard prompt & Wiki-link heading in Geist 600.",
+        "$extensions": { "com.better-vault.cssVar": "--text-flashcard" }
+      },
+      "subheadH3": {
+        "$value": "22.5px",
+        "$description": "Plan card title, OS heading, and footer brand mark in Gabarito 700-800.",
+        "$extensions": { "com.better-vault.cssVar": "--text-subhead-h3" }
+      },
+      "lead": {
+        "$value": "18px",
+        "$description": "Hero description, section lead, and Fumadocs opening summary paragraph (line-height 1.50).",
+        "$extensions": { "com.better-vault.cssVar": "--text-lead" }
+      },
+      "vaultBody": {
+        "$value": "17px",
+        "$description": "Embedded Vault Note editor prose, Cited Q&A body, and FAQ summary trigger (line-height 1.50-1.60).",
+        "$extensions": { "com.better-vault.cssVar": "--text-vault-body" }
+      },
+      "body": {
+        "$value": "16px",
+        "$description": "Canonical body prose, Bento copy, and large CTA button label.",
+        "$extensions": { "com.better-vault.cssVar": "--text-body" }
+      },
+      "monoLg": {
+        "$value": "15px",
+        "$description": "MCP terminal tool trace and pixel-footer active OS installer bar.",
+        "$extensions": { "com.better-vault.cssVar": "--text-mono-lg" }
+      },
+      "nav": {
+        "$value": "14px",
+        "$description": "Top navbar links, #nd-sidebar navigation items, citations, and footer OS radio tabs.",
+        "$extensions": { "com.better-vault.cssVar": "--text-nav" }
+      },
+      "btnSm": {
+        "$value": "13.5px",
+        "$description": "Compact navbar CTA (.site-button) and footer sitemap category headers.",
+        "$extensions": { "com.better-vault.cssVar": "--text-btn-sm" }
+      },
+      "code": {
+        "$value": "13px",
+        "$description": "Fumadocs Shiki <pre> code blocks and inline <code> chips.",
+        "$extensions": { "com.better-vault.cssVar": "--text-code" }
+      },
+      "micro": {
+        "$value": "12.5px",
+        "$description": "Hero paper-plane flight status badge, MCP action hints, and installer byte sizes.",
+        "$extensions": { "com.better-vault.cssVar": "--text-micro" }
+      }
+    }
+  },
+  "worldA_marketing": {
+    "$type": "color",
+    "surfaces": {
+      "ground": {
+        "$value": "#FDFDFD",
+        "$description": "Primary warm-white marketing paper canvas (.site-page).",
+        "$extensions": { "com.better-vault.cssVar": "--color-ground" }
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$description": "Crisp white embedded UI wells (.note-window, .bento-ui), popovers, and white CTAs.",
+        "$extensions": { "com.better-vault.cssVar": "--color-white" }
+      },
+      "surface": {
+        "$value": "#F7F7F7",
+        "$description": "Note sidebar (.note-sidebar), chat question bubble, idle Studio tool pills, and plugin cover well.",
+        "$extensions": { "com.better-vault.cssVar": "--color-surface" }
+      },
+      "pad": {
+        "$value": "#E3E0FF",
+        "$description": "Signature flat Lilac pad (.note-stage, lilac Bento cards, Flashcard face, By Claude chip, Pro plan art well).",
+        "$extensions": { "com.better-vault.cssVar": "--color-pad", "com.better-vault.alias": "--color-lilac" }
+      },
+      "padDeep": {
+        "$value": "#CFCBFF",
+        "$description": "1.5px (3px @2x Retina) interactive outline controls, dark-card secondary prose, and secondary graph nodes.",
+        "$extensions": { "com.better-vault.cssVar": "--color-pad-deep" }
+      },
+      "sky": {
+        "$value": "#CFEBFF",
+        "$description": "Flat Sky Bento pad (Cited Answers, Pricing Usage Bento, /plugins hero).",
+        "$extensions": { "com.better-vault.cssVar": "--color-sky" }
+      },
+      "ice": {
+        "$value": "#E6F8FF",
+        "$description": "Flat Ice Bento pad (Whiteboard, Free $0 PlanCard, /download perks, white CTA :hover).",
+        "$extensions": { "com.better-vault.cssVar": "--color-ice" }
+      },
+      "birdIce": {
+        "$value": "#CDF6FF",
+        "$description": "High-visibility highlight (<mark> in cited PDF passage popovers, pixel stars, footer status badge).",
+        "$extensions": { "com.better-vault.cssVar": "--color-bird-ice" }
+      },
+      "peach": {
+        "$value": "#FFE1D6",
+        "$description": "Warm Peach Bento pad (Dual-host Audio Overview card, Max $9.99 PlanCard).",
+        "$extensions": { "com.better-vault.cssVar": "--color-peach" }
+      },
+      "birdIndigo": {
+        "$value": "#17115C",
+        "$description": "Dual-role Ultramarine: primary editorial display/body ink (15.8:1 AAA on #FDFDFD) AND dark indigo card surface (Graph, MCP Agents, Pro Plan, Privacy, Hero GitHub pill).",
+        "$extensions": { "com.better-vault.cssVar": "--color-bird-indigo" }
+      },
+      "night": {
+        "$value": "#150F66",
+        "$description": "Pixel-art twilight sky backdrop (.landing-hero, .site-footer) and recessed MCP terminal well.",
+        "$extensions": { "com.better-vault.cssVar": "--color-night" }
+      },
+      "nightDeep": {
+        "$value": "#0E0A47",
+        "$description": "Deepest midnight footer status strip (.footer-status) and .hero-github:hover.",
+        "$extensions": { "com.better-vault.cssVar": "--color-night-deep" }
+      }
+    },
+    "inksBordersAndAccents": {
+      "ink": {
+        "$value": "#111111",
+        "$description": "Voice-separated embedded app ink inside #FFFFFF product wells (18.8:1 AAA) and active dark pills.",
+        "$extensions": { "com.better-vault.cssVar": "--color-ink" }
+      },
+      "siteMuted": {
+        "$value": "#666666",
+        "$description": "Secondary marketing prose, timestamps, inactive comparison columns, and MCP tool hints (5.65:1 AA).",
+        "$extensions": { "com.better-vault.cssVar": "--color-site-muted" }
+      },
+      "line": {
+        "$value": "#E5E5E5",
+        "$description": "Surgical 1px structural hairline on white UI wells, tables, popovers, and FAQ dividers.",
+        "$extensions": { "com.better-vault.cssVar": "--color-line" }
+      },
+      "birdBlue": {
+        "$value": "#2B3CFF",
+        "$description": "Electric Ultramarine brand CTA (.site-button), active nav underline, inline wiki-links, GitHub star badge, active OS radio tab, and credit meter.",
+        "$extensions": { "com.better-vault.cssVar": "--color-bird-blue" }
+      },
+      "birdAzure": {
+        "$value": "#2F8BFF",
+        "$description": "2px :focus-visible keyboard ring (outline-offset: 3px).",
+        "$extensions": { "com.better-vault.cssVar": "--color-bird-azure" }
+      },
+      "birdCyan": {
+        "$value": "#34D6FF",
+        "$description": "Luminous cyan on dark indigo/night surfaces: primary graph nodes, MCP quoted arguments, privacy values, pixel vault window glow.",
+        "$extensions": { "com.better-vault.cssVar": "--color-bird-cyan" }
+      },
+      "nightLabel": {
+        "$value": "#B9B4FF",
+        "$description": "Geist Mono category headers and status labels on #150F66 / #0E0A47 night surfaces.",
+        "$extensions": { "com.better-vault.cssVar": "--color-night-label" }
+      },
+      "nightLine": {
+        "$value": "#6A66E0",
+        "$description": "1.5px SVG knowledge-graph edges and 1.5px inset footer GitHub button border.",
+        "$extensions": { "com.better-vault.cssVar": "--color-night-line" }
+      },
+      "siteSuccess": {
+        "$value": "#0E9F6E",
+        "$description": "Marketing semantic emerald accent.",
+        "$extensions": { "com.better-vault.cssVar": "--color-site-success" }
+      },
+      "hostGreen": {
+        "$value": "#0B8A5F",
+        "$description": "Audio Overview Host 1 (Maya) waveform stroke.",
+        "$extensions": { "com.better-vault.cssVar": "--color-host-green" }
+      },
+      "hostViolet": {
+        "$value": "#6D3FE0",
+        "$description": "Audio Overview Host 2 (Julian) waveform stroke.",
+        "$extensions": { "com.better-vault.cssVar": "--color-host-violet" }
+      },
+      "lamp": {
+        "$value": "#FFC23D",
+        "$description": "Warm golden key & pixel vault lamp glow.",
+        "$extensions": { "com.better-vault.cssVar": "--color-lamp" }
+      },
+      "signInk": {
+        "$value": "#4A2F06",
+        "$description": "Pixelify Sans wooden vault door sign ink.",
+        "$extensions": { "com.better-vault.cssVar": "--color-sign-ink" }
+      }
+    }
+  },
+  "worldB_panelUiOklch": {
+    "light": {
+      "$type": "color",
+      "background": { "$value": "oklch(1 0 0)", "$description": "#FFFFFF root canvas", "$extensions": { "srgbHex": "#FFFFFF", "cssVar": "--background" } },
+      "foreground": { "$value": "oklch(0.145 0 0)", "$description": "#0A0A0A primary ink", "$extensions": { "srgbHex": "#0A0A0A", "cssVar": "--foreground" } },
+      "frame": { "$value": "oklch(0.973 0 0)", "$description": "#F6F6F6 outer window frame", "$extensions": { "srgbHex": "#F6F6F6", "cssVar": "--frame" } },
+      "sidebar": { "$value": "oklch(0.985 0 0)", "$description": "#FAFAFA #nd-sidebar rail", "$extensions": { "srgbHex": "#FAFAFA", "cssVar": "--sidebar" } },
+      "sidebarBorder": { "$value": "oklch(0.922 0 0)", "$description": "#E5E5E5 1px sidebar border", "$extensions": { "srgbHex": "#E5E5E5", "cssVar": "--sidebar-border" } },
+      "panel": { "$value": "oklch(1 0 0)", "$description": "#FFFFFF 16px page-panel surface", "$extensions": { "srgbHex": "#FFFFFF", "cssVar": "--panel" } },
+      "panelLine": { "$value": "oklch(0.946 0 0)", "$description": "#EDEDED 1px page-panel border", "$extensions": { "srgbHex": "#EDEDED", "cssVar": "--panel-line" } },
+      "card": { "$value": "oklch(1 0 0)", "$description": "#FFFFFF card & Screenshot frame", "$extensions": { "srgbHex": "#FFFFFF", "cssVar": "--card" } },
+      "popover": { "$value": "oklch(1 0 0)", "$description": "#FFFFFF menu & dialog surface", "$extensions": { "srgbHex": "#FFFFFF", "cssVar": "--popover" } },
+      "primary": { "$value": "oklch(0.205 0 0)", "$description": "#171717 primary monochrome CTA", "$extensions": { "srgbHex": "#171717", "cssVar": "--primary" } },
+      "primaryForeground": { "$value": "oklch(0.985 0 0)", "$description": "#FAFAFA text on primary CTA", "$extensions": { "srgbHex": "#FAFAFA", "cssVar": "--primary-foreground" } },
+      "secondary": { "$value": "oklch(0.97 0 0)", "$description": "#F5F5F5 active row & inline code fill", "$extensions": { "srgbHex": "#F5F5F5", "cssVar": "--secondary" } },
+      "muted": { "$value": "oklch(0.97 0 0)", "$description": "#F5F5F5 subtle surface", "$extensions": { "srgbHex": "#F5F5F5", "cssVar": "--muted" } },
+      "mutedForeground": { "$value": "oklch(0.556 0 0)", "$description": "#737373 muted prose & sidebar group headers", "$extensions": { "srgbHex": "#737373", "cssVar": "--muted-foreground" } },
+      "accent": { "$value": "oklch(0.97 0 0)", "$description": "#F5F5F5 hover/active item fill", "$extensions": { "srgbHex": "#F5F5F5", "cssVar": "--accent" } },
+      "border": { "$value": "oklch(0.922 0 0)", "$description": "#E5E5E5 1px structural hairline", "$extensions": { "srgbHex": "#E5E5E5", "cssVar": "--border" } },
+      "input": { "$value": "oklch(0.922 0 0)", "$description": "#E5E5E5 input & search border", "$extensions": { "srgbHex": "#E5E5E5", "cssVar": "--input" } },
+      "ring": { "$value": "oklch(0.708 0 0)", "$description": "#A1A1A1 Panel UI focus ring", "$extensions": { "srgbHex": "#A1A1A1", "cssVar": "--ring" } },
+      "destructive": { "$value": "oklch(0.577 0.245 27.325)", "$description": "#E7000B destructive semantic", "$extensions": { "srgbHex": "#E7000B", "cssVar": "--destructive" } },
+      "info": { "$value": "oklch(0.623 0.214 259.815)", "$description": "#2B7FFF info semantic", "$extensions": { "srgbHex": "#2B7FFF", "cssVar": "--info" } },
+      "success": { "$value": "oklch(0.696 0.17 162.48)", "$description": "#00BC7D success semantic", "$extensions": { "srgbHex": "#00BC7D", "cssVar": "--success" } },
+      "warning": { "$value": "oklch(0.769 0.188 70.08)", "$description": "#FE9A00 warning semantic", "$extensions": { "srgbHex": "#FE9A00", "cssVar": "--warning" } },
+      "chart1": { "$value": "#262626" },
+      "chart2": { "$value": "#3B82F6" },
+      "chart3": { "$value": "#10B981" },
+      "chart4": { "$value": "#F59E0B" },
+      "chart5": { "$value": "#8B5CF6" },
+      "vaultSheet": { "$value": "oklch(1 0 0)" },
+      "vaultBack": { "$value": "oklch(0.145 0 0 / 0.10)" },
+      "vaultFrontFrom": { "$value": "oklch(0.8 0 0 / 0.74)" },
+      "vaultFrontTo": { "$value": "oklch(0.62 0 0 / 0.86)" }
+    },
+    "dark": {
+      "$type": "color",
+      "background": { "$value": "oklch(0.145 0 0)", "$description": "#0A0A0A root canvas", "$extensions": { "srgbHex": "#0A0A0A", "cssVar": "--background" } },
+      "foreground": { "$value": "oklch(0.985 0 0)", "$description": "#FAFAFA primary ink", "$extensions": { "srgbHex": "#FAFAFA", "cssVar": "--foreground" } },
+      "frame": { "$value": "oklch(0.145 0 0)", "$description": "#0A0A0A outer window frame", "$extensions": { "srgbHex": "#0A0A0A", "cssVar": "--frame" } },
+      "sidebar": { "$value": "oklch(0.175 0 0)", "$description": "#101010 #nd-sidebar rail", "$extensions": { "srgbHex": "#101010", "cssVar": "--sidebar" } },
+      "sidebarBorder": { "$value": "oklch(1 0 0 / 10%)", "$description": "rgba(255,255,255,0.10) 1px sidebar border", "$extensions": { "srgbHex": "#FFFFFF", "alpha": 0.1, "cssVar": "--sidebar-border" } },
+      "panel": { "$value": "oklch(0.178 0 0)", "$description": "#111111 16px page-panel surface", "$extensions": { "srgbHex": "#111111", "cssVar": "--panel" } },
+      "panelLine": { "$value": "oklch(0.218 0 0)", "$description": "#1A1A1A 1px page-panel border", "$extensions": { "srgbHex": "#1A1A1A", "cssVar": "--panel-line" } },
+      "card": { "$value": "oklch(0.205 0 0)", "$description": "#171717 card & Screenshot frame", "$extensions": { "srgbHex": "#171717", "cssVar": "--card" } },
+      "popover": { "$value": "oklch(0.205 0 0)", "$description": "#171717 menu & dialog surface", "$extensions": { "srgbHex": "#171717", "cssVar": "--popover" } },
+      "primary": { "$value": "oklch(0.922 0 0)", "$description": "#E5E5E5 primary monochrome CTA", "$extensions": { "srgbHex": "#E5E5E5", "cssVar": "--primary" } },
+      "primaryForeground": { "$value": "oklch(0.205 0 0)", "$description": "#171717 text on primary CTA", "$extensions": { "srgbHex": "#171717", "cssVar": "--primary-foreground" } },
+      "secondary": { "$value": "oklch(0.269 0 0)", "$description": "#262626 active row & inline code fill", "$extensions": { "srgbHex": "#262626", "cssVar": "--secondary" } },
+      "muted": { "$value": "oklch(0.269 0 0)", "$description": "#262626 subtle surface", "$extensions": { "srgbHex": "#262626", "cssVar": "--muted" } },
+      "mutedForeground": { "$value": "oklch(0.708 0 0)", "$description": "#A1A1A1 muted prose & sidebar group headers", "$extensions": { "srgbHex": "#A1A1A1", "cssVar": "--muted-foreground" } },
+      "accent": { "$value": "oklch(0.269 0 0)", "$description": "#262626 hover/active item fill", "$extensions": { "srgbHex": "#262626", "cssVar": "--accent" } },
+      "border": { "$value": "oklch(1 0 0 / 10%)", "$description": "rgba(255,255,255,0.10) 1px hairline", "$extensions": { "srgbHex": "#FFFFFF", "alpha": 0.1, "cssVar": "--border" } },
+      "input": { "$value": "oklch(1 0 0 / 15%)", "$description": "rgba(255,255,255,0.15) input & search border", "$extensions": { "srgbHex": "#FFFFFF", "alpha": 0.15, "cssVar": "--input" } },
+      "ring": { "$value": "oklch(0.556 0 0)", "$description": "#737373 Panel UI focus ring", "$extensions": { "srgbHex": "#737373", "cssVar": "--ring" } },
+      "destructive": { "$value": "oklch(0.704 0.191 22.216)", "$description": "#FF6467 destructive semantic", "$extensions": { "srgbHex": "#FF6467", "cssVar": "--destructive" } },
+      "info": { "$value": "oklch(0.623 0.214 259.815)", "$description": "#2B7FFF info semantic", "$extensions": { "srgbHex": "#2B7FFF", "cssVar": "--info" } },
+      "success": { "$value": "oklch(0.696 0.17 162.48)", "$description": "#00BC7D success semantic", "$extensions": { "srgbHex": "#00BC7D", "cssVar": "--success" } },
+      "warning": { "$value": "oklch(0.769 0.188 70.08)", "$description": "#FE9A00 warning semantic", "$extensions": { "srgbHex": "#FE9A00", "cssVar": "--warning" } },
+      "chart1": { "$value": "#FAFAFA" },
+      "chart2": { "$value": "#60A5FA" },
+      "chart3": { "$value": "#34D399" },
+      "chart4": { "$value": "#FBBF24" },
+      "chart5": { "$value": "#A78BFA" },
+      "vaultSheet": { "$value": "oklch(0.97 0 0)" },
+      "vaultBack": { "$value": "oklch(1 0 0 / 0.06)" },
+      "vaultFrontFrom": { "$value": "oklch(0.56 0 0 / 0.72)" },
+      "vaultFrontTo": { "$value": "oklch(0.29 0 0 / 0.86)" }
+    },
+    "userAccents": {
+      "$type": "color",
+      "blue": {
+        "light": { "$value": "oklch(0.546 0.215 262.9)" },
+        "dark": { "$value": "oklch(0.707 0.165 254.6)" }
+      },
+      "violet": {
+        "light": { "$value": "oklch(0.541 0.247 293)" },
+        "dark": { "$value": "oklch(0.702 0.183 293.5)" }
+      },
+      "teal": {
+        "light": { "$value": "oklch(0.511 0.096 186.4)" },
+        "dark": { "$value": "oklch(0.777 0.134 181.9)" }
+      },
+      "green": {
+        "light": { "$value": "oklch(0.527 0.137 150.1)" },
+        "dark": { "$value": "oklch(0.792 0.191 151.7)" }
+      },
+      "amber": {
+        "light": { "$value": "oklch(0.555 0.146 49)" },
+        "dark": { "$value": "oklch(0.828 0.171 81.5)" }
+      },
+      "orange": {
+        "light": { "$value": "oklch(0.577 0.2 41.1)" },
+        "dark": { "$value": "oklch(0.75 0.183 55.9)" }
+      },
+      "rose": {
+        "light": { "$value": "oklch(0.586 0.222 17.6)" },
+        "dark": { "$value": "oklch(0.712 0.194 13.4)" }
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "pageInset": {
+      "$value": "max(86px, calc((100vw - 1200px) / 2))",
+      "$description": "1200px inner prose & section heading rail (120px gutter @ 1440px).",
+      "$extensions": { "com.better-vault.cssVar": "--page-inset" }
+    },
+    "pageFrame": {
+      "$value": "max(18px, calc((100vw - 1320px) / 2))",
+      "$description": "1320px overhanging stage & Bento rail (60px gutter @ 1440px; 60px bilateral overhang beyond prose).",
+      "$extensions": { "com.better-vault.cssVar": "--page-frame" }
+    },
+    "bentoGap": {
+      "$value": "17px",
+      "$description": "12-column asymmetric Bento grid gutter (16px <= 1100px, 12px <= 640px).",
+      "$extensions": { "com.better-vault.cssVar": "--bento-gap" }
+    },
+    "docsSidebarWidth": {
+      "$value": "268px",
+      "$description": "Sticky Fumadocs #nd-sidebar left navigation width."
+    },
+    "docsArticleMax": {
+      "$value": "860px",
+      "$description": "Central Fumadocs MDX article reading column max-width."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "base": { "$value": "0.625rem", "$extensions": { "cssVar": "--radius" } },
+    "stage": { "$value": "33px", "$description": ".note-stage, .marketing-hero, privacy card, bottom home curtain", "$extensions": { "cssVar": "--radius-stage" } },
+    "plan": { "$value": "30px", "$description": "Pricing PlanCard outer radius", "$extensions": { "cssVar": "--radius-plan" } },
+    "bento": { "$value": "27px", "$description": "12-column Bento feature cards", "$extensions": { "cssVar": "--radius-bento" } },
+    "noteBleed": { "$value": "21px 0 0 0", "$description": "Bottom-right bleeding 3-pane .note-window top-left radius", "$extensions": { "cssVar": "--radius-note-bleed" } },
+    "flashcard": { "$value": "20px", "$description": "Studio Flashcard face", "$extensions": { "cssVar": "--radius-flashcard" } },
+    "popover": { "$value": "19px", "$description": "Cited passage popover & MCP human-approval card", "$extensions": { "cssVar": "--radius-popover" } },
+    "bentoBleed": { "$value": "18px 0 0 0", "$description": "Bottom-right bleeding .bento-ui product well", "$extensions": { "cssVar": "--radius-bento-bleed" } },
+    "panel": { "$value": "16px", "$description": "Panel UI page-panel workspace container", "$extensions": { "cssVar": "--radius-panel" } },
+    "btnLg": { "$value": "14px", "$description": "Large hero CTAs, memory items, Studio tool pills, Docs Screenshot outer card", "$extensions": { "cssVar": "--radius-btn-lg" } },
+    "toolbar": { "$value": "12px", "$description": "Whiteboard floating toolbar, OS architecture pills, filter pills", "$extensions": { "cssVar": "--radius-toolbar" } },
+    "lg": { "$value": "10px", "$description": "Compact navbar CTA, sidebar rows, Docs Screenshot inner media", "$extensions": { "cssVar": "--radius-lg" } },
+    "badge": { "$value": "9px", "$description": "Concentric .hero-stars & .note-author By Claude badge", "$extensions": { "cssVar": "--radius-badge" } },
+    "md": { "$value": "8px", "$description": "Citation [PDF 7] chip & concentric whiteboard tool button", "$extensions": { "cssVar": "--radius-md" } },
+    "sm": { "$value": "6px", "$description": "Panel UI small radius (0.6x)", "$extensions": { "cssVar": "--radius-sm" } },
+    "mark": { "$value": "4px", "$description": "Cited <mark> passage text highlight", "$extensions": { "cssVar": "--radius-mark" } },
+    "pixel": { "$value": "0px", "$description": "Sharp square corners on pixel-night footer OS radio tabs and installer controls", "$extensions": { "cssVar": "--radius-pixel" } }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "indigoPopover": {
+      "$value": "0 18px 44px -22px color-mix(in srgb, #17115C 45%, transparent)",
+      "$description": "Indigo-tinted shadow under floating cited PDF popovers and MCP approval cards.",
+      "$extensions": { "com.better-vault.cssVar": "--shadow-indigo-popover" }
+    },
+    "indigoToolbar": {
+      "$value": "0 8px 20px -10px color-mix(in srgb, #17115C 45%, transparent)",
+      "$description": "Indigo-tinted elevation on floating Whiteboard toolbars.",
+      "$extensions": { "com.better-vault.cssVar": "--shadow-indigo-toolbar" }
+    },
+    "noteTab": {
+      "$value": "0 1px 3px color-mix(in srgb, #111111 10%, transparent)",
+      "$description": "Crisp active document shadow inside .note-sidebar.",
+      "$extensions": { "com.better-vault.cssVar": "--shadow-note-tab" }
+    },
+    "panelBtn": {
+      "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12)",
+      "$description": "Panel UI top-edge specular button highlight.",
+      "$extensions": { "com.better-vault.cssVar": "--shadow-panel-btn" }
+    },
+    "panelMenu": {
+      "$value": "0 0 0 1px var(--border), 0 12px 32px -8px oklch(0 0 0 / 0.35)",
+      "$description": "Panel UI context menu, model-picker, and command dialog elevation.",
+      "$extensions": { "com.better-vault.cssVar": "--shadow-panel-menu" }
+    }
+  },
+  "motion": {
+    "vaultSpring": {
+      "$type": "cubicBezier",
+      "$value": [0.34, 1.56, 0.64, 1],
+      "$description": "Tactile frosted-glass Vault folder paper-sheet lift curve."
+    },
+    "crisp": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.8, 0.2, 1],
+      "$description": "Snappy micro-interaction transition curve."
+    }
+  }
+}

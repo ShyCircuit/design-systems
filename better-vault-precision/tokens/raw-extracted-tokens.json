@@ -1,0 +1,379 @@
+{
+  "$schema": "https://better-vault.dev/forensic-extracted-tokens/v1",
+  "metadata": {
+    "sourceUrl": "https://www.better-vault.dev/",
+    "publicRepository": "https://github.com/better-vault/better-vault",
+    "inspectedRoutes": [
+      "https://www.better-vault.dev/",
+      "https://www.better-vault.dev/pricing",
+      "https://www.better-vault.dev/plugins",
+      "https://www.better-vault.dev/download",
+      "https://www.better-vault.dev/vs/open-notebook",
+      "https://www.better-vault.dev/notebooklm-alternative",
+      "https://www.better-vault.dev/local-notebooklm",
+      "https://www.better-vault.dev/privacy",
+      "https://www.better-vault.dev/docs (Dark & Light)",
+      "https://www.better-vault.dev/docs/quickstart (Dark & Light)",
+      "https://www.better-vault.dev/docs/studio"
+    ],
+    "extractedAt": "2026-12-31",
+    "productVersion": "0.15.0",
+    "systemSlug": "better-vault-precision",
+    "systemNumber": "03",
+    "aestheticName": "Ultramarine Chromatic Editorial & Achromatic OKLCH Panel Precision",
+    "stackVerdict": {
+      "websiteFramework": "Next.js 16.4.6 App Router (React 19.3.0, Next 16 \"use cache\" Cache Components, deployed on Vercel Edge)",
+      "productAppFramework": "Vite 8.3.5 + React 19.3.0 + React Router 8.5.1 + Hono 4.13.16 API + Electron (electron-vite) desktop shell",
+      "marketingUiLibrary": "100% Bespoke Semantic HTML & Hand-Crafted CSS (site.css + landing.css + pages.css + marketing-tokens.css; 0% Radix, 0% Base UI, 0% shadcn primitives on marketing DOM; native <details>/<summary> menus & FAQs, CSS radio-input OS tabs, CSS :has(:target) legal TOC); site/components/panelui/button.tsx vendored from Panel UI registry",
+      "docsFramework": "Fumadocs UI 16.17.8 + Fumadocs Core 16.17.8 + Fumadocs MDX 15.4.10 (fumadocs-ui/layouts/notebook with top navbar, mapped via fumadocs-ui/css/shadcn.css onto Panel UI OKLCH tokens.css; uses internal Radix UI Collapsible/Dialog/Popover primitives and Shiki syntax highlighting)",
+      "productComponentLibraries": [
+        "Panel UI (@panelui, https://panelui.dev/r/web/{name}.json — primary registry: 26 vendored components in components/panelui/ built on @base-ui/react ^1.9.0 + tailwind-variants ^3.3.1)",
+        "shadcn/ui v4 (shadcn ^4.23.0, style: \"base-nova\", baseColor: \"neutral\", iconLibrary: \"hugeicons\" — 11 fallback primitives in components/ui/ including scroll-area, sonner, hover-card, slider, toggle-group)",
+        "kloq (@kloq, https://coss.com/kloq/r/{name}.json — calendar registry in components/kloq/ re-wired to Hugeicons and tokens.css)"
+      ],
+      "cssEngine": "Tailwind CSS v4 (@tailwindcss/postcss ^4 on site, @tailwindcss/vite ^4.3.3 on app) + @theme / @theme inline OKLCH & HEX design tokens + tw-animate-css ^1.4.0",
+      "fontLoader": "next/font/google self-hosted variable WOFF2 (Geist 100..900, Geist Mono 100..900, Gabarito 400..900 on site; @fontsource-variable/geist, @fontsource-variable/geist-mono, @fontsource/pixelify-sans, Excalifont, and Aref Ruqaa in app)",
+      "iconLibrary": "Hugeicons (@hugeicons/react ^1.1.10 + @hugeicons/core-free-icons ^4.3.5, 24x24 viewBox, stroke-width: 1.5) across all marketing, embedded product demos, custom docs anchor headings, and app UI; Fumadocs internal chrome uses Lucide (stroke-width: 2.0); provider marks are single-color / brand SVGs",
+      "motionAndGraphicsEngine": "Zero Framer Motion / Zero GSAP — 100% Native CSS Scroll-Driven View Timelines (animation-timeline: view()), CSS quantized steps() pixel-art choreography, image-rendering: pixelated dither scenes, and a bespoke 310-line single-context WebGL2 inverse-warp character rigging shader (live-art.ts with textureGrad)"
+    }
+  },
+  "fonts": {
+    "families": {
+      "--font-display": "\"Gabarito\", \"Gabarito Fallback\", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+      "--font-sans": "\"Geist\", \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"Geist Mono\", \"Geist Mono Fallback\", ui-monospace, monospace",
+      "--font-pixel": "\"Pixelify Sans\", var(--font-geist-mono), ui-monospace, monospace",
+      "--font-hand": "\"Excalifont\", \"Aref Ruqaa\", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif"
+    },
+    "woff2Preloads": [
+      {
+        "family": "Geist",
+        "style": "normal",
+        "weight": "100 900",
+        "display": "swap",
+        "latinFile": "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "95.94%",
+          "descentOverride": "28.16%",
+          "lineGapOverride": "0%",
+          "sizeAdjust": "104.76%"
+        }
+      },
+      {
+        "family": "Geist Mono",
+        "style": "normal",
+        "weight": "100 900",
+        "display": "swap",
+        "latinFile": "/_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "74.67%",
+          "descentOverride": "21.92%",
+          "lineGapOverride": "0%",
+          "sizeAdjust": "134.59%"
+        }
+      },
+      {
+        "family": "Gabarito",
+        "style": "normal",
+        "weight": "400 900",
+        "display": "swap",
+        "latinFile": "/_next/static/immutable/media/e09a3b91bd741a49-s.p.15uhe87qgyi9v.woff2",
+        "fallbackMetrics": {
+          "local": "Arial",
+          "ascentOverride": "94.81%",
+          "descentOverride": "26.22%",
+          "lineGapOverride": "0%",
+          "sizeAdjust": "99.15%"
+        }
+      }
+    ],
+    "renderingPhysics": {
+      "-webkit-font-smoothing": "antialiased",
+      "-moz-osx-font-smoothing": "grayscale",
+      "font-optical-sizing": "auto",
+      "text-rendering": "auto",
+      "displayClass": ".site-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-wrap: balance; }",
+      "tabularNumerics": ".tabular-nums on GitHub star count; Geist Mono fixed-width glyphs on citations, file sizes, version tags, and MCP logs"
+    },
+    "computedTypographyScale": {
+      "compareHeroH1": {
+        "selector": ".compare-hero h1",
+        "fontFamily": "Gabarito",
+        "formula": "clamp(46px, 5.2vw, 76px)",
+        "desktop1440": { "fontSize": "74.88px", "lineHeight": "71.88px (0.96)", "fontWeight": 800, "letterSpacing": "-0.02em (-1.50px)", "color": "#17115C", "textWrap": "balance" },
+        "mobile390": { "fontSize": "43.68px", "lineHeight": "0.96", "fontWeight": 800 }
+      },
+      "landingHeroH1": {
+        "selector": ".hero-title",
+        "fontFamily": "Gabarito",
+        "formula": "clamp(50px, 5.1vw, 78px)",
+        "desktop1440": { "fontSize": "73.44px", "lineHeight": "69.77px (0.95)", "fontWeight": 800, "letterSpacing": "-0.02em (-1.47px)", "color": "#FFFFFF", "textWrap": "balance" },
+        "mobile390": { "formula": "clamp(38px, 11.2vw, 44px)", "fontSize": "43.68px", "lineHeight": "41.50px (0.95)", "letterSpacing": "-0.87px", "textAlign": "start" }
+      },
+      "subpageMarketingHeroH1": {
+        "selector": ".marketing-hero h1",
+        "fontFamily": "Gabarito",
+        "formula": "clamp(45px, 4.7vw, 68px) (64px max on /download)",
+        "desktop1440": { "fontSize": "67.68px (64px /download)", "lineHeight": "62.94px (0.93)", "fontWeight": 800, "letterSpacing": "-0.02em (-1.35px)", "color": "#17115C" },
+        "mobile390": { "formula": "clamp(36px, 10.8vw, 42px)", "fontSize": "42px", "lineHeight": "0.93" }
+      },
+      "pricingIntroH1": {
+        "selector": ".pricing-intro h1",
+        "fontFamily": "Gabarito",
+        "formula": "clamp(48px, 4.5vw, 66px)",
+        "desktop1440": { "fontSize": "64.8px", "lineHeight": "60.26px (0.93)", "fontWeight": 800, "letterSpacing": "-0.02em (-1.30px)", "color": "#17115C", "textWrap": "balance" },
+        "mobile390": { "fontSize": "44px", "lineHeight": "0.95" }
+      },
+      "pluginsIntroH2": {
+        "selector": ".landing-plugins-intro h2",
+        "fontFamily": "Gabarito",
+        "desktop1440": { "fontSize": "60.5px", "lineHeight": "57.48px (0.95)", "fontWeight": 800, "letterSpacing": "-0.02em (-1.21px)", "color": "#17115C" },
+        "mobile390": { "fontSize": "40px", "lineHeight": "0.95" }
+      },
+      "pricingUsageCreditsNumeral": {
+        "selector": ".plan-usage > b",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "59px", "lineHeight": "53.1px (0.90)", "fontWeight": 700, "letterSpacing": "-0.04em (-2.36px)", "color": "#111111" }
+      },
+      "pricingPlanPriceNumeral": {
+        "selector": ".plan-price b",
+        "fontFamily": "Gabarito",
+        "desktop1440": { "fontSize": "53px", "lineHeight": "47.7px (0.90)", "fontWeight": 800, "letterSpacing": "-0.03em (-1.59px)", "color": "#17115C / #FFFFFF" },
+        "mobile390": { "fontSize": "58.5px" }
+      },
+      "sectionDisplayH2": {
+        "selector": ".landing-memory > h2, .landing-privacy h2, .footer-intro h2, .models-title, .bento-agents-copy h3",
+        "fontFamily": "Gabarito",
+        "desktop1440": { "fontSize": "47.5px / 45px / 42px / 38.5px", "lineHeight": "1.0", "fontWeight": 800, "letterSpacing": "-0.02em", "color": "#17115C or #FFFFFF", "textWrap": "balance" },
+        "mobile390": { "fontSize": "32px–38px" }
+      },
+      "embeddedNoteTitleH2": {
+        "selector": ".note-example h2",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "29.5px", "lineHeight": "32.45px (1.10)", "fontWeight": 600, "letterSpacing": "-0.025em (-0.74px)", "color": "#111111" },
+        "mobile390": { "fontSize": "24px", "lineHeight": "26.4px (1.10)" }
+      },
+      "docsArticleH1": {
+        "selector": "article h1 (/docs)",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "28px", "lineHeight": "42px (1.50)", "fontWeight": 600, "letterSpacing": "normal", "darkColor": "#FAFAFA", "lightColor": "#0A0A0A" }
+      },
+      "bentoCardH3": {
+        "selector": ".bento-copy h3",
+        "fontFamily": "Gabarito",
+        "desktop1440": { "fontSize": "27px", "lineHeight": "27.81px (1.03)", "fontWeight": 800, "letterSpacing": "-0.02em (-0.54px)", "color": "#17115C / #FFFFFF", "textWrap": "balance" },
+        "mobile390": { "fontSize": "27.5px" }
+      },
+      "docsArticleH2": {
+        "selector": "article h2 (/docs)",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "24px", "lineHeight": "32px (1.333)", "fontWeight": 600, "letterSpacing": "normal", "darkColor": "#FAFAFA", "lightColor": "#0A0A0A" }
+      },
+      "embeddedFlashcardAndAudioLead": {
+        "selector": ".demo-flashcard p, .demo-links h4, .demo-audio p",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "23px / 22.5px", "lineHeight": "1.20–1.25", "fontWeight": "600 (400 audio)", "letterSpacing": "-0.02em (-0.015em audio)", "color": "#17115C / #111111" }
+      },
+      "marketingSubheadH3": {
+        "selector": ".plan-body h2, .download-system h3, .plugin-card h2, .landing-plugin-kinds h3, .memory-grid h3",
+        "fontFamily": "Gabarito",
+        "desktop1440": { "fontSize": "22.5px / 21.5px / 21px / 19px", "lineHeight": "1.0–1.10", "fontWeight": "700–800", "letterSpacing": "normal", "color": "#17115C" }
+      },
+      "heroAndSectionLead": {
+        "selector": ".hero-description, .landing-plugins-intro p, .landing-memory > p, article > p:first-of-type",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "18px / 17px", "lineHeight": "1.50 (27px / 25.5px)", "fontWeight": 400, "color": "#FFFFFF (Hero) / #666666 (Section) / #A1A1A1 (Docs Dark) / #737373 (Docs Light)" }
+      },
+      "embeddedVaultAndCitationBody": {
+        "selector": ".demo-answer, .note-example p, .demo-question",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "17.5px / 17px", "lineHeight": "1.50–1.60", "fontWeight": 400, "letterSpacing": "-0.005em (-0.0875px) on .demo-answer", "color": "#111111" }
+      },
+      "standardBodyAndLargeButton": {
+        "selector": ".bento-copy p, .site-button-large, .site-faq details p",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "16px", "lineHeight": "1.50–1.60 (1.2 on button)", "fontWeight": "400 (600 button)", "color": "#17115C / #666666" }
+      },
+      "navbarAndDocsNavigation": {
+        "selector": ".site-nav-inner, #nd-sidebar a, #nd-toc a",
+        "fontFamily": "Geist",
+        "desktop1440": { "fontSize": "14px (13.5px .site-button)", "lineHeight": "20px–21px", "fontWeight": "500 (400 idle docs link)" }
+      },
+      "monospaceTelemetryAndCode": {
+        "selector": ".demo-agents, .footer-file, .hero-stars, .demo-citation, .footer-tabs, .footer-status, article pre code, .memory-grid code",
+        "fontFamily": "Geist Mono",
+        "desktop1440": { "fontSize": "15px (MCP/installer) / 14px (stars/citations/tabs) / 13.5px (footer meta) / 13px (Docs Shiki pre & inline code) / 12.5px (flight chip, tool code, file bytes)", "lineHeight": "2.0 (MCP) / 1.43 (Shiki pre)", "fontWeight": "400–600" }
+      }
+    }
+  },
+  "colors": {
+    "marketingEditorialPalette": {
+      "note": "Applied inside .marketing (color-scheme: light). Combines #FDFDFD warm-white paper, #17115C ultramarine editorial ink, 5 flat pastel chromatic Bento pads, and #150F66/#0E0A47 pixel-art night stages.",
+      "surfaces": {
+        "--color-ground": { "hex": "#FDFDFD", "rgb": "rgb(253, 253, 253)", "role": "Primary marketing page paper canvas (.site-page)" },
+        "--color-white": { "hex": "#FFFFFF", "rgb": "rgb(255, 255, 255)", "role": "Embedded UI wells (.note-window, .bento-ui), popovers, memory list items, white CTAs" },
+        "--color-surface": { "hex": "#F7F7F7", "rgb": "rgb(247, 247, 247)", "role": "Note sidebar (.note-sidebar), chat question bubble (.demo-question), idle Studio pills, plugin cover well" },
+        "--color-pad / --color-lilac": { "hex": "#E3E0FF", "rgb": "rgb(227, 224, 255)", "role": "Signature soft lilac pad: .note-stage, [data-tone='lilac'] Bento cards, Pro plan art well, flashcard face, privacy art panel, .note-author chip" },
+        "--color-pad-deep": { "hex": "#CFCBFF", "rgb": "rgb(207, 203, 255)", "role": "1.5px outline controls (.download-files a, .plugin-query, .plugin-sort), secondary ink on dark indigo cards, secondary graph nodes" },
+        "--color-sky": { "hex": "#CFEBFF", "rgb": "rgb(207, 235, 255)", "role": "Sky Bento pad ([data-tone='sky'] Cited Answers, Pricing Usage Bento, /plugins MarketingHero)" },
+        "--color-ice": { "hex": "#E6F8FF", "rgb": "rgb(230, 248, 255)", "role": "Ice Bento pad ([data-tone='ice'] Whiteboard, Free PlanCard, /download Desktop Perks, white button :hover)" },
+        "--color-bird-ice": { "hex": "#CDF6FF", "rgb": "rgb(205, 246, 255)", "role": "High-visibility highlight: cited <mark> text highlight, ComparePage 'The short answer' banner, pixel stars, footer status brand badge" },
+        "--color-peach": { "hex": "#FFE1D6", "rgb": "rgb(255, 225, 214)", "role": "Warm Peach Bento pad ([data-tone='peach'] Podcast/Audio Overview, Max PlanCard)" },
+        "--color-bird-indigo": { "hex": "#17115C", "rgb": "rgb(23, 17, 92)", "contrastOnGround": "15.8:1 (AAA)", "role": "Primary marketing display & body ink, AND dark indigo surface for Graph Bento, MCP Agents Bento, Pro PlanCard, Local-First Privacy card, Hero GitHub button" },
+        "--color-night": { "hex": "#150F66", "rgb": "rgb(21, 15, 102)", "role": "Pixel-art night sky backdrop (.landing-hero, .site-footer) & recessed dark terminal well inside #17115C Indigo cards" },
+        "--color-night-deep": { "hex": "#0E0A47", "rgb": "rgb(14, 10, 71)", "role": "Deepest midnight strip: .footer-status bar & .hero-github:hover" }
+      },
+      "inksBordersAndAccents": {
+        "--color-ink": { "hex": "#111111", "rgb": "rgb(17, 17, 17)", "contrastOnWhite": "18.8:1 (AAA)", "role": "Crisp charcoal ink inside embedded white product UI wells (.note-window, .bento-ui) and active dark pills (.demo-citation[data-active='true'], .demo-studio active pill, .demo-approval Allow button)" },
+        "--color-site-muted": { "hex": "#666666", "rgb": "rgb(102, 102, 102)", "contrastOnGround": "5.65:1 (AA)", "role": "Secondary prose, timestamps, inactive table columns, sidebar labels, and monospace tool hints" },
+        "--color-line": { "hex": "#E5E5E5", "rgb": "rgb(229, 229, 229)", "role": "1px hairline border on white surfaces, tables, FAQ dividers, and popovers" },
+        "--color-bird-blue": { "hex": "#2B3CFF", "rgb": "rgb(43, 60, 255)", "role": "Primary brand electric ultramarine: .site-button, active nav underline, inline wiki-links, active footer OS tab & installer bar, GitHub star pill, preferred download pill, credit usage meter" },
+        "--color-bird-azure": { "hex": "#2F8BFF", "rgb": "rgb(47, 139, 255)", "role": "2px :focus-visible keyboard ring (outline-offset: 3px)" },
+        "--color-bird-cyan": { "hex": "#34D6FF", "rgb": "rgb(52, 214, 255)", "role": "Luminous cyan on dark indigo/night surfaces: primary graph nodes, MCP quoted arguments, privacy data values, glowing pixel vault window" },
+        "--color-night-label": { "hex": "#B9B4FF", "rgb": "rgb(185, 180, 255)", "role": "Monospace labels on #150F66 / #0E0A47 footer surfaces" },
+        "--color-night-line": { "hex": "#6A66E0", "rgb": "rgb(106, 102, 224)", "role": "1.5px SVG graph edges (.demo-graph), 1.5px inset footer GitHub button border, pricing comparison dash" },
+        "--color-site-success": { "hex": "#0E9F6E", "rgb": "rgb(14, 159, 110)", "role": "Marketing semantic emerald" },
+        "--color-host-green": { "hex": "#0B8A5F", "rgb": "rgb(11, 138, 95)", "role": "Audio Overview Host 1 (Maya) waveform stroke & 88% ink-mixed speaker name (#0C7B56)" },
+        "--color-host-violet": { "hex": "#6D3FE0", "rgb": "rgb(109, 63, 224)", "role": "Audio Overview Host 2 waveform stroke" },
+        "--lamp": { "hex": "#FFC23D", "rgb": "rgb(255, 194, 61)", "role": "Warm golden key & pixel vault lamp accent" },
+        "--sign-ink": { "hex": "#4A2F06", "rgb": "rgb(74, 47, 6)", "role": "Pixelify Sans wooden vault door sign ink in onboarding" }
+      }
+    },
+    "panelUiAndDocsTokens": {
+      "note": "Shared 1:1 between site/app/tokens.css (powering /docs via fumadocs-ui/css/shadcn.css) and src/styles/tokens.css (powering the better-vault web & desktop app). Uses zero-chroma perceptual OKLCH.",
+      "dark": {
+        "--background": { "oklch": "oklch(0.145 0 0)", "srgbHex": "#0A0A0A" },
+        "--frame": { "oklch": "oklch(0.145 0 0)", "srgbHex": "#0A0A0A" },
+        "--sidebar": { "oklch": "oklch(0.175 0 0)", "srgbHex": "#101010" },
+        "--panel": { "oklch": "oklch(0.178 0 0)", "srgbHex": "#111111" },
+        "--card": { "oklch": "oklch(0.205 0 0)", "srgbHex": "#171717" },
+        "--popover": { "oklch": "oklch(0.205 0 0)", "srgbHex": "#171717" },
+        "--panel-line": { "oklch": "oklch(0.218 0 0)", "srgbHex": "#1A1A1A" },
+        "--secondary": { "oklch": "oklch(0.269 0 0)", "srgbHex": "#262626" },
+        "--muted": { "oklch": "oklch(0.269 0 0)", "srgbHex": "#262626" },
+        "--accent": { "oklch": "oklch(0.269 0 0)", "srgbHex": "#262626" },
+        "--border": { "oklch": "oklch(1 0 0 / 10%)", "srgbHex": "#FFFFFF", "alpha": 0.10 },
+        "--sidebar-border": { "oklch": "oklch(1 0 0 / 10%)", "srgbHex": "#FFFFFF", "alpha": 0.10 },
+        "--input": { "oklch": "oklch(1 0 0 / 15%)", "srgbHex": "#FFFFFF", "alpha": 0.15 },
+        "--ring": { "oklch": "oklch(0.556 0 0)", "srgbHex": "#737373" },
+        "--muted-foreground": { "oklch": "oklch(0.708 0 0)", "srgbHex": "#A1A1A1" },
+        "--primary": { "oklch": "oklch(0.922 0 0)", "srgbHex": "#E5E5E5" },
+        "--primary-foreground": { "oklch": "oklch(0.205 0 0)", "srgbHex": "#171717" },
+        "--foreground": { "oklch": "oklch(0.985 0 0)", "srgbHex": "#FAFAFA" },
+        "--destructive": { "oklch": "oklch(0.704 0.191 22.216)", "srgbHex": "#FF6467" },
+        "--info": { "oklch": "oklch(0.623 0.214 259.815)", "srgbHex": "#2B7FFF" },
+        "--success": { "oklch": "oklch(0.696 0.17 162.48)", "srgbHex": "#00BC7D" },
+        "--warning": { "oklch": "oklch(0.769 0.188 70.08)", "srgbHex": "#FE9A00" },
+        "charts": ["#FAFAFA", "#60A5FA", "#34D399", "#FBBF24", "#A78BFA"],
+        "frostedVaultFolder": {
+          "--vault-sheet": "oklch(0.97 0 0) (#F5F5F5)",
+          "--vault-sheet-ink": "oklch(0.8 0 0) (#BDBEBE)",
+          "--vault-back": "oklch(1 0 0 / 0.06)",
+          "--vault-front-from": "oklch(0.56 0 0 / 0.72)",
+          "--vault-front-to": "oklch(0.29 0 0 / 0.86)",
+          "--vault-glass": "74%",
+          "--vault-glass-deep": "84%"
+        }
+      },
+      "light": {
+        "--background": { "oklch": "oklch(1 0 0)", "srgbHex": "#FFFFFF" },
+        "--panel": { "oklch": "oklch(1 0 0)", "srgbHex": "#FFFFFF" },
+        "--card": { "oklch": "oklch(1 0 0)", "srgbHex": "#FFFFFF" },
+        "--popover": { "oklch": "oklch(1 0 0)", "srgbHex": "#FFFFFF" },
+        "--sidebar": { "oklch": "oklch(0.985 0 0)", "srgbHex": "#FAFAFA" },
+        "--frame": { "oklch": "oklch(0.973 0 0)", "srgbHex": "#F6F6F6" },
+        "--secondary": { "oklch": "oklch(0.97 0 0)", "srgbHex": "#F5F5F5" },
+        "--muted": { "oklch": "oklch(0.97 0 0)", "srgbHex": "#F5F5F5" },
+        "--accent": { "oklch": "oklch(0.97 0 0)", "srgbHex": "#F5F5F5" },
+        "--panel-line": { "oklch": "oklch(0.946 0 0)", "srgbHex": "#EDEDED" },
+        "--border": { "oklch": "oklch(0.922 0 0)", "srgbHex": "#E5E5E5" },
+        "--sidebar-border": { "oklch": "oklch(0.922 0 0)", "srgbHex": "#E5E5E5" },
+        "--input": { "oklch": "oklch(0.922 0 0)", "srgbHex": "#E5E5E5" },
+        "--ring": { "oklch": "oklch(0.708 0 0)", "srgbHex": "#A1A1A1" },
+        "--muted-foreground": { "oklch": "oklch(0.556 0 0)", "srgbHex": "#737373" },
+        "--primary": { "oklch": "oklch(0.205 0 0)", "srgbHex": "#171717" },
+        "--primary-foreground": { "oklch": "oklch(0.985 0 0)", "srgbHex": "#FAFAFA" },
+        "--foreground": { "oklch": "oklch(0.145 0 0)", "srgbHex": "#0A0A0A" },
+        "--destructive": { "oklch": "oklch(0.577 0.245 27.325)", "srgbHex": "#E7000B" },
+        "--info": { "oklch": "oklch(0.623 0.214 259.815)", "srgbHex": "#2B7FFF" },
+        "--success": { "oklch": "oklch(0.696 0.17 162.48)", "srgbHex": "#00BC7D" },
+        "--warning": { "oklch": "oklch(0.769 0.188 70.08)", "srgbHex": "#FE9A00" },
+        "charts": ["#262626", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6"],
+        "frostedVaultFolder": {
+          "--vault-sheet": "oklch(1 0 0) (#FFFFFF)",
+          "--vault-sheet-edge": "oklch(0 0 0 / 0.14)",
+          "--vault-back": "oklch(0.145 0 0 / 0.10)",
+          "--vault-front-from": "oklch(0.8 0 0 / 0.74)",
+          "--vault-front-to": "oklch(0.62 0 0 / 0.86)",
+          "--vault-glass": "62%",
+          "--vault-glass-deep": "78%"
+        }
+      },
+      "appUserAccents": {
+        "blue": { "lightPrimary": "oklch(0.546 0.215 262.9)", "darkPrimary": "oklch(0.707 0.165 254.6)" },
+        "violet": { "lightPrimary": "oklch(0.541 0.247 293)", "darkPrimary": "oklch(0.702 0.183 293.5)" },
+        "teal": { "lightPrimary": "oklch(0.511 0.096 186.4)", "darkPrimary": "oklch(0.777 0.134 181.9)" },
+        "green": { "lightPrimary": "oklch(0.527 0.137 150.1)", "darkPrimary": "oklch(0.792 0.191 151.7)" },
+        "amber": { "lightPrimary": "oklch(0.555 0.146 49)", "darkPrimary": "oklch(0.828 0.171 81.5)" },
+        "orange": { "lightPrimary": "oklch(0.577 0.2 41.1)", "darkPrimary": "oklch(0.75 0.183 55.9)" },
+        "rose": { "lightPrimary": "oklch(0.586 0.222 17.6)", "darkPrimary": "oklch(0.712 0.194 13.4)" }
+      }
+    }
+  },
+  "layoutGeometryAndRadii": {
+    "marketingDualContainerRails": {
+      "--page-inset": "max(86px, calc((100vw - 1200px) / 2)) (120px @ 1440px -> 1200px prose & heading rail)",
+      "--page-frame": "max(18px, calc((100vw - 1320px) / 2)) (60px @ 1440px -> 1320px framed stage & Bento rail; 60px bilateral overhang beyond prose)",
+      "breakpoints": {
+        "tablet": "max-width: 1100px (40px prose padding, 20px frame margin, 6+6 Bento columns)",
+        "compactNav": "max-width: 760px (20px nav padding, <details class='site-nav-menu'> hamburger)",
+        "mobile": "max-width: 640px (20px prose padding, 12px frame margin, 1-column Bento, horizontal scroll-snap plugin cards)"
+      }
+    },
+    "bentoGrid": {
+      "columns": "repeat(12, minmax(0, 1fr))",
+      "gap": "17px (16px <=1100px, 12px <=640px)",
+      "asymmetricSpans": "7 + 5 (484px height), 5 + 7 (524px .bento-tall), 7 + 5 (484px height), plus full 12-col .bento-agents (min-height 360px)"
+    },
+    "radiusScale": {
+      "panelUiAppAndDocs": {
+        "--radius": "0.625rem (10px)",
+        "--radius-sm": "6px (0.6x)",
+        "--radius-md": "8px (0.8x)",
+        "--radius-lg": "10px (1.0x)",
+        "--radius-xl": "14px (1.4x)",
+        "--radius-2xl": "18px (1.8x)",
+        "--radius-3xl": "22px (2.2x)",
+        "--radius-4xl": "26px (2.6x)",
+        "pagePanel": "16px (1rem)"
+      },
+      "marketingArchitectural": {
+        "stageAndHeroCards": "33px (32px mobile) — .note-stage, .marketing-hero, .landing-privacy > div, .plugin-agent, .download-perks, .compare-answer, .compare-choose section, .site-page[data-home] bottom curtain",
+        "planCard": "30px (32px <=1100px)",
+        "bentoCard": "27px (32px <=640px)",
+        "noteWindowTopLeft": "21px 0 0 0",
+        "flashcard": "20px",
+        "floatingPopoversAndApproval": "19px (.demo-popover, .demo-approval, .landing-plugin-kinds img)",
+        "bentoUiWellTopLeft": "18px 0 0 0 (.bento-ui, .plugin-cover)",
+        "mobileNavPopover": "17px",
+        "largeButtonAndMemoryChip": "14px (.site-button-large, .hero-github, .memory-grid li, .demo-studio nav a)",
+        "toolbarAndInstallerPill": "12px (.demo-toolbar, .download-files a, .plugin-filters button, .demo-approval b)",
+        "compactButtonAndNavRow": "10px (.site-button, .note-sidebar span, #nd-sidebar a)",
+        "badgeChip": "9px (.hero-stars, .note-author)",
+        "citationAndToolIcon": "8px (.demo-citation, .demo-toolbar span)",
+        "highlightMark": "4px (.demo-passage mark)",
+        "footerPixelControls": "0px sharp corners (.footer-tabs label, .footer-file, .footer-actions a, .footer-status a) — intentionally square to match the pixel-art night scene!"
+      }
+    },
+    "shadowsAndBorders": {
+      "marketingPopoverShadow": "0 18px 44px -22px color-mix(in srgb, #17115C 45%, transparent)",
+      "whiteboardToolbarShadow": "0 8px 20px -10px color-mix(in srgb, #17115C 45%, transparent)",
+      "mobileNavPopoverShadow": "0 12px 28px color-mix(in srgb, #150F66 16%, transparent)",
+      "activeNoteTabShadow": "0 1px 3px color-mix(in srgb, #111111 10%, transparent)",
+      "panelUiButtonSpecular": "0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12)",
+      "panelUiContextMenuShadow": "0 0 0 1px var(--border), 0 12px 32px -8px oklch(0 0 0 / 0.35)"
+    }
+  }
+}

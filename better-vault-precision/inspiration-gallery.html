@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>04 · Forensic &amp; Retina Boards (14) — Better-Vault Design System</title>
+  <meta name="description" content="Interactive @2x and @3x Retina reference archive of all 14 live better-vault.dev forensic captures — documenting Ultramarine Chromatic Editorial marketing pages, WebGL2 Nib &amp; bots, Panel UI (@base-ui/react), shadcn base-nova, and Dual-Theme Fumadocs OKLCH workspaces.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23150F66'/%3E%3Crect x='5' y='6' width='3' height='3' fill='%23CDF6FF'/%3E%3Crect x='24' y='5' width='4' height='4' fill='%23CDF6FF'/%3E%3Cpath d='M9 23c1-6 5-10 11-10 2 0 4 1 5 2l-3 2c1 3-1 6-5 6h-8z' fill='%2334D6FF'/%3E%3Ccircle cx='19' cy='15' r='1.3' fill='%23150F66'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
+</head>
+<body class="bv-gallery-page">
+
+  <!-- Single-Row Desktop Cross-Page Suite Switcher -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Better-Vault Precision Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#150F66"/>
+            <path d="M6.5 17.5c.8-4.6 3.8-7.6 8.4-7.6 1.6 0 3 .7 3.9 1.6l-2.3 1.5c.8 2.3-.7 4.5-3.8 4.5H6.5z" fill="#34D6FF"/>
+            <rect x="4.5" y="4.5" width="2" height="2" fill="#CDF6FF"/>
+          </svg>
+          <span>Better-Vault</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Better-Vault Design Suite Pages">
+        <a href="./index.html" class="suite-switcher__link">01 · Crispness &amp; Panel UI Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Pixel-Sky &amp; Bento Landing</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · Vault Studio, App &amp; Docs</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link active is-active" aria-current="page">04 · Forensic &amp; Retina Boards</a>
+      </nav>
+
+      <div class="bv-canvas-toggle" role="group" aria-label="Switch Gallery Inspection Backdrop">
+        <button type="button" class="bv-canvas-btn is-active" data-set-canvas="paper" aria-pressed="true">
+          <span class="bv-canvas-dot" style="background:#FDFDFD;"></span>
+          <span>Paper #FDFDFD</span>
+        </button>
+        <button type="button" class="bv-canvas-btn" data-set-canvas="dark" aria-pressed="false">
+          <span class="bv-canvas-dot" style="background:#0A0A0A;border-color:#737373;"></span>
+          <span>OKLCH #0A0A0A</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pixel-Night Stage Hero & 3-Registry Stack Provenance Matrix -->
+  <section class="bv-hero" aria-labelledby="bv-gallery-heading">
+    <svg class="bv-hero__pixel-sky pixelated" viewBox="0 0 360 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="360" height="110" fill="#150F66"/>
+      <rect y="84" width="360" height="10" fill="#1B228F" opacity="0.35"/>
+      <rect y="94" width="360" height="16" fill="#0E0A47" opacity="0.65"/>
+      <!-- Pixel Stars placed in open upper-right sky clear of typography -->
+      <rect x="208" y="10" width="2" height="2" fill="#CDF6FF" opacity="0.8"/>
+      <rect x="242" y="22" width="2" height="2" fill="#E3E0FF" opacity="0.75"/>
+      <rect x="268" y="11" width="2" height="2" fill="#34D6FF" opacity="0.85"/>
+      <rect x="294" y="28" width="2" height="2" fill="#CDF6FF" opacity="0.75"/>
+      <rect x="346" y="36" width="2" height="2" fill="#CDF6FF" opacity="0.7"/>
+      <!-- Pixel Moon in top-right sky -->
+      <rect x="322" y="12" width="14" height="14" fill="#CDF6FF"/>
+      <rect x="320" y="14" width="18" height="10" fill="#CDF6FF"/>
+      <rect x="324" y="10" width="10" height="18" fill="#CDF6FF"/>
+      <rect x="325" y="16" width="3" height="3" fill="#9EE4FF"/>
+      <rect x="331" y="20" width="2" height="2" fill="#9EE4FF"/>
+    </svg>
+
+    <div class="bv-frame-rail bv-hero__inner">
+      <div class="bv-hero__top">
+        <div class="bv-hero__copy">
+          <div class="bv-flight-eyebrow">
+            <span class="bv-flight-flag">remembered</span>
+            <span class="bv-flight-meta tabular-nums">14 Captures · 2880×1800 @2x &amp; 1170×2532 @3x · v0.15.0 MIT</span>
+          </div>
+          <h1 id="bv-gallery-heading" class="bv-hero__title">
+            Forensic &amp; Retina Boards. <span class="bv-hero__title-accent">14 Dual-World proofs.</span>
+          </h1>
+          <p class="bv-hero__lead">
+            Every live Playwright viewport capture from <code>better-vault.dev</code> cross-verified against <code>github.com/better-vault/better-vault</code> — pairing <strong>World A</strong> (<code>#17115C</code> Ultramarine on <code>#FDFDFD</code> paper, flat pastel Bento pads &amp; nearest-neighbor pixel night) with <strong>World B</strong> (<code>Panel UI</code> + <code>Fumadocs</code> zero-chroma perceptual OKLCH).
+          </p>
+        </div>
+
+        <div class="bv-hero__actions">
+          <a href="./FORENSIC_ANALYSIS.md" class="bv-btn bv-btn--white">FORENSIC_ANALYSIS.md ↗</a>
+          <a href="./DESIGN.md" class="bv-btn bv-btn--night">
+            <span>DESIGN.md</span>
+            <span class="bv-btn__chip">Spec</span>
+          </a>
+          <a href="./tokens/panelui-shadcn-preset.json" class="bv-btn bv-btn--night">
+            <span>panelui-shadcn-preset.json</span>
+            <span class="bv-btn__chip">3 Registries</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-Registry Stack Provenance Strip -->
+      <div class="bv-provenance-grid" aria-label="Better-Vault 3-Registry Component Provenance">
+        <div class="bv-prov-card">
+          <div class="bv-prov-card__kicker">
+            <span>World A · Marketing DOM</span>
+            <span class="bv-prov-card__boards tabular-nums">Boards 01–10, 14</span>
+          </div>
+          <h2 class="bv-prov-card__title">100% Bespoke Semantic HTML &amp; CSS</h2>
+          <p class="bv-prov-card__desc">
+            <code>site.css</code> + <code>landing.css</code> + <code>pages.css</code> (<code>0</code> <code>data-slot</code> or <code>data-radix-*</code> nodes on <code>/</code>). Zero-JS <code>&lt;details&gt;</code> menus/FAQs, CSS radio OS tabs, <code>image-rendering: pixelated</code> sky, and single-context WebGL2 <code>live-art.ts</code> (<code>textureGrad</code>).
+          </p>
+        </div>
+
+        <div class="bv-prov-card">
+          <div class="bv-prov-card__kicker">
+            <span>World B · Product App</span>
+            <span class="bv-prov-card__boards tabular-nums">Embedded in 02–05, 08–09, 11–12</span>
+          </div>
+          <h2 class="bv-prov-card__title">Panel UI (@base-ui) + shadcn base-nova + kloq</h2>
+          <p class="bv-prov-card__desc">
+            26 vendored <code>@panelui</code> primitives on <code>@base-ui/react ^1.9</code> + <code>tailwind-variants</code>, 11 <code>shadcn v4</code> (<code>style: "base-nova"</code>) fallbacks, and Coss <code>@kloq</code> calendar — unified under <code>Hugeicons</code> (<code>24×24</code>, <code>1.5px</code> stroke).
+          </p>
+        </div>
+
+        <div class="bv-prov-card">
+          <div class="bv-prov-card__kicker">
+            <span>World B · Docs Portal</span>
+            <span class="bv-prov-card__boards tabular-nums">Boards 11–13</span>
+          </div>
+          <h2 class="bv-prov-card__title">Fumadocs UI 16.17.8 → Panel UI OKLCH</h2>
+          <p class="bv-prov-card__desc">
+            <code>fumadocs-ui/layouts/notebook</code> mapped via <code>fumadocs-ui/css/shadcn.css</code> straight onto Panel UI's zero-chroma OKLCH <code>tokens.css</code> across Dark (<code>#0A0A0A</code>) and Light (<code>#FFFFFF</code>) with dual-theme <code>&lt;Screenshot&gt;</code> swaps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Zero-Overlap Category Filter & Density Bar -->
+  <div class="bv-toolbar-bar">
+    <div class="bv-frame-rail bv-toolbar">
+      <div class="bv-filter-group" role="group" aria-label="Filter 14 Better-Vault Retina Captures">
+        <button type="button" class="bv-filter-pill is-active" data-filter="all" aria-pressed="true">
+          <span>All 14 Captures</span>
+          <span class="bv-filter-pill__count tabular-nums">14</span>
+        </button>
+        <button type="button" class="bv-filter-pill" data-filter="pixel-vault" aria-pressed="false">
+          <span>Pixel Sky &amp; Vault Stage</span>
+          <span class="bv-filter-pill__count tabular-nums">4</span>
+        </button>
+        <button type="button" class="bv-filter-pill" data-filter="bento-mcp" aria-pressed="false">
+          <span>Chromatic Bento &amp; MCP</span>
+          <span class="bv-filter-pill__count tabular-nums">3</span>
+        </button>
+        <button type="button" class="bv-filter-pill" data-filter="subpages" aria-pressed="false">
+          <span>Pricing, Plugins &amp; Subpages</span>
+          <span class="bv-filter-pill__count tabular-nums">4</span>
+        </button>
+        <button type="button" class="bv-filter-pill" data-filter="panel-docs" aria-pressed="false">
+          <span>Panel UI &amp; Fumadocs Dark/Light</span>
+          <span class="bv-filter-pill__count tabular-nums">3</span>
+        </button>
+      </div>
+
+      <div class="bv-density-segs" role="group" aria-label="Grid Column Density">
+        <button type="button" class="bv-density-btn is-active" data-view-mode="grid" aria-pressed="true">2-Col Bento</button>
+        <button type="button" class="bv-density-btn" data-view-mode="single" aria-pressed="false">1-Col Deep Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 14-Board Forensic Archive -->
+  <main class="bv-frame-rail bv-main">
+    <div id="bv-boards-grid" class="bv-boards-grid">
+
+      <!-- 01 · Hero Pixel Sky & Flight -->
+      <article class="bv-board-card" data-board-card data-category="pixel-vault" data-tone="indigo">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 01 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/01-hero-pixel-sky-and-flight.png"
+            alt="Better-Vault Pixel-Art Night Sky Hero with 73.44px Gabarito 800 H1, dual 14px-radius CTAs, Nib observatory vault, and live reading paper-plane flight"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="sync"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">01</span>
+              <span class="bv-board-prov">Bespoke CSS + &lt;HeroFlight /&gt; steps()</span>
+            </div>
+            <span class="bv-board-route">/ · 1440×900 @2x</span>
+          </div>
+          <h2 class="bv-board-title">Pixel-Art Night Sky Hero &amp; Live Paper-Plane Flight</h2>
+          <p class="bv-board-desc">
+            <code>480×280</code> dithered twilight canvas upscaled via <code>image-rendering: pixelated</code> across <code>100svh</code>, inverted transparent <code>.site-nav</code>, <code>73.44px / 0.95</code> <code>Gabarito 800</code> H1, concentric <code>14px → 9px</code> GitHub star pill (<code>172</code>), and clicked <code>reading</code> paper-plane trajectory toward Nib's dome.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#150F66"><span class="bv-token-dot" style="background:#150F66;"></span>#150F66</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#2B3CFF"><span class="bv-token-dot" style="background:#2B3CFF;"></span>#2B3CFF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#CDF6FF"><span class="bv-token-dot" style="background:#CDF6FF;"></span>#CDF6FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="clamp(50px, 5.1vw, 78px)">73.44px / 0.95</button>
+            <button type="button" class="bv-token-chip" data-copy-token="image-rendering: pixelated;">pixelated</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/01-hero-pixel-sky-and-flight.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · Embedded Vault Notes & Bots -->
+      <article class="bv-board-card" data-board-card data-category="pixel-vault" data-tone="lilac">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 02 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/02-embedded-vault-notes-and-bots.png"
+            alt="1320px overhanging #E3E0FF Lilac note-stage with bottom-right bleeding 3-pane white Vault Note workspace, By Claude badge, WebGL Nib, and 3 swaying bots"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="sync"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">02</span>
+              <span class="bv-board-prov">Bespoke Stage + WebGL2 live-art.ts</span>
+            </div>
+            <span class="bv-board-route">/ · .note-stage</span>
+          </div>
+          <h2 class="bv-board-title">Overhanging 1320px Lilac Stage, 3-Pane Vault Notes &amp; Bots</h2>
+          <p class="bv-board-desc">
+            <code>33px</code>-radius <code>#E3E0FF</code> stage overhanging the <code>1200px</code> prose column by <code>60px</code> left/right. Houses a bottom-right bleeding <code>#FFFFFF</code> 3-pane <code>.note-window</code> (<code>border-radius: 21px 0 0 0</code>, <code>#111111</code> UI ink, <code>By Claude</code> chip, <code>Today in this vault</code> audit rail), WebGL2 <code>Nib</code>, and 3 swaying bots.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#E3E0FF"><span class="bv-token-dot" style="background:#E3E0FF;"></span>#E3E0FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#17115C"><span class="bv-token-dot" style="background:#17115C;"></span>#17115C</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#111111"><span class="bv-token-dot" style="background:#111111;"></span>#111111</button>
+            <button type="button" class="bv-token-chip" data-copy-token="border-radius: 21px 0 0 0;">21px 0 0 0 bleed</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--radius-stage: 33px;">33px stage</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/02-embedded-vault-notes-and-bots.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · Bento Citations, Wiki-Links & Graph -->
+      <article class="bv-board-card" data-board-card data-category="bento-mcp" data-tone="sky">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 03 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/03-bento-citations-wikilinks-and-graph.png"
+            alt="Asymmetric 12-column Chromatic Bento Grid showing Sky Cited PDF 7 passage popover, Lilac Kre wiki-link menu, Indigo SVG Knowledge Graph, and Peach Dual-Host Podcast"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">03</span>
+              <span class="bv-board-prov">Bespoke Bento + Hugeicons 1.5px</span>
+            </div>
+            <span class="bv-board-route">/ · .landing-bento (7+5 / 5+7)</span>
+          </div>
+          <h2 class="bv-board-title">Flat Chromatic Bento: Cited [PDF 7] Popover, [[Wiki-Links]] &amp; Graph</h2>
+          <p class="bv-board-desc">
+            Zero-gradient, zero-border <code>27px</code> pads with bottom-right <code>18px 0 0 0</code> UI wells: Sky <code>#CFEBFF</code> Q&amp;A with indigo-shadowed <code>19px</code> passage popover &amp; <code>#CDF6FF</code> <code>&lt;mark&gt;</code>, Lilac <code>[[Kre]]</code> autocomplete, Indigo SVG graph (<code>6px #150F66</code> <code>paint-order: stroke</code> halos), and Peach lip-synced podcast hosts.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#CFEBFF"><span class="bv-token-dot" style="background:#CFEBFF;"></span>#CFEBFF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#FFE1D6"><span class="bv-token-dot" style="background:#FFE1D6;"></span>#FFE1D6</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#34D6FF"><span class="bv-token-dot" style="background:#34D6FF;"></span>#34D6FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="0 18px 44px -22px color-mix(in srgb, #17115C 45%, transparent)">indigo shadow</button>
+            <button type="button" class="bv-token-chip" data-copy-token="paint-order: stroke;">paint-order halo</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/03-bento-citations-wikilinks-and-graph.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 · Bento Studio, Whiteboard & MCP Agents -->
+      <article class="bv-board-card" data-board-card data-category="bento-mcp" data-tone="indigo">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 04 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/04-bento-studio-whiteboard-and-mcp-agents.png"
+            alt="10-Tool Studio Pill Switcher with ATP Flashcard, Ice Whiteboard easel with concentric toolbar, and full-width Indigo MCP terminal with white Allow approval card"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">04</span>
+              <span class="bv-board-prov">Studio Replica + MCP Geist Mono 15px</span>
+            </div>
+            <span class="bv-board-route">/ · .bento-agents (span 12)</span>
+          </div>
+          <h2 class="bv-board-title">10-Tool Studio Flashcard, Whiteboard &amp; MCP Approval Terminal</h2>
+          <p class="bv-board-desc">
+            Lilac 10-pill Studio switcher (<code>#111111</code> active <code>Flashcards</code> + <code>20px</code> <code>#E3E0FF</code> study card), Ice <code>#E6F8FF</code> Whiteboard Nib above concentric <code>12px → 8px</code> floating toolbar, and full 12-col <code>#17115C</code> / <code>#150F66</code> MCP trace (<code>claude write_note</code>) with <code>19px</code> white <code>Allow</code> human-approval card.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#17115C"><span class="bv-token-dot" style="background:#17115C;"></span>#17115C</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#E6F8FF"><span class="bv-token-dot" style="background:#E6F8FF;"></span>#E6F8FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#CFCBFF"><span class="bv-token-dot" style="background:#CFCBFF;"></span>#CFCBFF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--radius-flashcard: 20px;">20px flashcard</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--radius-toolbar: 12px;">12px → 8px toolbar</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/04-bento-studio-whiteboard-and-mcp-agents.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 · Plugins & Local-First Privacy -->
+      <article class="bv-board-card" data-board-card data-category="bento-mcp" data-tone="ice">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 05 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/05-plugins-and-local-first-privacy.png"
+            alt="60.5px Make it yours Plugin Categories showcasing Piano Coach, Terminal Mods, and Paper Theme screenshots above the split Nobody else gets the key Privacy Vault card"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">05</span>
+              <span class="bv-board-prov">World A Editorial + Panel UI Plugin Frames</span>
+            </div>
+            <span class="bv-board-route">/ · .landing-plugins &amp; .landing-privacy</span>
+          </div>
+          <h2 class="bv-board-title">Sandboxed Plugin Categories &amp; Split Local-First Privacy Vault</h2>
+          <p class="bv-board-desc">
+            <code>60.5px / 0.95</code> <code>Gabarito 800</code> scroll-wipe heading with puzzle-block <code>Nib</code>, 3-up <code>1200:630</code> real Panel UI app screenshots (<code>19px</code> radius, <code>1px solid #E5E5E5</code>, frosted <code>.vault-frame</code> folders), and the <code>1320px</code> <code>33px</code>-radius split <code>#17115C</code> / <code>#E3E0FF</code> privacy ledger.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#FDFDFD"><span class="bv-token-dot" style="background:#FDFDFD;"></span>#FDFDFD</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#E5E5E5"><span class="bv-token-dot" style="background:#E5E5E5;"></span>1px #E5E5E5</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#2B3CFF"><span class="bv-token-dot" style="background:#2B3CFF;"></span>#2B3CFF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="60.5px / 0.95">60.5px / 0.95</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/05-plugins-and-local-first-privacy.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 · FAQ & Pixel Night Footer -->
+      <article class="bv-board-card" data-board-card data-category="pixel-vault" data-tone="indigo">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 06 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/06-faq-and-pixel-night-footer.png"
+            alt="33px rounded paper curtain edge over the 7-layer animated Pixel-Art Night Footer with 0px sharp-corner macOS Windows Linux From source radio installer tabs"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">06</span>
+              <span class="bv-board-prov">Zero-JS &lt;input type="radio"&gt; + steps(400)</span>
+            </div>
+            <span class="bv-board-route">/ · .site-footer</span>
+          </div>
+          <h2 class="bv-board-title">33px Paper Curtain, 7-Layer Pixel Diorama &amp; 0px Radio OS Tabs</h2>
+          <p class="bv-board-desc">
+            <code>#FDFDFD</code> page bottom rounds to <code>0 0 33px 33px</code> over <code>#150F66</code>. All footer tabs, release filename bar (<code>better-vault-0.15.0-mac-arm64.dmg · 148 MB</code>), buttons, and <code>#0E0A47</code> status strip switch deliberately to <code>border-radius: 0px</code> to lock into the pixel-art grid!
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#0E0A47"><span class="bv-token-dot" style="background:#0E0A47;"></span>#0E0A47</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#B9B4FF"><span class="bv-token-dot" style="background:#B9B4FF;"></span>#B9B4FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#6A66E0"><span class="bv-token-dot" style="background:#6A66E0;"></span>1.5px #6A66E0</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--radius-pixel: 0px;">0px pixel radius</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/06-faq-and-pixel-night-footer.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 · Pricing Plans & Credits -->
+      <article class="bv-board-card" data-board-card data-category="subpages" data-tone="peach">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 07 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/07-pricing-plans-and-credits.png"
+            alt="Better-Vault /pricing 3-tier chromatic PlanCards: Free $0 Ice, Pro $4.99 Indigo with Lilac Nib potion chamber, and Max $9.99 Peach with 53px Gabarito 800 numerals"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">07</span>
+              <span class="bv-board-prov">Bespoke pages.css (.plan-grid)</span>
+            </div>
+            <span class="bv-board-route">/pricing · 1200px Rail</span>
+          </div>
+          <h2 class="bv-board-title">/pricing — 3-Tier Chromatic Plan Cards &amp; 53px Sub-Unit Numerals</h2>
+          <p class="bv-board-desc">
+            <code>64.8px / 0.93</code> display headline above zero-border <code>30px</code>-radius chromatic tiers: <code>Free $0</code> (<code>#E6F8FF</code> Ice), <code>Pro $4.99</code> (<code>#17115C</code> Indigo + <code>168px</code> <code>#E3E0FF</code> Lilac art chamber), and <code>Max $9.99</code> (<code>#FFE1D6</code> Peach) set in <code>53px / 0.90</code> (<code>-0.03em</code>) <code>Gabarito 800</code>.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#E6F8FF"><span class="bv-token-dot" style="background:#E6F8FF;"></span>#E6F8FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#17115C"><span class="bv-token-dot" style="background:#17115C;"></span>#17115C</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#FFE1D6"><span class="bv-token-dot" style="background:#FFE1D6;"></span>#FFE1D6</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--radius-plan: 30px;">30px plan card</button>
+            <button type="button" class="bv-token-chip" data-copy-token="53px / 0.90">53px / 0.90 price</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/07-pricing-plans-and-credits.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 · Plugins Gallery & Filters -->
+      <article class="bv-board-card" data-board-card data-category="subpages" data-tone="lilac">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 08 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/08-plugins-gallery-and-filters.png"
+            alt="/plugins directory showing aria-pressed category pills, 1.5px #CFCBFF search and sort inputs, Paper theme card, and Piano Coach Studio plugin with Shield01Icon badges"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">08</span>
+              <span class="bv-board-prov">&lt;PluginSearch /&gt; + Hugeicons Shield01</span>
+            </div>
+            <span class="bv-board-route">/plugins · Directory</span>
+          </div>
+          <h2 class="bv-board-title">/plugins — 1.5px Retina Filter Controls &amp; Permission Disclosures</h2>
+          <p class="bv-board-desc">
+            <code>aria-pressed</code> filter pills (<code>All 4</code> active in <code>#17115C</code> with <code>#CFCBFF</code> <code>Geist Mono</code> count), search &amp; sort controls framed by <code>1.5px solid #CFCBFF</code> (exact <code>3px</code> on <code>@2x</code> Retina), and <code>1200:630</code> plugin cards with <code>#2B3CFF</code> sandboxed capability badges.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="1.5px solid #CFCBFF"><span class="bv-token-dot" style="background:#CFCBFF;"></span>1.5px #CFCBFF (3px @2x)</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#F7F7F7"><span class="bv-token-dot" style="background:#F7F7F7;"></span>#F7F7F7</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#2B3CFF"><span class="bv-token-dot" style="background:#2B3CFF;"></span>#2B3CFF</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/08-plugins-gallery-and-filters.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 · Download Matrix & Desktop Vault -->
+      <article class="bv-board-card" data-board-card data-category="subpages" data-tone="ice">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 09 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/09-download-matrix-and-desktop-vault.png"
+            alt="/download OS matrix for macOS, Windows, and Linux with #2B3CFF preferred Apple silicon DMG pill, 1.5px #CFCBFF architecture pills, and Ice Desktop Vault preview"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">09</span>
+              <span class="bv-board-prov">Bespoke Matrix + Electron Panel UI Shell</span>
+            </div>
+            <span class="bv-board-route">/download · v0.15.0</span>
+          </div>
+          <h2 class="bv-board-title">/download — Multi-OS Architecture Matrix &amp; Desktop Vault Bar</h2>
+          <p class="bv-board-desc">
+            Top-ruled <code>1px solid #E5E5E5</code> OS rows pairing <code>22.5px</code> <code>Gabarito 800</code> platform titles with <code>[data-preferred="true"]</code> <code>#2B3CFF</code> <code>Apple silicon DMG, 148 MB</code> and <code>1.5px #CFCBFF</code> architecture pills, above the <code>#E6F8FF</code> Ice <code>33px</code> Desktop Vault stage.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#2B3CFF"><span class="bv-token-dot" style="background:#2B3CFF;"></span>#2B3CFF preferred</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#CFCBFF"><span class="bv-token-dot" style="background:#CFCBFF;"></span>1.5px #CFCBFF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="12.5px Geist Mono">12.5px byte count</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/09-download-matrix-and-desktop-vault.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 · Comparison vs Open Notebook -->
+      <article class="bv-board-card" data-board-card data-category="subpages" data-tone="bird-ice">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 10 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/10-comparison-vs-open-notebook.png"
+            alt="/vs/open-notebook comparison page featuring 74.88px Gabarito 800 #17115C H1, perched Nib mascot, and overhanging 1320px #CDF6FF Bird-Ice The short answer banner"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">10</span>
+              <span class="bv-board-prov">Bespoke Editorial Compare (pages.css)</span>
+            </div>
+            <span class="bv-board-route">/vs/open-notebook</span>
+          </div>
+          <h2 class="bv-board-title">/vs/open-notebook — 74.88px Compare Hero &amp; Bird-Ice Verdict</h2>
+          <p class="bv-board-desc">
+            Light-mode subpage <code>.site-nav</code> on <code>#FDFDFD</code>, maximum-scale <code>74.88px / 0.96</code> (<code>-0.02em</code>) <code>Gabarito 800</code> Ultramarine H1 opposite <code>Nib</code>, and the overhanging <code>1320px</code> <code>33px</code>-radius <code>#CDF6FF</code> Bird-Ice <code>The short answer</code> editorial verdict banner.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#CDF6FF"><span class="bv-token-dot" style="background:#CDF6FF;"></span>#CDF6FF</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#17115C"><span class="bv-token-dot" style="background:#17115C;"></span>15.8:1 #17115C</button>
+            <button type="button" class="bv-token-chip" data-copy-token="clamp(46px, 5.2vw, 76px)">74.88px / 0.96</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/10-comparison-vs-open-notebook.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 · Docs Dark Mode & Studio App -->
+      <article class="bv-board-card" data-board-card data-category="panel-docs" data-tone="oklch-dark">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 11 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/11-docs-dark-mode-and-studio-app.png"
+            alt="Better-Vault /docs in OKLCH Dark Mode (#0A0A0A canvas, #101010 #nd-sidebar, #262626 active row) framing the concentric 14px to 10px Panel UI Studio and Cited Chat app"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">11</span>
+              <span class="bv-board-prov">Fumadocs 16.17.8 + Panel UI (@base-ui) Dark</span>
+            </div>
+            <span class="bv-board-route">/docs · .dark OKLCH</span>
+          </div>
+          <h2 class="bv-board-title">/docs (OKLCH Dark) — Fumadocs Shell &amp; Panel UI 12-Tool Studio</h2>
+          <p class="bv-board-desc">
+            Zero-chroma perceptual OKLCH Dark (<code>#0A0A0A</code> canvas, <code>#101010</code> <code>268px</code> <code>#nd-sidebar</code>, <code>#262626</code> active link, <code>oklch(1 0 0 / 10%)</code> <code>1px</code> hairlines, <code>28px</code> <code>Geist 600</code> H1) framing the concentric <code>14px → 10px</code> <code>#171717</code> <code>&lt;Screenshot&gt;</code> of the live <code>Panel UI</code> Studio app.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.145 0 0)"><span class="bv-token-dot" style="background:#0A0A0A;"></span>#0A0A0A (0.145)</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.175 0 0)"><span class="bv-token-dot" style="background:#101010;"></span>#101010 sidebar</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.205 0 0)"><span class="bv-token-dot" style="background:#171717;"></span>#171717 card</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(1 0 0 / 10%)">10% white border</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/11-docs-dark-mode-and-studio-app.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 · Docs Light Mode & Studio App -->
+      <article class="bv-board-card" data-board-card data-category="panel-docs" data-tone="oklch-light">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 12 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/12-docs-light-mode-and-studio-app.png"
+            alt="Better-Vault /docs in OKLCH Light Mode (#FFFFFF canvas, #FAFAFA #nd-sidebar, #F5F5F5 active row) automatically swapping the embedded Panel UI frame to studio-light.webp"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">12</span>
+              <span class="bv-board-prov">fumadocs-ui/css/shadcn.css → OKLCH Light</span>
+            </div>
+            <span class="bv-board-route">/docs · :root Light</span>
+          </div>
+          <h2 class="bv-board-title">/docs (OKLCH Light) — Dual-Theme Token &amp; Screenshot Lockstep</h2>
+          <p class="bv-board-desc">
+            Toggling the top-right theme pill flips both Fumadocs and Panel UI to zero-chroma OKLCH Light (<code>#FFFFFF</code> canvas, <code>#FAFAFA</code> sidebar, <code>#F5F5F5</code> active row, <code>#E5E5E5</code> <code>1px</code> hairlines, <code>#0A0A0A</code> ink) and swaps <code>studio-dark.webp</code> to <code>studio-light.webp</code> (<code>#F6F6F6</code> <code>--frame</code>).
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(1 0 0)"><span class="bv-token-dot" style="background:#FFFFFF;"></span>#FFFFFF (1.0)</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.985 0 0)"><span class="bv-token-dot" style="background:#FAFAFA;"></span>#FAFAFA sidebar</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.973 0 0)"><span class="bv-token-dot" style="background:#F6F6F6;"></span>#F6F6F6 frame</button>
+            <button type="button" class="bv-token-chip" data-copy-token="oklch(0.922 0 0)"><span class="bv-token-dot" style="background:#E5E5E5;"></span>#E5E5E5 border</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/12-docs-light-mode-and-studio-app.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 · Docs Quickstart Steps & Shiki Code -->
+      <article class="bv-board-card" data-board-card data-category="panel-docs" data-tone="oklch-dark">
+        <div class="bv-board-well" role="button" tabindex="0" aria-label="Inspect Board 13 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/13-docs-quickstart-steps-and-shiki-code.png"
+            alt="/docs/quickstart in Dark Mode showing numbered Fumadocs Steps, 13px Geist Mono Shiki code blocks with copy buttons, #262626 inline code pills, and sticky On this page TOC"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">13</span>
+              <span class="bv-board-prov">Fumadocs MDX &lt;Steps&gt; + Shiki 13px</span>
+            </div>
+            <span class="bv-board-route">/docs/quickstart</span>
+          </div>
+          <h2 class="bv-board-title">/docs/quickstart — Numbered &lt;Steps&gt;, Shiki &amp; Scroll-Spy TOC</h2>
+          <p class="bv-board-desc">
+            Vertical timeline <code>&lt;Steps&gt;</code> with <code>#262626</code> numbered step circles, <code>#171717</code> <code>1px</code>-bordered Shiki code wells (<code>13px / 1.43 Geist Mono</code> + copy icon), <code>5px</code>-radius <code>#262626</code> inline <code>&lt;code&gt;</code> chips, and right-hand sticky <code>#nd-toc</code> active scroll indicator.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="#262626"><span class="bv-token-dot" style="background:#262626;"></span>#262626 secondary</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#FAFAFA"><span class="bv-token-dot" style="background:#FAFAFA;"></span>#FAFAFA ink</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#A1A1A1"><span class="bv-token-dot" style="background:#A1A1A1;"></span>#A1A1A1 muted</button>
+            <button type="button" class="bv-token-chip" data-copy-token="--text-code: 13px;">13px Geist Mono</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/13-docs-quickstart-steps-and-shiki-code.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 · Mobile Hero 390×844 (@3x Portrait) -->
+      <article class="bv-board-card bv-board-card--split" data-board-card data-mobile-board data-category="pixel-vault" data-tone="indigo">
+        <div class="bv-board-well bv-board-well--mobile" role="button" tabindex="0" aria-label="Inspect Board 14 in full-resolution 1170x2532 @3x Retina lightbox">
+          <img
+            src="./inspiration/14-mobile-hero-390x844.png"
+            alt="Mobile 390x844 @3x Retina capture of better-vault.dev showing left-aligned 43.68px Gabarito 800 Hero H1, stacked full-width CTAs, zero-JS details menu button, and pixel vault dome"
+            width="1170"
+            height="2532"
+            loading="lazy"
+            class="bv-board-img"
+          >
+          <span class="bv-board-zoom-pill tabular-nums">1170×2532 @3x · Inspect ↗</span>
+        </div>
+        <div class="bv-board-body">
+          <div class="bv-board-meta">
+            <div class="bv-board-badges">
+              <span class="bv-board-num tabular-nums">14</span>
+              <span class="bv-board-prov">Responsive &lt;=760px / &lt;=640px + Zero-JS &lt;details&gt;</span>
+            </div>
+            <span class="bv-board-route">/ · 390×844 @3x Mobile</span>
+          </div>
+          <h2 class="bv-board-title">Mobile 390×844 (@3x Retina) — Left-Aligned 43.68px Hero &amp; Zero-JS Nav</h2>
+          <p class="bv-board-desc">
+            Native <code>@3x</code> mobile capture (<code>1170×2532</code> physical px) demonstrating Better-Vault's content-driven breakpoints: desktop's centered 2-line <code>73.44px</code> title shifts to left-aligned <code>43.68px / 0.95</code> (<code>clamp(38px, 11.2vw, 44px)</code>), <code>Download for macOS</code> and <code>Star us on GitHub 172</code> stack at full width (<code>46px</code> height), <code>&lt;details class="site-nav-menu"&gt;</code> delivers a zero-JS <code>44×44px</code> hamburger popover (<code>17px</code> radius), and Nib's pixel observatory anchors cleanly beneath the copy with zero horizontal overflow.
+          </p>
+          <div class="bv-token-row" aria-label="Extracted CSS Tokens">
+            <button type="button" class="bv-token-chip" data-copy-token="clamp(38px, 11.2vw, 44px)">43.68px / 0.95 mobile H1</button>
+            <button type="button" class="bv-token-chip" data-copy-token="44px × 44px &lt;summary&gt;">44×44px &lt;details&gt; trigger</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#150F66"><span class="bv-token-dot" style="background:#150F66;"></span>#150F66</button>
+            <button type="button" class="bv-token-chip" data-copy-token="#FFFFFF"><span class="bv-token-dot" style="background:#FFFFFF;"></span>#FFFFFF CTA</button>
+          </div>
+          <div class="bv-board-footer">
+            <span class="bv-board-file">./inspiration/14-mobile-hero-390x844.png</span>
+            <button type="button" class="bv-board-open-btn" data-open-board>Retina Lightbox</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- 0px-Sharp-Corner Pixel-Night Footer -->
+  <footer class="bv-footer">
+    <div class="bv-frame-rail bv-footer__main">
+      <div>
+        <h2 class="bv-footer__title">Explore the Better-Vault Precision Suite</h2>
+        <p class="bv-footer__sub">0px sharp-corner pixel-footer controls · Dual-World tokens, specs, prompts &amp; live HTML surfaces</p>
+      </div>
+      <div class="bv-footer__actions">
+        <a href="./index.html" class="bv-pixel-link bv-pixel-link--primary">01 · Crispness &amp; Panel UI Lab</a>
+        <a href="./inspiration-landing.html" class="bv-pixel-link">02 · Pixel-Sky Landing</a>
+        <a href="./inspiration-dashboard.html" class="bv-pixel-link">03 · Studio, App &amp; Docs</a>
+        <a href="../index.html" class="bv-pixel-link">← All 03 Systems</a>
+      </div>
+    </div>
+
+    <div class="bv-footer__status">
+      <div class="bv-footer__status-left">
+        <a href="./index.html" class="bv-footer__brand-chip">better-vault-precision</a>
+        <span class="tabular-nums">v0.15.0 forensic archive</span>
+        <span>14 Retina PNGs</span>
+        <span>MIT</span>
+      </div>
+      <span>System 03 · ShyCircuit/design-systems</span>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Full-Resolution Retina Lightbox -->
+  <dialog id="forensic-lightbox" class="bv-lightbox" aria-labelledby="lb-title">
+    <div class="bv-lightbox__shell">
+      <div class="bv-lightbox__bar">
+        <div class="bv-lightbox__title-wrap">
+          <span id="lb-num" class="bv-lightbox__num tabular-nums">Board 01 · 1 / 14</span>
+          <h3 id="lb-title" class="bv-lightbox__title">Pixel-Art Night Sky Hero &amp; Live Paper-Plane Flight</h3>
+        </div>
+        <div class="bv-lightbox__controls">
+          <button type="button" id="lb-prev" class="bv-lb-btn" aria-label="Previous capture">← Prev</button>
+          <button type="button" id="lb-next" class="bv-lb-btn" aria-label="Next capture">Next →</button>
+          <button type="button" id="lb-zoom" class="bv-lb-btn">1:1 Retina (2880px)</button>
+          <button type="button" id="lb-close" class="bv-lb-btn bv-lb-btn--close">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="bv-lightbox__stage">
+        <img id="lb-img" src="./inspiration/01-hero-pixel-sky-and-flight.png" alt="" class="bv-lightbox__img">
+      </div>
+
+      <div class="bv-lightbox__foot">
+        <p id="lb-desc" class="bv-lightbox__desc"></p>
+        <button type="button" id="lb-path" class="bv-lightbox__path" title="Click to copy relative image path">./inspiration/01-hero-pixel-sky-and-flight.png</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="bv-toast" class="bv-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="bv-toast-text">Copied</span>
+  </div>
+
+  <script src="./assets/gallery.js" defer></script>
+</body>
+</html>

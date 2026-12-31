@@ -1,0 +1,124 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "hugeicons",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "panelui": "@/components/panelui",
+    "kloq": "@/components/kloq",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@panelui": "https://panelui.dev/r/web/{name}.json",
+    "@kloq": "https://coss.com/kloq/r/{name}.json"
+  },
+  "$betterVaultRegistryMap": {
+    "systemSlug": "better-vault-precision",
+    "systemNumber": "03",
+    "productVersion": "0.15.0",
+    "sourceRepository": "https://github.com/better-vault/better-vault",
+    "cliVersion": "shadcn@^4.23.0",
+    "surfaces": {
+      "productApp": {
+        "primaryRegistry": {
+          "namespace": "@panelui",
+          "urlTemplate": "https://panelui.dev/r/web/{name}.json",
+          "targetDirectory": "components/panelui/",
+          "headlessEngine": "@base-ui/react@^1.9.0",
+          "variantEngine": "tailwind-variants@^3.3.1",
+          "vendoredCount": 26,
+          "components": [
+            "avatar",
+            "badge",
+            "button",
+            "button-group",
+            "canvas",
+            "card",
+            "command",
+            "dialog",
+            "field",
+            "input",
+            "kbd",
+            "label",
+            "menu",
+            "message",
+            "model-picker",
+            "popover",
+            "prompt",
+            "rolling-number",
+            "select",
+            "sheet",
+            "soundwave",
+            "spinner",
+            "switch",
+            "tabs",
+            "textarea",
+            "toolbar",
+            "tooltip",
+            "usage"
+          ],
+          "installExample": "npx shadcn@latest add @panelui/button @panelui/button-group @panelui/prompt @panelui/model-picker @panelui/soundwave @panelui/sheet @panelui/command @panelui/rolling-number"
+        },
+        "fallbackRegistry": {
+          "namespace": "shadcn",
+          "style": "base-nova",
+          "baseColor": "neutral",
+          "iconLibrary": "hugeicons",
+          "targetDirectory": "components/ui/",
+          "policy": "Used strictly where Panel UI has no direct equivalent (Rare UI intentionally removed per AGENTS.md).",
+          "vendoredCount": 11,
+          "components": [
+            "button",
+            "checkbox",
+            "hover-card",
+            "scroll-area",
+            "separator",
+            "skeleton",
+            "slider",
+            "sonner",
+            "toggle",
+            "toggle-group",
+            "tooltip"
+          ],
+          "installExample": "npx shadcn@latest add scroll-area sonner hover-card slider checkbox separator skeleton toggle toggle-group"
+        },
+        "calendarRegistry": {
+          "namespace": "@kloq",
+          "author": "Coss (coss.com/kloq)",
+          "urlTemplate": "https://coss.com/kloq/r/{name}.json",
+          "targetDirectory": "components/kloq/",
+          "adaptationNotes": "Icons re-wired to Hugeicons (@hugeicons/react ^1.1.10, 24x24 viewBox, stroke-width: 1.5) and calendar tokens bridged onto zero-chroma OKLCH tokens.css via src/styles/calendar.css.",
+          "installExample": "npx shadcn@latest add @kloq/event-calendar"
+        },
+        "iconSystem": {
+          "packages": [
+            "@hugeicons/react@^1.1.10",
+            "@hugeicons/core-free-icons@^4.3.5"
+          ],
+          "geometry": "24x24 viewBox, stroke-width: 1.5, stroke-linecap: round, stroke-linejoin: round"
+        }
+      },
+      "documentation": {
+        "framework": "Fumadocs UI 16.17.8 + Fumadocs Core 16.17.8 + Fumadocs MDX 15.4.10",
+        "layout": "fumadocs-ui/layouts/notebook",
+        "cssBridge": "@import \"fumadocs-ui/css/shadcn.css\" mapped onto Panel UI zero-chroma perceptual OKLCH tokens.css across both Dark (#0A0A0A / #101010 / #171717) and Light (#FFFFFF / #FAFAFA / #F6F6F6) themes."
+      },
+      "marketingWebsite": {
+        "framework": "Next.js 16.4.6 App Router + React 19.3.0 + Tailwind CSS v4 (@tailwindcss/postcss)",
+        "uiStrategy": "100% bespoke semantic HTML & hand-authored CSS (site.css, landing.css, pages.css, marketing-tokens.css) with 0 headless JS primitives on / (native <details> mobile nav & FAQs, CSS radio-input OS installer switcher, :has(:target) legal TOC) plus site/components/panelui/button.tsx."
+      }
+    }
+  }
+}

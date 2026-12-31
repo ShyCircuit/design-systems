@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <title>03 · Vault Studio, App &amp; Docs — Better-Vault Precision</title>
-  <meta name="description" content="1:1 interactive World B replica of Better-Vault's zero-chroma perceptual OKLCH Panel UI (@panelui + @base-ui/react) Notebook Studio, Vault Notes + Force Graph + @kloq Calendar, MCP Agent Approval Queue, and Dual-Theme Fumadocs Shell.">
+  <title>03 · Complete 7-Screen Vault App, All 14 Studio Tools &amp; Fumadocs — Better-Vault Precision</title>
+  <meta name="description" content="1:1 interactive 7-screen replica of Better-Vault v0.15.0: Vault Home frosted 20-point folders, 5-Scene 40x25 Pixel-Wipe Onboarding, All 14 Studio Tools (Quiz pad, Isometric 3D Anatomy CAD, RoughJS Whiteboard, 3D Flashcards, Source Compare), Spatial Canvas, Notes + Constellation Graph + @kloq Calendar, Bot Customizer + Loopback MCP, 20-Provider BYOK Sheet, and Fumadocs.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Cpath d='M8 21c1-6 5.5-10 11.5-10 2.2 0 3.8.6 5.5 1.8l-2.6 1.5c.8 1.5.7 3.8-.8 5.6-2.2 2.6-6.5 3.1-13.6 1.1Z' fill='%23FAFAFA'/%3E%3Ccircle cx='18.5' cy='14' r='1.3' fill='%230A0A0A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,68 +40,58 @@
 
       <div class="suite-switcher__right">
         <div class="theme-toggle-pill" role="group" aria-label="Toggle OKLCH Dark or Light Mode">
-          <button type="button" class="theme-btn is-active" data-set-theme="dark" aria-pressed="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-            </svg>
-            <span>Dark</span>
-          </button>
-          <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-            </svg>
-            <span>Light</span>
-          </button>
+          <button type="button" class="theme-btn is-active" data-set-theme="dark" aria-pressed="true">☾ Dark</button>
+          <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">☀ Light</button>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ====================================================================
-       WORLD B CONTROL BAR: 4 VIEWS + 8 OKLCH ACCENTS + ⌘K COMMAND PALETTE
+       STICKY 7-SCREEN CONTROL SUBBAR + 8 OKLCH ACCENTS + ⌘K COMMAND
        ==================================================================== -->
   <div class="ws-control-bar" id="ws-control-bar">
     <div class="ws-control-bar__inner">
-      <div class="ws-view-tabs" role="tablist" aria-label="Better-Vault World B Views">
-        <button type="button" role="tab" id="tab-btn-studio" class="ws-vtab" aria-selected="true" aria-controls="view-studio" data-view-btn="studio">
-          <span class="ws-vtab__num">01</span>
-          <span>Studio &amp; Cited Chat</span>
+      <div class="ws-view-tabs" role="tablist" aria-label="Better-Vault 7 Product &amp; Docs Screens">
+        <button type="button" role="tab" id="tab-btn-home" class="ws-vtab" aria-selected="true" aria-controls="view-home" data-view-btn="home">
+          <span class="ws-vtab__num">01</span><span>Vault Home</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-studio" class="ws-vtab" aria-selected="false" aria-controls="view-studio" data-view-btn="studio">
+          <span class="ws-vtab__num">02</span><span>Studio (14) &amp; Chat</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-canvas" class="ws-vtab" aria-selected="false" aria-controls="view-canvas" data-view-btn="canvas">
+          <span class="ws-vtab__num">03</span><span>Spatial Canvas</span>
         </button>
         <button type="button" role="tab" id="tab-btn-notes" class="ws-vtab" aria-selected="false" aria-controls="view-notes" data-view-btn="notes">
-          <span class="ws-vtab__num">02</span>
-          <span>Notes, Graph &amp; @kloq</span>
+          <span class="ws-vtab__num">04</span><span>Notes, Graph &amp; @kloq</span>
         </button>
-        <button type="button" role="tab" id="tab-btn-mcp" class="ws-vtab" aria-selected="false" aria-controls="view-mcp" data-view-btn="mcp">
-          <span class="ws-vtab__num">03</span>
-          <span>MCP Agents &amp; Plugins</span>
+        <button type="button" role="tab" id="tab-btn-bots" class="ws-vtab" aria-selected="false" aria-controls="view-bots" data-view-btn="bots">
+          <span class="ws-vtab__num">05</span><span>Bots &amp; MCP</span>
           <span class="ws-vtab__badge tabular-nums" id="mcp-queue-badge">3</span>
         </button>
+        <button type="button" role="tab" id="tab-btn-settings" class="ws-vtab" aria-selected="false" aria-controls="view-settings" data-view-btn="settings">
+          <span class="ws-vtab__num">06</span><span>AI Providers (20)</span>
+        </button>
         <button type="button" role="tab" id="tab-btn-docs" class="ws-vtab" aria-selected="false" aria-controls="view-docs" data-view-btn="docs">
-          <span class="ws-vtab__num">04</span>
-          <span>Fumadocs Shell</span>
+          <span class="ws-vtab__num">07</span><span>Fumadocs</span>
         </button>
       </div>
 
       <div class="ws-controls-right">
-        <div class="accent-picker" role="group" aria-label="OKLCH Perceptual User Accent">
+        <div class="accent-picker" role="group" aria-label="8 OKLCH User Accents">
           <span class="accent-picker__label">OKLCH</span>
-          <button type="button" class="accent-dot is-active" data-accent-set="neutral" title="Neutral (Zero-Chroma Default)" aria-label="Neutral OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="blue" title="Blue OKLCH Accent" aria-label="Blue OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="violet" title="Violet OKLCH Accent" aria-label="Violet OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="teal" title="Teal OKLCH Accent" aria-label="Teal OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="green" title="Green OKLCH Accent" aria-label="Green OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="amber" title="Amber OKLCH Accent" aria-label="Amber OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="orange" title="Orange OKLCH Accent" aria-label="Orange OKLCH Accent"></button>
-          <button type="button" class="accent-dot" data-accent-set="rose" title="Rose OKLCH Accent" aria-label="Rose OKLCH Accent"></button>
+          <button type="button" class="accent-dot is-active" data-accent-set="neutral" title="Neutral" aria-label="Neutral OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="blue" title="Blue" aria-label="Blue OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="violet" title="Violet" aria-label="Violet OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="teal" title="Teal" aria-label="Teal OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="green" title="Green" aria-label="Green OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="amber" title="Amber" aria-label="Amber OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="orange" title="Orange" aria-label="Orange OKLCH"></button>
+          <button type="button" class="accent-dot" data-accent-set="rose" title="Rose" aria-label="Rose OKLCH"></button>
         </div>
 
-        <button type="button" class="cmd-trigger-btn" data-open-cmd aria-label="Open Panel UI Command Palette (Command K)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7.5"/>
-            <path d="m20 20-3.6-3.6"/>
-          </svg>
-          <span>Command</span>
+        <button type="button" class="cmd-trigger-btn" data-open-cmd aria-label="Open Command Palette (Command K)">
+          <span>Search</span>
           <kbd class="kbd-chip">⌘K</kbd>
         </button>
       </div>
@@ -109,700 +99,691 @@
   </div>
 
   <!-- ====================================================================
-       MAIN WORKSPACE STAGE
+       MAIN 7-SCREEN STAGE
        ==================================================================== -->
   <main class="bv-stage" id="bv-workspace-root">
 
     <!-- ==================================================================
-         VIEW 1 · STUDIO & CITED CHAT (1:1 PANEL UI NOTEBOOK APP REPLICA)
+         SCREEN 01 · VAULT HOME, 5 FROSTED FOLDERS & 5-SCENE ONBOARDING (BV-08)
          ================================================================== -->
-    <section class="bv-view-panel" id="view-studio" role="tabpanel" aria-labelledby="tab-btn-studio">
+    <section class="bv-view-panel" id="view-home" role="tabpanel" aria-labelledby="tab-btn-home">
       <div class="panelui-app-window">
+        <div class="vault-home-shell" id="vault-home-shell">
 
-        <!-- Top 3-Zone Workspace App Bar -->
-        <div class="app-topbar">
-          <div class="app-topbar__left">
-            <div class="vault-mini-badge" title="Active Local Vault Folder: Biology 101">
-              <span class="vault-mini-folder" aria-hidden="true"></span>
-              <span>Biology 101</span>
-            </div>
-
-            <div class="pui-btn-group" role="group" aria-label="Panel UI Workspace Actions">
-              <button type="button" class="pui-btn-group__item" data-open-cmd title="Vault Settings">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="3"/>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
-                </svg>
-                <span>Settings</span>
-              </button>
-              <button type="button" class="pui-btn-group__item" id="btn-new-artifact" title="Create New Studio Output">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14M5 12h14"/>
-                </svg>
-                <span>Create</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Center Notebook Selector Dropdown -->
-          <div class="app-topbar__center">
-            <div class="notebook-picker-wrap">
-              <button type="button" class="notebook-picker-btn" id="notebook-picker-btn" aria-expanded="false" aria-controls="notebook-picker-menu">
-                <span class="notebook-picker-spark" aria-hidden="true">✦</span>
-                <span id="active-notebook-label">How cells make energy</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
-              </button>
-              <div class="pui-popover-menu" id="notebook-picker-menu" role="menu" hidden>
-                <p class="pui-menu-hd">Local Vault Notebooks</p>
-                <button type="button" class="pui-menu-item is-selected" data-pick-notebook="How cells make energy" data-nb-vault="Biology 101">
-                  <span>How cells make energy</span>
-                  <span class="pui-menu-item__meta">3 PDFs</span>
-                </button>
-                <button type="button" class="pui-menu-item" data-pick-notebook="Enzymes &amp; metabolic pathways" data-nb-vault="Biology 101">
-                  <span>Enzymes &amp; metabolic pathways</span>
-                  <span class="pui-menu-item__meta">5 PDFs</span>
-                </button>
-                <button type="button" class="pui-menu-item" data-pick-notebook="Shipping on Fridays postmortem" data-nb-vault="Product Eng">
-                  <span>Shipping on Fridays postmortem</span>
-                  <span class="pui-menu-item__meta">4 Notes</span>
-                </button>
+          <!-- Borderless Left VaultSidebar directly on --frame -->
+          <aside class="vault-sidebar" aria-label="Vault Sidebar">
+            <div>
+              <div class="vault-sidebar__brand-row">
+                <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;">
+                  <span class="suite-switcher__nib-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 16.5C5.6 11 9.5 7.5 15 7.5c2.2 0 3.8.6 5.2 1.8l-2.3 1.4c.7 1.4.6 3.5-.8 5.1-2 2.3-5.9 2.7-12.6.7Z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vault-hide-folded" id="vault-sidebar-title">better-vault</span>
+                </span>
+                <button type="button" class="pui-btn" id="btn-fold-sidebar" style="height:24px;padding:0 6px;" title="Fold Sidebar Rail">◧</button>
               </div>
-            </div>
-          </div>
 
-          <!-- Right Segmented View Pills (Chat | Sources 3 | Studio) + Model + ⌘K -->
-          <div class="app-topbar__right">
-            <div class="pui-segmented" role="group" aria-label="Notebook Workspace Panes">
-              <button type="button" class="pui-seg-btn is-active" data-pane-mode="all" id="seg-btn-chat">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
-                </svg>
-                <span>Chat</span>
+              <button type="button" class="vault-sidebar__search vault-hide-folded" data-open-cmd>
+                <span>⌕ Search</span>
+                <kbd class="kbd-chip">⌘K</kbd>
               </button>
-              <button type="button" class="pui-seg-btn" data-pane-mode="sources" id="seg-btn-sources">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
-                  <path d="M14 3v5h5"/>
-                </svg>
-                <span>Sources</span>
-                <span class="pui-seg-count tabular-nums">3</span>
+
+              <p class="vault-sidebar__group-lbl vault-hide-folded">Library</p>
+              <button type="button" class="vault-nav-item" data-home-filter="recent">
+                <span>◷</span><span class="vault-hide-folded">Recent</span>
               </button>
-              <button type="button" class="pui-seg-btn is-active" data-pane-mode="studio" id="seg-btn-studio">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1.8"/>
-                  <rect x="14" y="3" width="7" height="7" rx="1.8"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1.8"/>
-                  <rect x="14" y="14" width="7" height="7" rx="1.8"/>
-                </svg>
-                <span>Studio</span>
+              <button type="button" class="vault-nav-item is-active" data-home-filter="all">
+                <span>⊞</span><span class="vault-hide-folded">All notebooks</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-jump-view="notes">
+                <span>▤</span><span class="vault-hide-folded">Notes</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-jump-view="bots">
+                <span>✦</span><span class="vault-hide-folded">Skills</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-jump-kloq>
+                <span>▦</span><span class="vault-hide-folded">Calendar</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-jump-view="bots">
+                <span>◈</span><span class="vault-hide-folded">Bots</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-jump-studio="quiz">
+                <span style="color:var(--info);">✦</span><span class="vault-hide-folded">How cells make energy</span>
+              </button>
+
+              <p class="vault-sidebar__group-lbl vault-hide-folded">Vaults</p>
+              <button type="button" class="vault-nav-item" data-switch-vault="My vault">
+                <span>🗂</span><span class="vault-hide-folded" style="font-weight:600;color:var(--foreground);">My vault</span>
+              </button>
+              <button type="button" class="vault-nav-item" data-switch-vault="Work">
+                <span>💼</span><span class="vault-hide-folded">Work</span>
+              </button>
+              <button type="button" class="vault-nav-item" id="btn-launch-onboarding-side">
+                <span style="color:var(--lamp);">★</span><span class="vault-hide-folded">5-Scene Onboarding</span>
               </button>
             </div>
 
-            <div class="model-status-pill" id="topbar-model-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="topbar-model-name">Claude Sonnet 4.5 · Local Vault</span>
-            </div>
-
-            <button type="button" class="cmd-trigger-btn" data-open-cmd aria-label="Search Vault (Command K)">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"/>
-                <path d="m20 20-3.6-3.6"/>
-              </svg>
-              <kbd class="kbd-chip">⌘K</kbd>
+            <!-- Bottom Settings -> Opens Screen 06 AI Providers Sheet -->
+            <button type="button" class="vault-settings-foot" data-jump-view="settings">
+              <span class="vault-user-circle">N</span>
+              <span class="vault-hide-folded" style="flex:1;min-width:0;">
+                <strong style="display:block;font-size:12.5px;color:var(--foreground);">Settings</strong>
+                <span style="display:block;font-size:11px;color:var(--muted-foreground);">Saved on this device</span>
+              </span>
+              <span class="vault-hide-folded" style="color:var(--muted-foreground);">⚙</span>
             </button>
-          </div>
-        </div>
-
-        <!-- 3-Pane Studio + Cited AI Chat + Highlighted PDF Source Drawer -->
-        <div class="studio-workspace-grid" id="studio-workspace-grid">
-
-          <!-- LEFT PANE: Docked Studio Panel (16px --radius-panel, 1px var(--border)) -->
-          <aside class="studio-dock-panel" id="studio-dock-panel" aria-label="Studio 12-Tool Study Material Generator">
-            <div class="studio-dock__header">
-              <div>
-                <h2 class="studio-dock__title">Studio</h2>
-                <p class="studio-dock__sub">Turn your selected sources into study material.</p>
-              </div>
-              <button type="button" class="icon-circle-btn" id="btn-collapse-studio" title="Toggle Studio Dock" aria-label="Toggle Studio Dock">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M18 6 6 18M6 6l12 12"/>
-                </svg>
-              </button>
-            </div>
-
-            <!-- 2-Column 12-Tool Studio Grid (Exact Order & Semantic OKLCH Icons from bv-06 & bv-07) -->
-            <div class="studio-tools-grid" role="listbox" aria-label="12 Studio Tools">
-              <!-- 1. Audio Overview -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="audio" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--emerald" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Audio Overview</span>
-              </button>
-
-              <!-- 2. Reports -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="reports" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--sky" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2.5"/>
-                    <path d="M8 9h8M8 13h8M8 17h5"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Reports</span>
-              </button>
-
-              <!-- 3. Flashcards (Active by default so live deck is ready) -->
-              <button type="button" class="studio-tool-btn is-active" data-studio-tool="flashcards" role="option" aria-selected="true">
-                <span class="studio-tool-btn__icon tool-ic--amber" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="6" y="4" width="14" height="14" rx="2.5"/>
-                    <path d="M4 8v10a2 2 0 0 0 2 2h10"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Flashcards</span>
-              </button>
-
-              <!-- 4. Quiz -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="quiz" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--teal" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.4 2.1-2.4 3.4M12 17h.01"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Quiz</span>
-              </button>
-
-              <!-- 5. Mind map -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="mindmap" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--violet" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <circle cx="12" cy="5" r="2.3"/>
-                    <circle cx="6" cy="18" r="2.3"/>
-                    <circle cx="18" cy="18" r="2.3"/>
-                    <path d="M12 7.5V12M12 12l-5 4M12 12l5 4"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Mind map</span>
-              </button>
-
-              <!-- 6. Data table -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="datatable" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--cyan" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/>
-                    <path d="M3.5 9.5h17M3.5 14.5h17M10 4.5v15"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Data table</span>
-              </button>
-
-              <!-- 7. Anatomy New -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="anatomy" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--emerald" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
-                    <path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Anatomy</span>
-                <span class="studio-new-pill">New</span>
-              </button>
-
-              <!-- 8. Slide deck -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="slides" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--orange" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="3" y="4" width="18" height="12" rx="2"/>
-                    <path d="M12 16v4M8 20h8"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Slide deck</span>
-              </button>
-
-              <!-- 9. Infographic -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="infographic" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--indigo" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2.5"/>
-                    <path d="M8 16v-4M12 16V8M16 16v-6"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Infographic</span>
-              </button>
-
-              <!-- 10. Whiteboard New -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="whiteboard" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--slate" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Whiteboard</span>
-                <span class="studio-new-pill">New</span>
-              </button>
-
-              <!-- 11. Canvas New -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="canvas" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--violet" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="3" y="4" width="7" height="6" rx="1.5"/>
-                    <rect x="14" y="4" width="7" height="6" rx="1.5"/>
-                    <rect x="8.5" y="14" width="7" height="6" rx="1.5"/>
-                    <path d="M6.5 10v2.5h11V10M12 12.5V14"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Canvas</span>
-                <span class="studio-new-pill">New</span>
-              </button>
-
-              <!-- 12. Notes New -->
-              <button type="button" class="studio-tool-btn" data-studio-tool="notes" role="option" aria-selected="false">
-                <span class="studio-tool-btn__icon tool-ic--sky" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-                    <path d="M8 13h8M8 17h6"/>
-                  </svg>
-                </span>
-                <span class="studio-tool-btn__label">Notes</span>
-                <span class="studio-new-pill">New</span>
-              </button>
-            </div>
-
-            <!-- Live Interactive Artifact Preview Pane (Updates on clicking ANY of the 12 Studio tools) -->
-            <div class="studio-artifact-stage" id="studio-artifact-stage" aria-live="polite">
-              <!-- Populated & hydrated by dashboard.js (with static default Flashcard deck rendered immediately) -->
-              <div class="artifact-stage__top">
-                <span class="artifact-stage__kicker" id="artifact-stage-kicker">FLASHCARDS · 3 SOURCES</span>
-                <span class="pui-seg-count tabular-nums" id="artifact-stage-meta">3 / 12</span>
-              </div>
-              <div class="artifact-stage__body" id="artifact-stage-body">
-                <div class="bv-flashcard" id="default-flashcard" tabindex="0" role="button" aria-label="Click to flip flashcard">
-                  <span class="bv-flashcard__side">Question · Click card to flip</span>
-                  <p class="bv-flashcard__q">How many ATP does glycolysis net from one glucose, and where is the rest made?</p>
-                  <div class="bv-flashcard__foot">
-                    <span>Flip ↻</span>
-                    <span class="mono">Campbell Ch. 9 [1]</span>
-                  </div>
-                </div>
-                <div class="artifact-controls-row">
-                  <button type="button" class="pui-btn" id="fc-prev-btn">← Prev</button>
-                  <button type="button" class="pui-btn pui-btn--primary" id="fc-flip-btn">Flip Card</button>
-                  <button type="button" class="pui-btn" id="fc-next-btn">Next →</button>
-                </div>
-              </div>
-            </div>
           </aside>
 
-          <!-- CENTER PANE: Cited AI Chat + @panelui Prompt Composer -->
-          <div class="chat-center-panel">
-            <div class="chat-stream" id="chat-stream" aria-label="Cited Notebook Conversation">
-
-              <!-- Turn 1 (1:1 from bv-06-docs-dark-studio.png & bv-07-docs-light-studio.png) -->
-              <div class="chat-turn">
-                <div class="chat-user-bubble">How do mitochondria make most of a cell's ATP?</div>
-                <div class="chat-ai-row">
-                  <span class="bot-scholar-avatar" aria-hidden="true" title="Better-Vault Cited Scholar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                      <rect x="4" y="7" width="16" height="12" rx="4"/>
-                      <circle cx="9.5" cy="13" r="1.2" fill="currentColor"/>
-                      <circle cx="14.5" cy="13" r="1.2" fill="currentColor"/>
-                      <path d="M12 3v4M8 3h8"/>
-                    </svg>
-                  </span>
-                  <div class="chat-ai-content">
-                    <p class="chat-ai-prose">
-                      The Krebs cycle loads electrons onto NADH and FADH<sub>2</sub>
-                      <button type="button" class="cite-chip is-active" data-cite-id="1" aria-label="Inspect Source Citation 1">1</button>.
-                      The respiratory chain uses that energy to pump protons across the inner membrane. As the protons flow back, <strong>ATP synthase</strong> turns like a rotor and makes ATP
-                      <button type="button" class="cite-chip" data-cite-id="2" aria-label="Inspect Source Citation 2">2</button>.
-                    </p>
-                    <div class="chat-refs-bar">
-                      <span class="chat-refs-pill">References (2)</span>
-                      <span>· Read 3 sources</span>
-                    </div>
+          <!-- Floating 16px-Radius .page-panel -->
+          <div class="pui-page-panel vault-main-panel">
+            <div>
+              <div class="vault-main__topbar">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="pui-btn-group">
+                    <button type="button" class="pui-btn-group__item" aria-label="History Back">‹</button>
+                    <button type="button" class="pui-btn-group__item" aria-label="History Forward">›</button>
                   </div>
+                  <h1 style="margin:0;font-size:17px;font-weight:600;" id="active-vault-heading">My vault</h1>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="pui-btn" id="btn-open-onboarding">
+                    <span style="color:var(--lamp);">✦</span>
+                    <span>Launch 5-Scene Pixel Onboarding</span>
+                  </button>
+                  <button type="button" class="pui-btn pui-btn--primary" id="btn-create-notebook">+ New notebook</button>
                 </div>
               </div>
 
-              <!-- Turn 2 (1:1 from bv-06 & bv-07) -->
-              <div class="chat-turn">
-                <div class="chat-user-bubble">So what happens if there's no oxygen?</div>
-                <div class="chat-ai-row">
-                  <span class="bot-scholar-avatar" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                      <rect x="4" y="7" width="16" height="12" rx="4"/>
-                      <circle cx="9.5" cy="13" r="1.2" fill="currentColor"/>
-                      <circle cx="14.5" cy="13" r="1.2" fill="currentColor"/>
-                      <path d="M12 3v4M8 3h8"/>
-                    </svg>
-                  </span>
-                  <div class="chat-ai-content">
-                    <p class="chat-ai-prose">
-                      Without oxygen, the electron transport chain stalls
-                      <button type="button" class="cite-chip" data-cite-id="3" aria-label="Inspect Source Citation 3">3</button>.
-                      The cell relies on glycolysis and fermentation to regenerate NAD<sup>+</sup>, yielding only <strong>2 ATP</strong> per glucose instead of ~30–32
-                      <button type="button" class="cite-chip" data-cite-id="1" aria-label="Inspect Source Citation 1">1</button>
-                      <button type="button" class="cite-chip" data-cite-id="3" aria-label="Inspect Source Citation 3">3</button>.
-                    </p>
-                    <div class="chat-refs-bar">
-                      <span class="chat-refs-pill">References (2)</span>
-                      <span>· Read 3 sources</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <!-- Pick up where you left off: 3 16:10 Live Workspace Miniatures -->
+              <div style="margin-top:18px;">
+                <h2 class="vault-section-label">Pick up where you left off</h2>
+                <div class="recent-mini-grid">
 
-            </div>
-
-            <!-- @panelui Prompt Composer with @panelui ModelPicker, Attachment Menu & Soundwave Voice Input -->
-            <form class="pui-prompt-wrap" id="chat-prompt-form" aria-label="Panel UI Cited Prompt Composer">
-              <div class="pui-prompt-box">
-                <label for="chat-prompt-input" class="sr-only">Ask your selected sources a question</label>
-                <textarea id="chat-prompt-input" class="pui-prompt-input" rows="2" placeholder="Ask 3 selected sources anything (e.g., Why is brown fat warm via UCP1?)…"></textarea>
-
-                <div class="pui-prompt-toolbar">
-                  <div class="pui-prompt-tools-left">
-
-                    <!-- @panelui ModelPicker -->
-                    <div class="notebook-picker-wrap">
-                      <button type="button" class="pui-tool-chip" id="model-picker-btn" aria-expanded="false" aria-controls="model-picker-menu">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                          <path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/>
-                        </svg>
-                        <span id="active-model-chip-text">Claude Sonnet 4.5</span>
-                        <span aria-hidden="true">▾</span>
-                      </button>
-
-                      <div class="pui-popover-menu pui-popover-menu--up" id="model-picker-menu" role="menu" hidden>
-                        <p class="pui-menu-hd">@panelui/model-picker · BYOK &amp; Local</p>
-                        <button type="button" class="pui-menu-item is-selected" data-pick-model="Claude Sonnet 4.5" data-model-host="Local Vault">
-                          <span>Anthropic · Claude Sonnet 4.5</span>
-                          <span class="pui-menu-item__meta">BYOK</span>
-                        </button>
-                        <button type="button" class="pui-menu-item" data-pick-model="GPT-5.4" data-model-host="OpenAI Key">
-                          <span>OpenAI · GPT-5.4</span>
-                          <span class="pui-menu-item__meta">BYOK</span>
-                        </button>
-                        <button type="button" class="pui-menu-item" data-pick-model="Gemini 3.1 Pro" data-model-host="Google Key">
-                          <span>Google · Gemini 3.1 Pro</span>
-                          <span class="pui-menu-item__meta">1M ctx</span>
-                        </button>
-                        <button type="button" class="pui-menu-item" data-pick-model="Ollama llama3.3:70b" data-model-host="100% Offline">
-                          <span>Ollama Local · llama3.3</span>
-                          <span class="pui-menu-item__meta">Offline</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Attachment Menu -->
-                    <div class="notebook-picker-wrap">
-                      <button type="button" class="pui-tool-chip" id="attach-menu-btn" aria-expanded="false" aria-controls="attach-menu-popover">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                          <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                        </svg>
-                        <span>Attach</span>
-                      </button>
-                      <div class="pui-popover-menu pui-popover-menu--up" id="attach-menu-popover" role="menu" hidden>
-                        <p class="pui-menu-hd">Add Source to Notebook</p>
-                        <button type="button" class="pui-menu-item" data-attach-action="PDF Document">
-                          <span>Local PDF or EPUB</span>
-                          <span class="pui-menu-item__meta">.pdf</span>
-                        </button>
-                        <button type="button" class="pui-menu-item" data-attach-action="Vault Markdown Note">
-                          <span>Link Vault Note</span>
-                          <span class="pui-menu-item__meta">[[note]]</span>
-                        </button>
-                        <button type="button" class="pui-menu-item" data-attach-action="Audio Lecture (Local Whisper)">
-                          <span>Audio Lecture (Whisper)</span>
-                          <span class="pui-menu-item__meta">.m4a</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Grounding Scope Toggle -->
-                    <button type="button" class="pui-tool-chip" id="grounding-toggle-btn" aria-pressed="true">
-                      <span>3 Sources</span>
-                    </button>
-                  </div>
-
-                  <div class="pui-prompt-tools-right">
-                    <!-- @panelui Soundwave Voice Input Toggle -->
-                    <button type="button" class="voice-wave-btn" id="voice-wave-btn" aria-pressed="false" title="Toggle @panelui/soundwave Voice Dictation">
-                      <span class="mini-wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                      <span id="voice-wave-label">Voice</span>
-                    </button>
-
-                    <button type="submit" class="prompt-send-btn" aria-label="Send Cited Prompt">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 19V5M5 12l7-7 7 7"/>
+                  <!-- Miniature 1: Spring scale · Anatomy -->
+                  <button type="button" class="recent-mini-card" data-jump-studio="anatomy">
+                    <div class="recent-mini-screen" style="background:var(--anatomy-page);">
+                      <svg width="86" height="68" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+                        <path d="M50 14 L80 30 L80 62 L50 76 L20 62 L20 30 Z" stroke="#34D399" stroke-width="2" fill="rgba(52,211,153,0.12)"/>
+                        <path d="M20 30 L50 45 L80 30 M50 45 L50 76" stroke="#34D399" stroke-width="1.6"/>
                       </svg>
-                    </button>
-                  </div>
+                    </div>
+                    <div class="recent-mini-foot">
+                      <span class="recent-mini-title">Spring scale</span>
+                      <span class="recent-mini-meta">Anatomy, this minute</span>
+                    </div>
+                  </button>
+
+                  <!-- Miniature 2: How cells make energy · Chat -->
+                  <button type="button" class="recent-mini-card" data-jump-studio="quiz">
+                    <div class="recent-mini-screen" style="padding:10px;align-items:stretch;">
+                      <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%;">
+                        <div style="align-self:flex-end;background:var(--secondary);padding:3px 8px;border-radius:9px;font-size:9.5px;">So what happens if there's no oxygen?</div>
+                        <div style="font-size:9.5px;color:var(--muted-foreground);line-height:1.4;">Without oxygen, the electron transport chain stalls [3]. Glycolysis nets 2 ATP…</div>
+                      </div>
+                    </div>
+                    <div class="recent-mini-foot">
+                      <span class="recent-mini-title">How cells make energy</span>
+                      <span class="recent-mini-meta">Chat, this minute</span>
+                    </div>
+                  </button>
+
+                  <!-- Miniature 3: Exam plan · Note Graph -->
+                  <button type="button" class="recent-mini-card" data-jump-view="notes">
+                    <div class="recent-mini-screen" style="background:var(--graph-canvas);">
+                      <svg width="150" height="76" viewBox="0 0 160 80" aria-hidden="true">
+                        <line x1="80" y1="42" x2="36" y2="22" stroke="#7C8CFF" stroke-width="1.4"/>
+                        <line x1="80" y1="42" x2="128" y2="20" stroke="#7C8CFF" stroke-width="1.4"/>
+                        <line x1="80" y1="42" x2="124" y2="62" stroke="#7C8CFF" stroke-width="1.4"/>
+                        <circle cx="80" cy="42" r="7" fill="none" stroke="#FAFAFA" stroke-width="1.5"/>
+                        <circle cx="80" cy="42" r="3.5" fill="#3B82F6"/>
+                        <circle cx="36" cy="22" r="3.5" fill="#34D6FF"/>
+                        <circle cx="128" cy="20" r="3.5" fill="#34D6FF"/>
+                        <circle cx="124" cy="62" r="3.5" fill="#34D6FF"/>
+                      </svg>
+                    </div>
+                    <div class="recent-mini-foot">
+                      <span class="recent-mini-title">Exam plan</span>
+                      <span class="recent-mini-meta">Note, this minute</span>
+                    </div>
+                  </button>
+
                 </div>
               </div>
-            </form>
+
+              <!-- Notebooks and folders: 5 Tactile 4:3 Frosted-Glass Tabbed Folders (bv-08) -->
+              <div style="margin-top:22px;">
+                <h2 class="vault-section-label">Notebooks and folders</h2>
+                <div class="vault-folders-row" id="vault-folders-row">
+
+                  <!-- 1. Biology 201 (Green) -->
+                  <button type="button" class="vault-tile" data-jump-studio="quiz">
+                    <div class="vault-frame">
+                      <span class="vault-sheet vault-sheet--1"></span>
+                      <span class="vault-sheet vault-sheet--2"></span>
+                      <span class="vault-sheet vault-sheet--3"></span>
+                      <div class="vault-pocket vault-pocket--green">
+                        <span class="vault-fmt-badges">
+                          <span class="vault-fmt-chip">M↓</span>
+                          <span class="vault-fmt-chip vault-fmt-chip--pdf">PDF</span>
+                        </span>
+                        <span class="vault-fmt-chip vault-fmt-chip--bare">▤</span>
+                      </div>
+                    </div>
+                    <span class="vault-tile__title">Biology 201</span>
+                    <span class="vault-tile__sub">2 items</span>
+                  </button>
+
+                  <!-- 2. Forces and springs (Blue) -->
+                  <button type="button" class="vault-tile" data-jump-studio="anatomy">
+                    <div class="vault-frame">
+                      <span class="vault-sheet vault-sheet--1"></span>
+                      <span class="vault-sheet vault-sheet--2"></span>
+                      <div class="vault-pocket vault-pocket--blue">
+                        <span class="vault-fmt-badges">
+                          <span class="vault-fmt-chip vault-fmt-chip--word">W</span>
+                        </span>
+                        <span class="vault-fmt-chip vault-fmt-chip--bare">⬡</span>
+                      </div>
+                    </div>
+                    <span class="vault-tile__title">Forces and springs</span>
+                    <span class="vault-tile__sub">1 source</span>
+                  </button>
+
+                  <!-- 3. Learning Rust (Amber) -->
+                  <button type="button" class="vault-tile" data-jump-studio="compare">
+                    <div class="vault-frame">
+                      <span class="vault-sheet vault-sheet--1"></span>
+                      <span class="vault-sheet vault-sheet--2"></span>
+                      <div class="vault-pocket vault-pocket--amber">
+                        <span class="vault-fmt-badges">
+                          <span class="vault-fmt-chip vault-fmt-chip--bare">🌐</span>
+                        </span>
+                        <span class="vault-fmt-chip vault-fmt-chip--bare mono">&lt;&gt;</span>
+                      </div>
+                    </div>
+                    <span class="vault-tile__title">Learning Rust</span>
+                    <span class="vault-tile__sub">1 source</span>
+                  </button>
+
+                  <!-- 4. The First World War (Coral-Rose) -->
+                  <button type="button" class="vault-tile" data-jump-studio="report">
+                    <div class="vault-frame">
+                      <span class="vault-sheet vault-sheet--1"></span>
+                      <span class="vault-sheet vault-sheet--2"></span>
+                      <div class="vault-pocket vault-pocket--rose">
+                        <span class="vault-fmt-badges">
+                          <span class="vault-fmt-chip vault-fmt-chip--bare" style="font-family:serif;font-weight:700;">T</span>
+                        </span>
+                        <span class="vault-fmt-chip vault-fmt-chip--bare">▤</span>
+                      </div>
+                    </div>
+                    <span class="vault-tile__title">The First World War</span>
+                    <span class="vault-tile__sub">1 source</span>
+                  </button>
+
+                  <!-- 5. Film photography (Violet) -->
+                  <button type="button" class="vault-tile" data-jump-studio="whiteboard">
+                    <div class="vault-frame">
+                      <div class="vault-pocket vault-pocket--violet">
+                        <span class="vault-fmt-badges"></span>
+                        <span class="vault-fmt-chip vault-fmt-chip--bare">◉</span>
+                      </div>
+                    </div>
+                    <span class="vault-tile__title">Film photography</span>
+                    <span class="vault-tile__sub">No sources yet</span>
+                  </button>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="vault-breadcrumb-bar">
+              <span>🗂 <span id="vault-foot-name">My vault</span></span>
+              <span class="tabular-nums" id="vault-foot-count">5 items</span>
+            </div>
           </div>
-
-          <!-- RIGHT PANE: Highlighted PDF Source Passage Drawer -->
-          <aside class="source-drawer-panel" id="source-drawer-panel" aria-label="Cited PDF Source Passage Drawer">
-            <div class="studio-dock__header">
-              <div>
-                <h2 class="studio-dock__title">Source Passage</h2>
-                <p class="studio-dock__sub">Click any <code class="nd-inline-code">[1]</code> <code class="nd-inline-code">[2]</code> <code class="nd-inline-code">[3]</code> badge to verify lines.</p>
-              </div>
-              <span class="pui-seg-count tabular-nums" id="active-cite-pill">[1]</span>
-            </div>
-
-            <div class="source-tabs-list" role="listbox" aria-label="3 Notebook Sources">
-              <button type="button" class="source-file-item is-active" data-cite-id="1" role="option" aria-selected="true">
-                <span class="source-pdf-tag">PDF 1</span>
-                <span class="source-file-item__meta">
-                  <span class="source-file-item__title">Campbell Biology — Ch. 9 Respiration.pdf</span>
-                  <span class="source-file-item__sub">Page 168 · Citric Acid Cycle</span>
-                </span>
-              </button>
-
-              <button type="button" class="source-file-item" data-cite-id="2" role="option" aria-selected="false">
-                <span class="source-pdf-tag">PDF 2</span>
-                <span class="source-file-item__meta">
-                  <span class="source-file-item__title">Lehninger Biochemistry — Oxidative Phosphorylation.pdf</span>
-                  <span class="source-file-item__sub">Page 714 · F₁F₀ ATP Synthase Rotor</span>
-                </span>
-              </button>
-
-              <button type="button" class="source-file-item" data-cite-id="3" role="option" aria-selected="false">
-                <span class="source-pdf-tag">PDF 3</span>
-                <span class="source-file-item__meta">
-                  <span class="source-file-item__title">Alberts Molecular Biology of the Cell — Ch. 14.pdf</span>
-                  <span class="source-file-item__sub">Page 769 · Terminal Electron Acceptor</span>
-                </span>
-              </button>
-            </div>
-
-            <div class="passage-highlight-card" id="passage-highlight-card" aria-live="polite">
-              <div class="passage-card__loc">
-                <span id="passage-loc-title">[1] Chapter 9, page 168</span>
-                <span class="mono" id="passage-loc-confidence">Exact span · 99.4%</span>
-              </div>
-              <blockquote class="passage-card__quote" id="passage-quote-html">
-                “Acetyl-CoA enters the mitochondrial matrix where <mark>the citric acid (Krebs) cycle oxidizes organic fuel, loading high-energy electrons onto three NADH and one FADH₂</mark> per turn while releasing two CO₂ molecules.”
-              </blockquote>
-              <div class="artifact-controls-row">
-                <button type="button" class="pui-btn" id="btn-copy-citation">Copy Quote + BibTeX</button>
-                <button type="button" class="pui-btn" id="btn-cite-to-note">Save to Vault Note →</button>
-              </div>
-            </div>
-          </aside>
 
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         VIEW 2 · NOTES, GRAPH & @kloq SCHEDULE
+         SCREEN 02 · ALL 14 STUDIO TOOLS + CITED CHAT + MODELPICKER & USAGE
+         ================================================================== -->
+    <section class="bv-view-panel" id="view-studio" role="tabpanel" aria-labelledby="tab-btn-studio" hidden>
+      <div class="panelui-app-window">
+
+        <!-- 3-Zone Workspace TopBar -->
+        <div class="app-topbar">
+          <div class="app-topbar__left">
+            <div class="pui-btn-group">
+              <button type="button" class="pui-btn-group__item" data-jump-view="settings">⚙ Settings</button>
+              <button type="button" class="pui-btn-group__item" id="btn-cycle-studio-tool">+ Create</button>
+            </div>
+            <button type="button" class="pui-btn" style="height:28px;" data-jump-view="home">← My vault</button>
+          </div>
+
+          <div class="app-topbar__center">
+            <div class="notebook-picker-wrap">
+              <button type="button" class="pui-btn" id="notebook-picker-btn" aria-expanded="false" aria-controls="notebook-picker-menu" style="font-weight:600;">
+                <span style="color:var(--info);">✦</span>
+                <span id="active-notebook-label">How cells make energy</span>
+                <span>▾</span>
+              </button>
+              <div class="pui-popover-menu" id="notebook-picker-menu" role="menu" hidden>
+                <p class="pui-menu-hd">Active Vault Notebooks</p>
+                <button type="button" class="pui-menu-item is-selected" data-pick-notebook="How cells make energy">
+                  <span>How cells make energy</span><span class="pui-menu-item__meta">3 PDFs</span>
+                </button>
+                <button type="button" class="pui-menu-item" data-pick-notebook="Forces and springs">
+                  <span>Forces and springs</span><span class="pui-menu-item__meta">Anatomy</span>
+                </button>
+                <button type="button" class="pui-menu-item" data-pick-notebook="Biology 201 Exam Plan">
+                  <span>Biology 201 Exam Plan</span><span class="pui-menu-item__meta">5 Notes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-topbar__right">
+            <div class="pui-segmented" role="group" aria-label="Workspace Layout Mode">
+              <button type="button" class="pui-seg-btn is-active" data-studio-pane="split">Chat + Studio</button>
+              <button type="button" class="pui-seg-btn" data-studio-pane="sources">Sources <span class="pui-seg-count">3</span></button>
+              <button type="button" class="pui-seg-btn" data-studio-pane="focus">Full Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio14-layout">
+
+          <!-- LEFT: All 14 Registered Studio Tools Grid (src/studio/tools.ts) -->
+          <aside class="studio-dock-panel" aria-label="All 14 Registered Studio Tools">
+            <div>
+              <h2 class="studio-dock__title">Studio · All 14 Tools</h2>
+              <p class="studio-dock__sub">Click any tool to mount its interactive viewer.</p>
+            </div>
+
+            <div class="studio-tools-grid" role="listbox" aria-label="14 Studio Tools">
+              <button type="button" class="studio-tool-btn" data-studio-tool="audio" role="option" aria-selected="false">
+                <span class="tool-ic--emerald">ılı</span><span class="studio-tool-btn__label">Audio Overview</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="report" role="option" aria-selected="false">
+                <span class="tool-ic--sky">▤</span><span class="studio-tool-btn__label">Report</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="flashcards" role="option" aria-selected="false">
+                <span class="tool-ic--amber">❐</span><span class="studio-tool-btn__label">Flashcards</span>
+              </button>
+              <button type="button" class="studio-tool-btn is-active" data-studio-tool="quiz" role="option" aria-selected="true">
+                <span class="tool-ic--emerald">?</span><span class="studio-tool-btn__label">Quiz</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="mindmap" role="option" aria-selected="false">
+                <span class="tool-ic--violet">☍</span><span class="studio-tool-btn__label">Mind map</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="datatable" role="option" aria-selected="false">
+                <span class="tool-ic--sky">⊞</span><span class="studio-tool-btn__label">Data table</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="compare" role="option" aria-selected="false">
+                <span class="tool-ic--amber">⇄</span><span class="studio-tool-btn__label">Compare</span><span class="studio-new-pill">New</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="anatomy" role="option" aria-selected="false">
+                <span class="tool-ic--emerald">⬡</span><span class="studio-tool-btn__label">Anatomy</span><span class="studio-new-pill">New</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="slides" role="option" aria-selected="false">
+                <span class="tool-ic--amber">▭</span><span class="studio-tool-btn__label">Slide deck</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="infographic" role="option" aria-selected="false">
+                <span class="tool-ic--violet">▥</span><span class="studio-tool-btn__label">Infographic</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="artifact" role="option" aria-selected="false">
+                <span class="tool-ic--emerald">⌘</span><span class="studio-tool-btn__label">Artifact</span><span class="studio-new-pill">New</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="whiteboard" role="option" aria-selected="false">
+                <span class="tool-ic--ink">✎</span><span class="studio-tool-btn__label">Whiteboard</span><span class="studio-new-pill">New</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="canvas" role="option" aria-selected="false">
+                <span class="tool-ic--violet">◫</span><span class="studio-tool-btn__label">Canvas</span><span class="studio-new-pill">New</span>
+              </button>
+              <button type="button" class="studio-tool-btn" data-studio-tool="notes" role="option" aria-selected="false">
+                <span class="tool-ic--sky">≡</span><span class="studio-tool-btn__label">Notes</span><span class="studio-new-pill">New</span>
+              </button>
+            </div>
+
+            <div style="padding:10px;border-radius:11px;background:var(--secondary);font-size:11.5px;color:var(--muted-foreground);">
+              <strong style="color:var(--foreground);">Storybook Ground Rule:</strong> Learning tools (<code class="nd-inline-code">Quiz #E3E0FF</code>, <code class="nd-inline-code">Flashcards #CFEBFF</code>) lock crisp <code class="nd-inline-code">.theme-light</code> pads even in Dark Mode; <code class="nd-inline-code">Anatomy</code> &amp; <code class="nd-inline-code">Whiteboard</code> adapt dynamically!
+            </div>
+          </aside>
+
+          <!-- RIGHT MAIN STACK: Full-Fidelity Active Studio Tool Stage + Cited Chat & Source Drawer -->
+          <div class="studio14-main-col">
+
+            <!-- Active Studio Tool Interactive Stage -->
+            <div class="studio-hero-viewer" id="studio-hero-viewer" aria-live="polite">
+              <div class="viewer-toolbar">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong id="viewer-tool-title" style="font-size:14.5px;">Cellular respiration quiz</strong>
+                  <span class="mono" style="font-size:11.5px;color:var(--muted-foreground);" id="viewer-tool-sub">3 sources · llama3.2:3b · this minute</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="pui-btn" id="btn-annotate-in-wb" title="1-click cross-tool rasterize to Whiteboard">✎ Annotate in Whiteboard</button>
+                  <button type="button" class="pui-btn" id="btn-export-studio">↓ Download</button>
+                </div>
+              </div>
+
+              <div id="studio-viewer-mount">
+                <!-- Hydrated cleanly by dashboard.js across all 14 tools -->
+              </div>
+            </div>
+
+            <!-- Cited AI Chat + ComposerModelPicker + 16px Usage Ring + Source Passage Drawer -->
+            <div class="chat-and-sources-split" id="chat-and-sources-split">
+
+              <div class="chat-center-panel">
+                <div class="chat-stream" id="chat-stream" aria-label="Cited Notebook Conversation">
+                  <div class="chat-turn">
+                    <div class="chat-user-bubble">How do mitochondria make most of a cell's ATP?</div>
+                    <div class="chat-ai-row">
+                      <span class="bot-scholar-avatar" aria-hidden="true">🤖</span>
+                      <div style="flex:1;min-width:0;">
+                        <p class="chat-ai-prose">
+                          The Krebs cycle loads electrons onto NADH and FADH<sub>2</sub>
+                          <button type="button" class="cite-chip is-active" data-cite-id="1">1</button>.
+                          The respiratory chain uses that energy to pump protons across the inner membrane. As the protons flow back, <strong>ATP synthase</strong> turns like a rotor and makes ATP
+                          <button type="button" class="cite-chip" data-cite-id="2">2</button>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="chat-turn">
+                    <div class="chat-user-bubble">So what happens if there's no oxygen?</div>
+                    <div class="chat-ai-row">
+                      <span class="bot-scholar-avatar" aria-hidden="true">🤖</span>
+                      <div style="flex:1;min-width:0;">
+                        <p class="chat-ai-prose">
+                          Without oxygen, the electron transport chain stalls
+                          <button type="button" class="cite-chip" data-cite-id="3">3</button>.
+                          The cell relies on glycolysis and fermentation to regenerate NAD<sup>+</sup>, yielding only <strong>2 ATP</strong> per glucose instead of ~30–32
+                          <button type="button" class="cite-chip" data-cite-id="1">1</button>
+                          <button type="button" class="cite-chip" data-cite-id="3">3</button>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Panel Prompt Composer + ComposerModelPicker (Effort + ⌥S) + 16px Context Usage Ring (bv-09) -->
+                <form class="pui-prompt-wrap" id="chat-prompt-form">
+                  <div class="pui-prompt-box">
+                    <label for="chat-prompt-input" class="sr-only">Ask about your sources</label>
+                    <textarea id="chat-prompt-input" class="pui-prompt-input" rows="1" placeholder="Ask about your sources…"></textarea>
+
+                    <div class="pui-prompt-toolbar">
+                      <div class="pui-prompt-tools-left">
+                        <button type="button" class="pui-tool-chip" id="btn-add-source-quick" title="4-Tab AddSourceDialog">+ Source</button>
+
+                        <button type="button" class="pui-tool-chip" id="grounding-toggle-btn" aria-pressed="true">Sources · 3</button>
+
+                        <!-- @panelui ComposerModelPicker with Effort selector & ⌥S Favorite (bv-09) -->
+                        <div class="notebook-picker-wrap">
+                          <button type="button" class="pui-tool-chip" id="model-picker-btn" aria-expanded="false" aria-controls="model-picker-menu">
+                            <span style="color:var(--warning);">★</span>
+                            <span id="active-model-chip-text">llama3.2:3b</span>
+                            <span style="color:var(--success);font-size:11px;" id="active-effort-label">Default</span>
+                            <span>▴</span>
+                          </button>
+
+                          <div class="pui-popover-menu pui-popover-menu--up" id="model-picker-menu" role="menu" hidden style="min-width:290px;">
+                            <p class="pui-menu-hd">ComposerModelPicker · ⌥S Star · ⌥1..4</p>
+                            <button type="button" class="pui-menu-item is-selected" data-pick-model="llama3.2:3b" data-model-host="Ollama Local">
+                              <span>★ llama3.2:3b · Ollama</span><span class="pui-menu-item__meta">⌥1</span>
+                            </button>
+                            <button type="button" class="pui-menu-item" data-pick-model="Claude Sonnet 4.5" data-model-host="Anthropic">
+                              <span>Claude Sonnet 4.5</span><span class="pui-menu-item__meta">⌥2</span>
+                            </button>
+                            <button type="button" class="pui-menu-item" data-pick-model="GPT-5" data-model-host="OpenAI">
+                              <span>GPT-5</span><span class="pui-menu-item__meta">⌥3</span>
+                            </button>
+                            <button type="button" class="pui-menu-item" data-pick-model="Gemini 3.1 Pro" data-model-host="Google">
+                              <span>Gemini 3.1 Pro</span><span class="pui-menu-item__meta">⌥4</span>
+                            </button>
+                            <div style="border-top:1px solid var(--border);margin:6px 0;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;">
+                              <span class="mono" style="font-size:10.5px;color:var(--muted-foreground);padding-left:6px;">Effort:</span>
+                              <div class="pui-segmented">
+                                <button type="button" class="pui-seg-btn" data-set-effort="Low" style="height:22px;padding:0 6px;font-size:10.5px;">Low</button>
+                                <button type="button" class="pui-seg-btn is-active" data-set-effort="Default" style="height:22px;padding:0 6px;font-size:10.5px;">Med</button>
+                                <button type="button" class="pui-seg-btn" data-set-effort="High" style="height:22px;padding:0 6px;font-size:10.5px;">High</button>
+                                <button type="button" class="pui-seg-btn" data-set-effort="Max" style="height:22px;padding:0 6px;font-size:10.5px;">Max</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- 16px SVG Context Usage Ring (<70% --info, 70-90% --warning, >=90% --destructive) -->
+                        <button type="button" class="usage-ring-btn" id="usage-ring-btn" title="Click to cycle context window usage threshold">
+                          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                            <circle cx="8" cy="8" r="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+                            <circle id="usage-ring-arc" cx="8" cy="8" r="6" fill="none" stroke="var(--info)" stroke-width="2" stroke-dasharray="15.8 37.7" stroke-linecap="round" transform="rotate(-90 8 8)"/>
+                          </svg>
+                          <span class="tabular-nums" id="usage-ring-pct">42%</span>
+                        </button>
+                      </div>
+
+                      <div class="pui-prompt-tools-right">
+                        <button type="button" class="pui-tool-chip" id="voice-wave-btn" aria-pressed="false">🎙 Whisper</button>
+                        <button type="submit" class="prompt-send-btn" aria-label="Send Prompt">↑</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Bidirectional Cited PDF Source Passage Drawer -->
+              <aside class="source-drawer-panel" id="source-drawer-panel" aria-label="Cited PDF Source Drawer">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <strong style="font-size:13.5px;">Cited Sources (3)</strong>
+                  <span class="pui-seg-count" id="active-cite-pill">[1]</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <button type="button" class="source-file-item is-active" data-cite-id="1">
+                    <span class="source-pdf-tag">PDF 1</span>
+                    <span style="min-width:0;flex:1;"><span class="source-file-item__title">Campbell Biology Ch. 9.pdf</span></span>
+                  </button>
+                  <button type="button" class="source-file-item" data-cite-id="2">
+                    <span class="source-pdf-tag">PDF 2</span>
+                    <span style="min-width:0;flex:1;"><span class="source-file-item__title">Lehninger ATP Synthase.pdf</span></span>
+                  </button>
+                  <button type="button" class="source-file-item" data-cite-id="3">
+                    <span class="source-pdf-tag">PDF 3</span>
+                    <span style="min-width:0;flex:1;"><span class="source-file-item__title">Alberts Cell Ch. 14.pdf</span></span>
+                  </button>
+                </div>
+
+                <div class="passage-highlight-card">
+                  <div class="mono" style="font-size:11px;font-weight:600;margin-bottom:6px;" id="passage-loc-title">[1] Chapter 9, page 168</div>
+                  <div id="passage-quote-html">
+                    “Acetyl-CoA enters the matrix where <mark>the Krebs cycle loads high-energy electrons onto three NADH and one FADH₂</mark> per turn.”
+                  </div>
+                </div>
+              </aside>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 03 · INFINITE SPATIAL OBSIDIAN JSON CANVAS (.canvas)
+         ================================================================== -->
+    <section class="bv-view-panel" id="view-canvas" role="tabpanel" aria-labelledby="tab-btn-canvas" hidden>
+      <div class="panelui-app-window">
+        <div class="app-topbar">
+          <div class="app-topbar__left">
+            <strong style="font-size:14.5px;padding-left:6px;">◫ Bioenergetics Synthesis.canvas</strong>
+            <span class="pui-seg-count">Obsidian JSON Canvas 1.0</span>
+          </div>
+          <div class="app-topbar__right">
+            <button type="button" class="pui-btn" id="btn-add-canvas-node">+ Add Card</button>
+            <div class="pui-btn-group">
+              <button type="button" class="pui-btn-group__item" data-canvas-zoom="-0.1">−</button>
+              <button type="button" class="pui-btn-group__item tabular-nums" id="canvas-zoom-lbl">100%</button>
+              <button type="button" class="pui-btn-group__item" data-canvas-zoom="0.1">+</button>
+            </div>
+            <button type="button" class="pui-btn" id="btn-export-canvas-json">Export .canvas</button>
+          </div>
+        </div>
+
+        <div class="spatial-canvas-stage" id="spatial-canvas-stage">
+          <div class="spatial-canvas-viewport" id="spatial-canvas-viewport">
+            <div class="spatial-group-region">
+              <span class="spatial-group-tag">GROUP · Aerobic ATP Pipeline (Drag any card!)</span>
+            </div>
+
+            <svg class="spatial-edges-svg" id="spatial-edges-svg" aria-hidden="true"></svg>
+
+            <div class="spatial-node-card is-selected" data-canvas-node="n1" data-tone="green" style="left:48px;top:86px;">
+              <div class="mono" style="font-size:10px;color:var(--success);margin-bottom:4px;">VAULT NOTE · .MD</div>
+              <strong style="font-size:13.5px;">[[Cellular respiration]]</strong>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted-foreground);">Glycolysis splits glucose (2 ATP) and feeds pyruvate into the mitochondrial matrix.</p>
+            </div>
+
+            <div class="spatial-node-card" data-canvas-node="n2" data-tone="blue" style="left:352px;top:76px;">
+              <div class="mono" style="font-size:10px;color:var(--info);margin-bottom:4px;">PDF EXCERPT [2] · P. 714</div>
+              <strong style="font-size:13.5px;">F₁F₀ ATP Synthase Rotor</strong>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted-foreground);">Proton motive force spins the c-ring at ~300 ATP/sec across cristae folds.</p>
+            </div>
+
+            <div class="spatial-node-card" data-canvas-node="n3" data-tone="amber" style="left:668px;top:96px;">
+              <div class="mono" style="font-size:10px;color:var(--warning);margin-bottom:4px;">ANATOMY 3D · CAD</div>
+              <strong style="font-size:13.5px;">Mechanical Torque Analogy</strong>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted-foreground);">Elastic &amp; electrochemical restoring forces convert potential energy into motion.</p>
+            </div>
+
+            <div class="spatial-node-card" data-canvas-node="n4" data-tone="violet" style="left:210px;top:300px;">
+              <div class="mono" style="font-size:10px;color:var(--chart-5);margin-bottom:4px;">CITED CHAT SYNTHESIS</div>
+              <strong style="font-size:13.5px;">Anaerobic O₂ Stall [3]</strong>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted-foreground);">Without terminal O₂ at Complex IV, fermentation recycles NAD⁺ for 2 ATP net.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 04 · NOTES, CLASSIC/CONSTELLATION GRAPH & @kloq CALENDAR
          ================================================================== -->
     <section class="bv-view-panel" id="view-notes" role="tabpanel" aria-labelledby="tab-btn-notes" hidden>
       <div class="panelui-app-window">
         <div class="notes-workspace-grid">
 
-          <!-- LEFT: Frosted Glass Vault Folders + File Tree -->
-          <aside class="vault-tree-panel" aria-label="Frosted Glass Vault Folders and Note Tree">
+          <!-- Left Vault Note List -->
+          <aside class="vault-tree-panel" aria-label="Vault Notes Tree">
             <div>
-              <h2 class="studio-dock__title">Local Vaults</h2>
-              <p class="studio-dock__sub">Frosted glass pockets with spring paper sheets.</p>
+              <h2 class="studio-dock__title">Obsidian Vault (.md)</h2>
+              <p class="studio-dock__sub">Plain local Markdown + YAML frontmatter.</p>
             </div>
 
-            <!-- 3 Frosted Glass Vault Folders -->
-            <div class="frosted-folders-grid" role="group" aria-label="Vault Folders">
-              <button type="button" class="vault-folder-card" data-vault-filter="biology">
-                <span class="vault-folder-pocket" aria-hidden="true">
-                  <span class="vault-folder-sheet"></span>
-                  <span class="vault-folder-glass vault-folder-glass--bio"></span>
-                </span>
-                <span class="vault-folder-name">Biology 101</span>
-              </button>
-
-              <button type="button" class="vault-folder-card is-active" data-vault-filter="engineering">
-                <span class="vault-folder-pocket" aria-hidden="true">
-                  <span class="vault-folder-sheet"></span>
-                  <span class="vault-folder-glass vault-folder-glass--eng"></span>
-                </span>
-                <span class="vault-folder-name">Product Engineering</span>
-              </button>
-
-              <button type="button" class="vault-folder-card" data-vault-filter="skills">
-                <span class="vault-folder-pocket" aria-hidden="true">
-                  <span class="vault-folder-sheet"></span>
-                  <span class="vault-folder-glass vault-folder-glass--skills"></span>
-                </span>
-                <span class="vault-folder-name">Agent Skills</span>
-              </button>
+            <div class="pui-segmented">
+              <button type="button" class="pui-seg-btn is-active" data-vault-filter="all">All (6)</button>
+              <button type="button" class="pui-seg-btn" data-vault-filter="engineering">Eng</button>
+              <button type="button" class="pui-seg-btn" data-vault-filter="biology">Bio</button>
             </div>
 
-            <div class="artifact-stage__top">
-              <span class="artifact-stage__kicker" id="vault-tree-heading">ALL VAULT NOTES (6)</span>
-              <button type="button" class="pui-seg-count" data-vault-filter="all" title="Show all vault notes">All</button>
-            </div>
-
-            <div class="vault-note-list" id="vault-note-list" role="listbox" aria-label="Markdown Notes">
-              <button type="button" class="vault-note-row is-active" data-note-id="shipping-fridays" data-note-vault="engineering" role="option" aria-selected="true">
-                <span>Shipping on Fridays</span>
-                <span class="pui-menu-item__meta">4 links</span>
+            <div style="display:flex;flex-direction:column;gap:3px;" id="vault-note-list">
+              <button type="button" class="vault-note-row is-active" data-note-id="shipping-fridays" data-note-vault="engineering">
+                <span>Shipping on Fridays</span><span class="pui-menu-item__meta">4</span>
               </button>
-              <button type="button" class="vault-note-row" data-note-id="release-checklist" data-note-vault="engineering" role="option" aria-selected="false">
-                <span>Release checklist</span>
-                <span class="pui-menu-item__meta">3 links</span>
+              <button type="button" class="vault-note-row" data-note-id="release-checklist" data-note-vault="engineering">
+                <span>Release checklist</span><span class="pui-menu-item__meta">3</span>
               </button>
-              <button type="button" class="vault-note-row" data-note-id="november-outage" data-note-vault="engineering" role="option" aria-selected="false">
-                <span>November outage</span>
-                <span class="pui-menu-item__meta">2 links</span>
+              <button type="button" class="vault-note-row" data-note-id="november-outage" data-note-vault="engineering">
+                <span>November outage</span><span class="pui-menu-item__meta">2</span>
               </button>
-              <button type="button" class="vault-note-row" data-note-id="cellular-respiration" data-note-vault="biology" role="option" aria-selected="false">
-                <span>Cellular respiration</span>
-                <span class="pui-menu-item__meta">5 links</span>
+              <button type="button" class="vault-note-row" data-note-id="cellular-respiration" data-note-vault="biology">
+                <span>Cellular respiration</span><span class="pui-menu-item__meta">5</span>
               </button>
-              <button type="button" class="vault-note-row" data-note-id="krebs-cycle" data-note-vault="biology" role="option" aria-selected="false">
-                <span>Krebs cycle</span>
-                <span class="pui-menu-item__meta">3 links</span>
+              <button type="button" class="vault-note-row" data-note-id="krebs-cycle" data-note-vault="biology">
+                <span>Krebs cycle</span><span class="pui-menu-item__meta">3</span>
               </button>
-              <button type="button" class="vault-note-row" data-note-id="mcp-sync-skill" data-note-vault="skills" role="option" aria-selected="false">
-                <span>MCP vault sync skill</span>
-                <span class="pui-menu-item__meta">SKILL</span>
+              <button type="button" class="vault-note-row" data-note-id="mcp-sync-skill" data-note-vault="skills">
+                <span>MCP vault sync skill</span><span class="pui-menu-item__meta">SKILL</span>
               </button>
             </div>
           </aside>
 
-          <!-- CENTER: Live Markdown Editor with [[Wiki-Link]] Chips & Backlinks -->
+          <!-- Center CodeMirror-Style Live-Preview Markdown Editor -->
           <article class="note-editor-panel" aria-label="Markdown Note Editor">
-            <div class="note-meta-header">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="note-author-chip" id="note-author-chip">✦ By Claude</span>
-                <span class="mono" style="font-size:12px;color:var(--muted-foreground);" id="note-filepath">Product Engineering / Shipping on Fridays.md</span>
-              </div>
-              <span class="mono" style="font-size:11.5px;color:var(--success);">● Saved locally · SQLite</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <span class="pui-seg-count" id="note-author-chip">✦ By Claude</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted-foreground);" id="note-filepath">Product Engineering / Shipping on Fridays.md</span>
             </div>
 
             <h2 class="note-doc-title" id="note-doc-title">Shipping on Fridays</h2>
 
-            <div class="note-markdown-body" id="note-markdown-body">
-              <p>
-                After the <button type="button" class="wikilink-chip" data-goto-note="november-outage">[[November outage]]</button>, we agreed not to run schema migrations on <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[the database]]</button> after Thursday 16:00 UTC unless two engineers are paired on rollback duty.
-              </p>
-              <p>
-                Small UI and documentation patches can still ship on Friday morning once the <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button> is verified by our local <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button>.
-              </p>
-            </div>
+            <div class="note-markdown-body" id="note-markdown-body"></div>
 
-            <!-- Interactive [[Wiki-Link]] Autocomplete Bar -->
             <div class="wikilink-composer-bar">
-              <span class="mono" style="font-size:12px;color:var(--info);">[[</span>
-              <label for="wikilink-live-input" class="sr-only">Type to insert a wiki-link</label>
-              <input type="text" id="wikilink-live-input" class="wikilink-input" placeholder="Type [[Kre or pick a note to append a live [[wiki-link]]…" autocomplete="off">
+              <span class="mono" style="color:var(--wikilink-ink);">[[</span>
+              <label for="wikilink-live-input" class="sr-only">Insert wiki-link</label>
+              <input type="text" id="wikilink-live-input" class="wikilink-input" placeholder="Type [[Kre to autocomplete a live [[wiki-link]]…" autocomplete="off">
               <button type="button" class="pui-btn" id="btn-insert-wikilink">+ Link</button>
-              <div class="pui-popover-menu pui-popover-menu--up" id="wikilink-suggest-menu" role="listbox" hidden></div>
+              <div class="pui-popover-menu pui-popover-menu--up" id="wikilink-suggest-menu" hidden></div>
             </div>
 
-            <!-- Backlinks & Multi-Agent Provenance -->
-            <div class="note-backlinks-box">
-              <div>
-                <p class="pui-menu-hd" style="padding-left:0;">Linked Backlinks (<span id="backlink-count">3</span>)</p>
-                <div style="display:flex;flex-direction:column;gap:6px;" id="note-backlinks-list">
-                  <button type="button" class="backlink-card" data-goto-note="release-checklist">
-                    <div class="backlink-card__title">Release checklist</div>
-                    <div class="backlink-card__sub">“…enforces the [[Shipping on Fridays]] cutoff…”</div>
-                  </button>
-                  <button type="button" class="backlink-card" data-goto-note="november-outage">
-                    <div class="backlink-card__title">November outage</div>
-                    <div class="backlink-card__sub">“…led directly to [[Shipping on Fridays]]…”</div>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <p class="pui-menu-hd" style="padding-left:0;">Today in this vault</p>
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  <div class="backlink-card">
-                    <div class="backlink-card__title">Claude Code · MCP</div>
-                    <div class="backlink-card__sub">Read 3 notes, proposed 1 edit to Release checklist</div>
-                  </div>
-                  <div class="backlink-card">
-                    <div class="backlink-card__title">Juniper Bot · @kloq</div>
-                    <div class="backlink-card__sub">Scheduled 2 spaced-repetition &amp; Thu cutoff runs</div>
-                  </div>
-                </div>
-              </div>
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);">
+              <p class="pui-menu-hd" style="padding-left:0;">Linked Backlinks (<span id="backlink-count">3</span>)</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;" id="note-backlinks-list"></div>
             </div>
           </article>
 
-          <!-- RIGHT SPLIT PANE: Toggle between Force-Directed Vault Graph & @kloq Calendar -->
-          <aside class="graph-kloq-panel" aria-label="Force-Directed Vault Graph and @kloq Schedule Calendar">
-            <div class="studio-dock__header">
-              <div class="pui-segmented" role="tablist" aria-label="Right Knowledge Pane Switcher">
-                <button type="button" class="pui-seg-btn is-active" role="tab" aria-selected="true" data-right-tab="graph" id="btn-tab-graph">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <circle cx="6" cy="6" r="2.5"/>
-                    <circle cx="18" cy="8" r="2.5"/>
-                    <circle cx="11" cy="18" r="2.5"/>
-                    <path d="m8.2 7 7.3 1M7.3 8.2l2.6 7.5M16.5 10.2l-4 5.7"/>
-                  </svg>
-                  <span>Force Graph</span>
-                </button>
-                <button type="button" class="pui-seg-btn" role="tab" aria-selected="false" data-right-tab="kloq" id="btn-tab-kloq">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
-                    <path d="M8 3v4M16 3v4M3.5 9.5h17"/>
-                  </svg>
-                  <span>@kloq Schedule</span>
-                </button>
+          <!-- Right Split Pane: Classic | Constellation d3-force Graph & @kloq Calendar + NL Automations -->
+          <aside class="graph-kloq-panel" aria-label="Force Graph, @kloq Schedule &amp; Automations">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <div class="pui-segmented">
+                <button type="button" class="pui-seg-btn is-active" data-right-tab="graph" id="btn-tab-graph">Force Graph</button>
+                <button type="button" class="pui-seg-btn" data-right-tab="kloq" id="btn-tab-kloq">@kloq &amp; Auto</button>
               </div>
-              <button type="button" class="pui-btn" id="btn-reheat-graph" title="Re-run force layout">Re-layout</button>
+
+              <!-- Classic vs Constellation Graph Look Picker -->
+              <div class="pui-segmented" id="graph-look-switcher">
+                <button type="button" class="pui-seg-btn is-active" data-graph-look="classic">Classic</button>
+                <button type="button" class="pui-seg-btn" data-graph-look="constellation">Constellation ★</button>
+              </div>
             </div>
 
-            <!-- TAB A: Interactive Force-Directed Vault Graph -->
             <div id="pane-force-graph">
               <div class="vault-graph-stage">
-                <div class="artifact-stage__top">
-                  <span class="artifact-stage__kicker">D3-FORCE TOPOLOGY · CLICK NODE</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <span class="mono" style="font-size:10.5px;color:var(--muted-foreground);" id="graph-mode-caption">CLASSIC D3-FORCE · #7C8CFF</span>
                   <span class="mono" style="font-size:11px;color:var(--info);" id="graph-selected-label">Shipping on Fridays</span>
                 </div>
-                <svg class="vault-graph-svg" id="vault-graph-svg" viewBox="0 0 340 300" role="img" aria-label="Interactive Force-Directed Vault Knowledge Graph"></svg>
+                <svg class="vault-graph-svg" id="vault-graph-svg" viewBox="0 0 340 270" role="img" aria-label="Vault Knowledge Graph"></svg>
               </div>
-              <p class="studio-dock__sub" style="margin-top:10px;">
-                Nodes use <code class="nd-inline-code">paint-order: stroke</code> halos so labels stay razor-crisp over <code class="nd-inline-code">1.5px</code> links. Click any node to open the note and highlight 1-hop neighbors.
-              </p>
             </div>
 
-            <!-- TAB B: @kloq (coss.com/kloq) Schedule & Spaced-Repetition / Bot Automation Calendar -->
-            <div class="kloq-calendar" id="pane-kloq-calendar" hidden>
-              <div class="kloq-cal-header">
-                <div>
-                  <div class="kloq-cal-title" id="kloq-month-label">January 2027</div>
-                  <div class="mono" style="font-size:11px;color:var(--muted-foreground);">@kloq registry · Hugeicons 1.5px</div>
-                </div>
+            <div id="pane-kloq-calendar" hidden style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong style="font-size:13px;" id="kloq-month-label">January 2027 · @kloq</strong>
                 <div class="pui-btn-group">
-                  <button type="button" class="pui-btn-group__item" id="kloq-prev-month" aria-label="Previous Month">‹</button>
+                  <button type="button" class="pui-btn-group__item" id="kloq-prev-month">‹</button>
                   <button type="button" class="pui-btn-group__item" id="kloq-today-btn">Today</button>
-                  <button type="button" class="pui-btn-group__item" id="kloq-next-month" aria-label="Next Month">›</button>
+                  <button type="button" class="pui-btn-group__item" id="kloq-next-month">›</button>
                 </div>
               </div>
 
-              <div class="kloq-grid" id="kloq-grid" role="grid" aria-label="kloq Monthly Schedule Grid">
-                <!-- Populated cleanly by dashboard.js -->
-              </div>
+              <div class="kloq-grid" id="kloq-grid" data-kloq-root></div>
 
-              <div class="artifact-stage__top">
-                <span class="artifact-stage__kicker" id="kloq-day-heading">SCHEDULED RUNS · JAN 15</span>
-                <button type="button" class="pui-btn" id="btn-add-kloq-run">+ Bot Sync</button>
-              </div>
+              <!-- Natural-Language Automation Drafter -->
+              <form id="nl-automation-form" style="display:flex;gap:6px;">
+                <label for="nl-auto-input" class="sr-only">Draft automation in plain English</label>
+                <input type="text" id="nl-auto-input" class="pui-btn" style="flex:1;min-width:0;cursor:text;" value="Every Friday 5pm make a Biology 201 quiz">
+                <button type="submit" class="pui-btn pui-btn--primary">Draft</button>
+              </form>
 
-              <div class="kloq-agenda-list" id="kloq-agenda-list">
-                <!-- Populated cleanly by dashboard.js -->
-              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;" id="kloq-agenda-list"></div>
             </div>
           </aside>
 
@@ -811,301 +792,362 @@
     </section>
 
     <!-- ==================================================================
-         VIEW 3 · MCP AGENTS, BOTS & PLUGINS (CREATOR MODE)
+         SCREEN 05 · BOTS ROSTER, APPEARANCE CUSTOMIZER, APPROVALS & MCP (BV-14)
          ================================================================== -->
-    <section class="bv-view-panel" id="view-mcp" role="tabpanel" aria-labelledby="tab-btn-mcp" hidden>
-      <!-- Live MCP Server Telemetry Header -->
-      <div class="mcp-top-banner">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="status-dot" aria-hidden="true"></span>
-          <strong class="mono" style="font-size:13px;">stdio://better-vault mcp · 14 tools active</strong>
-          <span class="pui-seg-count">v0.15.0 · Local SQLite</span>
-        </div>
+    <section class="bv-view-panel" id="view-bots" role="tabpanel" aria-labelledby="tab-btn-bots" hidden>
+      <div class="panelui-app-window">
+        <div class="bots-dual-panels">
 
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="pui-btn mono" id="btn-copy-mcp-cli" style="font-size:11.5px;">
-            <span>claude mcp add better-vault</span>
-            <span>⎘</span>
-          </button>
-          <div style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;">
-            <span>Creator Mode Sandbox</span>
-            <button type="button" class="pui-switch" id="creator-mode-switch" role="switch" aria-checked="true" aria-label="Toggle Creator Mode Strict Approval"></button>
-          </div>
-        </div>
-      </div>
+          <!-- Left Sibling .page-panel: BotRoster + Interactive 12-Color / Pose / Accessory Customizer -->
+          <aside class="pui-page-panel" style="padding:15px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:15px;">Bots</strong>
+              <span class="pui-seg-count">5 personas</span>
+            </div>
 
-      <!-- Top Split: Interactive MCP Human-Approval Queue + Connected Agent Audit Log -->
-      <div class="mcp-grid-top">
+            <div class="bot-featured-pair">
+              <button type="button" class="bot-hero-tile is-active" data-pick-bot="Juniper" data-bot-color="#10B981" data-bot-hat="beanie">
+                <span style="font-size:24px;">🟢</span>
+                <strong style="font-size:12.5px;">Juniper</strong>
+                <span style="font-size:10.5px;color:var(--muted-foreground);">Study planner</span>
+              </button>
+              <button type="button" class="bot-hero-tile" data-pick-bot="Atlas" data-bot-color="#3B82F6" data-bot-hat="cap">
+                <span style="font-size:24px;">🔵</span>
+                <strong style="font-size:12.5px;">Atlas</strong>
+                <span style="font-size:10.5px;color:var(--muted-foreground);">Exam analyst</span>
+              </button>
+            </div>
 
-        <!-- Interactive MCP Human-Approval Queue -->
-        <div class="mcp-panel-card">
-          <div class="studio-dock__header">
+            <!-- Interactive 400x400 Robot Rig Customizer (Color Ramp + Pose + Head Accessory) -->
+            <div class="bot-customizer-well">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="mono" style="font-size:10.5px;color:var(--muted-foreground);">BOT LOOK CUSTOMIZER</span>
+                <span class="mono" style="font-size:10.5px;color:var(--info);" id="bot-pose-readout">waiting</span>
+              </div>
+
+              <div id="bot-avatar-stage" style="height:124px;border-radius:12px;background:var(--secondary);display:grid;place-items:center;"></div>
+
+              <div style="display:flex;gap:5px;justify-content:center;" aria-label="Bot Color Ramps">
+                <button type="button" class="accent-dot is-active" style="background:#10B981;" data-bot-paint="#10B981" aria-label="Green Bot Paint"></button>
+                <button type="button" class="accent-dot" style="background:#3B82F6;" data-bot-paint="#3B82F6" aria-label="Blue Bot Paint"></button>
+                <button type="button" class="accent-dot" style="background:#8B5CF6;" data-bot-paint="#8B5CF6" aria-label="Violet Bot Paint"></button>
+                <button type="button" class="accent-dot" style="background:#F59E0B;" data-bot-paint="#F59E0B" aria-label="Amber Bot Paint"></button>
+                <button type="button" class="accent-dot" style="background:#F43F5E;" data-bot-paint="#F43F5E" aria-label="Rose Bot Paint"></button>
+                <button type="button" class="accent-dot" style="background:#14B8A6;" data-bot-paint="#14B8A6" aria-label="Teal Bot Paint"></button>
+              </div>
+
+              <div class="pui-segmented" style="justify-content:center;">
+                <button type="button" class="pui-seg-btn" data-bot-pose="idle">Idle</button>
+                <button type="button" class="pui-seg-btn" data-bot-pose="thinking">Think</button>
+                <button type="button" class="pui-seg-btn is-active" data-bot-pose="waiting">Wave</button>
+                <button type="button" class="pui-seg-btn" data-bot-pose="happy">Cheer</button>
+              </div>
+
+              <div class="pui-segmented" style="justify-content:center;">
+                <button type="button" class="pui-seg-btn is-active" data-bot-acc="beanie">Beanie</button>
+                <button type="button" class="pui-seg-btn" data-bot-acc="cap">Grad Cap</button>
+                <button type="button" class="pui-seg-btn" data-bot-acc="chef">Chef</button>
+                <button type="button" class="pui-seg-btn" data-bot-acc="phones">Headset</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center Sibling .page-panel: Multi-Bot Handoff Thread & <ApprovalCard /> Gates (bv-14) -->
+          <div class="pui-page-panel" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
-              <h2 class="studio-dock__title">MCP Human-Approval Queue</h2>
-              <p class="studio-dock__sub">Reads stay local; mutations pause until you approve the exact diff.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);">
+                <div>
+                  <strong style="font-size:14.5px;" id="active-bot-thread-name">Juniper</strong>
+                  <span style="font-size:12px;color:var(--muted-foreground);margin-left:6px;">Study planner · Handoff w/ Atlas</span>
+                </div>
+                <button type="button" class="pui-btn" id="btn-reset-approvals">Reset 3 Approvals</button>
+              </div>
+
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+                <div class="chat-user-bubble">My biology exam is on Monday. Can you find time to revise this week?</div>
+                <div style="font-size:13px;line-height:1.55;padding:10px 12px;border-radius:12px;background:var(--secondary);">
+                  Thursday afternoon is free. I'd put one block on each stage of cellular respiration, and I've <strong>Asked Atlas</strong> which ideas are most likely to come up.
+                </div>
+
+                <!-- Interactive Write-Gate Approval Queue -->
+                <div style="display:flex;flex-direction:column;gap:8px;" id="approval-queue-list" aria-live="polite"></div>
+              </div>
             </div>
-            <button type="button" class="pui-btn" id="btn-reset-approvals">Reset 3 Proposals</button>
+
+            <div style="padding:8px 11px;border-radius:10px;background:var(--secondary);font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground);">
+              Scope: Notebooks (read), Notes (write · ask first), Calendar (write · ask first), Skills
+            </div>
           </div>
 
-          <div class="approval-queue-list" id="approval-queue-list" aria-live="polite">
-            <!-- Populated by dashboard.js: write_note, create_flashcards, install_plugin -->
-          </div>
+          <!-- Right Panel: Desktop Loopback 127.0.0.1 MCP Server & Granular Write Switches -->
+          <aside class="pui-page-panel" style="padding:15px;display:flex;flex-direction:column;gap:11px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:14px;">Loopback MCP Server</strong>
+              <span class="status-dot"></span>
+            </div>
+            <div class="mono" style="font-size:11.5px;color:var(--muted-foreground);">http://127.0.0.1:4318/mcp · Bearer auth</div>
+
+            <div class="mcp-perm-row">
+              <strong>Master Read-Only Lock</strong>
+              <button type="button" class="pui-switch" id="mcp-readonly-master" role="switch" aria-checked="false" aria-label="Master Read-Only Lock"></button>
+            </div>
+
+            <div class="mcp-switches-grid" id="mcp-granular-switches">
+              <div class="mcp-perm-row"><span>Notes</span><button type="button" class="pui-switch" role="switch" aria-checked="true" data-mcp-perm="Notes"></button></div>
+              <div class="mcp-perm-row"><span>Notebooks</span><button type="button" class="pui-switch" role="switch" aria-checked="true" data-mcp-perm="Notebooks"></button></div>
+              <div class="mcp-perm-row"><span>Sources</span><button type="button" class="pui-switch" role="switch" aria-checked="true" data-mcp-perm="Sources"></button></div>
+              <div class="mcp-perm-row"><span>Calendar</span><button type="button" class="pui-switch" role="switch" aria-checked="true" data-mcp-perm="Calendar"></button></div>
+              <div class="mcp-perm-row"><span>Skills</span><button type="button" class="pui-switch" role="switch" aria-checked="false" data-mcp-perm="Skills"></button></div>
+              <div class="mcp-perm-row"><span>Plugins</span><button type="button" class="pui-switch" role="switch" aria-checked="false" data-mcp-perm="Plugins"></button></div>
+            </div>
+
+            <div class="pui-segmented" id="mcp-client-tabs">
+              <button type="button" class="pui-seg-btn is-active" data-mcp-client="Claude Code">Claude Code</button>
+              <button type="button" class="pui-seg-btn" data-mcp-client="Cursor">Cursor</button>
+              <button type="button" class="pui-seg-btn" data-mcp-client="Codex">Codex</button>
+            </div>
+
+            <button type="button" class="pui-btn mono" id="btn-copy-mcp-cli" style="font-size:11px;justify-content:space-between;">
+              <span id="mcp-cli-preview" style="overflow:hidden;text-overflow:ellipsis;">claude mcp add better-vault</span>
+              <span>⎘</span>
+            </button>
+          </aside>
+
         </div>
 
-        <!-- Connected Agent Audit Log (Claude Code, Cursor, Codex, Juniper) -->
-        <div class="mcp-panel-card">
-          <div class="studio-dock__header">
+        <!-- Sandboxed Opaque-Origin (/plugin-host.html) Plugin Directory -->
+        <div class="pui-page-panel" style="margin-top:10px;padding:15px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <div>
-              <h2 class="studio-dock__title">Connected Agent Audit Log</h2>
-              <p class="studio-dock__sub">Live JSON-RPC stdio trace across your coding &amp; vault bots.</p>
+              <strong style="font-size:14.5px;">Opaque-Origin Plugin Sandbox (<code class="nd-inline-code">/plugin-host.html</code>)</strong>
+              <span style="font-size:12px;color:var(--muted-foreground);margin-left:8px;">connect-src 'none' · Creator Mode disabled by default</span>
             </div>
-            <span class="pui-seg-count tabular-nums" id="audit-count-pill">8 events</span>
-          </div>
-
-          <div class="pui-segmented" role="group" aria-label="Filter Audit Log by Agent" style="align-self:flex-start;flex-wrap:wrap;">
-            <button type="button" class="pui-seg-btn is-active" data-agent-filter="all">All (4)</button>
-            <button type="button" class="pui-seg-btn" data-agent-filter="claude">Claude Code</button>
-            <button type="button" class="pui-seg-btn" data-agent-filter="cursor">Cursor</button>
-            <button type="button" class="pui-seg-btn" data-agent-filter="codex">Codex</button>
-            <button type="button" class="pui-seg-btn" data-agent-filter="juniper">Juniper</button>
-          </div>
-
-          <div class="mcp-audit-log" id="mcp-audit-log" aria-label="MCP Tool Invocation Stream">
-            <!-- Populated by dashboard.js -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Filterable Sandboxed Plugin Directory -->
-      <div class="mcp-panel-card">
-        <div class="plugin-filter-bar">
-          <div>
-            <h2 class="studio-dock__title">Sandboxed Plugin Directory</h2>
-            <p class="studio-dock__sub">Plugins arrive disabled or scoped by default; each declares exact capabilities.</p>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div class="pui-segmented" role="group" aria-label="Filter Plugins by Category">
-              <button type="button" class="pui-seg-btn is-active" data-plugin-cat="all">All</button>
-              <button type="button" class="pui-seg-btn" data-plugin-cat="sync">Sync &amp; Import</button>
-              <button type="button" class="pui-seg-btn" data-plugin-cat="study">Citations &amp; Study</button>
-              <button type="button" class="pui-seg-btn" data-plugin-cat="canvas">Canvas &amp; Voice</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div class="pui-segmented">
+                <button type="button" class="pui-seg-btn is-active" data-plugin-cat="all">All (6)</button>
+                <button type="button" class="pui-seg-btn" data-plugin-cat="sync">Sync</button>
+                <button type="button" class="pui-seg-btn" data-plugin-cat="study">Study</button>
+                <button type="button" class="pui-seg-btn" data-plugin-cat="canvas">Canvas &amp; Voice</button>
+              </div>
+              <label for="plugin-search-input" class="sr-only">Filter plugins</label>
+              <input type="search" id="plugin-search-input" class="pui-btn" style="cursor:text;" placeholder="Filter plugins…">
             </div>
-
-            <label for="plugin-search-input" class="sr-only">Filter plugins</label>
-            <input type="search" id="plugin-search-input" class="pui-btn" style="cursor:text;min-width:175px;" placeholder="Filter 6+ plugins…">
           </div>
-        </div>
-
-        <div class="plugin-cards-grid" id="plugin-cards-grid">
-          <!-- Populated by dashboard.js: Readwise, Zotero BibTeX, Obsidian Importer, Anki Sync, Excalidraw Canvas, Local Whisper -->
+          <div class="plugin-cards-grid" id="plugin-cards-grid"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         VIEW 4 · FUMADOCS SHELL (DARK & LIGHT 1:1 REPLICA OF BV-06 & BV-07)
+         SCREEN 06 · 20 AI PROVIDERS (OLLAMA READY) & APPEARANCE SHEET (BV-15)
+         ================================================================== -->
+    <section class="bv-view-panel" id="view-settings" role="tabpanel" aria-labelledby="tab-btn-settings" hidden>
+      <div class="panelui-app-window">
+        <div class="settings-two-col">
+
+          <!-- Left Column: Authentic 20-Provider BYOK & Local Sheet (bv-15) -->
+          <div class="providers-sheet-card">
+            <div>
+              <h2 style="margin:0;font-size:17px;font-weight:600;">AI providers</h2>
+              <p class="studio-dock__sub" style="margin-top:4px;">
+                Add a key, sign in with ChatGPT or use a local model. Keys stay in this browser and are only sent to reach the provider.
+              </p>
+            </div>
+
+            <label for="provider-search-input" class="sr-only">Search 20 AI providers</label>
+            <input type="search" id="provider-search-input" class="pui-btn" style="width:100%;justify-content:flex-start;cursor:text;" placeholder="⌕ Search 20 providers (Ollama, Anthropic, OpenAI, OpenCode, Gemini…)">
+
+            <!-- Active Selected Provider Inline Key / Local Endpoint Drawer -->
+            <div id="provider-config-drawer" style="padding:12px;border-radius:12px;background:var(--secondary);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong id="cfg-provider-name" style="font-size:13.5px;">Ollama (Local Server)</strong>
+                <span class="mono" style="font-size:11px;color:var(--success);" id="cfg-provider-status">● Ready · 127.0.0.1:11434</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <label for="cfg-provider-key" class="sr-only">API Key or Local Endpoint</label>
+                <input type="text" id="cfg-provider-key" class="pui-btn mono" style="flex:1;min-width:160px;cursor:text;font-size:11.5px;" value="http://127.0.0.1:11434 (32,768 contextChars)">
+                <button type="button" class="pui-btn pui-btn--primary" id="btn-save-provider-key">Enable / Test</button>
+              </div>
+            </div>
+
+            <div class="provider-list" id="provider-list" role="listbox" aria-label="20 AI Providers"></div>
+          </div>
+
+          <!-- Right Column: Appearance, Custom Fonts, Cloud Storage & #E3E0FF Credits Card -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="providers-sheet-card">
+              <h2 style="margin:0;font-size:16px;font-weight:600;">Appearance &amp; Reading Fonts</h2>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:13px;">Color Mode</span>
+                <div class="pui-segmented">
+                  <button type="button" class="pui-seg-btn is-active" data-set-theme="dark">Dark #0A0A0A</button>
+                  <button type="button" class="pui-seg-btn" data-set-theme="light">Light #FFFFFF</button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:13px;">Interface &amp; Reading Font</span>
+                <div class="pui-segmented">
+                  <button type="button" class="pui-seg-btn is-active" data-font-pick="geist">Geist Sans</button>
+                  <button type="button" class="pui-seg-btn" data-font-pick="serif">Paper Serif</button>
+                  <button type="button" class="pui-seg-btn" data-font-pick="mono">Geist Mono</button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:13px;">Storage Backends</span>
+                <span class="mono" style="font-size:11.5px;color:var(--success);">Local SQLite · Google Drive · S3 · R2</span>
+              </div>
+            </div>
+
+            <!-- Storybook Lavender Subscription & Credits Header Card -->
+            <div style="border-radius:20px;overflow:hidden;border:1px solid var(--border);background:var(--card);">
+              <div style="background:var(--pad);color:var(--on-pad);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                  <div class="mono" style="font-size:11px;font-weight:600;">BETTER VAULT AI · OPTIONAL</div>
+                  <div class="tabular-nums" style="font-size:34px;font-weight:800;line-height:1;">1,250 <span style="font-size:14px;font-weight:600;">credits</span></div>
+                </div>
+                <span style="padding:5px 10px;border-radius:99px;background:#FFFFFF;font-weight:700;font-size:12px;">Pro · $4.99/mo</span>
+              </div>
+              <div style="padding:14px 18px;font-size:12.5px;color:var(--muted-foreground);">
+                Notebooks, notes, and BYOK API keys never sync to Better-Vault servers. Managed credits are optional for zero-key cloud models &amp; 20 GB device sync.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 07 · FUMADOCS SHELL (DARK & LIGHT 1:1 REPLICA)
          ================================================================== -->
     <section class="bv-view-panel" id="view-docs" role="tabpanel" aria-labelledby="tab-btn-docs" hidden>
       <div class="fumadocs-shell">
 
-        <!-- Fumadocs 56px Top #nd-subnav -->
         <div class="nd-subnav">
           <a href="#docs-top" class="nd-brand">
             <span class="suite-switcher__nib-badge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path d="M4.5 16.5C5.6 11 9.5 7.5 15 7.5c2.2 0 3.8.6 5.2 1.8l-2.3 1.4c.7 1.4.6 3.5-.8 5.1-2 2.3-5.9 2.7-12.6.7Z" fill="currentColor"/>
-              </svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 16.5C5.6 11 9.5 7.5 15 7.5c2.2 0 3.8.6 5.2 1.8l-2.3 1.4c.7 1.4.6 3.5-.8 5.1-2 2.3-5.9 2.7-12.6.7Z" fill="currentColor"/></svg>
             </span>
             <span>better-vault</span>
           </a>
 
-          <button type="button" class="nd-search-pill" data-open-cmd aria-label="Search Documentation (Command K)">
-            <span style="display:inline-flex;align-items:center;gap:7px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7.5"/>
-                <path d="m20 20-3.6-3.6"/>
-              </svg>
-              <span>Search</span>
-            </span>
-            <span style="display:inline-flex;gap:3px;">
-              <kbd class="kbd-chip">⌘</kbd>
-              <kbd class="kbd-chip">K</kbd>
-            </span>
+          <button type="button" class="nd-search-pill" data-open-cmd>
+            <span>⌕ Search</span>
+            <span><kbd class="kbd-chip">⌘</kbd> <kbd class="kbd-chip">K</kbd></span>
           </button>
 
-          <div style="display:flex;align-items:center;gap:14px;">
-            <nav class="nd-top-links" aria-label="Fumadocs Top Links">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <nav class="nd-top-links" aria-label="Fumadocs Navigation">
               <a href="#docs-top" class="is-current">Docs</a>
               <a href="./inspiration-landing.html">Pricing</a>
-              <a href="#docs-mcp">MCP</a>
+              <a href="#view-bots" data-jump-view="bots">MCP</a>
               <a href="./inspiration-landing.html">Download</a>
-              <a href="#view-mcp" data-jump-view="mcp">Plugins</a>
-              <span class="tabular-nums" style="display:inline-flex;align-items:center;gap:4px;color:var(--foreground);">★ 172</span>
+              <span class="tabular-nums" style="color:var(--foreground);">★ 172</span>
             </nav>
-
-            <div class="theme-toggle-pill" role="group" aria-label="Fumadocs Theme Switcher">
-              <button type="button" class="theme-btn" data-set-theme="light" title="Switch Docs to Light Mode (#FFFFFF)">☀</button>
-              <button type="button" class="theme-btn is-active" data-set-theme="dark" title="Switch Docs to Dark Mode (#0A0A0A)">☾</button>
+            <div class="theme-toggle-pill">
+              <button type="button" class="theme-btn" data-set-theme="light">☀</button>
+              <button type="button" class="theme-btn is-active" data-set-theme="dark">☾</button>
             </div>
           </div>
         </div>
 
-        <!-- Mobile Collapsible Docs Navigation (<details>) -->
         <details class="nd-mobile-nav-details">
-          <summary>☰ Documentation Menu — What is better-vault?</summary>
-          <div style="padding:8px 14px 14px;display:flex;flex-direction:column;gap:4px;">
+          <summary>☰ Docs Menu — What is better-vault? &amp; All 14 Studio Tools</summary>
+          <div style="padding:8px 14px 12px;display:flex;flex-direction:column;gap:4px;">
             <a href="#docs-top" class="nd-sidebar-link" data-active="true">What is better-vault?</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link">Providers and models</a>
-            <a href="#docs-mcp" class="nd-sidebar-link">Skills and MCP for AI agents</a>
-            <a href="#docs-diff" class="nd-sidebar-link">Creator mode &amp; Studio</a>
+            <a href="#docs-capabilities" class="nd-sidebar-link">All 14 Studio Tools</a>
+            <a href="#docs-mcp" class="nd-sidebar-link">Skills and MCP (mcp.json)</a>
           </div>
         </details>
 
-        <!-- 3-Column fumadocs-ui/layouts/notebook Architecture -->
         <div class="nd-notebook-layout">
-
-          <!-- Column 1: #nd-sidebar (268px, #101010 Dark / #FAFAFA Light) -->
           <aside id="nd-sidebar" aria-label="Fumadocs Sidebar">
             <p class="nd-sidebar-group">Get started</p>
             <a href="#docs-top" class="nd-sidebar-link" data-docs-nav="docs-top" data-active="true">What is better-vault?</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Get started</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Desktop app</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Providers and models</a>
-            <a href="#docs-diff" class="nd-sidebar-link" data-docs-nav="docs-diff">Storage</a>
-            <a href="#docs-diff" class="nd-sidebar-link" data-docs-nav="docs-diff">Privacy and your data</a>
+            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Providers and models (20)</a>
+            <a href="#docs-diff" class="nd-sidebar-link" data-docs-nav="docs-diff">Storage &amp; SQLite</a>
 
             <p class="nd-sidebar-group">Using better-vault</p>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Notebooks &amp; Sources</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Chat and citations</a>
-            <a href="#docs-capabilities" class="nd-sidebar-link" data-docs-nav="docs-capabilities">Notes, links and graph</a>
+            <a href="#view-home" class="nd-sidebar-link" data-jump-view="home">Notebooks &amp; Frosted Folders</a>
+            <a href="#view-notes" class="nd-sidebar-link" data-jump-view="notes">Notes, links and graph</a>
+            <a href="#view-bots" class="nd-sidebar-link" data-jump-view="bots">Bots &amp; @kloq Automations</a>
             <a href="#docs-mcp" class="nd-sidebar-link" data-docs-nav="docs-mcp">Skills and MCP for AI agents</a>
-            <a href="#docs-mcp" class="nd-sidebar-link" data-docs-nav="docs-mcp">
-              <span>Plugins</span>
-              <span aria-hidden="true">›</span>
-            </a>
-            <a href="#docs-mcp" class="nd-sidebar-link" data-docs-nav="docs-mcp">Creator mode</a>
+            <a href="#view-bots" class="nd-sidebar-link" data-jump-view="bots">Creator mode</a>
 
-            <p class="nd-sidebar-group">Studio</p>
-            <a href="#docs-screenshot" class="nd-sidebar-link" data-docs-nav="docs-screenshot">Studio</a>
+            <p class="nd-sidebar-group">Studio (14 Tools)</p>
+            <a href="#view-studio" class="nd-sidebar-link" data-jump-studio="audio">Audio Overview</a>
+            <a href="#view-studio" class="nd-sidebar-link" data-jump-studio="quiz">Quiz &amp; Flashcards</a>
+            <a href="#view-studio" class="nd-sidebar-link" data-jump-studio="anatomy">Anatomy (3D CAD)</a>
+            <a href="#view-studio" class="nd-sidebar-link" data-jump-studio="whiteboard">Whiteboard &amp; Canvas</a>
           </aside>
 
-          <!-- Column 2: Central MDX Article -->
           <article class="nd-article" id="docs-top">
             <h1>What is better-vault?</h1>
             <p class="nd-lead">
               An open-source, bring-your-own-model alternative to Google NotebookLM that keeps your notebooks on your own device, in the browser or the desktop app.
             </p>
 
-            <!-- Working Copy Markdown + Open ▾ Pills -->
             <div class="nd-llm-actions">
               <button type="button" class="pui-btn" id="btn-copy-docs-md">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <rect x="9" y="9" width="12" height="12" rx="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                <span id="copy-docs-md-label">Copy Markdown</span>
+                <span id="copy-docs-md-label">⎘ Copy Markdown</span>
               </button>
-
               <div class="notebook-picker-wrap">
                 <button type="button" class="pui-btn" id="docs-open-btn" aria-expanded="false" aria-controls="docs-open-menu">
-                  <span>Open</span>
-                  <span aria-hidden="true">▾</span>
+                  <span>Open</span><span>▾</span>
                 </button>
                 <div class="pui-popover-menu" id="docs-open-menu" role="menu" hidden>
-                  <button type="button" class="pui-menu-item" data-jump-view="studio">
-                    <span>Launch Interactive Studio</span>
-                    <span class="pui-menu-item__meta">View 01</span>
-                  </button>
-                  <button type="button" class="pui-menu-item" data-jump-view="mcp">
-                    <span>Open MCP Approval Queue</span>
-                    <span class="pui-menu-item__meta">View 03</span>
-                  </button>
-                  <button type="button" class="pui-menu-item" id="btn-copy-llms-txt">
-                    <span>Copy /llms.txt Prompt Summary</span>
-                    <span class="pui-menu-item__meta">MDX</span>
-                  </button>
+                  <button type="button" class="pui-menu-item" data-jump-view="home"><span>01 · Open Vault Home</span></button>
+                  <button type="button" class="pui-menu-item" data-jump-view="studio"><span>02 · Open 14-Tool Studio</span></button>
+                  <button type="button" class="pui-menu-item" id="btn-copy-llms-txt"><span>Copy /llms.txt Summary</span></button>
                 </div>
               </div>
             </div>
 
             <div class="nd-prose">
               <p>
-                better-vault is a free, open-source alternative to Google NotebookLM (now called Gemini Notebook) that runs on the AI model you choose.
-              </p>
-              <p>
-                You add sources such as PDFs, web pages and notes to a notebook. You can then ask questions and get answers that cite the passages they came from, or turn the sources into reports, flashcards, quizzes, mind maps, slide decks and more.
-              </p>
-              <p>
-                It works with your own OpenAI, Anthropic, Google, OpenRouter, Mistral or xAI API key, among others, or with a local model through Ollama or LM Studio. Everything you make stays on your device: in your browser when you use the web app, or in a file on your computer when you use the <a href="./inspiration-landing.html">desktop app</a>. You need no account; an optional <a href="./inspiration-landing.html">subscription</a> adds Better Vault AI, so you can ask without a key, cloud storage and skills that sync across devices.
+                better-vault is a free, open-source alternative to Google NotebookLM that runs on any of <strong>20 AI providers</strong> — including local <code class="nd-inline-code">Ollama</code> and <code class="nd-inline-code">LM Studio</code> models with zero cloud traffic.
               </p>
 
-              <!-- Concentric 14px -> 10px Framed <Screenshot> Studio Preview (Auto-Switches Dark & Light!) -->
-              <figure class="nd-screenshot-frame" id="docs-screenshot" aria-label="Dual-Theme Studio App Screenshot Frame">
+              <!-- Concentric 14px -> 10px Dual-Theme <Screenshot> Frame -->
+              <figure class="nd-screenshot-frame" id="docs-screenshot">
                 <div class="nd-screenshot-inner">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted-foreground);flex-wrap:wrap;">
-                    <span style="font-weight:600;color:var(--foreground);">✦ How cells make energy ▾</span>
-                    <div style="display:inline-flex;align-items:center;gap:6px;">
-                      <span class="nd-inline-code" style="font-size:10.5px;">Chat · Sources 3 · Studio</span>
-                      <button type="button" class="pui-btn" data-jump-view="studio" style="height:24px;font-size:11px;padding:0 8px;">Interactive View ↗</button>
-                    </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;flex-wrap:wrap;">
+                    <strong>✦ How cells make energy ▾</strong>
+                    <button type="button" class="pui-btn" data-jump-view="studio" style="height:24px;font-size:11px;padding:0 8px;">Launch All 14 Tools ↗</button>
                   </div>
-
                   <div class="nd-shot-grid">
                     <div class="nd-shot-studio">
-                      <div style="font-size:12px;font-weight:600;color:var(--foreground);">Studio</div>
-                      <div style="font-size:10px;color:var(--muted-foreground);margin-top:1px;">Turn your selected sources into study material.</div>
+                      <div style="font-size:12px;font-weight:600;">Studio (14)</div>
                       <div class="nd-shot-tools">
-                        <span class="nd-shot-pill"><i class="tool-ic--emerald">●</i> Audio Overview</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--sky">●</i> Reports</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--amber">●</i> Flashcards</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--teal">●</i> Quiz</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--violet">●</i> Mind map</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--cyan">●</i> Data table</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--emerald">●</i> Anatomy</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--orange">●</i> Slide deck</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--indigo">●</i> Infographic</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--slate">●</i> Whiteboard</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--violet">●</i> Canvas</span>
-                        <span class="nd-shot-pill"><i class="tool-ic--sky">●</i> Notes</span>
+                        <span class="nd-shot-pill">● Audio Overview</span>
+                        <span class="nd-shot-pill">● Report</span>
+                        <span class="nd-shot-pill">● Flashcards</span>
+                        <span class="nd-shot-pill">● Quiz</span>
+                        <span class="nd-shot-pill">● Mind map</span>
+                        <span class="nd-shot-pill">● Data table</span>
+                        <span class="nd-shot-pill">● Compare</span>
+                        <span class="nd-shot-pill">● Anatomy 3D</span>
+                        <span class="nd-shot-pill">● Slide deck</span>
+                        <span class="nd-shot-pill">● Whiteboard</span>
                       </div>
                     </div>
-
-                    <div style="background:var(--panel);border:1px solid var(--panel-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;">
-                      <div style="align-self:flex-end;background:var(--secondary);padding:5px 10px;border-radius:12px 12px 4px 12px;font-size:11px;">
-                        How do mitochondria make most of a cell's ATP?
-                      </div>
-                      <div style="font-size:11.5px;line-height:1.55;color:var(--foreground);">
-                        The Krebs cycle loads electrons onto NADH and FADH₂ <span class="nd-inline-code" style="font-size:10px;">1</span>. The respiratory chain uses that energy to pump protons across the inner membrane. As the protons flow back, <strong>ATP synthase</strong> turns like a rotor and makes ATP <span class="nd-inline-code" style="font-size:10px;">2</span>.
-                      </div>
-                      <div style="align-self:flex-end;background:var(--secondary);padding:5px 10px;border-radius:12px 12px 4px 12px;font-size:11px;">
-                        So what happens if there's no oxygen?
-                      </div>
-                      <div style="font-size:11.5px;line-height:1.55;color:var(--muted-foreground);">
-                        Without oxygen, the electron transport chain stalls <span class="nd-inline-code" style="font-size:10px;">3</span>. The cell relies on glycolysis and fermentation…
-                      </div>
+                    <div style="background:var(--panel);border:1px solid var(--panel-line);border-radius:12px;padding:12px;font-size:11.5px;line-height:1.55;">
+                      <div style="background:var(--secondary);padding:5px 10px;border-radius:10px;margin-bottom:8px;">How do mitochondria make most of a cell's ATP?</div>
+                      The Krebs cycle loads electrons onto NADH and FADH₂ <code class="nd-inline-code">1</code>. As protons flow back, <strong>ATP synthase</strong> turns like a rotor and makes ATP <code class="nd-inline-code">2</code>.
                     </div>
                   </div>
                 </div>
               </figure>
 
-              <h2 id="docs-capabilities" data-toc-section>
-                <span>What can you do with it?</span>
-                <a href="#docs-capabilities" class="nd-anchor-btn" aria-label="Anchor to What can you do with it">#</a>
-              </h2>
+              <h2 id="docs-capabilities" data-toc-section>All 14 Studio tools &amp; Frame-vs-Panel architecture</h2>
               <p>
-                Every workspace combines grounded <strong>Cited Chat</strong>, a 12-tool <strong>Studio</strong> (Audio Overview, Reports, Flashcards, Quiz, Mind map, Data table, isometric 3D Anatomy, Slide deck, Infographic, Whiteboard, Canvas, and Notes), an Obsidian-compatible <code class="nd-inline-code">[[wiki-link]]</code> Markdown vault, and the <code class="nd-inline-code">@kloq</code> spaced-repetition &amp; bot schedule calendar.
+                Fumadocs imports <code class="nd-inline-code">fumadocs-ui/css/shadcn.css</code> directly onto Panel UI's perceptual zero-chroma OKLCH tokens (<code class="nd-inline-code">#0A0A0A</code> Dark / <code class="nd-inline-code">#FFFFFF</code> Light), while playful learning stages (<code class="nd-inline-code">Quiz #E3E0FF</code>, <code class="nd-inline-code">Flashcards #CFEBFF</code>) preserve crisp <code class="nd-inline-code">.theme-light</code> pastel pads.
               </p>
 
-              <h2 id="docs-mcp" data-toc-section>
-                <span>Skills and MCP for AI agents</span>
-                <a href="#docs-mcp" class="nd-anchor-btn" aria-label="Anchor to Skills and MCP for AI agents">#</a>
-              </h2>
-              <p>
-                Connect <a href="#view-mcp" data-jump-view="mcp">Claude Code, Cursor, Codex, or your own agents</a> to your local vault over standard MCP stdio. Reads execute locally in single-digit milliseconds; write and plugin actions queue for explicit human approval in Creator Mode:
-              </p>
-
-              <!-- 13px Geist Mono Shiki Syntax-Highlighted mcp.json Code Block -->
+              <h2 id="docs-mcp" data-toc-section>Skills and MCP configuration (mcp.json)</h2>
               <div class="nd-shiki-card">
                 <div class="nd-shiki-header">
                   <span>mcp.json</span>
@@ -1114,57 +1156,28 @@
                 <pre class="nd-shiki-pre" id="mcp-json-code"><code><span class="shk-p">{</span>
   <span class="shk-k">"mcpServers"</span><span class="shk-p">: {</span>
     <span class="shk-k">"better-vault"</span><span class="shk-p">: {</span>
-      <span class="shk-m">"command"</span><span class="shk-p">:</span> <span class="shk-s">"npx"</span><span class="shk-p">,</span>
-      <span class="shk-m">"args"</span><span class="shk-p">: [</span><span class="shk-s">"-y"</span><span class="shk-p">,</span> <span class="shk-s">"@better-vault/mcp"</span><span class="shk-p">,</span> <span class="shk-s">"--vault"</span><span class="shk-p">,</span> <span class="shk-s">"~/Documents/MyVault.bvault"</span><span class="shk-p">],</span>
-      <span class="shk-m">"env"</span><span class="shk-p">: {</span>
-        <span class="shk-m">"BETTER_VAULT_APPROVAL"</span><span class="shk-p">:</span> <span class="shk-s">"human-in-the-loop"</span>
-      <span class="shk-p">}</span>
+      <span class="shk-m">"url"</span><span class="shk-p">:</span> <span class="shk-s">"http://127.0.0.1:4318/mcp"</span><span class="shk-p">,</span>
+      <span class="shk-m">"headers"</span><span class="shk-p">: {</span> <span class="shk-m">"Authorization"</span><span class="shk-p">:</span> <span class="shk-s">"Bearer bv_local_8f92a1"</span> <span class="shk-p">}</span>
     <span class="shk-p">}</span>
   <span class="shk-p">}</span>
 <span class="shk-p">}</span></code></pre>
               </div>
 
-              <h2 id="docs-diff" data-toc-section>
-                <span>How is it different from NotebookLM?</span>
-                <a href="#docs-diff" class="nd-anchor-btn" aria-label="Anchor to How is it different from NotebookLM">#</a>
-              </h2>
+              <h2 id="docs-diff" data-toc-section>Storage, Privacy &amp; Zero-JS Legal TOC</h2>
               <p>
-                Unlike cloud-locked notebooks, Better-Vault stores your notebooks in one portable SQLite file on your machine, supports offline <code class="nd-inline-code">Ollama</code> / <code class="nd-inline-code">LM Studio</code> models alongside BYOK frontier keys, and maps <code class="nd-inline-code">fumadocs-ui/css/shadcn.css</code> directly onto Panel UI's perceptual zero-chroma OKLCH tokens.
+                Without an account, Better-Vault collects zero telemetry: notebooks live in IndexedDB/SQLite on your device, and plugins run inside an opaque-origin <code class="nd-inline-code">/plugin-host.html</code> sandbox.
               </p>
-
-              <h2 id="docs-next" data-toc-section>
-                <span>Next steps</span>
-                <a href="#docs-next" class="nd-anchor-btn" aria-label="Anchor to Next steps">#</a>
-              </h2>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;">
-                <button type="button" class="backlink-card" data-jump-view="studio">
-                  <div class="backlink-card__title">Explore Studio &amp; Cited Chat →</div>
-                  <div class="backlink-card__sub">Test all 12 Studio tools &amp; clickable PDF citations.</div>
-                </button>
-                <button type="button" class="backlink-card" data-jump-view="notes">
-                  <div class="backlink-card__title">Vault Graph &amp; @kloq Calendar →</div>
-                  <div class="backlink-card__sub">Inspect [[wiki-links]], force topology &amp; bot runs.</div>
-                </button>
-              </div>
             </div>
           </article>
 
-          <!-- Column 3: Right "On this page" Active Scroll-Spy TOC -->
-          <aside id="nd-toc" aria-label="Table of Contents">
-            <p class="nd-toc-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h10M4 18h14"/>
-              </svg>
-              <span>On this page</span>
-            </p>
-            <ul class="nd-toc-list" id="nd-toc-list">
-              <li><a href="#docs-capabilities" class="nd-toc-link is-active" data-toc-link="docs-capabilities">What can you do with it?</a></li>
-              <li><a href="#docs-mcp" class="nd-toc-link" data-toc-link="docs-mcp">Skills and MCP for AI agents</a></li>
-              <li><a href="#docs-diff" class="nd-toc-link" data-toc-link="docs-diff">How is it different from NotebookLM?</a></li>
-              <li><a href="#docs-next" class="nd-toc-link" data-toc-link="docs-next">Next steps</a></li>
+          <aside id="nd-toc" aria-label="On this page">
+            <p class="nd-toc-title">☰ On this page</p>
+            <ul class="nd-toc-list">
+              <li><a href="#docs-capabilities" class="nd-toc-link is-active" data-toc-link="docs-capabilities">All 14 Studio tools</a></li>
+              <li><a href="#docs-mcp" class="nd-toc-link" data-toc-link="docs-mcp">Skills and MCP (mcp.json)</a></li>
+              <li><a href="#docs-diff" class="nd-toc-link" data-toc-link="docs-diff">Storage &amp; Sandbox</a></li>
             </ul>
           </aside>
-
         </div>
       </div>
     </section>
@@ -1172,26 +1185,53 @@
   </main>
 
   <!-- ====================================================================
+       5-SCENE PIXEL ONBOARDING MODAL (<dialog>) WITH 40x25 CANVAS WIPE
+       ==================================================================== -->
+  <dialog class="onboarding-dialog" id="bv-onboarding-dialog" aria-label="5-Scene Pixel Onboarding">
+    <div class="onboarding-stage">
+      <canvas class="pixel-wipe-canvas pixelated" id="pixel-wipe-canvas" width="400" height="250" aria-hidden="true"></canvas>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;">
+        <span class="mono" style="font-size:11.5px;color:var(--bird-cyan);" id="onb-scene-kicker">SCENE 1 OF 5 · EVENING.WEBP</span>
+        <button type="button" class="kbd-chip" id="onb-close-btn" style="background:#1E188A;color:#FFF;border-color:#4B44B8;">Close ✕</button>
+      </div>
+
+      <div id="onb-scene-body" style="position:relative;z-index:5;margin:14px 0;"></div>
+
+      <div class="onboarding-foot">
+        <div class="onb-pips" role="tablist" aria-label="5 Pixel Onboarding Scenes">
+          <button type="button" class="onb-pip is-lit" data-onb-step="0" aria-label="Scene 1 Evening"></button>
+          <button type="button" class="onb-pip" data-onb-step="1" aria-label="Scene 2 Wooden Door"></button>
+          <button type="button" class="onb-pip" data-onb-step="2" aria-label="Scene 3 Model Step"></button>
+          <button type="button" class="onb-pip" data-onb-step="3" aria-label="Scene 4 Library Dropzone"></button>
+          <button type="button" class="onb-pip" data-onb-step="4" aria-label="Scene 5 Dawn Ready"></button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="pui-btn" id="onb-prev-btn" style="background:#1E188A;color:#FFF;border-color:#4B44B8;height:42px;">← Back</button>
+          <button type="button" class="onb-next-cta" id="onb-next-btn">Next Scene (40×25 Wipe) →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
        WORKING NATIVE <dialog> ⌘K PANEL UI COMMAND PALETTE
        ==================================================================== -->
   <dialog class="bv-cmd-dialog" id="bv-cmd-dialog" aria-label="Panel UI Command Palette">
     <div class="cmd-dialog__search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7.5"/>
-        <path d="m20 20-3.6-3.6"/>
-      </svg>
-      <label for="cmd-palette-input" class="sr-only">Type a command or search vault</label>
-      <input type="text" id="cmd-palette-input" class="cmd-dialog__input" placeholder="Search views, 12 Studio tools, OKLCH accents, notes, or MCP…" autocomplete="off">
+      <span>⌕</span>
+      <label for="cmd-palette-input" class="sr-only">Search commands</label>
+      <input type="text" id="cmd-palette-input" class="cmd-dialog__input" placeholder="Jump to any of 7 screens, 14 Studio tools, 20 providers, or 8 OKLCH accents…" autocomplete="off">
       <button type="button" class="kbd-chip" id="cmd-close-btn">ESC</button>
     </div>
     <div class="cmd-dialog__list" id="cmd-palette-list" role="listbox"></div>
     <div class="cmd-dialog__foot">
-      <span><kbd class="kbd-chip">↑↓</kbd> Navigate · <kbd class="kbd-chip">↵</kbd> Run</span>
-      <span class="mono">@panelui/command · OKLCH</span>
+      <span><kbd class="kbd-chip">↑↓</kbd> Navigate · <kbd class="kbd-chip">↵</kbd> Execute</span>
+      <span class="mono">@panelui/command · v0.15.0</span>
     </div>
   </dialog>
 
-  <!-- Floating Toast -->
   <div class="bv-toast" id="bv-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./assets/dashboard.js"></script>

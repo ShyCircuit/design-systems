@@ -1,9 +1,10 @@
 /**
  * ============================================================================
  * BETTER-VAULT DESIGN SYSTEM (System 03 · better-vault-precision)
- * Dual-World Token Architecture:
+ * Complete Dual-World + Product App + All 14 Studio Tools Token Architecture:
  *   World A — Ultramarine Chromatic Editorial & Pixel-Night (.marketing)
- *   World B — Panel UI (@base-ui/react) & Fumadocs Zero-Chroma Perceptual OKLCH
+ *   World B — Panel UI (@base-ui/react), Fumadocs OKLCH, Vault Home Frosted
+ *             Folders, 5-Scene Pixel Onboarding, Bots, @kloq & 14 Studio Tools
  *
  * Forensic Source: https://www.better-vault.dev/ (v0.15.0)
  * Open-Source Repo: https://github.com/better-vault/better-vault
@@ -41,17 +42,17 @@
 }
 
 /* ----------------------------------------------------------------------------
-   1. Canonical :root Contract (Typography, World A, World B Light, Geometry)
+   1. Canonical :root Contract (Typography, World A, World B Light, Studio)
    ---------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* --- Quad-Font Optical Stack --- */
+  /* --- Quad-Font + Hand-Drawn Whiteboard Optical Stack --- */
   --font-display: "Gabarito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-pixel: "Pixelify Sans", "Geist Mono", ui-monospace, monospace;
-  --font-hand: "Excalifont", "Aref Ruqaa", "Geist", system-ui, sans-serif;
+  --font-hand: "Excalifont", "Caveat", "Comic Sans MS", cursive;
 
   /* --- Fluid & Fixed Computed Typography Scale (1440px -> 390px) --- */
   --text-compare-h1: clamp(44px, 5.2vw, 74.88px);
@@ -62,6 +63,8 @@
   --text-usage-num: clamp(44px, 4.5vw, 59px);
   --text-price-num: clamp(48px, 4.5vw, 53px);
   --text-section-h2: clamp(34px, 3.3vw, 47.5px);
+  --text-quiz-q: clamp(28px, 3vw, 44px);
+  --text-flashcard-front: clamp(26px, 2.8vw, 40px);
   --text-note-h2: clamp(24px, 2.1vw, 29.5px);
   --text-docs-h1: 28px;
   --text-bento-h3: 27px;
@@ -140,6 +143,19 @@
   --color-sign-ink: #4A2F06;
   --sign-ink: #4A2F06;
 
+  /* --- Theme-Invariant Storybook Ground Lock Tokens (App & Studio) --- */
+  --pad: #E3E0FF;
+  --pad-deep: #CFCBFF;
+  --on-pad: #17115C;
+  --sky: #CFEBFF;
+  --ice: #E6F8FF;
+  --peach: #FFE1D6;
+  --night: #0E0A47;
+  --night-edge: #150F66;
+  --night-line: #7C8CFF;
+  --bird: #2B3CFF;
+  --bird-cyan: #34D6FF;
+
   /* --- World B: Panel UI & Fumadocs Zero-Chroma Perceptual OKLCH (Light Default) --- */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -185,7 +201,7 @@
   --chart-4: #F59E0B;
   --chart-5: #8B5CF6;
 
-  /* Frosted Glass Vault Folder Tokens (Light) */
+  /* --- Frosted-Glass Tabbed Vault Folder Physics & 6 Semantic Hue Palettes (Light: 62% / 78%) --- */
   --vault-sheet: oklch(1 0 0);
   --vault-sheet-ink: oklch(0.556 0 0);
   --vault-sheet-edge: oklch(0 0 0 / 0.14);
@@ -194,6 +210,164 @@
   --vault-front-to: oklch(0.62 0 0 / 0.86);
   --vault-glass: 62%;
   --vault-glass-deep: 78%;
+
+  --vault-frame-radius: 11% / 14.7%;
+  --vault-sheet-radius: 9% / 12%;
+  --turn: 0deg;
+  --vault-pocket-blur: blur(9px) saturate(1.5);
+  --vault-pocket-clip: polygon(
+    0% 100%, 0% 15%, 0.4% 8%, 1.8% 3%, 4% 0.6%, 6.5% 0%,
+    31% 0%, 34.5% 1.2%, 37.5% 5.5%, 41% 14.5%, 43.8% 20.5%,
+    47% 23.2%, 50.5% 24%, 93.5% 24%, 96% 24.7%, 98.2% 27%,
+    99.6% 31.5%, 100% 38%, 100% 100%
+  );
+  --vault-folder-shadow: 0 10px 30px -12px oklch(0 0 0 / 0.55);
+
+  /* 1. Green Folder (Biology 201) */
+  --vault-green-tint: #10B981;
+  --vault-green-from: color-mix(in oklch, var(--vault-green-tint) var(--vault-glass), oklch(0.95 0 0) 10%);
+  --vault-green-to: color-mix(in oklch, var(--vault-green-tint) var(--vault-glass-deep), oklch(0.16 0 0) 12%);
+  --vault-green-pocket: radial-gradient(125% 110% at 15% 5%, var(--vault-green-from) 0%, var(--vault-green-to) 100%);
+  --vault-green-ring: color-mix(in oklch, var(--vault-green-tint) 32%, transparent);
+
+  /* 2. Blue Folder (Forces and springs) */
+  --vault-blue-tint: #3B82F6;
+  --vault-blue-from: color-mix(in oklch, var(--vault-blue-tint) var(--vault-glass), oklch(0.95 0 0) 10%);
+  --vault-blue-to: color-mix(in oklch, var(--vault-blue-tint) var(--vault-glass-deep), oklch(0.16 0 0) 12%);
+  --vault-blue-pocket: radial-gradient(125% 110% at 15% 5%, var(--vault-blue-from) 0%, var(--vault-blue-to) 100%);
+  --vault-blue-ring: color-mix(in oklch, var(--vault-blue-tint) 32%, transparent);
+
+  /* 3. Amber Folder (Learning Rust) */
+  --vault-amber-tint: #F59E0B;
+  --vault-amber-from: color-mix(in oklch, var(--vault-amber-tint) var(--vault-glass), oklch(0.95 0 0) 10%);
+  --vault-amber-to: color-mix(in oklch, var(--vault-amber-tint) var(--vault-glass-deep), oklch(0.16 0 0) 12%);
+  --vault-amber-pocket: radial-gradient(125% 110% at 15% 5%, var(--vault-amber-from) 0%, var(--vault-amber-to) 100%);
+  --vault-amber-ring: color-mix(in oklch, var(--vault-amber-tint) 32%, transparent);
+
+  /* 4. Rose Folder (The First World War) */
+  --vault-rose-tint: #E7000B;
+  --vault-rose-from: color-mix(in oklch, var(--vault-rose-tint) var(--vault-glass), oklch(0.95 0 0) 10%);
+  --vault-rose-to: color-mix(in oklch, var(--vault-rose-tint) var(--vault-glass-deep), oklch(0.16 0 0) 12%);
+  --vault-rose-pocket: radial-gradient(125% 110% at 15% 5%, var(--vault-rose-from) 0%, var(--vault-rose-to) 100%);
+  --vault-rose-ring: color-mix(in oklch, var(--vault-rose-tint) 32%, transparent);
+
+  /* 5. Violet Folder (Film photography) */
+  --vault-violet-tint: #8B5CF6;
+  --vault-violet-from: color-mix(in oklch, var(--vault-violet-tint) var(--vault-glass), oklch(0.95 0 0) 10%);
+  --vault-violet-to: color-mix(in oklch, var(--vault-violet-tint) var(--vault-glass-deep), oklch(0.16 0 0) 12%);
+  --vault-violet-pocket: radial-gradient(125% 110% at 15% 5%, var(--vault-violet-from) 0%, var(--vault-violet-to) 100%);
+  --vault-violet-ring: color-mix(in oklch, var(--vault-violet-tint) 32%, transparent);
+
+  /* 6. Neutral Folder (Default achromatic glass) */
+  --vault-neutral-tint: #262626;
+  --vault-neutral-from: var(--vault-front-from);
+  --vault-neutral-to: var(--vault-front-to);
+  --vault-neutral-pocket: linear-gradient(165deg, var(--vault-front-from) 0%, var(--vault-front-to) 100%);
+  --vault-neutral-ring: color-mix(in oklch, var(--foreground) 12%, transparent);
+
+  /* --- All 14 Studio Tool Semantic Tokens (Light Defaults) --- */
+
+  /* Anatomy Isometric 3D CAD Scene (Tool 08) */
+  --anatomy-bg-dark: #0B0B0B;
+  --anatomy-bg-light: #F2F2EF;
+  --anatomy-bg: var(--anatomy-bg-light);
+  --anatomy-page: #F2F2EF;
+  --anatomy-top: #ECECE9;
+  --anatomy-lit: #F4F4F1;
+  --anatomy-left: #E4E4E1;
+  --anatomy-right: #DCDCD9;
+  --anatomy-wire: #1C1C1A;
+  --anatomy-stroke: #1C1C1A;
+  --anatomy-red: #E5484D;
+  --anatomy-green: #30A46C;
+  --anatomy-blue: #3E63DD;
+  --anatomy-highlight: var(--info);
+  --anatomy-highlight-fill: color-mix(in oklab, var(--anatomy-top) 76%, var(--info));
+
+  /* Whiteboard RoughJS + Perfect-Freehand (Tool 12 — 7 Theme-Following OKLCH Strokes) */
+  --wb-grid-dot: color-mix(in oklch, var(--foreground) 16%, transparent);
+  --wb-grid-size: 20px;
+  --wb-ink-stroke: var(--foreground);
+  --wb-ink-fill: color-mix(in oklch, var(--foreground) 18%, var(--background));
+  --wb-grey-stroke: var(--muted-foreground);
+  --wb-grey-fill: color-mix(in oklch, var(--muted-foreground) 18%, var(--background));
+  --wb-red-stroke: var(--destructive);
+  --wb-red-fill: color-mix(in oklch, var(--destructive) 30%, var(--background));
+  --wb-green-stroke: var(--success);
+  --wb-green-fill: color-mix(in oklch, var(--success) 30%, var(--background));
+  --wb-blue-stroke: var(--info);
+  --wb-blue-fill: color-mix(in oklch, var(--info) 30%, var(--background));
+  --wb-amber-stroke: var(--warning);
+  --wb-amber-fill: color-mix(in oklch, var(--warning) 30%, var(--background));
+  --wb-violet-stroke: var(--chart-5);
+  --wb-violet-fill: color-mix(in oklch, var(--chart-5) 30%, var(--background));
+
+  /* Infinite Spatial .canvas (Tool 13 — Edge-Faded Dot Matrix & 6 Presets) */
+  --canvas-dot-color: color-mix(in oklch, var(--foreground) 15%, transparent);
+  --canvas-dot-gap: 22px;
+  --canvas-edge-fade: radial-gradient(circle at 50% 50%, black 56%, transparent 98%);
+  --canvas-edge-stroke: color-mix(in oklch, var(--foreground) 28%, transparent);
+  --canvas-preset-1: var(--destructive);
+  --canvas-preset-2: var(--warning);
+  --canvas-preset-3: var(--chart-4);
+  --canvas-preset-4: var(--success);
+  --canvas-preset-5: var(--info);
+  --canvas-preset-6: var(--chart-5);
+
+  /* Source Compare 4 Verdict Badge Tones (Tool 07) */
+  --compare-agree: var(--success);
+  --compare-agree-bg: color-mix(in oklch, var(--success) 16%, transparent);
+  --compare-differ: var(--warning);
+  --compare-differ-bg: color-mix(in oklch, var(--warning) 16%, transparent);
+  --compare-conflict: var(--destructive);
+  --compare-conflict-bg: color-mix(in oklch, var(--destructive) 16%, transparent);
+  --compare-only-one: var(--muted-foreground);
+  --compare-only-one-bg: var(--secondary);
+
+  /* Context Usage 16px SVG Ring Thresholds (<70% ok, 70-90% warn, >=90% crit) */
+  --usage-ok: var(--info);
+  --usage-warn: var(--warning);
+  --usage-crit: var(--destructive);
+  --usage-track: color-mix(in oklch, var(--foreground) 14%, transparent);
+
+  /* Pele Mermaid Diagram Engine (Tool 05), Notes & @kloq Calendar */
+  --pele-bg: var(--background);
+  --pele-fg: var(--foreground);
+  --pele-surface: var(--card);
+  --pele-accent: var(--info);
+
+  --wikilink-color: #2B3CFF;
+  --graph-classic-edge: var(--color-night-line);
+  --graph-constellation-node: var(--chart-4);
+
+  --kloq-background: var(--panel);
+  --kloq-foreground: var(--foreground);
+  --kloq-border: var(--border);
+  --kloq-draft: var(--primary);
+  --kloq-now: #EF4444;
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* --- 5-Scene Pixel Onboarding & 12-Ramp Bot Recolor Customizer Tokens --- */
+  --onboarding-night: #0E0A47;
+  --onboarding-sign-ink: #4A2F06;
+  --onboarding-caret: #2B3CFF;
+  --onboarding-bracket: #34D6FF;
+  --onboarding-pip-active: #FFC23D;
+  --onboarding-pip-idle: rgba(124, 140, 255, 0.45);
+  --onboarding-wipe-ms: 1150ms;
+
+  --bot-ramp-green: var(--chart-3);
+  --bot-ramp-blue: var(--chart-2);
+  --bot-ramp-violet: var(--chart-5);
+  --bot-ramp-amber: var(--chart-4);
+  --bot-ramp-red: var(--destructive);
+  --bot-ramp-ink: var(--chart-1);
+  --bot-ramp-teal: #14B8A6;
+  --bot-ramp-indigo: #6366F1;
+  --bot-ramp-rose: #F43F5E;
+  --bot-ramp-orange: #F97316;
+  --bot-ramp-lime: #84CC16;
+  --bot-ramp-slate: #64748B;
 
   /* Static Reference Palette for All 7 Panel UI User Accents (Light & Dark) */
   --accent-blue-light: oklch(0.546 0.215 262.9);
@@ -229,7 +403,7 @@
   --color-fd-accent-foreground: var(--accent-foreground);
   --color-fd-ring: var(--ring);
 
-  /* --- Dual-Rail Overhang Layout & Bento Grid --- */
+  /* --- Dual-Rail Overhang Layout & App Workspace Dimensions --- */
   --page-inset: max(86px, calc((100vw - 1200px) / 2));
   --page-frame: max(18px, calc((100vw - 1320px) / 2));
   --bento-gap: 17px;
@@ -237,21 +411,28 @@
   --container-prose: 1200px;
   --container-stage: 1320px;
   --rail-overhang: 60px;
+  --vault-sidebar-w: 256px;
+  --vault-rail-w: 60px;
   --docs-sidebar-w: 268px;
   --docs-subnav-h: 56px;
   --docs-article-max: 860px;
   --suite-max-w: 86rem;
 
-  /* --- Concentric Architectural & Panel UI Radii --- */
+  /* --- Concentric Architectural, Panel UI & Studio Radii --- */
   --radius: 0.625rem;
+  --radius-flashcard-stage: 36px;
   --radius-stage: 33px;
   --radius-plan: 30px;
   --radius-bento: 27px;
+  --radius-quiz-option: 26px;
   --radius-4xl: 26px;
+  --radius-recent-card: 22px;
   --radius-3xl: 22px;
   --radius-note-bleed: 21px 0 0 0;
   --radius-flashcard: 20px;
+  --radius-onboarding-cta: 20px;
   --radius-popover: 19px;
+  --radius-chat-ref: 18px;
   --radius-2xl: 18px;
   --radius-bento-bleed: 18px 0 0 0;
   --radius-mobile-nav: 17px;
@@ -281,8 +462,9 @@
   --shadow-panel-btn: 0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12);
   --shadow-panel-menu: 0 0 0 1px var(--border), 0 12px 32px -8px oklch(0 0 0 / 0.35);
 
-  /* --- Motion, Quantized Steps & Z-Index Scale --- */
+  /* --- Motion, Spring Physics, Quantized Steps & Z-Index Scale --- */
   --ease-vault-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-vault-spring: 420ms;
   --ease-crisp: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 140ms;
   --duration-normal: 220ms;
@@ -384,6 +566,27 @@
   --vault-glass: 62%;
   --vault-glass-deep: 78%;
 
+  --vault-green-tint: #10B981;
+  --vault-blue-tint: #3B82F6;
+  --vault-amber-tint: #F59E0B;
+  --vault-rose-tint: #E7000B;
+  --vault-violet-tint: #8B5CF6;
+  --vault-neutral-tint: #262626;
+
+  --anatomy-bg: var(--anatomy-bg-light);
+  --anatomy-page: #F2F2EF;
+  --anatomy-top: #ECECE9;
+  --anatomy-lit: #F4F4F1;
+  --anatomy-left: #E4E4E1;
+  --anatomy-right: #DCDCD9;
+  --anatomy-wire: #1C1C1A;
+  --anatomy-stroke: #1C1C1A;
+  --anatomy-red: #E5484D;
+  --anatomy-green: #30A46C;
+  --anatomy-blue: #3E63DD;
+
+  --wikilink-color: #2B3CFF;
+
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--foreground);
   --color-fd-muted: var(--muted);
@@ -452,14 +655,38 @@
   --chart-4: #FBBF24;
   --chart-5: #A78BFA;
 
+  /* Frosted Vault Folders (Dark: 74% / 84%) */
   --vault-sheet: oklch(0.97 0 0);
   --vault-sheet-ink: oklch(0.8 0 0);
-  --vault-sheet-edge: oklch(1 0 0 / 0.12);
+  --vault-sheet-edge: oklch(0 0 0 / 0);
   --vault-back: oklch(1 0 0 / 0.06);
   --vault-front-from: oklch(0.56 0 0 / 0.72);
   --vault-front-to: oklch(0.29 0 0 / 0.86);
   --vault-glass: 74%;
   --vault-glass-deep: 84%;
+
+  --vault-green-tint: #34D399;
+  --vault-blue-tint: #60A5FA;
+  --vault-amber-tint: #FBBF24;
+  --vault-rose-tint: #FF6467;
+  --vault-violet-tint: #A78BFA;
+  --vault-neutral-tint: #FAFAFA;
+
+  /* Anatomy Isometric 3D CAD Scene (Dark) */
+  --anatomy-bg: var(--anatomy-bg-dark);
+  --anatomy-page: #0B0B0B;
+  --anatomy-top: #141414;
+  --anatomy-lit: #181818;
+  --anatomy-left: #111111;
+  --anatomy-right: #0F0F0F;
+  --anatomy-wire: #E6E6E3;
+  --anatomy-stroke: #E6E6E3;
+  --anatomy-red: #FF6B6B;
+  --anatomy-green: #6BE0A0;
+  --anatomy-blue: #6B9BFF;
+
+  /* Dark Notes Wiki-Link */
+  --wikilink-color: #34D6FF;
 
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--foreground);
@@ -480,7 +707,49 @@
 }
 
 /* ----------------------------------------------------------------------------
-   5. Panel UI User Accent Presets ([data-accent="blue"|...|"rose"])
+   5. Storybook Ground Locks (.storybook-lilac, .storybook-sky, .storybook-peach)
+      Keeps --pad (#E3E0FF), --sky (#CFEBFF), --peach (#FFE1D6), and
+      --on-pad (#17115C) crisp even inside .dark / [data-theme="dark"] .page-panel!
+   ---------------------------------------------------------------------------- */
+.storybook-lilac,
+.storybook-sky,
+.storybook-peach,
+.theme-light {
+  color-scheme: light;
+  --pad: #E3E0FF;
+  --pad-deep: #CFCBFF;
+  --sky: #CFEBFF;
+  --ice: #E6F8FF;
+  --peach: #FFE1D6;
+  --on-pad: #17115C;
+  --background: #FFFFFF;
+  --foreground: #17115C;
+  --card: #FFFFFF;
+  --card-foreground: #17115C;
+  --popover: #FFFFFF;
+  --popover-foreground: #17115C;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #17115C;
+  --muted: color-mix(in srgb, #17115C 7%, #FFFFFF);
+  --muted-foreground: color-mix(in srgb, #17115C 65%, #FFFFFF);
+  --border: color-mix(in srgb, #17115C 12%, transparent);
+  color: var(--on-pad);
+}
+
+.storybook-lilac {
+  background-color: var(--pad);
+}
+
+.storybook-sky {
+  background-color: var(--sky);
+}
+
+.storybook-peach {
+  background-color: var(--peach);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Panel UI User Accent Presets ([data-accent="blue"|...|"rose"])
       Supports accent attribute on root, theme wrapper, or nested preview!
    ---------------------------------------------------------------------------- */
 
@@ -662,7 +931,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   6. Base Reset, Crisp Subpixel Physics & Focus Ring
+   7. Base Reset, Crisp Subpixel Physics & Focus Ring
    ---------------------------------------------------------------------------- */
 *,
 *::before,
@@ -708,7 +977,7 @@ textarea {
 }
 
 /* ----------------------------------------------------------------------------
-   7. Canonical Better-Vault Optical & Pixel Helpers
+   8. Canonical Better-Vault Optical, Pixel & Frosted Vault Folder Helpers
    ---------------------------------------------------------------------------- */
 .site-display {
   font-family: var(--font-display);
@@ -734,8 +1003,47 @@ textarea {
   border-radius: var(--radius-panel);
 }
 
+/* Frosted-Glass Tabbed Vault Folder Primitives (vault-tiles.tsx) */
+:where(.vault-pocket) {
+  clip-path: var(--vault-pocket-clip);
+  backdrop-filter: var(--vault-pocket-blur);
+  -webkit-backdrop-filter: var(--vault-pocket-blur);
+  background: var(--vault-neutral-pocket);
+}
+
+:where(.vault-pocket[data-hue="green"], [data-hue="green"] .vault-pocket) {
+  background: var(--vault-green-pocket);
+}
+
+:where(.vault-pocket[data-hue="blue"], [data-hue="blue"] .vault-pocket) {
+  background: var(--vault-blue-pocket);
+}
+
+:where(.vault-pocket[data-hue="amber"], [data-hue="amber"] .vault-pocket) {
+  background: var(--vault-amber-pocket);
+}
+
+:where(.vault-pocket[data-hue="rose"], [data-hue="rose"] .vault-pocket) {
+  background: var(--vault-rose-pocket);
+}
+
+:where(.vault-pocket[data-hue="violet"], [data-hue="violet"] .vault-pocket) {
+  background: var(--vault-violet-pocket);
+}
+
+:where(.vault-sheet) {
+  background-color: var(--vault-sheet);
+  border-radius: var(--vault-sheet-radius);
+  box-shadow: 0 0 0 1px var(--vault-sheet-edge);
+  transition: transform var(--duration-vault-spring) var(--ease-vault-spring);
+}
+
+:where(.vault-frame:hover .vault-sheet) {
+  transform: translateY(-7%) rotate(calc(var(--turn, 0deg) * 1.4));
+}
+
 /* ----------------------------------------------------------------------------
-   8. Shared Cross-Page Suite Switcher (.suite-switcher)
+   9. Shared Cross-Page Suite Switcher (.suite-switcher)
       Zero-specificity (:where) base so page stylesheets can extend freely;
       enforces single-row desktop (max-width: 86rem; flex-wrap: nowrap)
       and overflow-safe mobile responsiveness (scrollWidth <= innerWidth).
@@ -928,7 +1236,7 @@ textarea {
 }
 
 /* ----------------------------------------------------------------------------
-   9. Accessibility — Reduced Motion Fallbacks
+   10. Accessibility — Reduced Motion Fallbacks
    ---------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

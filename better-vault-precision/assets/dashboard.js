@@ -1,21 +1,6 @@
 /* ==========================================================================
-   BETTER-VAULT PRECISION (SYSTEM 03) — PAGE 03 CONTROLLER
+   BETTER-VAULT PRECISION (SYSTEM 03) — COMPLETE 7-SCREEN & 14-STUDIO CONTROLLER
    File: assets/dashboard.js
-   Powers:
-     1. Live Dark (#0A0A0A) / Light (#FFFFFF) + 8 OKLCH User Accent Engine
-     2. Sticky .suite-switcher ResizeObserver offset synchronization (0px overlap)
-     3. View 1: 12-Tool Studio Live Artifact Renderer (Flashcards, Dual-Host Audio
-        Soundwave, Mind-Map SVG Tree, Structured Data Table, Quiz, 3D Anatomy, etc.),
-        Clickable [1][2][3] Cited PDF Source Drawer, @panelui Prompt + ModelPicker +
-        Soundwave Voice Dictation
-     4. View 2: Frosted Glass Vault Folder Filter, Live [[Wiki-Link]] Markdown
-        Editor & Autocomplete, Interactive Force-Directed SVG Vault Graph, and
-        @kloq (coss.com/kloq) Schedule & Spaced-Repetition Calendar
-     5. View 3: Interactive MCP Human-Approval Queue (write_note, create_flashcards,
-        install_plugin with Allow/Deny), Live Agent Audit Log, Filterable Plugins
-     6. View 4: Fumadocs Notebook Shell (Copy Markdown, Open menu, Shiki mcp.json
-        copy, and IntersectionObserver Scroll-Spy TOC)
-     7. Native <dialog> ⌘K / Ctrl+K Panel UI Command Palette
    ========================================================================== */
 
 (function () {
@@ -32,7 +17,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toastEl.hidden = true;
-    }, 2600);
+    }, 2500);
   }
 
   function copyText(text, label) {
@@ -47,13 +32,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. STICKY SUITE-SWITCHER OFFSET SYNC (0px OVERLAP ON ANY VIEWPORT)
+     1. STICKY SUITE-SWITCHER OFFSET SYNC (0px OVERLAP)
      ------------------------------------------------------------------------ */
   const suiteBar = document.getElementById("suite-switcher");
   function syncSuiteBarHeight() {
     if (!suiteBar) return;
-    const h = Math.ceil(suiteBar.getBoundingClientRect().height);
-    rootHtml.style.setProperty("--suite-bar-h", h + "px");
+    rootHtml.style.setProperty("--suite-bar-h", Math.ceil(suiteBar.getBoundingClientRect().height) + "px");
   }
   syncSuiteBarHeight();
   if (typeof ResizeObserver !== "undefined" && suiteBar) {
@@ -62,13 +46,12 @@
   window.addEventListener("resize", syncSuiteBarHeight, { passive: true });
 
   /* ------------------------------------------------------------------------
-     2. DUAL-THEME (DARK #0A0A0A / LIGHT #FFFFFF) & 8 OKLCH ACCENTS
+     2. THEME (DARK #0A0A0A / LIGHT #FFFFFF), 8 OKLCH ACCENTS & UI FONTS
      ------------------------------------------------------------------------ */
   function setTheme(mode) {
     const isDark = mode === "dark";
     rootHtml.classList.toggle("dark", isDark);
     rootHtml.setAttribute("data-theme", isDark ? "dark" : "light");
-
     document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
       const active = btn.getAttribute("data-set-theme") === mode;
       btn.classList.toggle("is-active", active);
@@ -78,13 +61,10 @@
 
   function setAccent(accent) {
     rootHtml.setAttribute("data-accent", accent);
-    const wsRoot = document.getElementById("bv-workspace-root");
-    if (wsRoot) wsRoot.setAttribute("data-accent", accent);
-
     document.querySelectorAll("[data-accent-set]").forEach(function (dot) {
       dot.classList.toggle("is-active", dot.getAttribute("data-accent-set") === accent);
     });
-    showToast("OKLCH accent → " + accent.charAt(0).toUpperCase() + accent.slice(1));
+    showToast("OKLCH accent → " + accent);
   }
 
   document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
@@ -101,23 +81,34 @@
     });
   });
 
+  document.querySelectorAll("[data-font-pick]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const f = btn.getAttribute("data-font-pick");
+      if (f === "geist") document.body.removeAttribute("data-ui-font");
+      else document.body.setAttribute("data-ui-font", f);
+      document.querySelectorAll("[data-font-pick]").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      showToast("Reading & UI font → " + f);
+    });
+  });
+
   /* ------------------------------------------------------------------------
-     3. 4-VIEW WORKSPACE TAB ROUTER
+     3. 7-SCREEN ROUTER
      ------------------------------------------------------------------------ */
-  const viewNames = ["studio", "notes", "mcp", "docs"];
+  const allViews = ["home", "studio", "canvas", "notes", "bots", "settings", "docs"];
 
   function switchView(target) {
-    if (viewNames.indexOf(target) === -1) return;
-    viewNames.forEach(function (v) {
+    if (allViews.indexOf(target) === -1) return;
+    allViews.forEach(function (v) {
       const tab = document.querySelector('[data-view-btn="' + v + '"]');
       const panel = document.getElementById("view-" + v);
-      const isMatch = v === target;
-      if (tab) tab.setAttribute("aria-selected", String(isMatch));
-      if (panel) panel.hidden = !isMatch;
+      const match = v === target;
+      if (tab) tab.setAttribute("aria-selected", String(match));
+      if (panel) panel.hidden = !match;
     });
-    if (target === "notes") {
-      renderForceGraph();
-    }
+    if (target === "canvas") drawSpatialEdges();
+    if (target === "notes") renderForceGraph();
   }
 
   document.querySelectorAll("[data-view-btn]").forEach(function (btn) {
@@ -126,644 +117,1019 @@
     });
   });
 
-  document.querySelectorAll("[data-jump-view]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
+    const jumpView = e.target.closest("[data-jump-view]");
+    if (jumpView) {
       e.preventDefault();
-      switchView(el.getAttribute("data-jump-view"));
+      switchView(jumpView.getAttribute("data-jump-view"));
       closeAllPopovers();
-    });
+      return;
+    }
+    const jumpStudio = e.target.closest("[data-jump-studio]");
+    if (jumpStudio) {
+      e.preventDefault();
+      switchView("studio");
+      renderStudioTool(jumpStudio.getAttribute("data-jump-studio"));
+      return;
+    }
+    if (e.target.closest("[data-jump-kloq]")) {
+      e.preventDefault();
+      switchView("notes");
+      document.getElementById("btn-tab-kloq").click();
+    }
   });
 
   /* ------------------------------------------------------------------------
-     4. POPOVER MENUS (NOTEBOOK PICKER, MODEL PICKER, ATTACH, DOCS OPEN)
+     4. SCREEN 01 — VAULT HOME & 5-SCENE PIXEL ONBOARDING (40x25 WIPE)
      ------------------------------------------------------------------------ */
-  const popoverPairs = [
-    ["notebook-picker-btn", "notebook-picker-menu"],
-    ["model-picker-btn", "model-picker-menu"],
-    ["attach-menu-btn", "attach-menu-popover"],
-    ["docs-open-btn", "docs-open-menu"]
-  ];
+  const homeShell = document.getElementById("vault-home-shell");
+  const foldBtn = document.getElementById("btn-fold-sidebar");
+  if (foldBtn && homeShell) {
+    foldBtn.addEventListener("click", function () {
+      const folded = homeShell.getAttribute("data-rail-folded") === "true";
+      homeShell.setAttribute("data-rail-folded", String(!folded));
+    });
+  }
 
-  function closeAllPopovers(exceptMenuId) {
-    popoverPairs.forEach(function (pair) {
-      const btn = document.getElementById(pair[0]);
-      const menu = document.getElementById(pair[1]);
-      if (menu && pair[1] !== exceptMenuId) {
-        menu.hidden = true;
-        if (btn) btn.setAttribute("aria-expanded", "false");
+  document.querySelectorAll("[data-switch-vault]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const name = btn.getAttribute("data-switch-vault");
+      document.getElementById("active-vault-heading").textContent = name;
+      document.getElementById("vault-foot-name").textContent = name;
+      showToast("Vault → " + name);
+    });
+  });
+
+  document.getElementById("btn-create-notebook").addEventListener("click", function () {
+    switchView("studio");
+    renderStudioTool("whiteboard");
+    showToast("Created notebook & opened Studio");
+  });
+
+  // 5-Scene Pixel Onboarding Modal + 40x25 Canvas Cell-by-Cell Pixel Wipe
+  const onbDialog = document.getElementById("bv-onboarding-dialog");
+  const onbCanvas = document.getElementById("pixel-wipe-canvas");
+  const onbBody = document.getElementById("onb-scene-body");
+  const onbKicker = document.getElementById("onb-scene-kicker");
+  let onbStep = 0;
+  let onbVaultName = "My Vault";
+  let onbModelChoice = "local";
+
+  function run40x25PixelWipe(onMidpoint) {
+    if (!onbCanvas) { onMidpoint(); return; }
+    const ctx = onbCanvas.getContext("2d");
+    const cols = 40;
+    const rows = 25;
+    const cw = onbCanvas.width / cols;
+    const ch = onbCanvas.height / rows;
+    const ox = 0.9 * cols;
+    const oy = 0.88 * rows;
+    const maxDist = Math.sqrt(ox * ox + oy * oy);
+    const start = performance.now();
+    const total = 520;
+    let swapped = false;
+
+    function frame(now) {
+      const t = Math.min(1, (now - start) / total);
+      ctx.clearRect(0, 0, onbCanvas.width, onbCanvas.height);
+      ctx.fillStyle = "#0E0A47";
+
+      if (t >= 0.5 && !swapped) {
+        swapped = true;
+        onMidpoint();
+      }
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const d = Math.sqrt((c - ox) * (c - ox) + (r - oy) * (r - oy)) / maxDist;
+          const coverStart = d * 0.42;
+          const uncoverStart = 0.5 + d * 0.42;
+          if (t >= coverStart && t < uncoverStart) {
+            ctx.fillRect(Math.floor(c * cw), Math.floor(r * ch), Math.ceil(cw), Math.ceil(ch));
+          }
+        }
+      }
+
+      if (t < 1) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, onbCanvas.width, onbCanvas.height);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderOnboardingScene() {
+    if (!onbBody || !onbKicker) return;
+    document.querySelectorAll("[data-onb-step]").forEach(function (pip, i) {
+      pip.classList.toggle("is-lit", i <= onbStep);
+    });
+    const nextBtn = document.getElementById("onb-next-btn");
+    if (nextBtn) nextBtn.textContent = onbStep === 4 ? "Enter Vault ↗" : "Next Scene (40×25 Wipe) →";
+
+    if (onbStep === 0) {
+      onbKicker.textContent = "SCENE 1 OF 5 · EVENING.WEBP (DUSK PIXEL SKY)";
+      onbBody.innerHTML =
+        '<div style="padding:18px 0;">' +
+          '<div style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:800;line-height:0.96;letter-spacing:-0.02em;">One night in five pixel scenes.</div>' +
+          '<p style="max-width:540px;color:#CFCBFF;font-size:15px;margin:12px 0 0;">Your notebooks, PDFs, and bots stay in one local vault on your machine. Step through the 40×25 cell-by-cell pixel wipe from evening to dawn.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (onbStep === 1) {
+      onbKicker.textContent = "SCENE 2 OF 5 · DOOR.WEBP (PIXELIFY SANS #4A2F06 WOODEN LINTEL SIGN)";
+      onbBody.innerHTML =
+        '<div class="wooden-door-arch">' +
+          '<span class="mono" style="font-size:11px;color:#B9B4FF;">TYPE ON THE WOODEN VAULT SIGN</span>' +
+          '<div class="wooden-sign-plaque">' +
+            '<label for="wooden-sign-input" class="sr-only">Vault Door Sign Name</label>' +
+            '<input id="wooden-sign-input" class="wooden-sign-input" type="text" maxlength="18" value="' + onbVaultName.replace(/"/g, "") + '">' +
+          "</div>" +
+          '<div style="font-size:12px;color:#CFCBFF;">caret-color: #2B3CFF · ink: #4A2F06</div>' +
+        "</div>";
+      const signIn = document.getElementById("wooden-sign-input");
+      if (signIn) {
+        signIn.addEventListener("input", function () {
+          onbVaultName = signIn.value || "My Vault";
+          document.getElementById("active-vault-heading").textContent = onbVaultName;
+        });
+      }
+      return;
+    }
+
+    if (onbStep === 2) {
+      onbKicker.textContent = "SCENE 3 OF 5 · LIGHTS.WEBP (ACTIVE CARD FLIPS TO .THEME-LIGHT)";
+      const cards = [
+        { id: "local", t: "Local model", d: "Ollama (127.0.0.1:11434) · 100% offline, zero keys needed." },
+        { id: "byok", t: "Your own key", d: "Auto-detects sk-ant-, sk-, AIza, xai-, or sk-or- on paste." },
+        { id: "cloud", t: "Better Vault AI", d: "Optional Pro/Max managed credits without managing keys." }
+      ];
+      onbBody.innerHTML =
+        '<div class="onb-model-grid">' +
+          cards.map(function (c) {
+            return (
+              '<button type="button" class="onb-model-card' + (onbModelChoice === c.id ? " is-lit" : "") + '" data-onb-model="' + c.id + '">' +
+                '<strong style="font-size:15px;">' + c.t + "</strong>" +
+                '<span style="font-size:12.5px;opacity:0.86;">' + c.d + "</span>" +
+              "</button>"
+            );
+          }).join("") +
+        "</div>";
+      return;
+    }
+
+    if (onbStep === 3) {
+      onbKicker.textContent = "SCENE 4 OF 5 · LIBRARY.WEBP (STEPS(4) PULSING #34D6FF L-BRACKETS)";
+      onbBody.innerHTML =
+        '<div class="onb-dropzone">' +
+          '<i class="onb-bracket onb-bracket--tl"></i><i class="onb-bracket onb-bracket--tr"></i>' +
+          '<i class="onb-bracket onb-bracket--bl"></i><i class="onb-bracket onb-bracket--br"></i>' +
+          '<div style="font-size:17px;font-weight:700;margin-bottom:6px;">Drop your first PDF, Markdown note, or YouTube URL</div>' +
+          '<div style="font-size:12.5px;color:#CFCBFF;margin-bottom:14px;">17 formats parsed locally on your device</div>' +
+          '<button type="button" class="onb-next-cta" style="height:36px;font-size:12.5px;" data-onb-starter>+ Load Campbell Biology Ch. 9 Starter PDF</button>' +
+        "</div>";
+      return;
+    }
+
+    onbKicker.textContent = "SCENE 5 OF 5 · DAWN.WEBP (RIGHT-DOCKED .THEME-LIGHT CITED WINDOW)";
+    onbBody.innerHTML =
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:center;">' +
+        '<div>' +
+          '<div style="font-family:var(--font-display);font-size:32px;font-weight:800;line-height:1;">Dawn over ' + onbVaultName + '.</div>' +
+          '<p style="color:#CFCBFF;font-size:14px;">Every answer cites the exact passage it came from.</p>' +
+        "</div>" +
+        '<div style="background:#FFFFFF;color:#17115C;padding:16px 18px;border-radius:24px 0 0 24px;">' +
+          '<div class="mono" style="font-size:11px;color:#2B3CFF;font-weight:600;">FIRST CITED ANSWER · [1] P. 168</div>' +
+          '<p style="margin:6px 0 0;font-size:13.5px;line-height:1.5;"><strong>ATP synthase</strong> spins like a molecular rotor driven by the inner-membrane proton gradient <span style="background:#CDF6FF;padding:1px 5px;border-radius:4px;">[1]</span>.</p>' +
+        "</div>" +
+      "</div>";
+  }
+
+  function openOnboarding() {
+    if (!onbDialog) return;
+    onbStep = 0;
+    renderOnboardingScene();
+    if (!onbDialog.open) onbDialog.showModal();
+  }
+
+  document.getElementById("btn-open-onboarding").addEventListener("click", openOnboarding);
+  document.getElementById("btn-launch-onboarding-side").addEventListener("click", openOnboarding);
+  document.getElementById("onb-close-btn").addEventListener("click", function () { onbDialog.close(); });
+
+  document.getElementById("onb-next-btn").addEventListener("click", function () {
+    if (onbStep >= 4) {
+      onbDialog.close();
+      showToast("Vault ready → " + onbVaultName);
+      return;
+    }
+    run40x25PixelWipe(function () {
+      onbStep++;
+      renderOnboardingScene();
+    });
+  });
+
+  document.getElementById("onb-prev-btn").addEventListener("click", function () {
+    if (onbStep <= 0) return;
+    run40x25PixelWipe(function () {
+      onbStep--;
+      renderOnboardingScene();
+    });
+  });
+
+  if (onbDialog) {
+    onbDialog.addEventListener("click", function (e) {
+      if (e.target === onbDialog) onbDialog.close();
+      const pip = e.target.closest("[data-onb-step]");
+      if (pip) {
+        const target = Number(pip.getAttribute("data-onb-step"));
+        run40x25PixelWipe(function () {
+          onbStep = target;
+          renderOnboardingScene();
+        });
+      }
+      const mCard = e.target.closest("[data-onb-model]");
+      if (mCard) {
+        onbModelChoice = mCard.getAttribute("data-onb-model");
+        renderOnboardingScene();
+      }
+      if (e.target.closest("[data-onb-starter]")) {
+        showToast("Indexed Campbell Biology Ch. 9.pdf locally");
       }
     });
   }
 
-  popoverPairs.forEach(function (pair) {
-    const btn = document.getElementById(pair[0]);
-    const menu = document.getElementById(pair[1]);
-    if (!btn || !menu) return;
-    btn.addEventListener("click", function (e) {
+  /* ------------------------------------------------------------------------
+     5. SCREEN 02 — ALL 14 REGISTERED STUDIO TOOLS VIEWER
+     ------------------------------------------------------------------------ */
+  let currentStudioTool = "quiz";
+  let quizPick = null;
+  let quizShowHint = false;
+  let anatomyExploded = false;
+  let anatomyStep = 1;
+  let anatomyActivePart = "Spring";
+  let anatomyTab = "how";
+  let wbActiveTool = "select";
+  let wbExtraSketch = false;
+  let fcIdx = 0;
+  let fcFlipped = false;
+  let fcKnew = 0;
+  let fcLearning = 0;
+  let audioPlaying = false;
+  let mindMode = "tree";
+  let tableMode = "table";
+  let slideNum = 0;
+
+  const fcCards = [
+    { q: "What does ATP synthase do?", a: "It uses the proton gradient across the inner mitochondrial membrane to spin its F₀/F₁ rotor and phosphorylate ADP + Pᵢ → ATP [2]." },
+    { q: "How many ATP does glycolysis net per glucose?", a: "2 ATP and 2 NADH in the cytoplasm—requiring zero oxygen [1][3]." },
+    { q: "What happens to the respiratory chain without O₂?", a: "Complex IV stalls because O₂ is the terminal electron acceptor; cells fall back to fermentation [3]." }
+  ];
+
+  const viewerMount = document.getElementById("studio-viewer-mount");
+  const viewerTitle = document.getElementById("viewer-tool-title");
+  const viewerSub = document.getElementById("viewer-tool-sub");
+
+  function renderStudioTool(tool) {
+    if (tool === "canvas") { switchView("canvas"); return; }
+    if (tool === "notes")  { switchView("notes"); return; }
+
+    currentStudioTool = tool;
+    document.querySelectorAll("[data-studio-tool]").forEach(function (btn) {
+      const on = btn.getAttribute("data-studio-tool") === tool;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", String(on));
+    });
+
+    if (!viewerMount) return;
+
+    // 1. QUIZ — #E3E0FF Lavender Storybook Pad + Thinking Nib + 2x2 26px Cards (bv-11)
+    if (tool === "quiz") {
+      viewerTitle.textContent = "Cellular respiration quiz";
+      viewerSub.textContent = "3 sources · llama3.2:3b · .theme-light #E3E0FF pad";
+      const opts = [
+        { k: "A", t: "The cytoplasm" },
+        { k: "B", t: "The mitochondria" },
+        { k: "C", t: "The nucleus" },
+        { k: "D", t: "The ribosomes" }
+      ];
+      viewerMount.innerHTML =
+        '<div class="storybook-quiz-pad">' +
+          '<div class="storybook-seg-progress">' +
+            '<span class="storybook-seg-bar is-current"></span><span class="storybook-seg-bar"></span><span class="storybook-seg-bar"></span><span class="storybook-seg-bar"></span><span class="storybook-seg-bar"></span>' +
+          "</div>" +
+          '<div class="quiz-split-grid">' +
+            '<div style="text-align:center;">' +
+              '<svg width="132" height="132" viewBox="0 0 120 120" aria-label="Nib Thinking Pose">' +
+                '<defs><linearGradient id="nibG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D6FF"/><stop offset="55%" stop-color="#2B3CFF"/><stop offset="100%" stop-color="#17115C"/></linearGradient></defs>' +
+                '<path d="M24 92 C18 56, 42 26, 74 28 C86 29, 95 36, 98 44 L84 52 C92 66, 86 88, 64 96 C46 102, 30 98, 24 92 Z" fill="url(#nibG)"/>' +
+                '<polygon points="88,36 107,33 93,46" fill="#23196B"/>' +
+                '<circle cx="75" cy="40" r="4.2" fill="#0E0A47"/><circle cx="76.3" cy="38.8" r="1.4" fill="#FFF"/>' +
+                '<path d="M52 60 C66 54, 78 66, 68 82 C56 78, 48 70, 52 60 Z" fill="#34D6FF" opacity="0.88"/>' +
+              "</svg>" +
+              '<div style="font-size:11.5px;font-weight:600;opacity:0.75;">' + (quizPick === "B" ? "Nib cheers! ✓" : (quizPick ? "Nib puzzled…" : "Nib thinking…")) + "</div>" +
+            "</div>" +
+            "<div>" +
+              '<div style="font-size:12.5px;font-weight:600;opacity:0.75;">Question 1 of 5</div>' +
+              '<h3 class="quiz-q-heading">Where is most of a cell’s ATP made?</h3>' +
+              '<div class="quiz-options-2x2">' +
+                opts.map(function (o) {
+                  let cls = "quiz-opt-card";
+                  if (quizPick) {
+                    if (o.k === "B") cls += " is-correct";
+                    else if (quizPick === o.k) cls += " is-wrong";
+                  }
+                  return (
+                    '<button type="button" class="' + cls + '" data-quiz-opt="' + o.k + '">' +
+                      '<span class="quiz-opt-letter">' + o.k + "</span>" +
+                      "<span>" + o.t + "</span>" +
+                    "</button>"
+                  );
+                }).join("") +
+              "</div>" +
+              '<div class="quiz-hint-bar">' +
+                "<span>" +
+                  (quizPick === "B"
+                    ? "✓ Correct — oxidative phosphorylation in mitochondria makes ~28–30 ATP [1][2]."
+                    : (quizShowHint ? "💡 Hint: Look for the organelle with folded inner cristae and F₁F₀ ATP synthase [2]." : "Not sure? There is a hint.")) +
+                "</span>" +
+                '<button type="button" style="font-weight:700;color:#2B3CFF;" data-quiz-hint>' + (quizPick ? "Reset Question" : "💡 Show a hint") + "</button>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</div>";
+      return;
+    }
+
+    // 2. ANATOMY — #0B0B0B / #F2F2EF Isometric 3D CAD + Orthogonal Leaders + [Take apart] Explode (bv-12)
+    if (tool === "anatomy") {
+      viewerTitle.textContent = "Spring scale · Isometric 3D Anatomy";
+      viewerSub.textContent = "Forces and springs · CAD vector-effect: non-scaling-stroke";
+      const dyTop = anatomyExploded ? -24 : 0;
+      const dySpring = anatomyExploded ? -6 : (anatomyStep === 2 ? 8 : 0);
+      const dyWeight = anatomyExploded ? 24 : (anatomyStep === 2 ? 14 : 0);
+      const needleAngle = anatomyStep === 2 ? 52 : 22;
+
+      const partStroke = function (name) {
+        return anatomyActivePart === name ? "var(--info)" : "var(--anatomy-stroke)";
+      };
+
+      viewerMount.innerHTML =
+        '<div class="anatomy-cad-grid">' +
+          '<div class="anatomy-cad-canvas">' +
+            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--anatomy-muted);">' +
+              "<span>Fig 1</span><span>Spring scale · " + (anatomyExploded ? "Exploded" : "Assembled") + "</span>" +
+            "</div>" +
+            '<svg class="anatomy-svg" viewBox="0 0 460 245" role="img" aria-label="Isometric 3D Spring Scale CAD Figure">' +
+              // Isometric Base Plate & Dial
+              '<g transform="translate(0,' + (anatomyExploded ? 14 : 0) + ')">' +
+                '<polygon points="110,165 205,120 335,175 240,222" fill="var(--anatomy-top)" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<polygon points="110,165 240,222 240,232 110,175" fill="var(--anatomy-left)" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<polygon points="240,222 335,175 335,185 240,232" fill="var(--anatomy-right)" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                // Dial Gauge ("Needle")
+                '<ellipse cx="182" cy="166" rx="22" ry="12" fill="var(--anatomy-lit)" stroke="' + partStroke("Needle") + '" stroke-width="1.4"/>' +
+                '<line x1="182" y1="166" x2="' + (182 + Math.cos(needleAngle * 0.03) * 15).toFixed(1) + '" y2="' + (166 - Math.sin(needleAngle * 0.03) * 8).toFixed(1) + '" stroke="var(--info)" stroke-width="2"/>' +
+                // Orthogonal Leader -> Needle
+                '<polyline points="182,164 162,144 108,144" fill="none" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<circle cx="182" cy="164" r="2.3" fill="var(--anatomy-stroke)"/>' +
+              "</g>" +
+              // Vertical Pillar & Cantilever Arm
+              '<g transform="translate(0,' + dyTop + ')">' +
+                '<polygon points="154,38 170,30 170,145 154,153" fill="var(--anatomy-left)" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<polygon points="154,38 170,30 250,66 234,74" fill="var(--anatomy-top)" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+              "</g>" +
+              // Helical Isometric Coil ("Spring")
+              '<g transform="translate(0,' + dySpring + ')">' +
+                '<path d="M236,74 C246,77 226,82 236,85 C246,88 226,93 236,96 C246,99 226,104 236,107 C246,110 226,115 236,118 C246,121 226,126 236,130" fill="none" stroke="' + partStroke("Spring") + '" stroke-width="2"/>' +
+                '<polyline points="241,86 260,64 334,64" fill="none" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<circle cx="241" cy="86" r="2.3" fill="var(--info)"/>' +
+              "</g>" +
+              // Suspended Mass & Pan ("Weight")
+              '<g transform="translate(0,' + dyWeight + ')">' +
+                '<ellipse cx="236" cy="150" rx="34" ry="17" fill="var(--anatomy-top)" stroke="var(--anatomy-stroke)" stroke-width="1"/>' +
+                '<ellipse cx="236" cy="142" rx="16" ry="8" fill="color-mix(in srgb, var(--info) 26%, var(--anatomy-lit))" stroke="' + partStroke("Weight") + '" stroke-width="1.5"/>' +
+                '<polyline points="248,140 266,116 334,116" fill="none" stroke="var(--anatomy-stroke)" stroke-width="1.1"/>' +
+                '<circle cx="248" cy="140" r="2.3" fill="var(--anatomy-stroke)"/>' +
+              "</g>" +
+              // Orthogonal Pill Callout Tags
+              '<g style="cursor:pointer;" data-anat-part="Spring"><rect x="336" y="53" width="58" height="22" rx="7" fill="' + (anatomyActivePart === "Spring" ? "var(--info)" : "var(--card)") + '" stroke="var(--border)"/><text x="365" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="' + (anatomyActivePart === "Spring" ? "#FFF" : "var(--foreground)") + '">Spring</text></g>' +
+              '<g style="cursor:pointer;" data-anat-part="Weight"><rect x="336" y="105" width="60" height="22" rx="7" fill="' + (anatomyActivePart === "Weight" ? "var(--info)" : "var(--card)") + '" stroke="var(--border)"/><text x="366" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="' + (anatomyActivePart === "Weight" ? "#FFF" : "var(--foreground)") + '">Weight</text></g>' +
+              '<g style="cursor:pointer;" data-anat-part="Needle"><rect x="46" y="133" width="60" height="22" rx="7" fill="' + (anatomyActivePart === "Needle" ? "var(--info)" : "var(--card)") + '" stroke="var(--border)"/><text x="76" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="' + (anatomyActivePart === "Needle" ? "#FFF" : "var(--foreground)") + '">Needle</text></g>' +
+            "</svg>" +
+            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--anatomy-muted);">' +
+              "<span>Point at a part · ← → steps · E take apart</span>" +
+              "<span>" + (anatomyStep === 1 ? "0.5 kg · stretch 4" : "1.0 kg · stretch 8") + "</span>" +
+            "</div>" +
+            '<div class="anatomy-dock-bar">' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<button type="button" class="pui-btn" data-anat-step="toggle">‹ ' + anatomyStep + ' / 2 ›</button>' +
+                '<strong style="font-size:12.5px;">' + (anatomyStep === 1 ? "A light load" : "Twice the load") + "</strong>" +
+              "</div>" +
+              '<button type="button" class="pui-btn pui-btn--primary" data-anat-explode>' + (anatomyExploded ? "↙ Put together" : "↗ Take apart") + "</button>" +
+            "</div>" +
+          "</div>" +
+          '<aside class="anatomy-inspector">' +
+            '<div class="pui-segmented">' +
+              '<button type="button" class="pui-seg-btn ' + (anatomyTab === "how" ? "is-active" : "") + '" data-anat-tab="how">How it works</button>' +
+              '<button type="button" class="pui-seg-btn ' + (anatomyTab === "parts" ? "is-active" : "") + '" data-anat-tab="parts">Parts <span class="pui-seg-count">9</span></button>' +
+            "</div>" +
+            (anatomyTab === "how"
+              ? '<p style="margin:0;font-size:12.5px;color:var(--muted-foreground);line-height:1.5;">A spring scale: a weight on the pan stretches the spring, and the needle turns by the same amount (Hooke’s Law F = kx).</p>' +
+                '<button type="button" class="pui-btn" style="justify-content:flex-start;height:auto;padding:9px;" data-anat-set-step="1"><strong>1 · A light load</strong></button>' +
+                '<button type="button" class="pui-btn" style="justify-content:flex-start;height:auto;padding:9px;" data-anat-set-step="2"><strong>2 · Twice the load</strong></button>' +
+                '<div style="margin-top:auto;padding:9px;border-radius:10px;background:var(--secondary);font-size:12px;">Selected: <strong>' + anatomyActivePart + "</strong></div>"
+              : '<div style="display:flex;flex-direction:column;gap:5px;">' +
+                  ["Spring", "Weight", "Needle", "Scale pan", "Cantilever arm", "Base plate"].map(function (p) {
+                    return '<button type="button" class="pui-menu-item ' + (anatomyActivePart === p ? "is-selected" : "") + '" data-anat-part="' + p + '"><span>' + p + '</span><span class="pui-menu-item__meta">3D</span></button>';
+                  }).join("") +
+                "</div>") +
+          "</aside>" +
+        "</div>";
+      return;
+    }
+
+    // 3. WHITEBOARD — RoughJS Cross-Hatched Glycolysis -> Krebs -> ATP Synthase + Tool Dock (bv-13)
+    if (tool === "whiteboard") {
+      viewerTitle.textContent = "Stages of respiration sketch";
+      viewerSub.textContent = "roughjs hachure + Excalifont · 7 theme-adaptive OKLCH colors";
+      viewerMount.innerHTML =
+        '<div class="whiteboard-stage">' +
+          '<svg viewBox="0 0 620 190" style="width:100%;max-width:620px;height:185px;" role="img" aria-label="Hand-Drawn Respiration Whiteboard">' +
+            '<defs>' +
+              '<pattern id="hBlue" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--info)" stroke-width="1.3" opacity="0.32"/></pattern>' +
+              '<pattern id="hGreen" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--success)" stroke-width="1.3" opacity="0.32"/></pattern>' +
+              '<pattern id="hViolet" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--chart-5)" stroke-width="1.3" opacity="0.32"/></pattern>' +
+            "</defs>" +
+            // Hand-drawn Glycolysis Box
+            '<rect x="34" y="42" width="142" height="58" rx="13" fill="url(#hBlue)" stroke="var(--info)" stroke-width="2"/>' +
+            '<text x="105" y="77" text-anchor="middle" font-family="var(--font-hand)" font-size="18" fill="var(--foreground)">Glycolysis</text>' +
+            '<path d="M182 71 L234 71 M226 65 L235 71 L226 77" fill="none" stroke="var(--foreground)" stroke-width="1.8" stroke-linecap="round"/>' +
+            // Hand-drawn Krebs Cycle Box
+            '<rect x="242" y="42" width="146" height="58" rx="13" fill="url(#hGreen)" stroke="var(--success)" stroke-width="2"/>' +
+            '<text x="315" y="77" text-anchor="middle" font-family="var(--font-hand)" font-size="18" fill="var(--foreground)">Krebs cycle</text>' +
+            '<path d="M394 71 L444 71 M436 65 L445 71 L436 77" fill="none" stroke="var(--foreground)" stroke-width="1.8" stroke-linecap="round"/>' +
+            // Hand-drawn ATP Synthase Ellipse
+            '<ellipse cx="524" cy="71" rx="72" ry="34" fill="url(#hViolet)" stroke="var(--chart-5)" stroke-width="2"/>' +
+            '<text x="524" y="77" text-anchor="middle" font-family="var(--font-hand)" font-size="17.5" fill="var(--foreground)">ATP synthase</text>' +
+            // Handwritten Yield Row
+            '<text x="312" y="142" text-anchor="middle" font-family="var(--font-hand)" font-size="17" fill="var(--foreground)">2 ATP   →   2 ATP   →   ~28 ATP' + (wbExtraSketch ? "   + H₂O (O₂ sink)" : "") + "</text>" +
+          "</svg>" +
+          '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;flex-wrap:wrap;">' +
+            '<div class="wb-floating-dock" role="toolbar" aria-label="Whiteboard Tools">' +
+              [["hand","✋"],["select","↖"],["rect","▢"],["diamond","◇"],["circle","○"],["arrow","↗"],["pen","✎"],["text","Aa"]].map(function (t) {
+                return '<button type="button" class="wb-tool-pill ' + (wbActiveTool === t[0] ? "is-active" : "") + '" data-wb-tool="' + t[0] + '">' + t[1] + "</button>";
+              }).join("") +
+            "</div>" +
+            '<button type="button" class="pui-btn pui-btn--primary" data-wb-ask-ai>✦ Ask AI + Nib to extend sketch</button>' +
+          "</div>" +
+        "</div>";
+      return;
+    }
+
+    // 4. FLASHCARDS — #CFEBFF Sky 36px 3D Flip Deck + Peeking Nib (bv-21)
+    if (tool === "flashcards") {
+      viewerTitle.textContent = "Cellular respiration flashcards";
+      viewerSub.textContent = "3 sources · .theme-light #CFEBFF Sky pad · Space to flip";
+      const c = fcCards[fcIdx % fcCards.length];
+      viewerMount.innerHTML =
+        '<div class="storybook-sky-pad">' +
+          '<div style="font-size:12px;font-weight:700;">🐦 Nib peeking · Card ' + ((fcIdx % fcCards.length) + 1) + " of " + fcCards.length + "</div>" +
+          '<div class="fc-3d-card ' + (fcFlipped ? "is-flipped" : "") + '" data-fc-flip tabindex="0" role="button">' +
+            '<div style="font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.3;">' + (fcFlipped ? c.a : c.q) + "</div>" +
+            '<div style="font-size:12px;opacity:0.7;">' + (fcFlipped ? "Answer · Click to flip back" : "Click card to flip 3D") + "</div>" +
+          "</div>" +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
+            '<button type="button" class="pui-btn" style="background:#FFF;color:#17115C;border:0;height:36px;border-radius:14px;" data-fc-rate="learn">↺ Still learning (' + fcLearning + ")</button>" +
+            '<button type="button" class="pui-btn" style="background:#FFF;color:#008A5C;border:0;height:36px;border-radius:14px;font-weight:700;" data-fc-rate="knew">✓ I knew it (' + fcKnew + ")</button>" +
+          "</div>" +
+        "</div>";
+      return;
+    }
+
+    // 5. AUDIO OVERVIEW — Dual-Host Maya & Theo + 120-Bar Gradient Soundwave (bv-10)
+    if (tool === "audio") {
+      viewerTitle.textContent = "Following one glucose molecule";
+      viewerSub.textContent = "Dual-host WebAudio RMS lip-sync · Maya & Theo · ElevenLabs";
+      const bars = [];
+      for (let i = 0; i < 64; i++) {
+        const x = 4 + i * 7.2;
+        const h = 7 + ((i * 19 + (audioPlaying ? 11 : 3)) % 25);
+        const col = i % 12 < 6 ? "#10B981" : "#8B5CF6";
+        bars.push('<line x1="' + x + '" y1="' + (20 - h / 2) + '" x2="' + x + '" y2="' + (20 + h / 2) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round" opacity="' + (i < 28 ? "1" : "0.35") + '"/>');
+      }
+      viewerMount.innerHTML =
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">' +
+          '<div style="border-radius:18px;background:#150F66;color:#FFF;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">' +
+            '<div style="font-weight:600;font-size:13.5px;">🎙 Maya (Green) · Nib · Theo (Violet)</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<span style="padding:4px 10px;border-radius:99px;background:rgba(16,185,129,0.22);font-size:11.5px;">Maya ·······</span>' +
+              '<span style="padding:4px 10px;border-radius:99px;background:rgba(139,92,246,0.22);font-size:11.5px;">Theo ·······</span>' +
+            "</div>" +
+          "</div>" +
+          '<div style="display:flex;flex-direction:column;gap:8px;">' +
+            '<div style="padding:10px 12px;border-radius:12px;background:color-mix(in srgb, var(--success) 12%, var(--secondary));font-size:13px;"><strong style="color:var(--success);">Maya (0:04):</strong> Right, glycolysis nets just two ATP. The real payoff is in the mitochondria [1].</div>' +
+            '<div style="padding:10px 12px;border-radius:12px;background:var(--secondary);font-size:13px;"><strong style="color:var(--chart-5);">Theo (0:07):</strong> That’s where ATP synthase spins like a turbine driven by protons [2].</div>' +
+          "</div>" +
+        "</div>" +
+        '<div style="margin-top:10px;display:flex;align-items:center;gap:10px;">' +
+          '<button type="button" class="pui-btn pui-btn--primary" data-audio-play>' + (audioPlaying ? "❚❚ Pause" : "▶ Play 1×") + "</button>" +
+          '<svg viewBox="0 0 465 40" style="flex:1;height:36px;">' + bars.join("") + "</svg>" +
+        "</div>";
+      return;
+    }
+
+    // 6. SOURCE COMPARE — 2-4 Source Sticky Verdict Matrix (Agreed, Differ, Conflict, Only one)
+    if (tool === "compare") {
+      viewerTitle.textContent = "Multi-Source Bioenergetics Verdict Matrix";
+      viewerSub.textContent = "Compares 3 selected PDFs across 4 semantic verdict tones";
+      viewerMount.innerHTML =
+        '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
+            '<thead><tr style="background:var(--secondary);text-align:left;"><th style="padding:8px 10px;">Topic</th><th style="padding:8px 10px;">Campbell [1]</th><th style="padding:8px 10px;">Lehninger [2]</th><th style="padding:8px 10px;">Verdict</th></tr></thead>' +
+            "<tbody>" +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">Glycolysis Net Yield</td><td style="padding:8px 10px;">2 ATP + 2 NADH</td><td style="padding:8px 10px;">2 ATP + 2 NADH</td><td style="padding:8px 10px;"><span style="color:var(--success);font-weight:600;">● Agreed</span></td></tr>' +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">Total ATP / Glucose</td><td style="padding:8px 10px;">~30–32 ATP</td><td style="padding:8px 10px;">30 or 32 (shuttle)</td><td style="padding:8px 10px;"><span style="color:var(--warning);font-weight:600;">◐ Partial / Differ</span></td></tr>' +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">c-Ring Subunit Count</td><td style="padding:8px 10px;">—</td><td style="padding:8px 10px;">8–15 c-subunits</td><td style="padding:8px 10px;"><span style="color:var(--info);font-weight:600;">◆ Unique [2]</span></td></tr>' +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">Old 38-ATP Estimate</td><td style="padding:8px 10px;">Deprecated</td><td style="padding:8px 10px;">Overstates P/O ratio</td><td style="padding:8px 10px;"><span style="color:var(--destructive);font-weight:600;">✕ Contradicts legacy</span></td></tr>' +
+            "</tbody>" +
+          "</table>" +
+        "</div>";
+      return;
+    }
+
+    // 7. MIND MAP — Tree | Diagram + Pele 12-Kind Mermaid SVG
+    if (tool === "mindmap") {
+      viewerTitle.textContent = "Cellular Respiration Concept Map";
+      viewerSub.textContent = "Tree | Pele (pele@1.9.0) 12 Mermaid Diagram Types";
+      viewerMount.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+          '<div class="pui-segmented">' +
+            '<button type="button" class="pui-seg-btn ' + (mindMode === "tree" ? "is-active" : "") + '" data-mind-mode="tree">Tree</button>' +
+            '<button type="button" class="pui-seg-btn ' + (mindMode === "diagram" ? "is-active" : "") + '" data-mind-mode="diagram">Pele Diagram (12 types)</button>' +
+          "</div>" +
+          '<span class="mono" style="font-size:11px;color:var(--muted-foreground);">Click node → Ask in chat</span>' +
+        "</div>" +
+        '<svg viewBox="0 0 540 140" style="width:100%;height:140px;background:var(--secondary);border-radius:12px;border:1px solid var(--border);">' +
+          '<path d="M130 70 C180 70, 180 28, 230 28 M130 70 L230 70 M130 70 C180 70, 180 112, 230 112 M360 112 L415 112" fill="none" stroke="var(--info)" stroke-width="1.6"/>' +
+          '<rect x="20" y="52" width="110" height="36" rx="9" fill="var(--primary)"/><text x="75" y="74" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--primary-foreground)">Glucose (6C)</text>' +
+          '<rect x="230" y="12" width="130" height="32" rx="8" fill="var(--card)" stroke="var(--chart-2)"/><text x="295" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">Glycolysis · 2 ATP</text>' +
+          '<rect x="230" y="54" width="130" height="32" rx="8" fill="var(--card)" stroke="var(--chart-3)"/><text x="295" y="74" text-anchor="middle" font-size="11" fill="var(--foreground)">Krebs · NADH/FADH₂</text>' +
+          '<rect x="230" y="96" width="130" height="32" rx="8" fill="var(--card)" stroke="var(--chart-5)"/><text x="295" y="116" text-anchor="middle" font-size="11" fill="var(--foreground)">ETC Proton Gradient</text>' +
+          '<rect x="415" y="96" width="108" height="32" rx="8" fill="var(--info)"/><text x="469" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">~28 ATP Rotor</text>' +
+        "</svg>";
+      return;
+    }
+
+    // 8. DATA TABLE — Table | Cards | Chart + Inline Proportional Numeric Bars
+    if (tool === "datatable") {
+      viewerTitle.textContent = "Auto-Typed Bioenergetics Data Table";
+      viewerSub.textContent = "Table | Cards | Chart · Inline proportional numeric bars";
+      viewerMount.innerHTML =
+        '<div class="pui-segmented" style="margin-bottom:8px;">' +
+          ["table", "cards", "chart"].map(function (m) {
+            return '<button type="button" class="pui-seg-btn ' + (tableMode === m ? "is-active" : "") + '" data-dt-mode="' + m + '">' + m.toUpperCase() + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
+            '<thead><tr style="background:var(--secondary);text-align:left;"><th style="padding:8px 10px;">Stage</th><th style="padding:8px 10px;">Location</th><th style="padding:8px 10px;">O₂</th><th style="padding:8px 10px;">Net ATP (Proportional)</th></tr></thead>' +
+            "<tbody>" +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">Glycolysis</td><td style="padding:8px 10px;">Cytosol</td><td style="padding:8px 10px;">—</td><td style="padding:8px 10px;"><div style="background:color-mix(in srgb,var(--info) 20%,transparent);width:14%;padding:2px 6px;border-radius:4px;" class="mono">2</div></td></tr>' +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">Krebs Cycle [1]</td><td style="padding:8px 10px;">Matrix</td><td style="padding:8px 10px;">✓</td><td style="padding:8px 10px;"><div style="background:color-mix(in srgb,var(--info) 20%,transparent);width:14%;padding:2px 6px;border-radius:4px;" class="mono">2</div></td></tr>' +
+              '<tr style="border-top:1px solid var(--border);"><td style="padding:8px 10px;font-weight:600;">ETC + Synthase [2]</td><td style="padding:8px 10px;">Inner Cristae</td><td style="padding:8px 10px;">✓</td><td style="padding:8px 10px;"><div style="background:color-mix(in srgb,var(--info) 32%,transparent);width:92%;padding:2px 8px;border-radius:4px;font-weight:700;" class="mono">28 ATP</div></td></tr>' +
+            "</tbody>" +
+          "</table>" +
+        "</div>";
+      return;
+    }
+
+    // 9. SLIDE DECK — 16:9 Stage + Thumbnail Rail
+    if (tool === "slides") {
+      const deck = [
+        { t: "01 · How Cells Mint Energy", b: "From 1 glucose molecule to ~32 ATP across three coupled stages [1][2]." },
+        { t: "02 · F₁F₀ Rotary Catalysis", b: "Electrochemical H⁺ gradient drives mechanical rotation at 300 ATP/sec [2]." },
+        { t: "03 · Anaerobic Fermentation", b: "Without O₂, Complex IV stalls and glycolysis nets 2 ATP via NAD⁺ recycling [3]." }
+      ];
+      const cur = deck[slideNum % deck.length];
+      viewerTitle.textContent = "16:9 Slide Deck · pptxgenjs & @page PDF";
+      viewerSub.textContent = "9 cqw container-query layouts";
+      viewerMount.innerHTML =
+        '<div style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;">' +
+          '<div style="display:flex;flex-direction:column;gap:6px;">' +
+            deck.map(function (s, idx) {
+              return '<button type="button" class="pui-btn" style="height:auto;padding:7px;justify-content:flex-start;font-size:11px;border-color:' + (idx === slideNum ? "var(--info)" : "var(--border)") + ';" data-slide-idx="' + idx + '">' + s.t.slice(0, 18) + "…</button>";
+            }).join("") +
+          "</div>" +
+          '<div style="border-radius:14px;padding:22px;background:var(--primary);color:var(--primary-foreground);min-height:140px;display:flex;flex-direction:column;justify-content:center;">' +
+            '<div style="width:36px;height:4px;background:var(--info);border-radius:2px;margin-bottom:10px;"></div>' +
+            '<h3 style="margin:0 0 6px;font-size:20px;">' + cur.t + "</h3>" +
+            '<p style="margin:0;font-size:13px;opacity:0.86;">' + cur.b + "</p>" +
+          "</div>" +
+        "</div>";
+      return;
+    }
+
+    // 10. REPORT / 11. INFOGRAPHIC / 12. SANDBOX ARTIFACT
+    const extraTools = {
+      report: {
+        title: "Grounded Briefing Report · 220 WPM Rail",
+        sub: "Exports RTL-aware .docx & .md · 700px measure",
+        html: '<div style="padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--info);"><h3 style="margin:0 0 6px;font-size:17px;">Executive Synthesis: Chemiosmotic Coupling</h3><p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--muted-foreground);">Across Campbell [1], Lehninger [2], and Alberts [3], oxidative phosphorylation accounts for ~88% of cellular ATP yield by coupling electron transport across Complexes I–IV to F₁F₀ rotary catalysis.</p></div>'
+      },
+      infographic: {
+        title: "Spelling-Verified Visual Poster + Cited Brief",
+        sub: "Two-pass LLM Brief -> GPT/Gemini Image + Canvas Zoom",
+        html: '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">' +
+          '<div style="padding:14px;border-radius:12px;background:var(--secondary);text-align:center;"><div style="font-size:24px;font-weight:800;color:var(--chart-2);">2 ATP</div><div style="font-size:11.5px;color:var(--muted-foreground);">Glycolysis (Cytosol) [1]</div></div>' +
+          '<div style="padding:14px;border-radius:12px;background:var(--secondary);text-align:center;"><div style="font-size:24px;font-weight:800;color:var(--chart-3);">2 ATP</div><div style="font-size:11.5px;color:var(--muted-foreground);">Citric Acid Cycle [1]</div></div>' +
+          '<div style="padding:14px;border-radius:12px;background:var(--secondary);text-align:center;"><div style="font-size:24px;font-weight:800;color:var(--chart-5);">28 ATP</div><div style="font-size:11.5px;color:var(--muted-foreground);">F₁F₀ Synthase Rotor [2]</div></div>' +
+        "</div>"
+      },
+      artifact: {
+        title: "Opaque-Origin Sandbox Artifact (/plugin-host.html)",
+        sub: "sandbox='allow-scripts' · connect-src 'none' · live :root OKLCH injection",
+        html: '<div style="padding:14px;border-radius:12px;background:var(--secondary);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12.5px;"><strong>Interactive H⁺ Gradient Simulator</strong><span class="mono" id="sim-atp-out" style="color:var(--success);">28 ATP/glucose</span></div>' +
+          '<input type="range" min="0" max="100" value="85" id="sim-proton-slider" aria-label="Proton Gradient Slider">' +
+          '<div class="mono" style="font-size:11px;color:var(--muted-foreground);">Drag Δp (mV) slider inside sandboxed mini-app · Grounded in [2][3]</div>' +
+        "</div>"
+      }
+    };
+    const ex = extraTools[tool] || extraTools.report;
+    viewerTitle.textContent = ex.title;
+    viewerSub.textContent = ex.sub;
+    viewerMount.innerHTML = ex.html;
+  }
+
+  document.querySelectorAll("[data-studio-tool]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderStudioTool(btn.getAttribute("data-studio-tool"));
+    });
+  });
+
+  if (viewerMount) {
+    viewerMount.addEventListener("click", function (e) {
+      const qOpt = e.target.closest("[data-quiz-opt]");
+      if (qOpt) {
+        quizPick = qOpt.getAttribute("data-quiz-opt");
+        renderStudioTool("quiz");
+        return;
+      }
+      if (e.target.closest("[data-quiz-hint]")) {
+        if (quizPick) { quizPick = null; quizShowHint = false; }
+        else quizShowHint = !quizShowHint;
+        renderStudioTool("quiz");
+        return;
+      }
+      if (e.target.closest("[data-anat-explode]")) {
+        anatomyExploded = !anatomyExploded;
+        renderStudioTool("anatomy");
+        return;
+      }
+      if (e.target.closest("[data-anat-step]")) {
+        anatomyStep = anatomyStep === 1 ? 2 : 1;
+        renderStudioTool("anatomy");
+        return;
+      }
+      const setStep = e.target.closest("[data-anat-set-step]");
+      if (setStep) {
+        anatomyStep = Number(setStep.getAttribute("data-anat-set-step"));
+        renderStudioTool("anatomy");
+        return;
+      }
+      const aPart = e.target.closest("[data-anat-part]");
+      if (aPart) {
+        anatomyActivePart = aPart.getAttribute("data-anat-part");
+        renderStudioTool("anatomy");
+        return;
+      }
+      const aTab = e.target.closest("[data-anat-tab]");
+      if (aTab) {
+        anatomyTab = aTab.getAttribute("data-anat-tab");
+        renderStudioTool("anatomy");
+        return;
+      }
+      const wbT = e.target.closest("[data-wb-tool]");
+      if (wbT) {
+        wbActiveTool = wbT.getAttribute("data-wb-tool");
+        renderStudioTool("whiteboard");
+        return;
+      }
+      if (e.target.closest("[data-wb-ask-ai]")) {
+        wbExtraSketch = !wbExtraSketch;
+        renderStudioTool("whiteboard");
+        showToast("DrawingNib sketched O₂ terminal sink onto Whiteboard");
+        return;
+      }
+      if (e.target.closest("[data-fc-flip]")) {
+        fcFlipped = !fcFlipped;
+        renderStudioTool("flashcards");
+        return;
+      }
+      const fcRate = e.target.closest("[data-fc-rate]");
+      if (fcRate) {
+        if (fcRate.getAttribute("data-fc-rate") === "knew") fcKnew++;
+        else fcLearning++;
+        fcIdx++;
+        fcFlipped = false;
+        renderStudioTool("flashcards");
+        return;
+      }
+      if (e.target.closest("[data-audio-play]")) {
+        audioPlaying = !audioPlaying;
+        renderStudioTool("audio");
+        return;
+      }
+      const mm = e.target.closest("[data-mind-mode]");
+      if (mm) { mindMode = mm.getAttribute("data-mind-mode"); renderStudioTool("mindmap"); return; }
+      const dtm = e.target.closest("[data-dt-mode]");
+      if (dtm) { tableMode = dtm.getAttribute("data-dt-mode"); renderStudioTool("datatable"); return; }
+      const sl = e.target.closest("[data-slide-idx]");
+      if (sl) { slideNum = Number(sl.getAttribute("data-slide-idx")); renderStudioTool("slides"); }
+    });
+
+    viewerMount.addEventListener("input", function (e) {
+      if (e.target.id === "sim-proton-slider") {
+        const val = Number(e.target.value);
+        const out = document.getElementById("sim-atp-out");
+        if (out) out.textContent = Math.max(2, Math.round((val / 100) * 32)) + " ATP/glucose";
+      }
+    });
+  }
+
+  renderStudioTool("quiz");
+
+  document.getElementById("btn-annotate-in-wb").addEventListener("click", function () {
+    renderStudioTool("whiteboard");
+    showToast("Rasterized figure → opened in Whiteboard for markup");
+  });
+
+  document.getElementById("btn-export-studio").addEventListener("click", function () {
+    showToast("Exported " + currentStudioTool + " output locally");
+  });
+
+  document.getElementById("btn-cycle-studio-tool").addEventListener("click", function () {
+    const seq = ["quiz", "anatomy", "whiteboard", "flashcards", "audio", "compare", "mindmap", "datatable", "slides", "report", "infographic", "artifact"];
+    renderStudioTool(seq[(seq.indexOf(currentStudioTool) + 1) % seq.length]);
+  });
+
+  document.querySelectorAll("[data-studio-pane]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const mode = btn.getAttribute("data-studio-pane");
+      document.querySelectorAll("[data-studio-pane]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      const chatSplit = document.getElementById("chat-and-sources-split");
+      const heroViewer = document.getElementById("studio-hero-viewer");
+      if (mode === "focus") { chatSplit.hidden = true; heroViewer.hidden = false; }
+      else if (mode === "sources") { chatSplit.hidden = false; heroViewer.hidden = false; selectCitation("2"); }
+      else { chatSplit.hidden = false; heroViewer.hidden = false; }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     6. POPOVERS, MODELPICKER (EFFORT), USAGE RING & BIDIRECTIONAL CITATIONS
+     ------------------------------------------------------------------------ */
+  const popovers = [
+    ["notebook-picker-btn", "notebook-picker-menu"],
+    ["model-picker-btn", "model-picker-menu"],
+    ["docs-open-btn", "docs-open-menu"]
+  ];
+
+  function closeAllPopovers(exceptId) {
+    popovers.forEach(function (p) {
+      const b = document.getElementById(p[0]);
+      const m = document.getElementById(p[1]);
+      if (m && p[1] !== exceptId) {
+        m.hidden = true;
+        if (b) b.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  popovers.forEach(function (p) {
+    const b = document.getElementById(p[0]);
+    const m = document.getElementById(p[1]);
+    if (!b || !m) return;
+    b.addEventListener("click", function (e) {
       e.stopPropagation();
-      const willOpen = menu.hidden;
-      closeAllPopovers(pair[1]);
-      menu.hidden = !willOpen;
-      btn.setAttribute("aria-expanded", String(willOpen));
+      const open = m.hidden;
+      closeAllPopovers(p[1]);
+      m.hidden = !open;
+      b.setAttribute("aria-expanded", String(open));
     });
   });
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".notebook-picker-wrap") && !e.target.closest(".wikilink-composer-bar")) {
       closeAllPopovers();
-      const wlMenu = document.getElementById("wikilink-suggest-menu");
-      if (wlMenu) wlMenu.hidden = true;
+      const wlm = document.getElementById("wikilink-suggest-menu");
+      if (wlm) wlm.hidden = true;
     }
   });
 
-  // Notebook Selection
   document.querySelectorAll("[data-pick-notebook]").forEach(function (item) {
     item.addEventListener("click", function () {
-      const title = item.getAttribute("data-pick-notebook");
-      const label = document.getElementById("active-notebook-label");
-      if (label) label.textContent = title;
-      document.querySelectorAll("[data-pick-notebook]").forEach(function (el) {
-        el.classList.toggle("is-selected", el === item);
-      });
+      const t = item.getAttribute("data-pick-notebook");
+      document.getElementById("active-notebook-label").textContent = t;
       closeAllPopovers();
-      showToast("Switched notebook → " + title);
+      showToast("Notebook → " + t);
     });
   });
 
-  // @panelui ModelPicker Selection
   document.querySelectorAll("[data-pick-model]").forEach(function (item) {
     item.addEventListener("click", function () {
-      const model = item.getAttribute("data-pick-model");
-      const host = item.getAttribute("data-model-host");
-      const chipText = document.getElementById("active-model-chip-text");
-      const topModel = document.getElementById("topbar-model-name");
-      if (chipText) chipText.textContent = model;
-      if (topModel) topModel.textContent = model + " · " + host;
-      document.querySelectorAll("[data-pick-model]").forEach(function (el) {
-        el.classList.toggle("is-selected", el === item);
-      });
+      const m = item.getAttribute("data-pick-model");
+      document.getElementById("active-model-chip-text").textContent = m;
+      document.querySelectorAll("[data-pick-model]").forEach(function (el) { el.classList.toggle("is-selected", el === item); });
       closeAllPopovers();
-      showToast("Model → " + model + " (" + host + ")");
+      showToast("Model → " + m);
     });
   });
 
-  // Attachment Menu Actions
-  document.querySelectorAll("[data-attach-action]").forEach(function (item) {
-    item.addEventListener("click", function () {
-      const kind = item.getAttribute("data-attach-action");
-      closeAllPopovers();
-      showToast("Attached " + kind + " to local notebook context");
+  document.querySelectorAll("[data-set-effort]").forEach(function (eb) {
+    eb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const ef = eb.getAttribute("data-set-effort");
+      document.getElementById("active-effort-label").textContent = ef;
+      document.querySelectorAll("[data-set-effort]").forEach(function (x) { x.classList.toggle("is-active", x === eb); });
+      showToast("Thinking Effort → " + ef);
     });
   });
 
-  /* ------------------------------------------------------------------------
-     5. VIEW 1 — 12-TOOL STUDIO ARTIFACT LIVE RENDERER
-     ------------------------------------------------------------------------ */
-  const flashcardsDeck = [
-    {
-      q: "How many ATP does glycolysis net from one glucose, and where is the rest made?",
-      a: "Glycolysis nets 2 ATP (and 2 NADH) in the cytosol. The remaining ~28–30 ATP are synthesized in mitochondria via oxidative phosphorylation [1][2].",
-      ref: "Campbell Ch. 9 [1]"
-    },
-    {
-      q: "How does F₁F₀ ATP synthase convert a proton gradient into chemical energy?",
-      a: "Protons flow down their electrochemical gradient through the F₀ c-ring rotor, rotating the γ-stalk inside F₁ to phosphorylate ADP + Pᵢ → ATP [2].",
-      ref: "Lehninger p. 714 [2]"
-    },
-    {
-      q: "Why does the electron transport chain stall immediately when O₂ is absent?",
-      a: "Oxygen is the terminal electron acceptor at Complex IV (forming H₂O). Without O₂, upstream complexes stay reduced and proton pumping halts [3].",
-      ref: "Alberts Ch. 14 [3]"
-    },
-    {
-      q: "Why must cells run lactic acid or ethanol fermentation under anaerobic conditions?",
-      a: "Fermentation oxidizes NADH back to NAD⁺ so glycolysis can continue netting 2 ATP per glucose when the respiratory chain is blocked [3].",
-      ref: "Alberts Ch. 14 [3]"
-    }
+  // 16px SVG Context Usage Ring (<70% --info, 70-90% --warning, >=90% --destructive)
+  const usageStates = [
+    { pct: 42, dash: "15.8 37.7", stroke: "var(--info)", msg: "Context Usage: 42% (13.7k / 32.7k tokens · --info)" },
+    { pct: 78, dash: "29.4 37.7", stroke: "var(--warning)", msg: "Context Usage: 78% (25.5k / 32.7k tokens · --warning)" },
+    { pct: 94, dash: "35.4 37.7", stroke: "var(--destructive)", msg: "Context Usage: 94% (30.8k / 32.7k tokens · --destructive)" }
   ];
-
-  let fcIndex = 0;
-  let fcFlipped = false;
-  let activeStudioTool = "flashcards";
-  let audioPlaying = false;
-  let audioTickTimer = null;
-  let audioSeconds = 102; // 01:42
-  let quizChosen = null;
-  let anatomyLayer = "F₁F₀ Rotor";
-  let slideIdx = 0;
-
-  const stageKicker = document.getElementById("artifact-stage-kicker");
-  const stageMeta = document.getElementById("artifact-stage-meta");
-  const stageBody = document.getElementById("artifact-stage-body");
-
-  function renderStudioArtifact(tool) {
-    activeStudioTool = tool;
-    if (audioTickTimer && tool !== "audio") {
-      clearInterval(audioTickTimer);
-      audioTickTimer = null;
-      audioPlaying = false;
-    }
-
-    document.querySelectorAll("[data-studio-tool]").forEach(function (btn) {
-      const match = btn.getAttribute("data-studio-tool") === tool;
-      btn.classList.toggle("is-active", match);
-      btn.setAttribute("aria-selected", String(match));
-    });
-
-    if (!stageBody || !stageKicker || !stageMeta) return;
-
-    if (tool === "flashcards") {
-      const card = flashcardsDeck[fcIndex];
-      stageKicker.textContent = "FLASHCARDS · FSRS DECK";
-      stageMeta.textContent = (fcIndex + 1) + " / " + flashcardsDeck.length;
-      stageBody.innerHTML =
-        '<div class="bv-flashcard" id="live-fc-card" tabindex="0" role="button">' +
-          '<span class="bv-flashcard__side">' + (fcFlipped ? "Answer · Grounded in Sources" : "Question · Click card to flip") + "</span>" +
-          '<p class="bv-flashcard__q">' + (fcFlipped ? card.a : card.q) + "</p>" +
-          '<div class="bv-flashcard__foot">' +
-            "<span>" + (fcFlipped ? "Show Question ↺" : "Flip ↻") + "</span>" +
-            '<span class="mono">' + card.ref + "</span>" +
-          "</div>" +
-        "</div>" +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn" data-fc-act="prev">← Prev</button>' +
-          '<button type="button" class="pui-btn pui-btn--primary" data-fc-act="flip">' + (fcFlipped ? "Question" : "Flip Card") + "</button>" +
-          '<button type="button" class="pui-btn" data-fc-act="next">Next →</button>' +
-        "</div>";
-      return;
-    }
-
-    if (tool === "audio") {
-      const mm = String(Math.floor(audioSeconds / 60)).padStart(2, "0");
-      const ss = String(audioSeconds % 60).padStart(2, "0");
-      const bars = [];
-      for (let i = 0; i < 38; i++) {
-        const x = 4 + i * 7.5;
-        const h = 8 + ((i * 17 + (audioPlaying ? audioSeconds * 5 : 3)) % 26);
-        const y1 = 21 - h / 2;
-        const y2 = 21 + h / 2;
-        const stroke = i % 9 < 5 ? "#0B8A5F" : "#6D3FE0";
-        const op = i < 21 ? "1" : "0.32";
-        bars.push('<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="3.4" stroke-linecap="round" opacity="' + op + '"/>');
-      }
-      stageKicker.textContent = "AUDIO OVERVIEW · DUAL HOST";
-      stageMeta.textContent = mm + ":" + ss + " / 06:18";
-      stageBody.innerHTML =
-        '<div class="audio-hosts-strip">' +
-          '<span class="host-chip"><i class="host-dot--maya"></i> Maya</span>' +
-          '<span class="host-chip"><i class="host-dot--julian"></i> Julian</span>' +
-          '<span class="mono" style="font-size:11px;color:var(--muted-foreground);">Cited Podcast</span>' +
-        "</div>" +
-        '<svg class="soundwave-svg" viewBox="0 0 290 42" aria-label="Dual-Host Audio Soundwave">' + bars.join("") + "</svg>" +
-        '<p class="audio-quote-box"><strong style="color:#0B8A5F;">Maya:</strong> “Right—glycolysis nets just 2 ATP. The real 28-ATP payoff happens when protons spin the ATP synthase rotor [2].”</p>' +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn pui-btn--primary" data-audio-toggle>' + (audioPlaying ? "❚❚ Pause Overview" : "▶ Play Overview") + "</button>" +
-          '<button type="button" class="pui-btn" data-cite-jump="2">Verify [2]</button>' +
-        "</div>";
-      return;
-    }
-
-    if (tool === "mindmap") {
-      stageKicker.textContent = "MIND MAP · PELE SVG TREE";
-      stageMeta.textContent = "7 nodes";
-      stageBody.innerHTML =
-        '<svg viewBox="0 0 290 162" style="width:100%;height:162px;background:var(--secondary);border-radius:10px;border:1px solid var(--border);">' +
-          '<path d="M84 81 C116 81, 116 32, 148 32 M84 81 L148 81 M84 81 C116 81, 116 130, 148 130 M224 130 L245 112 M224 130 L245 146" fill="none" stroke="var(--ring)" stroke-width="1.5"/>' +
-          '<rect x="10" y="65" width="74" height="32" rx="8" fill="var(--primary)"/>' +
-          '<text x="47" y="85" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--primary-foreground)">ATP Synthesis</text>' +
-          '<rect x="148" y="17" width="84" height="28" rx="7" fill="var(--card)" stroke="var(--border)"/>' +
-          '<text x="190" y="35" text-anchor="middle" font-size="10" fill="var(--foreground)">Glycolysis (2)</text>' +
-          '<rect x="148" y="67" width="84" height="28" rx="7" fill="var(--card)" stroke="var(--border)"/>' +
-          '<text x="190" y="85" text-anchor="middle" font-size="10" fill="var(--foreground)">Krebs (NADH)</text>' +
-          '<rect x="148" y="116" width="76" height="28" rx="7" fill="var(--card)" stroke="var(--info)"/>' +
-          '<text x="186" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="var(--foreground)">ETC Rotor</text>' +
-          '<circle cx="256" cy="110" r="11" fill="var(--secondary)" stroke="var(--success)"/>' +
-          '<text x="256" y="113" text-anchor="middle" font-size="8.5" fill="var(--foreground)">H⁺</text>' +
-          '<circle cx="256" cy="146" r="11" fill="var(--secondary)" stroke="var(--warning)"/>' +
-          '<text x="256" y="149" text-anchor="middle" font-size="8.5" fill="var(--foreground)">O₂</text>' +
-        "</svg>" +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn" data-cite-jump="1">Inspect Krebs [1]</button>' +
-          '<button type="button" class="pui-btn" data-copy-mermaid>Copy Mermaid</button>' +
-        "</div>";
-      return;
-    }
-
-    if (tool === "datatable") {
-      stageKicker.textContent = "DATA TABLE · STRUCTURED";
-      stageMeta.textContent = "3 stages";
-      stageBody.innerHTML =
-        '<div class="artifact-mini-table-wrap">' +
-          '<table class="artifact-mini-table">' +
-            "<thead><tr><th>Stage</th><th>O₂</th><th>Carriers</th><th>Net ATP</th></tr></thead>" +
-            "<tbody>" +
-              "<tr><td>Glycolysis</td><td>No</td><td>2 NADH</td><td class='mono'>2 ATP</td></tr>" +
-              "<tr><td>Krebs Cycle</td><td>Indirect</td><td>6 NADH, 2 FADH₂</td><td class='mono'>2 ATP [1]</td></tr>" +
-              "<tr><td>ETC + Synthase</td><td>Required</td><td>H⁺ Rotor</td><td class='mono'>26–28 [2]</td></tr>" +
-            "</tbody>" +
-          "</table>" +
-        "</div>" +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn" data-copy-csv>Copy CSV</button>' +
-          '<button type="button" class="pui-btn pui-btn--primary" data-cite-jump="2">Source [2]</button>' +
-        "</div>";
-      return;
-    }
-
-    if (tool === "quiz") {
-      stageKicker.textContent = "QUIZ · ACTIVE RECALL";
-      stageMeta.textContent = "Q1 / 5";
-      const opts = [
-        { id: "a", text: "A. Substrate-level phosphorylation in cytosol" },
-        { id: "b", text: "B. Proton-motive rotation of F₁F₀ ATP synthase [2]" },
-        { id: "c", text: "C. Direct cleavage of O₂ in the outer membrane" }
-      ];
-      stageBody.innerHTML =
-        '<p style="margin:0;font-size:13px;font-weight:600;">Which mechanism generates ~90% of ATP during aerobic respiration?</p>' +
-        '<div style="display:flex;flex-direction:column;gap:6px;">' +
-          opts.map(function (o) {
-            const picked = quizChosen === o.id;
-            const border = picked ? (o.id === "b" ? "var(--success)" : "var(--destructive)") : "var(--border)";
-            return '<button type="button" class="pui-btn" style="justify-content:flex-start;height:auto;padding:7px 10px;text-align:left;white-space:normal;border-color:' + border + ';" data-quiz-pick="' + o.id + '">' + o.text + "</button>";
-          }).join("") +
-        "</div>" +
-        '<div style="font-size:11.5px;color:var(--muted-foreground);">' +
-          (quizChosen ? (quizChosen === "b" ? "✓ Correct — verified in Lehninger p. 714 [2]." : "✕ Try B — protons drive the F₁F₀ rotor.") : "Select an option to check against cited PDFs.") +
-        "</div>";
-      return;
-    }
-
-    if (tool === "anatomy") {
-      stageKicker.textContent = "ANATOMY 3D · ISOMETRIC KIT";
-      stageMeta.textContent = anatomyLayer;
-      stageBody.innerHTML =
-        '<svg viewBox="0 0 280 132" style="width:100%;height:132px;background:var(--secondary);border-radius:10px;border:1px solid var(--border);">' +
-          '<ellipse cx="140" cy="66" rx="108" ry="46" fill="none" stroke="var(--info)" stroke-width="2"/>' +
-          '<path d="M52 66 C75 36, 95 96, 118 66 C140 36, 162 96, 185 66 C205 42, 218 86, 228 66" fill="none" stroke="var(--success)" stroke-width="2.5"/>' +
-          '<circle cx="140" cy="66" r="11" fill="var(--warning)"/>' +
-          '<text x="140" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#111">F₁F₀</text>' +
-        "</svg>" +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn" data-anat="Cristae Folds">Cristae</button>' +
-          '<button type="button" class="pui-btn" data-anat="Matrix (Krebs)">Matrix</button>' +
-          '<button type="button" class="pui-btn pui-btn--primary" data-anat="F₁F₀ Rotor">F₁F₀ Rotor</button>' +
-        "</div>";
-      return;
-    }
-
-    if (tool === "slides") {
-      const slides = [
-        { t: "1. Cellular Energy Budget", b: "1 Glucose → 2 ATP (Glycolysis) + 2 ATP (Krebs) + 28 ATP (ETC Rotor)." },
-        { t: "2. The Proton Battery", b: "NADH & FADH₂ power proton pumps across the inner cristae membrane [1][2]." },
-        { t: "3. Anaerobic Fallback", b: "Without O₂, Complex IV halts and fermentation recycles NAD⁺ [3]." }
-      ];
-      const s = slides[slideIdx % slides.length];
-      stageKicker.textContent = "SLIDE DECK · 16:9 BRIEF";
-      stageMeta.textContent = ((slideIdx % slides.length) + 1) + " / 3";
-      stageBody.innerHTML =
-        '<div class="bv-flashcard" style="min-height:126px;">' +
-          '<span class="bv-flashcard__side">Slide ' + ((slideIdx % slides.length) + 1) + "</span>" +
-          '<p class="bv-flashcard__q">' + s.t + "</p>" +
-          '<p style="margin:0;font-size:12px;color:var(--muted-foreground);">' + s.b + "</p>" +
-        "</div>" +
-        '<div class="artifact-controls-row">' +
-          '<button type="button" class="pui-btn" data-slide-step="-1">← Prev Slide</button>' +
-          '<button type="button" class="pui-btn pui-btn--primary" data-slide-step="1">Next Slide →</button>' +
-        "</div>";
-      return;
-    }
-
-    // Reports, Infographic, Whiteboard, Canvas, Notes
-    const genericMap = {
-      reports: {
-        k: "EXECUTIVE REPORT · CITED",
-        m: "420 words",
-        h: "Mitochondrial Chemiosmosis Summary",
-        p: "Synthesizes Campbell Ch. 9 [1], Lehninger [2], and Alberts [3]: NADH/FADH₂ electron transfer establishes a ~180 mV proton-motive force across cristae."
-      },
-      infographic: {
-        k: "INFOGRAPHIC · ATP YIELD RATIO",
-        m: "32 ATP max",
-        h: "Aerobic (32 ATP) vs Anaerobic (2 ATP)",
-        p: "Visual bar breakdown: Glycolysis 6.2% · Citric Acid Cycle 6.2% · Oxidative Phosphorylation 87.6% [1][2]."
-      },
-      whiteboard: {
-        k: "WHITEBOARD · ROUGHJS SKETCH",
-        m: "12px → 8px tools",
-        h: "Inner Membrane H⁺ Gradient Diagram",
-        p: "Concentric toolbar active: Rectangle [Complex I–IV] → Arrow [H⁺ flux] → Circle [ATP Synthase Rotor]."
-      },
-      canvas: {
-        k: "SPATIAL CANVAS · LINKED CARDS",
-        m: "4 cards",
-        h: "Connected Bioenergetics Board",
-        p: "Spatial cluster linking PDF excerpts [1][2][3] directly to [[Cellular respiration]] and [[Krebs cycle]] vault notes."
-      },
-      notes: {
-        k: "STUDY NOTE · VAULT MARKDOWN",
-        m: ".md ready",
-        h: "Saved Digest: Cellular Respiration",
-        p: "Ready to export into Biology 101 folder with bidirectional [[Krebs cycle]] and [[ATP synthase]] wiki-links."
-      }
-    };
-    const info = genericMap[tool] || genericMap.reports;
-    stageKicker.textContent = info.k;
-    stageMeta.textContent = info.m;
-    stageBody.innerHTML =
-      '<div class="bv-flashcard" style="min-height:132px;">' +
-        '<p class="bv-flashcard__q">' + info.h + "</p>" +
-        '<p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground);">' + info.p + "</p>" +
-      "</div>" +
-      '<div class="artifact-controls-row">' +
-        '<button type="button" class="pui-btn" data-open-vault-note>Open in Notes View →</button>' +
-        '<button type="button" class="pui-btn pui-btn--primary" data-cite-jump="1">Verify [1]</button>' +
-      "</div>";
-  }
-
-  document.querySelectorAll("[data-studio-tool]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      renderStudioArtifact(btn.getAttribute("data-studio-tool"));
-    });
+  let usageIdx = 0;
+  document.getElementById("usage-ring-btn").addEventListener("click", function () {
+    usageIdx = (usageIdx + 1) % usageStates.length;
+    const u = usageStates[usageIdx];
+    document.getElementById("usage-ring-pct").textContent = u.pct + "%";
+    const arc = document.getElementById("usage-ring-arc");
+    arc.setAttribute("stroke-dasharray", u.dash);
+    arc.setAttribute("stroke", u.stroke);
+    showToast(u.msg);
   });
 
-  if (stageBody) {
-    stageBody.addEventListener("click", function (e) {
-      const fcAct = e.target.closest("[data-fc-act]");
-      if (fcAct || e.target.closest("#live-fc-card") || e.target.closest("#default-flashcard")) {
-        const act = fcAct ? fcAct.getAttribute("data-fc-act") : "flip";
-        if (act === "flip") fcFlipped = !fcFlipped;
-        if (act === "next") { fcIndex = (fcIndex + 1) % flashcardsDeck.length; fcFlipped = false; }
-        if (act === "prev") { fcIndex = (fcIndex - 1 + flashcardsDeck.length) % flashcardsDeck.length; fcFlipped = false; }
-        renderStudioArtifact("flashcards");
-        return;
-      }
-
-      if (e.target.closest("[data-audio-toggle]")) {
-        audioPlaying = !audioPlaying;
-        if (audioPlaying) {
-          audioTickTimer = setInterval(function () {
-            audioSeconds = (audioSeconds + 1) % 378;
-            if (activeStudioTool === "audio") renderStudioArtifact("audio");
-          }, 700);
-        } else {
-          clearInterval(audioTickTimer);
-          audioTickTimer = null;
-        }
-        renderStudioArtifact("audio");
-        return;
-      }
-
-      const citeJump = e.target.closest("[data-cite-jump]");
-      if (citeJump) {
-        selectCitation(citeJump.getAttribute("data-cite-jump"));
-        return;
-      }
-
-      if (e.target.closest("[data-copy-mermaid]")) {
-        copyText("graph LR\n  A[ATP Synthesis] --> B[Glycolysis 2 ATP]\n  A --> C[Krebs Cycle NADH]\n  A --> D[ETC Rotor 28 ATP]", "Mermaid mind map");
-        return;
-      }
-
-      if (e.target.closest("[data-copy-csv]")) {
-        copyText("Stage,O2,Carriers,Net_ATP\nGlycolysis,No,2 NADH,2\nKrebs,Indirect,6 NADH 2 FADH2,2\nETC,Required,H+ Rotor,28", "ATP Data Table CSV");
-        return;
-      }
-
-      const qPick = e.target.closest("[data-quiz-pick]");
-      if (qPick) {
-        quizChosen = qPick.getAttribute("data-quiz-pick");
-        renderStudioArtifact("quiz");
-        return;
-      }
-
-      const anat = e.target.closest("[data-anat]");
-      if (anat) {
-        anatomyLayer = anat.getAttribute("data-anat");
-        renderStudioArtifact("anatomy");
-        return;
-      }
-
-      const slideStep = e.target.closest("[data-slide-step]");
-      if (slideStep) {
-        slideIdx = (slideIdx + Number(slideStep.getAttribute("data-slide-step")) + 3) % 3;
-        renderStudioArtifact("slides");
-        return;
-      }
-
-      if (e.target.closest("[data-open-vault-note]")) {
-        switchView("notes");
-        selectVaultNote("cellular-respiration");
-      }
-    });
-  }
-
-  // Bind initial static flashcard controls too
-  renderStudioArtifact("flashcards");
-
-  const btnNewArtifact = document.getElementById("btn-new-artifact");
-  if (btnNewArtifact) {
-    btnNewArtifact.addEventListener("click", function () {
-      const order = ["flashcards", "audio", "mindmap", "datatable", "quiz", "anatomy"];
-      const next = order[(order.indexOf(activeStudioTool) + 1) % order.length];
-      renderStudioArtifact(next);
-      showToast("Studio generated → " + next);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. VIEW 1 — CLICKABLE [1][2][3] CITATIONS & HIGHLIGHTED PDF DRAWER
-     ------------------------------------------------------------------------ */
-  const citationPassages = {
-    "1": {
-      loc: "[1] Chapter 9, page 168",
-      conf: "Campbell Biology · 99.4%",
-      html: "“Acetyl-CoA enters the mitochondrial matrix where <mark>the citric acid (Krebs) cycle oxidizes organic fuel, loading high-energy electrons onto three NADH and one FADH₂</mark> per turn while releasing two CO₂ molecules.”"
-    },
-    "2": {
-      loc: "[2] Chapter 19, page 714",
-      conf: "Lehninger Biochem · 99.8%",
-      html: "“Proton translocation down the electrochemical gradient drives <mark>mechanical rotation of the F₀ c-ring and γ-subunit, causing F₁ catalytic sites to synthesize ATP</mark> at up to 300 molecules per second.”"
-    },
-    "3": {
-      loc: "[3] Chapter 14, page 769",
-      conf: "Alberts MBC · 99.1%",
-      html: "“At the end of the respiratory chain, <mark>oxygen accepts the electrons and joins with protons to form water; without O₂, electron transport stops</mark> and glycolysis carries on alone yielding two ATP.”"
-    }
+  // Bidirectional [1][2][3] Citations
+  const passages = {
+    "1": { loc: "[1] Campbell Biology · Ch. 9, p. 168", html: "“Acetyl-CoA enters the matrix where <mark>the Krebs cycle loads high-energy electrons onto three NADH and one FADH₂</mark> per turn.”" },
+    "2": { loc: "[2] Lehninger Biochem · Ch. 19, p. 714", html: "“Proton flow down the cristae gradient drives <mark>mechanical rotation of the F₀ c-ring and γ-stalk to synthesize ATP</mark> at 300/sec.”" },
+    "3": { loc: "[3] Alberts Cell Biology · Ch. 14, p. 769", html: "“At Complex IV, <mark>oxygen accepts terminal electrons to form water; without O₂, the chain stalls</mark> and glycolysis nets 2 ATP.”" }
   };
 
   function selectCitation(id) {
-    const data = citationPassages[id];
-    if (!data) return;
-
-    const pill = document.getElementById("active-cite-pill");
-    const loc = document.getElementById("passage-loc-title");
-    const conf = document.getElementById("passage-loc-confidence");
-    const quote = document.getElementById("passage-quote-html");
-
-    if (pill) pill.textContent = "[" + id + "]";
-    if (loc) loc.textContent = data.loc;
-    if (conf) conf.textContent = data.conf;
-    if (quote) quote.innerHTML = data.html;
-
-    document.querySelectorAll(".cite-chip").forEach(function (chip) {
-      chip.classList.toggle("is-active", chip.getAttribute("data-cite-id") === id);
-    });
-
-    document.querySelectorAll(".source-file-item").forEach(function (row) {
-      const active = row.getAttribute("data-cite-id") === id;
-      row.classList.toggle("is-active", active);
-      row.setAttribute("aria-selected", String(active));
-    });
-
-    // Ensure source drawer is visible if collapsed
-    const wsGrid = document.getElementById("studio-workspace-grid");
-    const srcDrawer = document.getElementById("source-drawer-panel");
-    if (wsGrid) wsGrid.removeAttribute("data-sources-hidden");
-    if (srcDrawer) srcDrawer.hidden = false;
+    const p = passages[id];
+    if (!p) return;
+    document.getElementById("active-cite-pill").textContent = "[" + id + "]";
+    document.getElementById("passage-loc-title").textContent = p.loc;
+    document.getElementById("passage-quote-html").innerHTML = p.html;
+    document.querySelectorAll(".cite-chip").forEach(function (c) { c.classList.toggle("is-active", c.getAttribute("data-cite-id") === id); });
+    document.querySelectorAll(".source-file-item").forEach(function (r) { r.classList.toggle("is-active", r.getAttribute("data-cite-id") === id); });
   }
 
   document.getElementById("view-studio").addEventListener("click", function (e) {
-    const citeBtn = e.target.closest("[data-cite-id]");
-    if (citeBtn) {
-      selectCitation(citeBtn.getAttribute("data-cite-id"));
-    }
+    const c = e.target.closest("[data-cite-id]");
+    if (c) selectCitation(c.getAttribute("data-cite-id"));
   });
 
-  // Top Segmented Pane Toggles (Chat | Sources 3 | Studio)
-  const wsGrid = document.getElementById("studio-workspace-grid");
-  const studioDock = document.getElementById("studio-dock-panel");
-  const sourceDrawer = document.getElementById("source-drawer-panel");
-  const btnCollapseStudio = document.getElementById("btn-collapse-studio");
-
-  if (btnCollapseStudio && studioDock && wsGrid) {
-    btnCollapseStudio.addEventListener("click", function () {
-      const willHide = !studioDock.hidden;
-      studioDock.hidden = willHide;
-      if (willHide) wsGrid.setAttribute("data-studio-hidden", "true");
-      else wsGrid.removeAttribute("data-studio-hidden");
-      const segStudio = document.getElementById("seg-btn-studio");
-      if (segStudio) segStudio.classList.toggle("is-active", !willHide);
-    });
-  }
-
-  document.querySelectorAll("[data-pane-mode]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const mode = btn.getAttribute("data-pane-mode");
-      if (mode === "studio" && studioDock && wsGrid) {
-        const willHide = !studioDock.hidden;
-        studioDock.hidden = willHide;
-        if (willHide) wsGrid.setAttribute("data-studio-hidden", "true");
-        else wsGrid.removeAttribute("data-studio-hidden");
-        btn.classList.toggle("is-active", !willHide);
-      } else if (mode === "sources" && sourceDrawer) {
-        btn.classList.toggle("is-active");
-        sourceDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        selectCitation("3");
-      } else if (mode === "all" && studioDock && sourceDrawer && wsGrid) {
-        studioDock.hidden = false;
-        sourceDrawer.hidden = false;
-        wsGrid.removeAttribute("data-studio-hidden");
-        wsGrid.removeAttribute("data-sources-hidden");
-        document.getElementById("seg-btn-studio").classList.add("is-active");
-      }
-    });
+  document.getElementById("view-studio").addEventListener("mouseover", function (e) {
+    const c = e.target.closest("[data-cite-id]");
+    if (!c) return;
+    const id = c.getAttribute("data-cite-id");
+    document.querySelectorAll('[data-cite-id="' + id + '"]').forEach(function (el) { el.classList.add("is-lit"); });
+  });
+  document.getElementById("view-studio").addEventListener("mouseout", function (e) {
+    const c = e.target.closest("[data-cite-id]");
+    if (!c) return;
+    document.querySelectorAll(".is-lit").forEach(function (el) { el.classList.remove("is-lit"); });
   });
 
-  const btnCopyCit = document.getElementById("btn-copy-citation");
-  if (btnCopyCit) {
-    btnCopyCit.addEventListener("click", function () {
-      const loc = document.getElementById("passage-loc-title").textContent;
-      const q = document.getElementById("passage-quote-html").textContent.trim();
-      copyText(q + " — " + loc, "cited passage");
-    });
-  }
+  document.getElementById("btn-add-source-quick").addEventListener("click", function () {
+    showToast("AddSourceDialog: 17 formats (File · Cloud · YouTube URL · Text)");
+  });
 
-  const btnCiteToNote = document.getElementById("btn-cite-to-note");
-  if (btnCiteToNote) {
-    btnCiteToNote.addEventListener("click", function () {
-      switchView("notes");
-      selectVaultNote("cellular-respiration");
-      showToast("Saved highlighted passage to Cellular respiration.md");
-    });
-  }
+  document.getElementById("grounding-toggle-btn").addEventListener("click", function (e) {
+    const b = e.currentTarget;
+    const web = b.textContent.indexOf("Web") === -1;
+    b.textContent = web ? "Sources + Web" : "Sources · 3";
+    showToast("Grounding → " + b.textContent);
+  });
 
-  // @panelui Prompt Submission & Soundwave Voice Input Toggle
-  const promptForm = document.getElementById("chat-prompt-form");
-  const promptInput = document.getElementById("chat-prompt-input");
-  const chatStream = document.getElementById("chat-stream");
+  document.getElementById("voice-wave-btn").addEventListener("click", function () {
+    const inp = document.getElementById("chat-prompt-input");
+    inp.value = "How does brown fat UCP1 uncouple proton flow into heat?";
+    showToast("Local Whisper transcribed voice question");
+  });
 
-  if (promptForm && promptInput && chatStream) {
-    promptForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const q = promptInput.value.trim();
-      if (!q) return;
-
-      const turn = document.createElement("div");
-      turn.className = "chat-turn";
-      const safeQ = q.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      turn.innerHTML =
-        '<div class="chat-user-bubble">' + safeQ + "</div>" +
-        '<div class="chat-ai-row">' +
-          '<span class="bot-scholar-avatar" aria-hidden="true">✦</span>' +
-          '<div class="chat-ai-content">' +
-            '<p class="chat-ai-prose">' +
-              "Grounded across your 3 selected PDFs: proton transport across the inner mitochondrial membrane couples NADH oxidation <button type='button' class='cite-chip' data-cite-id='1'>1</button> to rotary catalysis in <strong>F₁F₀ ATP synthase</strong> <button type='button' class='cite-chip is-active' data-cite-id='2'>2</button>, while O₂ serves as the final electron sink <button type='button' class='cite-chip' data-cite-id='3'>3</button>." +
-            "</p>" +
-            '<div class="chat-refs-bar"><span class="chat-refs-pill">References (3)</span><span>· Verified locally</span></div>' +
-          "</div>" +
-        "</div>";
-      chatStream.appendChild(turn);
-      chatStream.scrollTop = chatStream.scrollHeight;
-      promptInput.value = "";
-      selectCitation("2");
-    });
-
-    promptInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        promptForm.requestSubmit();
-      }
-    });
-  }
-
-  const groundingBtn = document.getElementById("grounding-toggle-btn");
-  if (groundingBtn) {
-    groundingBtn.addEventListener("click", function () {
-      const onlySources = groundingBtn.getAttribute("aria-pressed") === "true";
-      groundingBtn.setAttribute("aria-pressed", String(!onlySources));
-      groundingBtn.textContent = onlySources ? "3 Sources + Web" : "3 Sources";
-      showToast("Grounding → " + groundingBtn.textContent);
-    });
-  }
-
-  const voiceBtn = document.getElementById("voice-wave-btn");
-  const voiceLabel = document.getElementById("voice-wave-label");
-  if (voiceBtn && promptInput) {
-    voiceBtn.addEventListener("click", function () {
-      const rec = !voiceBtn.classList.contains("is-recording");
-      voiceBtn.classList.toggle("is-recording", rec);
-      voiceBtn.setAttribute("aria-pressed", String(rec));
-      if (voiceLabel) voiceLabel.textContent = rec ? "Listening…" : "Voice";
-      if (rec && !promptInput.value.trim()) {
-        promptInput.value = "How does brown fat uncouple proton flow from ATP synthase?";
-        showToast("@panelui/soundwave · Local Whisper dictating…");
-      }
-    });
-  }
+  document.getElementById("chat-prompt-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const inp = document.getElementById("chat-prompt-input");
+    const q = inp.value.trim();
+    if (!q) return;
+    const stream = document.getElementById("chat-stream");
+    const div = document.createElement("div");
+    div.className = "chat-turn";
+    div.innerHTML =
+      '<div class="chat-user-bubble">' + q.replace(/</g, "&lt;") + "</div>" +
+      '<div class="chat-ai-row"><span class="bot-scholar-avatar">🤖</span><div><p class="chat-ai-prose">Grounded across 3 local PDFs: UCP1 (thermogenin) lets protons bypass <strong>ATP synthase</strong> <button type="button" class="cite-chip is-active" data-cite-id="2">2</button>, dissipating the NADH gradient <button type="button" class="cite-chip" data-cite-id="1">1</button> directly as warmth.</p></div></div>';
+    stream.appendChild(div);
+    stream.scrollTop = stream.scrollHeight;
+    inp.value = "";
+    selectCitation("2");
+  });
 
   /* ------------------------------------------------------------------------
-     7. VIEW 2 — NOTES, [[WIKI-LINKS]], FORCE GRAPH & @kloq CALENDAR
+     7. SCREEN 03 — INFINITE SPATIAL OBSIDIAN JSON CANVAS (.canvas)
      ------------------------------------------------------------------------ */
-  const vaultNotesDB = {
+  let canvasZoom = 1;
+  const canvasViewport = document.getElementById("spatial-canvas-viewport");
+  const edgesSvg = document.getElementById("spatial-edges-svg");
+
+  function drawSpatialEdges() {
+    if (!edgesSvg || !canvasViewport || window.innerWidth <= 820) return;
+    const pairs = [
+      ["n1", "n2", "NADH feeds H⁺"],
+      ["n2", "n3", "rotary torque"],
+      ["n1", "n4", "no O₂ fallback"]
+    ];
+    const vpRect = canvasViewport.getBoundingClientRect();
+    const lines = [];
+    pairs.forEach(function (pair) {
+      const a = canvasViewport.querySelector('[data-canvas-node="' + pair[0] + '"]');
+      const b = canvasViewport.querySelector('[data-canvas-node="' + pair[1] + '"]');
+      if (!a || !b) return;
+      const ar = a.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      const x1 = (ar.right - vpRect.left) / canvasZoom;
+      const y1 = (ar.top + ar.height / 2 - vpRect.top) / canvasZoom;
+      const x2 = (br.left - vpRect.left) / canvasZoom;
+      const y2 = (br.top + br.height / 2 - vpRect.top) / canvasZoom;
+      const mx = (x1 + x2) / 2;
+      lines.push(
+        '<path d="M ' + x1 + " " + y1 + " C " + mx + " " + y1 + ", " + mx + " " + y2 + ", " + x2 + " " + y2 + '" fill="none" stroke="var(--info)" stroke-width="1.8"/>' +
+        '<text x="' + mx + '" y="' + ((y1 + y2) / 2 - 5) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--muted-foreground)">' + pair[2] + "</text>"
+      );
+    });
+    edgesSvg.innerHTML = lines.join("");
+  }
+
+  // Pointer Drag on Spatial Cards
+  let dragCard = null;
+  let dragOffX = 0;
+  let dragOffY = 0;
+
+  if (canvasViewport) {
+    canvasViewport.addEventListener("pointerdown", function (e) {
+      if (window.innerWidth <= 820) return;
+      const card = e.target.closest(".spatial-node-card");
+      if (!card) return;
+      document.querySelectorAll(".spatial-node-card").forEach(function (c) { c.classList.toggle("is-selected", c === card); });
+      dragCard = card;
+      dragOffX = e.clientX - card.offsetLeft;
+      dragOffY = e.clientY - card.offsetTop;
+      card.setPointerCapture(e.pointerId);
+    });
+    canvasViewport.addEventListener("pointermove", function (e) {
+      if (!dragCard) return;
+      dragCard.style.left = Math.max(8, Math.min(820, e.clientX - dragOffX)) + "px";
+      dragCard.style.top = Math.max(8, Math.min(410, e.clientY - dragOffY)) + "px";
+      drawSpatialEdges();
+    });
+    canvasViewport.addEventListener("pointerup", function () { dragCard = null; });
+  }
+
+  document.querySelectorAll("[data-canvas-zoom]").forEach(function (zb) {
+    zb.addEventListener("click", function () {
+      canvasZoom = Math.max(0.7, Math.min(1.3, +(canvasZoom + Number(zb.getAttribute("data-canvas-zoom"))).toFixed(1)));
+      canvasViewport.style.transform = "scale(" + canvasZoom + ")";
+      document.getElementById("canvas-zoom-lbl").textContent = Math.round(canvasZoom * 100) + "%";
+    });
+  });
+
+  document.getElementById("btn-add-canvas-node").addEventListener("click", function () {
+    const div = document.createElement("div");
+    div.className = "spatial-node-card";
+    div.setAttribute("data-tone", "green");
+    div.style.left = "590px";
+    div.style.top = "300px";
+    div.innerHTML = '<div class="mono" style="font-size:10px;color:var(--success);">NEW NODE</div><strong style="font-size:13px;">[[Krebs cycle]]</strong><p style="margin:5px 0 0;font-size:12px;color:var(--muted-foreground);">3 NADH + 1 FADH₂ per turn [1].</p>';
+    canvasViewport.appendChild(div);
+    showToast("Added spatial card to .canvas");
+  });
+
+  document.getElementById("btn-export-canvas-json").addEventListener("click", function () {
+    copyText('{"nodes":[{"id":"n1","type":"file","file":"Cellular respiration.md"}],"edges":[{"fromNode":"n1","toNode":"n2"}]}', "JSON Canvas 1.0 (.canvas)");
+  });
+
+  /* ------------------------------------------------------------------------
+     8. SCREEN 04 — NOTES, CLASSIC/CONSTELLATION GRAPH & @kloq + AUTOMATIONS
+     ------------------------------------------------------------------------ */
+  const notesDB = {
     "shipping-fridays": {
       title: "Shipping on Fridays",
       author: "✦ By Claude",
       vault: "engineering",
       path: "Product Engineering / Shipping on Fridays.md",
-      paragraphs: [
-        'After the <button type="button" class="wikilink-chip" data-goto-note="november-outage">[[November outage]]</button>, we agreed not to run schema migrations on <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[the database]]</button> after Thursday 16:00 UTC unless two engineers are paired on rollback duty.',
-        'Small UI and documentation patches can still ship on Friday morning once the <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button> is verified by our local <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button>.'
-      ],
+      body: '<p>After the <button type="button" class="wikilink-chip" data-goto-note="november-outage">[[November outage]]</button>, we agreed not to run schema migrations after Thursday 16:00 UTC unless paired on rollback duty.</p><p>UI &amp; docs patches can ship Friday once <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button> passes via <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button>.</p>',
       links: ["november-outage", "release-checklist", "mcp-sync-skill"]
     },
     "release-checklist": {
@@ -771,10 +1137,7 @@
       author: "✦ By You & Claude",
       vault: "engineering",
       path: "Product Engineering / Release checklist.md",
-      paragraphs: [
-        'Every production tag runs offline Playwright checks, verifies zero pending migrations per <button type="button" class="wikilink-chip" data-goto-note="shipping-fridays">[[Shipping on Fridays]]</button>, and snapshots local SQLite checksums.',
-        'Automated pre-flight verification is scheduled every Thursday at 14:00 in <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button>.'
-      ],
+      body: '<p>Enforces the <button type="button" class="wikilink-chip" data-goto-note="shipping-fridays">[[Shipping on Fridays]]</button> schema freeze and runs <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button> checks.</p>',
       links: ["shipping-fridays", "mcp-sync-skill", "november-outage"]
     },
     "november-outage": {
@@ -782,848 +1145,589 @@
       author: "✦ By You",
       vault: "engineering",
       path: "Product Engineering / November outage.md",
-      paragraphs: [
-        'A late Friday index lock blocked queue workers for 19 minutes. We documented the policy in <button type="button" class="wikilink-chip" data-goto-note="shipping-fridays">[[Shipping on Fridays]]</button> and tightened <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button>.'
-      ],
+      body: '<p>19-minute queue lock that motivated <button type="button" class="wikilink-chip" data-goto-note="shipping-fridays">[[Shipping on Fridays]]</button> and <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button>.</p>',
       links: ["shipping-fridays", "release-checklist"]
     },
     "cellular-respiration": {
       title: "Cellular respiration",
-      author: "✦ By Juniper Bot",
+      author: "✦ By Juniper",
       vault: "biology",
-      path: "Biology 101 / Cellular respiration.md",
-      paragraphs: [
-        'Sugar is split into pyruvate during cytosolic glycolysis (netting 2 ATP), then oxidized inside the mitochondrial matrix via the <button type="button" class="wikilink-chip" data-goto-note="krebs-cycle">[[Krebs cycle]]</button>.',
-        'NADH and FADH₂ feed the respiratory chain to spin F₁F₀ ATP synthase (~28–30 ATP), synced to our <button type="button" class="wikilink-chip" data-goto-note="mcp-sync-skill">[[MCP vault sync skill]]</button> FSRS flashcards.'
-      ],
+      path: "Biology 201 / Cellular respiration.md",
+      body: '<p>Cytosolic glycolysis nets 2 ATP, feeding Acetyl-CoA into the <button type="button" class="wikilink-chip" data-goto-note="krebs-cycle">[[Krebs cycle]]</button> and F₁F₀ ATP synthase.</p>',
       links: ["krebs-cycle", "mcp-sync-skill"]
     },
     "krebs-cycle": {
       title: "Krebs cycle",
-      author: "✦ By Scholar Bot",
+      author: "✦ By Atlas",
       vault: "biology",
-      path: "Biology 101 / Krebs cycle.md",
-      paragraphs: [
-        'Discovered by Hans Krebs (1937): Acetyl-CoA condenses with oxaloacetate to citrate, generating 3 NADH, 1 FADH₂, and 1 GTP/ATP per turn inside <button type="button" class="wikilink-chip" data-goto-note="cellular-respiration">[[Cellular respiration]]</button>.'
-      ],
+      path: "Biology 201 / Krebs cycle.md",
+      body: '<p>Hans Krebs (1937) citric acid cycle inside <button type="button" class="wikilink-chip" data-goto-note="cellular-respiration">[[Cellular respiration]]</button>: yields 3 NADH, 1 FADH₂, 1 GTP/ATP.</p>',
       links: ["cellular-respiration"]
     },
     "mcp-sync-skill": {
       title: "MCP vault sync skill",
       author: "✦ By Codex",
       vault: "skills",
-      path: "Agent Skills / MCP vault sync skill.md",
-      paragraphs: [
-        'Reusable local agent skill connecting <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button>, <button type="button" class="wikilink-chip" data-goto-note="shipping-fridays">[[Shipping on Fridays]]</button>, and <button type="button" class="wikilink-chip" data-goto-note="cellular-respiration">[[Cellular respiration]]</button> review decks to the @kloq calendar.'
-      ],
+      path: "Skills / MCP vault sync skill.md",
+      body: '<p>Bridges <button type="button" class="wikilink-chip" data-goto-note="release-checklist">[[Release checklist]]</button> and <button type="button" class="wikilink-chip" data-goto-note="cellular-respiration">[[Cellular respiration]]</button> FSRS schedules into @kloq.</p>',
       links: ["shipping-fridays", "release-checklist", "cellular-respiration"]
     }
   };
 
-  let currentNoteId = "shipping-fridays";
+  let curNote = "shipping-fridays";
+  let graphLook = "classic";
 
-  function selectVaultNote(noteId) {
-    const note = vaultNotesDB[noteId];
-    if (!note) return;
-    currentNoteId = noteId;
-
-    document.getElementById("note-author-chip").textContent = note.author;
-    document.getElementById("note-filepath").textContent = note.path;
-    document.getElementById("note-doc-title").textContent = note.title;
-    document.getElementById("note-markdown-body").innerHTML = note.paragraphs.map(function (p) {
-      return "<p>" + p + "</p>";
+  function selectNote(id) {
+    const n = notesDB[id];
+    if (!n) return;
+    curNote = id;
+    document.getElementById("note-author-chip").textContent = n.author;
+    document.getElementById("note-filepath").textContent = n.path;
+    document.getElementById("note-doc-title").textContent = n.title;
+    document.getElementById("note-markdown-body").innerHTML = n.body;
+    document.querySelectorAll(".vault-note-row").forEach(function (r) { r.classList.toggle("is-active", r.getAttribute("data-note-id") === id); });
+    document.getElementById("backlink-count").textContent = String(n.links.length);
+    document.getElementById("note-backlinks-list").innerHTML = n.links.map(function (lid) {
+      return '<button type="button" class="pui-btn" style="justify-content:flex-start;" data-goto-note="' + lid + '">← ' + notesDB[lid].title + "</button>";
     }).join("");
-
-    document.querySelectorAll(".vault-note-row").forEach(function (row) {
-      const match = row.getAttribute("data-note-id") === noteId;
-      row.classList.toggle("is-active", match);
-      row.setAttribute("aria-selected", String(match));
-    });
-
-    const backlinksList = document.getElementById("note-backlinks-list");
-    const backlinkCount = document.getElementById("backlink-count");
-    if (backlinksList) {
-      backlinksList.innerHTML = note.links.slice(0, 2).map(function (targetId) {
-        const t = vaultNotesDB[targetId];
-        return (
-          '<button type="button" class="backlink-card" data-goto-note="' + targetId + '">' +
-            '<div class="backlink-card__title">' + t.title + "</div>" +
-            '<div class="backlink-card__sub">' + t.path + "</div>" +
-          "</button>"
-        );
-      }).join("");
-    }
-    if (backlinkCount) backlinkCount.textContent = String(note.links.length);
-
-    const graphLabel = document.getElementById("graph-selected-label");
-    if (graphLabel) graphLabel.textContent = note.title;
+    document.getElementById("graph-selected-label").textContent = n.title;
     renderForceGraph();
   }
 
   document.getElementById("view-notes").addEventListener("click", function (e) {
-    const noteRow = e.target.closest("[data-note-id]");
-    if (noteRow) {
-      selectVaultNote(noteRow.getAttribute("data-note-id"));
+    const nr = e.target.closest("[data-note-id]");
+    if (nr) { selectNote(nr.getAttribute("data-note-id")); return; }
+    const gn = e.target.closest("[data-goto-note]");
+    if (gn) { selectNote(gn.getAttribute("data-goto-note")); return; }
+    const vf = e.target.closest("[data-vault-filter]");
+    if (vf) {
+      const f = vf.getAttribute("data-vault-filter");
+      document.querySelectorAll("[data-vault-filter]").forEach(function (b) { b.classList.toggle("is-active", b === vf); });
+      document.querySelectorAll(".vault-note-row").forEach(function (r) {
+        r.hidden = f !== "all" && r.getAttribute("data-note-vault") !== f;
+      });
       return;
     }
-    const gotoBtn = e.target.closest("[data-goto-note]");
-    if (gotoBtn) {
-      selectVaultNote(gotoBtn.getAttribute("data-goto-note"));
+    const gl = e.target.closest("[data-graph-look]");
+    if (gl) {
+      graphLook = gl.getAttribute("data-graph-look");
+      document.querySelectorAll("[data-graph-look]").forEach(function (b) { b.classList.toggle("is-active", b === gl); });
+      document.getElementById("graph-mode-caption").textContent =
+        graphLook === "constellation" ? "CONSTELLATION RADIAL · --CHART-4 ★" : "CLASSIC D3-FORCE · #7C8CFF";
+      renderForceGraph();
       return;
     }
-    const folderBtn = e.target.closest("[data-vault-filter]");
-    if (folderBtn) {
-      const filter = folderBtn.getAttribute("data-vault-filter");
-      document.querySelectorAll(".vault-folder-card").forEach(function (c) {
-        c.classList.toggle("is-active", c.getAttribute("data-vault-filter") === filter);
-      });
-      document.querySelectorAll(".vault-note-row").forEach(function (row) {
-        const v = row.getAttribute("data-note-vault");
-        row.hidden = filter !== "all" && v !== filter;
-      });
-      const hd = document.getElementById("vault-tree-heading");
-      if (hd) hd.textContent = filter === "all" ? "ALL VAULT NOTES (6)" : filter.toUpperCase() + " VAULT";
+    const rt = e.target.closest("[data-right-tab]");
+    if (rt) {
+      const t = rt.getAttribute("data-right-tab");
+      document.querySelectorAll("[data-right-tab]").forEach(function (b) { b.classList.toggle("is-active", b === rt); });
+      document.getElementById("pane-force-graph").hidden = t !== "graph";
+      document.getElementById("graph-look-switcher").hidden = t !== "graph";
+      document.getElementById("pane-kloq-calendar").hidden = t !== "kloq";
     }
   });
 
-  // Interactive [[Wiki-Link]] Autocomplete
-  const wlInput = document.getElementById("wikilink-live-input");
-  const wlMenu = document.getElementById("wikilink-suggest-menu");
-  const wlInsertBtn = document.getElementById("btn-insert-wikilink");
-
-  function appendWikiLinkToCurrentNote(targetId) {
-    const target = vaultNotesDB[targetId];
-    if (!target) return;
-    const body = document.getElementById("note-markdown-body");
-    const p = document.createElement("p");
-    p.innerHTML = 'Linked reference → <button type="button" class="wikilink-chip" data-goto-note="' + targetId + '">[[' + target.title + "]]</button> <span class='mono' style='font-size:11.5px;color:var(--muted-foreground);'>(added live)</span>";
-    body.appendChild(p);
-    if (vaultNotesDB[currentNoteId].links.indexOf(targetId) === -1) {
-      vaultNotesDB[currentNoteId].links.push(targetId);
-    }
-    if (wlInput) wlInput.value = "";
-    if (wlMenu) wlMenu.hidden = true;
-    renderForceGraph();
-    showToast("Inserted [[" + target.title + "]] wiki-link");
-  }
-
-  if (wlInput && wlMenu) {
-    wlInput.addEventListener("input", function () {
-      const q = wlInput.value.replace(/^\[\[/, "").trim().toLowerCase();
-      const matches = Object.keys(vaultNotesDB).filter(function (id) {
-        return id !== currentNoteId && vaultNotesDB[id].title.toLowerCase().indexOf(q) !== -1;
-      });
-      if (!matches.length) {
-        wlMenu.hidden = true;
-        return;
-      }
-      wlMenu.innerHTML =
-        '<p class="pui-menu-hd">Link Vault Note [[</p>' +
-        matches.map(function (id) {
-          return (
-            '<button type="button" class="pui-menu-item" data-pick-wikilink="' + id + '">' +
-              "<span>" + vaultNotesDB[id].title + "</span>" +
-              '<span class="pui-menu-item__meta">' + vaultNotesDB[id].vault + "</span>" +
-            "</button>"
-          );
-        }).join("");
-      wlMenu.hidden = false;
-    });
-
-    wlMenu.addEventListener("click", function (e) {
-      const pick = e.target.closest("[data-pick-wikilink]");
-      if (pick) appendWikiLinkToCurrentNote(pick.getAttribute("data-pick-wikilink"));
-    });
-  }
-
-  if (wlInsertBtn) {
-    wlInsertBtn.addEventListener("click", function () {
-      const fallback = currentNoteId === "krebs-cycle" ? "cellular-respiration" : "krebs-cycle";
-      appendWikiLinkToCurrentNote(fallback);
-    });
-  }
-
-  // Right Split Pane Toggle: Force Graph vs @kloq Calendar
-  document.querySelectorAll("[data-right-tab]").forEach(function (tabBtn) {
-    tabBtn.addEventListener("click", function () {
-      const target = tabBtn.getAttribute("data-right-tab");
-      document.querySelectorAll("[data-right-tab]").forEach(function (b) {
-        const on = b.getAttribute("data-right-tab") === target;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", String(on));
-      });
-      document.getElementById("pane-force-graph").hidden = target !== "graph";
-      document.getElementById("pane-kloq-calendar").hidden = target !== "kloq";
-      document.getElementById("btn-reheat-graph").hidden = target !== "graph";
-    });
-  });
-
-  // Interactive Force-Directed SVG Vault Graph
-  const graphNodes = [
-    { id: "shipping-fridays", label: "Shipping on Fridays", x: 158, y: 112, vault: "engineering" },
-    { id: "release-checklist", label: "Release checklist", x: 256, y: 74, vault: "engineering" },
-    { id: "november-outage", label: "November outage", x: 68, y: 74, vault: "engineering" },
-    { id: "mcp-sync-skill", label: "MCP sync skill", x: 175, y: 185, vault: "skills" },
-    { id: "cellular-respiration", label: "Cellular respiration", x: 110, y: 246, vault: "biology" },
-    { id: "krebs-cycle", label: "Krebs cycle", x: 250, y: 248, vault: "biology" }
-  ];
-
-  function stepForcePhysics() {
-    for (let iter = 0; iter < 18; iter++) {
-      for (let i = 0; i < graphNodes.length; i++) {
-        for (let j = i + 1; j < graphNodes.length; j++) {
-          const a = graphNodes[i];
-          const b = graphNodes[j];
-          const dx = b.x - a.x || 1;
-          const dy = b.y - a.y || 1;
-          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          const rep = 420 / (dist * dist);
-          a.x -= (dx / dist) * rep;
-          a.y -= (dy / dist) * rep;
-          b.x += (dx / dist) * rep;
-          b.y += (dy / dist) * rep;
-        }
-      }
-      graphNodes.forEach(function (n) {
-        n.x = Math.max(46, Math.min(294, n.x + (170 - n.x) * 0.03));
-        n.y = Math.max(34, Math.min(268, n.y + (152 - n.y) * 0.03));
-      });
-    }
-  }
+  const gPosClassic = {
+    "shipping-fridays": [155, 95], "release-checklist": [262, 62], "november-outage": [66, 66],
+    "mcp-sync-skill": [172, 162], "cellular-respiration": [108, 224], "krebs-cycle": [248, 226]
+  };
+  const gPosConstellation = {
+    "mcp-sync-skill": [170, 132], "shipping-fridays": [170, 46], "release-checklist": [268, 92],
+    "november-outage": [72, 92], "cellular-respiration": [102, 214], "krebs-cycle": [242, 214]
+  };
 
   function renderForceGraph() {
     const svg = document.getElementById("vault-graph-svg");
     if (!svg) return;
-
-    const edges = [];
-    const seen = {};
-    Object.keys(vaultNotesDB).forEach(function (srcId) {
-      vaultNotesDB[srcId].links.forEach(function (dstId) {
-        const key = [srcId, dstId].sort().join("::");
-        if (!seen[key]) {
-          seen[key] = true;
-          edges.push([srcId, dstId]);
-        }
-      });
-    });
-
-    const nodeById = {};
-    graphNodes.forEach(function (n) { nodeById[n.id] = n; });
-    const activeNeighbors = vaultNotesDB[currentNoteId] ? vaultNotesDB[currentNoteId].links : [];
-
-    const edgeHtml = edges.map(function (pair) {
-      const a = nodeById[pair[0]];
-      const b = nodeById[pair[1]];
-      if (!a || !b) return "";
-      const hot = pair[0] === currentNoteId || pair[1] === currentNoteId;
-      return '<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="' + (hot ? "var(--info)" : "var(--graph-edge)") + '" stroke-width="' + (hot ? "2" : "1.5") + '" opacity="' + (hot ? "0.95" : "0.55") + '"/>';
+    const coords = graphLook === "constellation" ? gPosConstellation : gPosClassic;
+    const edges = [["shipping-fridays","release-checklist"],["shipping-fridays","november-outage"],["shipping-fridays","mcp-sync-skill"],["release-checklist","mcp-sync-skill"],["cellular-respiration","mcp-sync-skill"],["cellular-respiration","krebs-cycle"]];
+    const rings = graphLook === "constellation"
+      ? '<circle cx="170" cy="132" r="88" fill="none" stroke="var(--border)" stroke-dasharray="3 4"/>'
+      : "";
+    const eHtml = edges.map(function (p) {
+      const a = coords[p[0]]; const b = coords[p[1]];
+      if (graphLook === "constellation") {
+        return '<path d="M ' + a[0] + " " + a[1] + " Q 170 132 " + b[0] + " " + b[1] + '" fill="none" stroke="var(--muted-foreground)" stroke-width="1.2" opacity="0.55"/>';
+      }
+      return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#7C8CFF" stroke-width="1.5" opacity="0.72"/>';
     }).join("");
 
-    const nodeHtml = graphNodes.map(function (n) {
-      const isSelected = n.id === currentNoteId;
-      const isNeighbor = activeNeighbors.indexOf(n.id) !== -1;
-      const r = isSelected ? 10.5 : (isNeighbor ? 7.5 : 6);
-      const fill = isSelected ? "var(--primary)" : (n.vault === "biology" ? "var(--success)" : (n.vault === "skills" ? "var(--warning)" : "var(--info)"));
+    const nHtml = Object.keys(coords).map(function (id) {
+      const pt = coords[id];
+      const sel = id === curNote;
+      const fill = graphLook === "constellation" ? "var(--chart-4)" : (sel ? "var(--primary)" : "var(--info)");
+      const lblCls = graphLook === "constellation" ? "graph-node-label graph-node-label--constellation" : "graph-node-label";
       return (
-        '<g class="graph-node-group" data-graph-node="' + n.id + '">' +
-          '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="var(--background)" stroke-width="2"/>' +
-          '<text class="graph-node-label" x="' + n.x.toFixed(1) + '" y="' + (n.y + r + 13).toFixed(1) + '" text-anchor="middle">' + n.label + "</text>" +
+        '<g class="graph-node-group" data-gnode="' + id + '">' +
+          (sel ? '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="11" fill="none" stroke="var(--info)" stroke-width="1.4"/>' : "") +
+          '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (sel ? 6.5 : 4.8) + '" fill="' + fill + '"/>' +
+          '<text class="' + lblCls + '" x="' + pt[0] + '" y="' + (pt[1] + 17) + '" text-anchor="middle">' + notesDB[id].title + "</text>" +
         "</g>"
       );
     }).join("");
-
-    svg.innerHTML = edgeHtml + nodeHtml;
+    svg.innerHTML = rings + eHtml + nHtml;
   }
 
-  const graphSvgEl = document.getElementById("vault-graph-svg");
-  if (graphSvgEl) {
-    graphSvgEl.addEventListener("click", function (e) {
-      const g = e.target.closest("[data-graph-node]");
-      if (g) selectVaultNote(g.getAttribute("data-graph-node"));
+  document.getElementById("vault-graph-svg").addEventListener("click", function (e) {
+    const g = e.target.closest("[data-gnode]");
+    if (g) selectNote(g.getAttribute("data-gnode"));
+  });
+
+  // Wiki-link autocomplete
+  const wlIn = document.getElementById("wikilink-live-input");
+  const wlMenu = document.getElementById("wikilink-suggest-menu");
+  if (wlIn && wlMenu) {
+    wlIn.addEventListener("input", function () {
+      const q = wlIn.value.replace(/^\[\[/, "").trim().toLowerCase();
+      const hits = Object.keys(notesDB).filter(function (k) { return k !== curNote && notesDB[k].title.toLowerCase().indexOf(q) !== -1; });
+      if (!hits.length) { wlMenu.hidden = true; return; }
+      wlMenu.innerHTML = hits.map(function (k) {
+        return '<button type="button" class="pui-menu-item" data-add-wl="' + k + '"><span>' + notesDB[k].title + '</span><span class="pui-menu-item__meta">[[link]]</span></button>';
+      }).join("");
+      wlMenu.hidden = false;
+    });
+    wlMenu.addEventListener("click", function (e) {
+      const b = e.target.closest("[data-add-wl]");
+      if (!b) return;
+      const tid = b.getAttribute("data-add-wl");
+      notesDB[curNote].body += '<p>Linked → <button type="button" class="wikilink-chip" data-goto-note="' + tid + '">[[' + notesDB[tid].title + "]]</button></p>";
+      wlIn.value = ""; wlMenu.hidden = true;
+      selectNote(curNote);
+      showToast("Inserted [[" + notesDB[tid].title + "]]");
     });
   }
+  document.getElementById("btn-insert-wikilink").addEventListener("click", function () {
+    const tid = curNote === "krebs-cycle" ? "cellular-respiration" : "krebs-cycle";
+    notesDB[curNote].body += '<p>Linked → <button type="button" class="wikilink-chip" data-goto-note="' + tid + '">[[' + notesDB[tid].title + "]]</button></p>";
+    selectNote(curNote);
+    showToast("Inserted [[" + notesDB[tid].title + "]]");
+  });
 
-  const reheatBtn = document.getElementById("btn-reheat-graph");
-  if (reheatBtn) {
-    reheatBtn.addEventListener("click", function () {
-      graphNodes.forEach(function (n, idx) {
-        n.x += ((idx % 2 === 0 ? 1 : -1) * 16);
-        n.y += ((idx % 3 === 0 ? -1 : 1) * 14);
-      });
-      stepForcePhysics();
-      renderForceGraph();
-      showToast("Force-directed vault graph settled");
-    });
-  }
+  selectNote("shipping-fridays");
 
-  // @kloq (coss.com/kloq) Schedule & Spaced-Repetition Calendar
-  const kloqMonths = [
-    { name: "December 2026", offset: 1, days: 31 },
-    { name: "January 2027", offset: 4, days: 31 }
+  // @kloq Calendar + Natural-Language Automations
+  let kloqDay = 15;
+  const kloqRuns = [
+    { time: "14:00", title: "Juniper + Atlas · Revise glycolysis", sub: "@kloq study block · Needs OK" },
+    { time: "17:00", title: "Every Friday · Biology 201 Quiz", sub: "NL Automation · Shield Ask first" }
   ];
-  let kloqMonthIdx = 1;
-  let selectedKloqDay = 15;
 
-  const kloqEvents = {
-    14: [
-      { time: "14:00", title: "Claude Code · Pre-Deploy MCP Sync", sub: "Verifies [[Release checklist]] before Thu 16:00 cutoff", kind: "claude" },
-      { time: "18:00", title: "Biology 101 · FSRS Flashcard Review", sub: "12 ATP & Krebs cycle cards due", kind: "srs" }
-    ],
-    15: [
-      { time: "09:00", title: "Spaced-Repetition Deck · Cellular Respiration", sub: "18 flashcards scheduled via FSRS v5", kind: "srs" },
-      { time: "09:30", title: "Juniper Bot · Morning Vault Digest", sub: "Summarizes PDFs & links into Daily Note", kind: "bot" },
-      { time: "14:00", title: "Claude Code · [[Shipping on Fridays]] Guard", sub: "Audits schema migrations via stdio MCP", kind: "claude" }
-    ],
-    22: [
-      { time: "10:00", title: "Juniper Bot · Weekly Backlink Graph Audit", sub: "Finds orphan notes across 3 local vaults", kind: "bot" }
-    ]
-  };
-
-  function renderKloqCalendar() {
-    const m = kloqMonths[kloqMonthIdx];
-    const label = document.getElementById("kloq-month-label");
+  function renderKloq() {
     const grid = document.getElementById("kloq-grid");
-    const dayHd = document.getElementById("kloq-day-heading");
     const agenda = document.getElementById("kloq-agenda-list");
     if (!grid || !agenda) return;
-
-    if (label) label.textContent = m.name;
-    const dows = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
-    const cells = dows.map(function (d) {
-      return '<div class="kloq-dow">' + d + "</div>";
-    });
-
-    for (let lead = 0; lead < m.offset; lead++) {
-      cells.push('<button type="button" class="kloq-day is-muted" disabled>' + (28 + lead) + "</button>");
-    }
-
-    for (let d = 1; d <= m.days; d++) {
-      const evs = kloqEvents[d] || (d % 6 === 0 ? [{ kind: "srs" }] : []);
-      const dots = evs.map(function (ev) {
-        return '<span class="kloq-dot kloq-dot--' + ev.kind + '"></span>';
-      }).join("");
-      const sel = d === selectedKloqDay ? " is-selected" : "";
-      cells.push(
-        '<button type="button" class="kloq-day tabular-nums' + sel + '" data-kloq-day="' + d + '">' +
-          "<span>" + d + "</span>" +
-          '<span class="kloq-dots">' + dots + "</span>" +
-        "</button>"
-      );
+    const cells = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(function (d) { return '<div class="kloq-dow">' + d + "</div>"; });
+    for (let d = 1; d <= 28; d++) {
+      const sel = d === kloqDay ? " is-selected" : "";
+      const dots = (d % 5 === 0 || d === 15) ? '<span class="kloq-dots"><i class="kloq-dot kloq-dot--bot"></i><i class="kloq-dot kloq-dot--srs"></i></span>' : "";
+      cells.push('<button type="button" class="kloq-day tabular-nums' + sel + '" data-kday="' + d + '"><span>' + d + "</span>" + dots + "</button>");
     }
     grid.innerHTML = cells.join("");
-
-    const shortMon = kloqMonthIdx === 0 ? "DEC " : "JAN ";
-    if (dayHd) dayHd.textContent = "SCHEDULED RUNS · " + shortMon + selectedKloqDay;
-
-    const activeEvents = kloqEvents[selectedKloqDay] || [
-      { time: "09:00", title: "Biology 101 · FSRS Spaced-Repetition Queue", sub: "8 cards scheduled locally", kind: "srs" }
-    ];
-    agenda.innerHTML = activeEvents.map(function (ev) {
-      return (
-        '<div class="kloq-event-card">' +
-          "<div>" +
-            '<div style="font-size:12.5px;font-weight:600;color:var(--foreground);">' + ev.title + "</div>" +
-            '<div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;">' + ev.sub + "</div>" +
-          "</div>" +
-          '<span class="kloq-event-card__time">' + ev.time + "</span>" +
-        "</div>"
-      );
+    agenda.innerHTML = kloqRuns.map(function (r) {
+      return '<div style="padding:8px 10px;border-radius:10px;background:var(--secondary);border:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;"><div><strong style="font-size:12px;">' + r.title + '</strong><div style="font-size:11px;color:var(--muted-foreground);">' + r.sub + '</div></div><span class="mono" style="font-size:11px;color:var(--muted-foreground);">' + r.time + "</span></div>";
     }).join("");
   }
-
-  const kloqGridEl = document.getElementById("kloq-grid");
-  if (kloqGridEl) {
-    kloqGridEl.addEventListener("click", function (e) {
-      const btn = e.target.closest("[data-kloq-day]");
-      if (btn) {
-        selectedKloqDay = Number(btn.getAttribute("data-kloq-day"));
-        renderKloqCalendar();
-      }
-    });
-  }
-
-  document.getElementById("kloq-prev-month").addEventListener("click", function () {
-    kloqMonthIdx = 0;
-    renderKloqCalendar();
+  document.getElementById("kloq-grid").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-kday]");
+    if (b) { kloqDay = Number(b.getAttribute("data-kday")); renderKloq(); }
   });
-  document.getElementById("kloq-next-month").addEventListener("click", function () {
-    kloqMonthIdx = 1;
-    renderKloqCalendar();
-  });
-  document.getElementById("kloq-today-btn").addEventListener("click", function () {
-    kloqMonthIdx = 1;
-    selectedKloqDay = 15;
-    renderKloqCalendar();
-  });
+  document.getElementById("kloq-prev-month").addEventListener("click", function () { document.getElementById("kloq-month-label").textContent = "December 2026 · @kloq"; });
+  document.getElementById("kloq-next-month").addEventListener("click", function () { document.getElementById("kloq-month-label").textContent = "January 2027 · @kloq"; });
+  document.getElementById("kloq-today-btn").addEventListener("click", function () { kloqDay = 15; renderKloq(); });
 
-  document.getElementById("btn-add-kloq-run").addEventListener("click", function () {
-    if (!kloqEvents[selectedKloqDay]) kloqEvents[selectedKloqDay] = [];
-    kloqEvents[selectedKloqDay].push({
-      time: "16:30",
-      title: "Juniper + Claude Code · Vault Sync",
-      sub: "Index new PDF citations & refresh FSRS deck",
-      kind: "bot"
-    });
-    renderKloqCalendar();
-    showToast("Scheduled @kloq bot sync on day " + selectedKloqDay);
+  document.getElementById("nl-automation-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const inp = document.getElementById("nl-auto-input");
+    if (!inp.value.trim()) return;
+    kloqRuns.unshift({ time: "FRI 17:00", title: inp.value.trim(), sub: "Compiled via /api/automations/draft · Ask first" });
+    renderKloq();
+    showToast("Drafted NL Automation onto @kloq schedule");
   });
-
-  renderKloqCalendar();
+  renderKloq();
 
   /* ------------------------------------------------------------------------
-     8. VIEW 3 — MCP HUMAN-APPROVAL QUEUE, AUDIT LOG & PLUGINS
+     9. SCREEN 05 — BOTS CUSTOMIZER, APPROVALS, LOOPBACK MCP & PLUGINS (BV-14)
      ------------------------------------------------------------------------ */
-  const initialApprovals = [
-    {
-      id: "app-write-note",
-      tool: "write_note",
-      actor: "claude",
-      actorLabel: "Claude Code",
-      target: '"Release checklist.md"',
-      summary: "Change Release checklist? Claude Code wants to add 3 lines.",
-      diff: [
-        { cls: "diff-ctx", text: "  ## Pre-Deploy Verification" },
-        { cls: "diff-del", text: "- [ ] Run database migrations anytime before 18:00" },
-        { cls: "diff-add", text: "+ [ ] Enforce [[Shipping on Fridays]] Thu 16:00 UTC schema freeze" },
-        { cls: "diff-add", text: "+ [ ] Require paired rollback owner on live SQLite/Postgres changes" }
-      ]
-    },
-    {
-      id: "app-flashcards",
-      tool: "create_flashcards",
-      actor: "juniper",
-      actorLabel: "Juniper Bot",
-      target: '"Biology 101 / Mitochondrial ATP"',
-      summary: "Create 12 FSRS flashcards from 3 cited PDFs?",
-      diff: [
-        { cls: "diff-add", text: '+ deck: "How cells make energy" (12 cards, citations [1][2][3])' },
-        { cls: "diff-add", text: "+ schedule: @kloq spaced-repetition queue · due tomorrow 09:00" }
-      ]
-    },
-    {
-      id: "app-install-plugin",
-      tool: "install_plugin",
-      actor: "cursor",
-      actorLabel: "Cursor (Creator Mode)",
-      target: '"bibtex-citekey-exporter@0.2.0"',
-      summary: "Register sandboxed Creator Mode Studio plugin?",
-      diff: [
-        { cls: "diff-ctx", text: '  "sandbox": "isolated-iframe",' },
-        { cls: "diff-add", text: '+ "permissions": ["read_sources"], "network": "none"' }
-      ]
-    }
+  let botPaint = "#10B981";
+  let botPose = "waiting";
+  let botAcc = "beanie";
+
+  function renderBotSvg() {
+    const stage = document.getElementById("bot-avatar-stage");
+    if (!stage) return;
+    document.getElementById("bot-pose-readout").textContent = botPose + " · " + botAcc;
+    const hatSvg =
+      botAcc === "beanie" ? '<path d="M34 32 C34 18, 66 18, 66 32 Z" fill="' + botPaint + '"/><circle cx="50" cy="18" r="4.5" fill="' + botPaint + '"/>' :
+      botAcc === "cap"    ? '<polygon points="50,14 74,23 50,31 26,23" fill="#1E3A8A"/><line x1="68" y1="24" x2="68" y2="36" stroke="#FBBF24" stroke-width="2"/>' :
+      botAcc === "chef"   ? '<ellipse cx="50" cy="21" rx="18" ry="9" fill="#FFF" stroke="#CBD5E1"/>' :
+                            '<path d="M30 44 A20 20 0 0 1 70 44" fill="none" stroke="#8B5CF6" stroke-width="4"/><rect x="26" y="40" width="6" height="12" rx="3" fill="#8B5CF6"/><rect x="68" y="40" width="6" height="12" rx="3" fill="#8B5CF6"/>';
+    const armWave = botPose === "waiting" || botPose === "happy" ? "M70 62 L84 46" : (botPose === "thinking" ? "M68 66 L56 54" : "M70 62 L76 74");
+    stage.innerHTML =
+      '<svg width="104" height="104" viewBox="0 0 100 100" aria-label="Customized Bot Character">' +
+        '<rect x="31" y="30" width="38" height="30" rx="13" fill="' + botPaint + '"/>' +
+        '<rect x="36" y="36" width="28" height="18" rx="8" fill="#FFFFFF"/>' +
+        '<circle cx="44" cy="45" r="3" fill="#0F172A"/><circle cx="56" cy="45" r="3" fill="#0F172A"/>' +
+        '<rect x="35" y="62" width="30" height="22" rx="10" fill="' + botPaint + '"/>' +
+        '<path d="' + armWave + '" stroke="' + botPaint + '" stroke-width="6" stroke-linecap="round"/>' +
+        hatSvg +
+      "</svg>";
+  }
+  renderBotSvg();
+
+  const defaultApprovals = [
+    { id: "a1", kind: "Calendar · Needs your OK", title: "Revise glycolysis · Thu 14:00", verb: "Do it" },
+    { id: "a2", kind: "write_note · Claude Code", title: "Update Release checklist.md (+3 lines)", verb: "Save note" },
+    { id: "a3", kind: "install_plugin · Creator Mode", title: "Citation BibTeX Exporter (read_sources only)", verb: "Enable" }
   ];
+  let approvals = defaultApprovals.slice();
 
-  let pendingApprovals = initialApprovals.slice();
-
-  const auditEvents = [
-    { actor: "claude", label: "claude", tool: "search_notes", arg: '"friday deploy"', time: "14:02:11" },
-    { actor: "claude", label: "claude", tool: "read_note", arg: '"Shipping on Fridays"', time: "14:02:12" },
-    { actor: "claude", label: "vault", tool: "1 note, 4 backlinks", arg: "4ms local", time: "14:02:12" },
-    { actor: "cursor", label: "cursor", tool: "query_citations", arg: '"ATP synthase rotor"', time: "14:04:05" },
-    { actor: "codex", label: "codex", tool: "save_skill", arg: '"MCP vault sync skill"', time: "14:06:39" },
-    { actor: "juniper", label: "juniper", tool: "kloq_schedule", arg: '"09:00 FSRS Review"', time: "14:08:19" },
-    { actor: "claude", label: "claude", tool: "write_note", arg: '"Release checklist" (awaiting approval)', time: "14:09:02" }
-  ];
-
-  let activeAgentFilter = "all";
-
-  const pluginsCatalog = [
-    { id: "readwise", name: "Readwise", cat: "sync", catLabel: "Sync & Import", perm: "Network: api.readwise.io only", desc: "Sync Kindle, Reader, and web highlights directly into cited Vault sources.", enabled: true },
-    { id: "zotero", name: "Zotero BibTeX", cat: "study", catLabel: "Citations & Study", perm: "Needs no network access", desc: "Watches local Better BibTeX .bib libraries and links PDFs with @citekeys.", enabled: true },
-    { id: "obsidian", name: "Obsidian Importer", cat: "sync", catLabel: "Sync & Import", perm: "Local folder read-only", desc: "Imports Markdown vaults preserving [[wiki-links]], callouts, and YAML frontmatter.", enabled: true },
-    { id: "anki", name: "Anki Sync", cat: "study", catLabel: "Citations & Study", perm: "localhost:8765 AnkiConnect", desc: "Two-way sync between Studio Flashcards and local Anki FSRS review decks.", enabled: false },
-    { id: "excalidraw", name: "Excalidraw Canvas", cat: "canvas", catLabel: "Canvas & Voice", perm: "Needs no network access", desc: "Embeds hand-drawn roughjs .excalidraw diagrams inside Studio & Vault notes.", enabled: true },
-    { id: "whisper", name: "Local Whisper", cat: "canvas", catLabel: "Canvas & Voice", perm: "100% On-Device WebGPU / Metal", desc: "Offline lecture & voice-note transcription with word-level source citations.", enabled: true }
-  ];
-
-  let activePluginCat = "all";
-  let pluginQuery = "";
-
-  function renderApprovalQueue() {
-    const list = document.getElementById("approval-queue-list");
+  function renderApprovals() {
+    const box = document.getElementById("approval-queue-list");
     const badge = document.getElementById("mcp-queue-badge");
-    if (badge) badge.textContent = String(pendingApprovals.length);
-    if (!list) return;
-
-    if (!pendingApprovals.length) {
-      list.innerHTML =
-        '<div class="approval-item-card" style="align-items:center;text-align:center;padding:24px;">' +
-          '<div style="font-weight:600;">All MCP proposals reviewed</div>' +
-          '<div class="studio-dock__sub">Click “Reset 3 Proposals” above to test Allow / Deny again.</div>' +
-        "</div>";
+    if (badge) badge.textContent = String(approvals.length);
+    if (!box) return;
+    if (!approvals.length) {
+      box.innerHTML = '<div class="bot-approval-card"><strong>All bot &amp; MCP write gates resolved ✓</strong></div>';
       return;
     }
-
-    list.innerHTML = pendingApprovals.map(function (item) {
-      const diffLines = item.diff.map(function (d) {
-        return '<span class="' + d.cls + '">' + d.text.replace(/</g, "&lt;") + "</span>";
-      }).join("");
+    box.innerHTML = approvals.map(function (a) {
       return (
-        '<div class="approval-item-card" data-approval-card="' + item.id + '">' +
-          '<div class="approval-item__head">' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="approval-tool-tag">' + item.tool + "</span>" +
-              '<strong style="font-size:13px;">' + item.actorLabel + "</strong>" +
-              '<span class="mono" style="font-size:11.5px;color:var(--muted-foreground);">→ ' + item.target + "</span>" +
-            "</div>" +
-            '<div style="display:flex;align-items:center;gap:6px;">' +
-              '<button type="button" class="pui-btn" data-mcp-decide="deny" data-app-id="' + item.id + '">Deny</button>' +
-              '<button type="button" class="pui-btn pui-btn--primary" data-mcp-decide="allow" data-app-id="' + item.id + '">Allow</button>' +
-            "</div>" +
+        '<div class="bot-approval-card">' +
+          '<div class="mono" style="font-size:10.5px;color:var(--muted-foreground);">📅 ' + a.kind + "</div>" +
+          '<strong style="font-size:13.5px;">' + a.title + "</strong>" +
+          '<div style="display:flex;gap:7px;">' +
+            '<button type="button" class="pui-btn pui-btn--primary" data-app-act="ok" data-app-id="' + a.id + '">' + a.verb + "</button>" +
+            '<button type="button" class="pui-btn" data-app-act="no" data-app-id="' + a.id + '">Not now</button>' +
           "</div>" +
-          '<div style="font-size:13px;color:var(--foreground);">' + item.summary + "</div>" +
-          '<pre class="diff-preview-box"><code>' + diffLines + "</code></pre>" +
         "</div>"
       );
     }).join("");
   }
+  renderApprovals();
 
-  function renderAuditLog() {
-    const box = document.getElementById("mcp-audit-log");
-    const countPill = document.getElementById("audit-count-pill");
-    if (!box) return;
-    const filtered = auditEvents.filter(function (ev) {
-      return activeAgentFilter === "all" || ev.actor === activeAgentFilter;
-    });
-    if (countPill) countPill.textContent = filtered.length + " events";
-    box.innerHTML = filtered.map(function (ev) {
-      return (
-        '<div class="audit-line">' +
-          '<span class="audit-actor">' + ev.label + "</span>" +
-          '<span class="audit-tool">' + ev.tool + "</span>" +
-          '<span class="audit-arg">' + ev.arg + "</span>" +
-          '<span class="audit-time tabular-nums">' + ev.time + "</span>" +
-        "</div>"
-      );
-    }).join("");
-    box.scrollTop = box.scrollHeight;
-  }
+  const plugins = [
+    { id: "readwise", name: "Readwise", cat: "sync", perm: "api.readwise.io", desc: "Sync highlights into cited Vault sources.", on: true },
+    { id: "zotero", name: "Zotero BibTeX", cat: "study", perm: "Zero network", desc: "Local .bib + PDF citekey watcher.", on: true },
+    { id: "obsidian", name: "Obsidian Importer", cat: "sync", perm: "Local read-only", desc: "Preserves [[wiki-links]] & .canvas boards.", on: true },
+    { id: "anki", name: "Anki FSRS Sync", cat: "study", perm: "127.0.0.1:8765", desc: "Two-way Studio Flashcard deck sync.", on: false },
+    { id: "excalidraw", name: "Piano Coach & Mods", cat: "canvas", perm: "Sandbox iframe", desc: "Interactive Studio mini-app inside /plugin-host.html.", on: false },
+    { id: "whisper", name: "Local Whisper", cat: "canvas", perm: "On-device WebGPU", desc: "Offline lecture & voice dictation.", on: true }
+  ];
+  let plugCat = "all";
+  let plugQ = "";
 
-  function renderPluginsGrid() {
+  function renderPlugins() {
     const grid = document.getElementById("plugin-cards-grid");
     if (!grid) return;
-    const filtered = pluginsCatalog.filter(function (p) {
-      const catOk = activePluginCat === "all" || p.cat === activePluginCat;
-      const qOk = !pluginQuery || (p.name + " " + p.desc + " " + p.perm).toLowerCase().indexOf(pluginQuery) !== -1;
-      return catOk && qOk;
-    });
-
-    grid.innerHTML = filtered.map(function (p) {
+    grid.innerHTML = plugins.filter(function (p) {
+      return (plugCat === "all" || p.cat === plugCat) && (!plugQ || (p.name + " " + p.desc).toLowerCase().indexOf(plugQ) !== -1);
+    }).map(function (p) {
       return (
         '<div class="plugin-dir-card">' +
-          "<div>" +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-              '<strong style="font-size:14.5px;">' + p.name + "</strong>" +
-              '<button type="button" class="pui-switch" role="switch" aria-checked="' + String(p.enabled) + '" data-toggle-plugin="' + p.id + '" aria-label="Toggle ' + p.name + '"></button>' +
-            "</div>" +
-            '<div class="mono" style="font-size:11px;color:var(--muted-foreground);margin-top:2px;">' + p.catLabel + "</div>" +
-            '<p style="margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground);">' + p.desc + "</p>" +
-          "</div>" +
-          '<div class="plugin-shield-row">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3 4.5 6.5v5.8c0 4.6 3.2 8.8 7.5 9.7 4.3-.9 7.5-5.1 7.5-9.7V6.5L12 3Z"/></svg>' +
-            "<span>" + p.perm + "</span>" +
-          "</div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + p.name + '</strong><button type="button" class="pui-switch" role="switch" aria-checked="' + p.on + '" data-plug-sw="' + p.id + '" aria-label="Toggle ' + p.name + '"></button></div>' +
+          '<div style="font-size:12px;color:var(--muted-foreground);">' + p.desc + "</div>" +
+          '<div class="mono" style="font-size:10.5px;color:var(--info);">🛡 ' + p.perm + "</div>" +
         "</div>"
       );
     }).join("");
   }
+  renderPlugins();
 
-  document.getElementById("view-mcp").addEventListener("click", function (e) {
-    const decideBtn = e.target.closest("[data-mcp-decide]");
-    if (decideBtn) {
-      const decision = decideBtn.getAttribute("data-mcp-decide");
-      const id = decideBtn.getAttribute("data-app-id");
-      const found = pendingApprovals.find(function (x) { return x.id === id; });
-      if (!found) return;
-
-      pendingApprovals = pendingApprovals.filter(function (x) { return x.id !== id; });
-      auditEvents.push({
-        actor: found.actor,
-        label: "vault",
-        tool: (decision === "allow" ? "ALLOWED " : "DENIED ") + found.tool,
-        arg: found.target,
-        time: "just now"
-      });
-
-      if (decision === "allow" && found.tool === "install_plugin") {
-        const exists = pluginsCatalog.some(function (p) { return p.id === "bibtex-creator"; });
-        if (!exists) {
-          pluginsCatalog.unshift({
-            id: "bibtex-creator",
-            name: "Citation BibTeX Exporter",
-            cat: "study",
-            catLabel: "Creator Mode · Studio",
-            perm: "Sandbox: read_sources only",
-            desc: "Built locally by Cursor via Creator Mode; exports cited chat turns to .bib.",
-            enabled: false
-          });
-          renderPluginsGrid();
-        }
-      }
-
-      renderApprovalQueue();
-      renderAuditLog();
-      showToast((decision === "allow" ? "Allowed " : "Denied ") + found.actorLabel + " → " + found.tool);
+  document.getElementById("view-bots").addEventListener("click", function (e) {
+    const bp = e.target.closest("[data-bot-paint]");
+    if (bp) {
+      botPaint = bp.getAttribute("data-bot-paint");
+      document.querySelectorAll("[data-bot-paint]").forEach(function (d) { d.classList.toggle("is-active", d === bp); });
+      renderBotSvg();
       return;
     }
-
-    const agentBtn = e.target.closest("[data-agent-filter]");
-    if (agentBtn) {
-      activeAgentFilter = agentBtn.getAttribute("data-agent-filter");
-      document.querySelectorAll("[data-agent-filter]").forEach(function (b) {
-        b.classList.toggle("is-active", b === agentBtn);
-      });
-      renderAuditLog();
+    const bpo = e.target.closest("[data-bot-pose]");
+    if (bpo) {
+      botPose = bpo.getAttribute("data-bot-pose");
+      document.querySelectorAll("[data-bot-pose]").forEach(function (b) { b.classList.toggle("is-active", b === bpo); });
+      renderBotSvg();
       return;
     }
-
-    const catBtn = e.target.closest("[data-plugin-cat]");
-    if (catBtn) {
-      activePluginCat = catBtn.getAttribute("data-plugin-cat");
-      document.querySelectorAll("[data-plugin-cat]").forEach(function (b) {
-        b.classList.toggle("is-active", b === catBtn);
-      });
-      renderPluginsGrid();
+    const ba = e.target.closest("[data-bot-acc]");
+    if (ba) {
+      botAcc = ba.getAttribute("data-bot-acc");
+      document.querySelectorAll("[data-bot-acc]").forEach(function (b) { b.classList.toggle("is-active", b === ba); });
+      renderBotSvg();
       return;
     }
-
-    const plugToggle = e.target.closest("[data-toggle-plugin]");
-    if (plugToggle) {
-      const pid = plugToggle.getAttribute("data-toggle-plugin");
-      const plug = pluginsCatalog.find(function (p) { return p.id === pid; });
-      if (plug) {
-        plug.enabled = !plug.enabled;
-        renderPluginsGrid();
-        showToast(plug.name + (plug.enabled ? " enabled in sandbox" : " disabled"));
-      }
+    const pb = e.target.closest("[data-pick-bot]");
+    if (pb) {
+      document.querySelectorAll("[data-pick-bot]").forEach(function (t) { t.classList.toggle("is-active", t === pb); });
+      document.getElementById("active-bot-thread-name").textContent = pb.getAttribute("data-pick-bot");
+      botPaint = pb.getAttribute("data-bot-color");
+      botAcc = pb.getAttribute("data-bot-hat");
+      renderBotSvg();
+      return;
+    }
+    const aa = e.target.closest("[data-app-act]");
+    if (aa) {
+      const id = aa.getAttribute("data-app-id");
+      const ok = aa.getAttribute("data-app-act") === "ok";
+      approvals = approvals.filter(function (x) { return x.id !== id; });
+      botPose = ok ? "happy" : "idle";
+      renderBotSvg();
+      renderApprovals();
+      showToast(ok ? "Approved action ✓" : "Deferred action");
+      return;
+    }
+    const sw = e.target.closest("[data-mcp-perm]");
+    if (sw) {
+      const on = sw.getAttribute("aria-checked") === "true";
+      sw.setAttribute("aria-checked", String(!on));
+      showToast("MCP write scope " + sw.getAttribute("data-mcp-perm") + " → " + (!on ? "ON" : "Read-only"));
+      return;
+    }
+    const mc = e.target.closest("[data-mcp-client]");
+    if (mc) {
+      const client = mc.getAttribute("data-mcp-client");
+      document.querySelectorAll("[data-mcp-client]").forEach(function (b) { b.classList.toggle("is-active", b === mc); });
+      const map = {
+        "Claude Code": "claude mcp add --transport http better-vault http://127.0.0.1:4318/mcp",
+        "Cursor": "cursor://mcp/install?url=http://127.0.0.1:4318/mcp",
+        "Codex": "codex mcp add better-vault --url http://127.0.0.1:4318/mcp"
+      };
+      document.getElementById("mcp-cli-preview").textContent = map[client];
+      return;
+    }
+    const pc = e.target.closest("[data-plugin-cat]");
+    if (pc) {
+      plugCat = pc.getAttribute("data-plugin-cat");
+      document.querySelectorAll("[data-plugin-cat]").forEach(function (b) { b.classList.toggle("is-active", b === pc); });
+      renderPlugins();
+      return;
+    }
+    const psw = e.target.closest("[data-plug-sw]");
+    if (psw) {
+      const p = plugins.find(function (x) { return x.id === psw.getAttribute("data-plug-sw"); });
+      if (p) { p.on = !p.on; renderPlugins(); showToast(p.name + (p.on ? " enabled" : " disabled")); }
     }
   });
 
   document.getElementById("btn-reset-approvals").addEventListener("click", function () {
-    pendingApprovals = initialApprovals.slice();
-    renderApprovalQueue();
-    showToast("Reset 3 MCP human-approval proposals");
+    approvals = defaultApprovals.slice();
+    botPose = "waiting";
+    renderBotSvg();
+    renderApprovals();
   });
 
-  document.getElementById("creator-mode-switch").addEventListener("click", function (e) {
+  document.getElementById("mcp-readonly-master").addEventListener("click", function (e) {
     const sw = e.currentTarget;
-    const on = sw.getAttribute("aria-checked") === "true";
-    sw.setAttribute("aria-checked", String(!on));
-    showToast("Creator Mode strict approval → " + (!on ? "ON" : "Read-only"));
+    const lock = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", String(lock));
+    document.querySelectorAll("[data-mcp-perm]").forEach(function (s) { s.setAttribute("aria-checked", String(!lock)); });
+    showToast(lock ? "Loopback MCP locked to Read-Only" : "Granular MCP write gates active");
   });
 
   document.getElementById("btn-copy-mcp-cli").addEventListener("click", function () {
-    copyText("claude mcp add better-vault -- npx -y @better-vault/mcp", "Claude MCP CLI command");
+    copyText(document.getElementById("mcp-cli-preview").textContent, "MCP client config");
   });
 
-  const pluginSearch = document.getElementById("plugin-search-input");
-  if (pluginSearch) {
-    pluginSearch.addEventListener("input", function () {
-      pluginQuery = pluginSearch.value.trim().toLowerCase();
-      renderPluginsGrid();
-    });
-  }
-
-  renderApprovalQueue();
-  renderAuditLog();
-  renderPluginsGrid();
+  document.getElementById("plugin-search-input").addEventListener("input", function (e) {
+    plugQ = e.target.value.trim().toLowerCase();
+    renderPlugins();
+  });
 
   /* ------------------------------------------------------------------------
-     9. VIEW 4 — FUMADOCS SHELL (COPY MARKDOWN, SHIKI COPY & SCROLL-SPY TOC)
+     10. SCREEN 06 — COMPLETE 20 AI PROVIDERS CATALOG (BV-15)
      ------------------------------------------------------------------------ */
-  const docsMarkdownSource =
-    "# What is better-vault?\n\n" +
-    "An open-source, bring-your-own-model alternative to Google NotebookLM that keeps your notebooks on your own device.\n\n" +
-    "## Skills and MCP for AI agents\n\n" +
-    "```json\n" +
-    '{\n  "mcpServers": {\n    "better-vault": {\n      "command": "npx",\n      "args": ["-y", "@better-vault/mcp", "--vault", "~/Documents/MyVault.bvault"]\n    }\n  }\n}\n' +
-    "```\n";
+  const providers20 = [
+    { id: "ollama", name: "Ollama", group: "In use · Local", glyph: "🦙", status: "Ready", ready: true, hint: "http://127.0.0.1:11434 (llama3.2:3b)" },
+    { id: "lmstudio", name: "LM Studio", group: "In use · Local", glyph: "LM", status: "Local :1234", ready: true, hint: "http://127.0.0.1:1234/v1" },
+    { id: "openai", name: "OpenAI", group: "Cloud & Bridges", glyph: "◎", status: "Off", ready: false, hint: "sk-proj-..." },
+    { id: "anthropic", name: "Anthropic", group: "Cloud & Bridges", glyph: "A\\", status: "Off", ready: false, hint: "sk-ant-api03-..." },
+    { id: "google", name: "Google Gemini", group: "Cloud & Bridges", glyph: "✦", status: "Off", ready: false, hint: "AIzaSy..." },
+    { id: "opencode", name: "OpenCode", group: "Cloud & Bridges", glyph: "▣", status: "Off", ready: false, hint: "opencode local binary bridge" },
+    { id: "chatgpt", name: "ChatGPT Plan Bridge", group: "Cloud & Bridges", glyph: "GP", status: "Desktop OAuth", ready: false, hint: "Sign in with ChatGPT Plus/Pro" },
+    { id: "deepseek", name: "DeepSeek", group: "Cloud & Bridges", glyph: "DS", status: "Off", ready: false, hint: "sk-deepseek-..." },
+    { id: "openrouter", name: "OpenRouter", group: "Cloud & Bridges", glyph: "OR", status: "Off", ready: false, hint: "sk-or-v1-..." },
+    { id: "kimi", name: "Kimi (Moonshot)", group: "Cloud & Bridges", glyph: "K'", status: "Off", ready: false, hint: "sk-kimi-..." },
+    { id: "mistral", name: "Mistral", group: "Cloud & Bridges", glyph: "M", status: "Off", ready: false, hint: "mistral-key-..." },
+    { id: "xai", name: "xAI (Grok)", group: "Cloud & Bridges", glyph: "X", status: "Off", ready: false, hint: "xai-..." },
+    { id: "groq", name: "Groq", group: "Cloud & Bridges", glyph: "GQ", status: "Off", ready: false, hint: "gsk_..." },
+    { id: "vercel", name: "Vercel AI Gateway", group: "Cloud & Bridges", glyph: "▲", status: "Off", ready: false, hint: "vck_..." },
+    { id: "together", name: "Together AI", group: "Cloud & Bridges", glyph: "TG", status: "Off", ready: false, hint: "together_..." },
+    { id: "fireworks", name: "Fireworks AI", group: "Cloud & Bridges", glyph: "FW", status: "Off", ready: false, hint: "fw_..." },
+    { id: "perplexity", name: "Perplexity", group: "Cloud & Bridges", glyph: "PX", status: "Off", ready: false, hint: "pplx-..." },
+    { id: "cohere", name: "Cohere", group: "Cloud & Bridges", glyph: "CO", status: "Off", ready: false, hint: "co-..." },
+    { id: "elevenlabs", name: "ElevenLabs Speech", group: "Speech & Managed", glyph: "11", status: "Audio TTS", ready: false, hint: "xi-api-key (for Audio Overview)" },
+    { id: "bettervault", name: "Better Vault AI", group: "Speech & Managed", glyph: "BV", status: "1,250 credits", ready: true, hint: "Managed Pro/Max zero-key models" }
+  ];
+  let selProvId = "ollama";
+  let provFilter = "";
 
-  const btnCopyDocsMd = document.getElementById("btn-copy-docs-md");
-  if (btnCopyDocsMd) {
-    btnCopyDocsMd.addEventListener("click", function () {
-      copyText(docsMarkdownSource, "page Markdown");
-      const lbl = document.getElementById("copy-docs-md-label");
-      if (lbl) {
-        lbl.textContent = "✓ Copied Markdown";
-        setTimeout(function () { lbl.textContent = "Copy Markdown"; }, 1800);
+  function renderProvidersList() {
+    const box = document.getElementById("provider-list");
+    if (!box) return;
+    let lastG = "";
+    const out = [];
+    providers20.filter(function (p) {
+      return !provFilter || (p.name + " " + p.group + " " + p.status).toLowerCase().indexOf(provFilter) !== -1;
+    }).forEach(function (p) {
+      if (p.group !== lastG) {
+        lastG = p.group;
+        out.push('<div class="pui-menu-hd" style="margin-top:6px;">' + p.group + "</div>");
       }
+      out.push(
+        '<button type="button" class="provider-row ' + (p.id === selProvId ? "is-selected" : "") + '" data-prov-id="' + p.id + '">' +
+          '<span style="display:flex;align-items:center;gap:10px;">' +
+            '<span class="provider-glyph">' + p.glyph + "</span>" +
+            "<span>" +
+              '<strong style="display:block;font-size:13px;">' + p.name + "</strong>" +
+              '<span style="display:block;font-size:11.5px;color:' + (p.ready ? "var(--success)" : "var(--muted-foreground)") + ';">' + p.status + "</span>" +
+            "</span>" +
+          "</span>" +
+          '<span style="display:inline-flex;align-items:center;gap:8px;">' +
+            (p.ready ? '<span class="status-dot"></span>' : "") +
+            '<span style="color:var(--muted-foreground);">›</span>' +
+          "</span>" +
+        "</button>"
+      );
     });
+    box.innerHTML = out.join("");
   }
+  renderProvidersList();
 
-  const btnCopyLlms = document.getElementById("btn-copy-llms-txt");
-  if (btnCopyLlms) {
-    btnCopyLlms.addEventListener("click", function () {
-      closeAllPopovers();
-      copyText(docsMarkdownSource, "/llms.txt summary");
-    });
-  }
+  document.getElementById("provider-list").addEventListener("click", function (e) {
+    const row = e.target.closest("[data-prov-id]");
+    if (!row) return;
+    selProvId = row.getAttribute("data-prov-id");
+    const p = providers20.find(function (x) { return x.id === selProvId; });
+    if (p) {
+      document.getElementById("cfg-provider-name").textContent = p.name;
+      document.getElementById("cfg-provider-status").textContent = p.ready ? "● Ready" : "○ Off (paste key to auto-enable)";
+      document.getElementById("cfg-provider-key").value = p.hint;
+    }
+    renderProvidersList();
+  });
 
-  const btnCopyMcpJson = document.getElementById("btn-copy-mcp-json");
-  if (btnCopyMcpJson) {
-    btnCopyMcpJson.addEventListener("click", function () {
-      const code = document.getElementById("mcp-json-code").textContent;
-      copyText(code, "mcp.json configuration");
-      btnCopyMcpJson.textContent = "✓ Copied";
-      setTimeout(function () { btnCopyMcpJson.textContent = "Copy"; }, 1800);
-    });
-  }
+  document.getElementById("provider-search-input").addEventListener("input", function (e) {
+    provFilter = e.target.value.trim().toLowerCase();
+    renderProvidersList();
+  });
 
-  // Fumadocs Sidebar active link + Scroll-Spy TOC
-  document.querySelectorAll("[data-docs-nav]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      document.querySelectorAll("#nd-sidebar .nd-sidebar-link").forEach(function (l) {
-        l.removeAttribute("data-active");
-      });
-      link.setAttribute("data-active", "true");
-    });
+  document.getElementById("btn-save-provider-key").addEventListener("click", function () {
+    const p = providers20.find(function (x) { return x.id === selProvId; });
+    if (!p) return;
+    p.ready = true;
+    p.status = "Ready";
+    document.getElementById("cfg-provider-status").textContent = "● Ready · Saved in local IndexedDB";
+    renderProvidersList();
+    showToast(p.name + " enabled locally ✓");
+  });
+
+  /* ------------------------------------------------------------------------
+     11. SCREEN 07 — FUMADOCS COPY & SCROLL-SPY TOC
+     ------------------------------------------------------------------------ */
+  const mdDoc = "# What is better-vault?\n\nOpen-source BYOK & local-first NotebookLM alternative supporting 20 AI providers and 14 Studio tools.\n";
+  document.getElementById("btn-copy-docs-md").addEventListener("click", function () {
+    copyText(mdDoc, "Fumadocs Markdown");
+    const l = document.getElementById("copy-docs-md-label");
+    l.textContent = "✓ Copied Markdown";
+    setTimeout(function () { l.textContent = "⎘ Copy Markdown"; }, 1700);
+  });
+  document.getElementById("btn-copy-llms-txt").addEventListener("click", function () {
+    closeAllPopovers();
+    copyText(mdDoc, "/llms.txt");
+  });
+  document.getElementById("btn-copy-mcp-json").addEventListener("click", function (e) {
+    copyText(document.getElementById("mcp-json-code").textContent, "mcp.json");
+    e.currentTarget.textContent = "✓ Copied";
+    setTimeout(function () { e.target.textContent = "Copy"; }, 1600);
   });
 
   if (typeof IntersectionObserver !== "undefined") {
-    const tocSections = document.querySelectorAll("[data-toc-section]");
-    const tocObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            document.querySelectorAll("[data-toc-link]").forEach(function (a) {
-              a.classList.toggle("is-active", a.getAttribute("data-toc-link") === id);
-            });
-          }
-        });
-      },
-      { rootMargin: "-15% 0px -68% 0px", threshold: 0.05 }
-    );
-    tocSections.forEach(function (sec) { tocObserver.observe(sec); });
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          document.querySelectorAll("[data-toc-link]").forEach(function (a) {
+            a.classList.toggle("is-active", a.getAttribute("data-toc-link") === en.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-15% 0px -65% 0px" });
+    document.querySelectorAll("[data-toc-section]").forEach(function (s) { obs.observe(s); });
   }
 
   /* ------------------------------------------------------------------------
-     10. WORKING NATIVE <dialog> ⌘K PANEL UI COMMAND PALETTE
+     12. WORKING NATIVE <dialog> ⌘K COMMAND PALETTE
      ------------------------------------------------------------------------ */
   const cmdDialog = document.getElementById("bv-cmd-dialog");
   const cmdInput = document.getElementById("cmd-palette-input");
   const cmdList = document.getElementById("cmd-palette-list");
-  let cmdHighlightIdx = 0;
+  let cmdIdx = 0;
 
-  const commandRegistry = [
-    { group: "Workspace Views", label: "01 · Open Studio & Cited Chat", meta: "Panel UI", run: function () { switchView("studio"); } },
-    { group: "Workspace Views", label: "02 · Open Notes, Force Graph & @kloq Schedule", meta: "@kloq", run: function () { switchView("notes"); } },
-    { group: "Workspace Views", label: "03 · Open MCP Agents, Approval Queue & Plugins", meta: "14 tools", run: function () { switchView("mcp"); } },
-    { group: "Workspace Views", label: "04 · Open Fumadocs Dual-Theme Notebook Shell", meta: "Fumadocs", run: function () { switchView("docs"); } },
-    { group: "Studio Tools", label: "Studio · Generate Flashcards Deck", meta: "FSRS", run: function () { switchView("studio"); renderStudioArtifact("flashcards"); } },
-    { group: "Studio Tools", label: "Studio · Play Dual-Host Audio Overview", meta: "Soundwave", run: function () { switchView("studio"); renderStudioArtifact("audio"); } },
-    { group: "Studio Tools", label: "Studio · Render Mind Map SVG Tree", meta: "Pele", run: function () { switchView("studio"); renderStudioArtifact("mindmap"); } },
-    { group: "Studio Tools", label: "Studio · Open Structured ATP Data Table", meta: "CSV", run: function () { switchView("studio"); renderStudioArtifact("datatable"); } },
-    { group: "Studio Tools", label: "Studio · Inspect 3D Mitochondrion Anatomy", meta: "New", run: function () { switchView("studio"); renderStudioArtifact("anatomy"); } },
-    { group: "Theme & OKLCH Accents", label: "Switch Theme → OKLCH Dark (#0A0A0A)", meta: "oklch(0.145 0 0)", run: function () { setTheme("dark"); } },
-    { group: "Theme & OKLCH Accents", label: "Switch Theme → OKLCH Light (#FFFFFF)", meta: "oklch(1 0 0)", run: function () { setTheme("light"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Neutral (Zero-Chroma)", meta: "Default", run: function () { setAccent("neutral"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Blue", meta: "262.9°", run: function () { setAccent("blue"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Violet", meta: "293°", run: function () { setAccent("violet"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Teal", meta: "186.4°", run: function () { setAccent("teal"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Green", meta: "150.1°", run: function () { setAccent("green"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Amber", meta: "49°", run: function () { setAccent("amber"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Orange", meta: "41.1°", run: function () { setAccent("orange"); } },
-    { group: "Theme & OKLCH Accents", label: "Set OKLCH Accent → Rose", meta: "17.6°", run: function () { setAccent("rose"); } },
-    { group: "Vault Notes", label: "Open Note · Shipping on Fridays.md", meta: "By Claude", run: function () { switchView("notes"); selectVaultNote("shipping-fridays"); } },
-    { group: "Vault Notes", label: "Open Note · Cellular respiration.md", meta: "Biology 101", run: function () { switchView("notes"); selectVaultNote("cellular-respiration"); } }
+  const commands = [
+    { g: "7 Product & Docs Screens", l: "01 · Open Vault Home & Frosted Glass Folders", m: "Home", run: function () { switchView("home"); } },
+    { g: "7 Product & Docs Screens", l: "01b · Launch 5-Scene Pixel Onboarding (40×25 Wipe)", m: "Pixelify", run: function () { switchView("home"); openOnboarding(); } },
+    { g: "7 Product & Docs Screens", l: "02 · Open All 14 Studio Tools & Cited Chat", m: "14 tools", run: function () { switchView("studio"); } },
+    { g: "7 Product & Docs Screens", l: "03 · Open Infinite Spatial Obsidian .canvas", m: ".canvas", run: function () { switchView("canvas"); } },
+    { g: "7 Product & Docs Screens", l: "04 · Open Notes, Constellation Graph & @kloq", m: "@kloq", run: function () { switchView("notes"); } },
+    { g: "7 Product & Docs Screens", l: "05 · Open Bots Customizer, Approvals & Loopback MCP", m: "Bots", run: function () { switchView("bots"); } },
+    { g: "7 Product & Docs Screens", l: "06 · Open 20 AI Providers Sheet (Ollama Ready)", m: "BYOK", run: function () { switchView("settings"); } },
+    { g: "7 Product & Docs Screens", l: "07 · Open Fumadocs Dual-Theme Shell", m: "/docs", run: function () { switchView("docs"); } },
+    { g: "14 Studio Tools", l: "Studio · Quiz (#E3E0FF Lavender Storybook Pad)", m: "Nib", run: function () { switchView("studio"); renderStudioTool("quiz"); } },
+    { g: "14 Studio Tools", l: "Studio · Anatomy (3D Isometric CAD + Take Apart)", m: "New", run: function () { switchView("studio"); renderStudioTool("anatomy"); } },
+    { g: "14 Studio Tools", l: "Studio · Whiteboard (RoughJS Cross-Hatch Sketch)", m: "New", run: function () { switchView("studio"); renderStudioTool("whiteboard"); } },
+    { g: "14 Studio Tools", l: "Studio · Flashcards (#CFEBFF Sky 3D Flip Deck)", m: "3D", run: function () { switchView("studio"); renderStudioTool("flashcards"); } },
+    { g: "14 Studio Tools", l: "Studio · Source Compare (4-Verdict Matrix)", m: "New", run: function () { switchView("studio"); renderStudioTool("compare"); } },
+    { g: "14 Studio Tools", l: "Studio · Audio Overview (Maya & Theo Soundwave)", m: "TTS", run: function () { switchView("studio"); renderStudioTool("audio"); } },
+    { g: "Theme & OKLCH Accents", l: "Switch Theme → OKLCH Dark (#0A0A0A)", m: "Dark", run: function () { setTheme("dark"); } },
+    { g: "Theme & OKLCH Accents", l: "Switch Theme → OKLCH Light (#FFFFFF)", m: "Light", run: function () { setTheme("light"); } },
+    { g: "Theme & OKLCH Accents", l: "Set OKLCH Accent → Blue", m: "262.9°", run: function () { setAccent("blue"); } },
+    { g: "Theme & OKLCH Accents", l: "Set OKLCH Accent → Violet", m: "293°", run: function () { setAccent("violet"); } },
+    { g: "Theme & OKLCH Accents", l: "Set OKLCH Accent → Green", m: "150.1°", run: function () { setAccent("green"); } },
+    { g: "Theme & OKLCH Accents", l: "Set OKLCH Accent → Neutral", m: "0 chroma", run: function () { setAccent("neutral"); } }
   ];
+  let curCmds = commands.slice();
 
-  let filteredCommands = commandRegistry.slice();
-
-  function renderCmdList() {
-    if (!cmdList) return;
-    const q = (cmdInput ? cmdInput.value : "").trim().toLowerCase();
-    filteredCommands = commandRegistry.filter(function (c) {
-      return !q || (c.label + " " + c.group + " " + c.meta).toLowerCase().indexOf(q) !== -1;
-    });
-    if (cmdHighlightIdx >= filteredCommands.length) cmdHighlightIdx = 0;
-
-    if (!filteredCommands.length) {
-      cmdList.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted-foreground);">No matching commands.</div>';
-      return;
-    }
-
-    let lastGroup = "";
-    const html = [];
-    filteredCommands.forEach(function (cmd, idx) {
-      if (cmd.group !== lastGroup) {
-        lastGroup = cmd.group;
-        html.push('<div class="cmd-group-label">' + cmd.group + "</div>");
-      }
-      const hi = idx === cmdHighlightIdx ? " is-highlighted" : "";
-      html.push(
-        '<button type="button" class="cmd-option-btn' + hi + '" role="option" data-cmd-idx="' + idx + '">' +
-          "<span>" + cmd.label + "</span>" +
-          '<span class="pui-menu-item__meta">' + cmd.meta + "</span>" +
-        "</button>"
-      );
-    });
-    cmdList.innerHTML = html.join("");
+  function renderCmds() {
+    const q = (cmdInput.value || "").trim().toLowerCase();
+    curCmds = commands.filter(function (c) { return !q || (c.l + " " + c.g + " " + c.m).toLowerCase().indexOf(q) !== -1; });
+    if (cmdIdx >= curCmds.length) cmdIdx = 0;
+    let lg = "";
+    cmdList.innerHTML = curCmds.map(function (c, i) {
+      let hd = "";
+      if (c.g !== lg) { lg = c.g; hd = '<div class="cmd-group-label">' + c.g + "</div>"; }
+      return hd + '<button type="button" class="cmd-option-btn ' + (i === cmdIdx ? "is-highlighted" : "") + '" data-cidx="' + i + '"><span>' + c.l + '</span><span class="pui-menu-item__meta">' + c.m + "</span></button>";
+    }).join("") || '<div style="padding:16px;text-align:center;color:var(--muted-foreground);">No matching commands</div>';
   }
 
-  function openCmdPalette() {
-    if (!cmdDialog) return;
-    cmdHighlightIdx = 0;
-    if (cmdInput) cmdInput.value = "";
-    renderCmdList();
+  function openCmd() {
+    cmdIdx = 0; cmdInput.value = ""; renderCmds();
     if (!cmdDialog.open) cmdDialog.showModal();
-    if (cmdInput) cmdInput.focus();
+    cmdInput.focus();
   }
 
-  function closeCmdPalette() {
-    if (cmdDialog && cmdDialog.open) cmdDialog.close();
-  }
-
-  document.querySelectorAll("[data-open-cmd]").forEach(function (btn) {
-    btn.addEventListener("click", openCmdPalette);
+  document.querySelectorAll("[data-open-cmd]").forEach(function (b) { b.addEventListener("click", openCmd); });
+  document.getElementById("cmd-close-btn").addEventListener("click", function () { cmdDialog.close(); });
+  cmdDialog.addEventListener("click", function (e) {
+    if (e.target === cmdDialog) cmdDialog.close();
+    const o = e.target.closest("[data-cidx]");
+    if (o) { const item = curCmds[Number(o.getAttribute("data-cidx"))]; cmdDialog.close(); if (item) item.run(); }
   });
-
-  const cmdCloseBtn = document.getElementById("cmd-close-btn");
-  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closeCmdPalette);
-
-  if (cmdDialog) {
-    cmdDialog.addEventListener("click", function (e) {
-      if (e.target === cmdDialog) closeCmdPalette();
-      const opt = e.target.closest("[data-cmd-idx]");
-      if (opt) {
-        const chosen = filteredCommands[Number(opt.getAttribute("data-cmd-idx"))];
-        closeCmdPalette();
-        if (chosen) chosen.run();
-      }
-    });
-  }
-
-  if (cmdInput) {
-    cmdInput.addEventListener("input", function () {
-      cmdHighlightIdx = 0;
-      renderCmdList();
-    });
-    cmdInput.addEventListener("keydown", function (e) {
-      if (!filteredCommands.length) return;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        cmdHighlightIdx = (cmdHighlightIdx + 1) % filteredCommands.length;
-        renderCmdList();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        cmdHighlightIdx = (cmdHighlightIdx - 1 + filteredCommands.length) % filteredCommands.length;
-        renderCmdList();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const chosen = filteredCommands[cmdHighlightIdx];
-        closeCmdPalette();
-        if (chosen) chosen.run();
-      }
-    });
-  }
+  cmdInput.addEventListener("input", function () { cmdIdx = 0; renderCmds(); });
+  cmdInput.addEventListener("keydown", function (e) {
+    if (!curCmds.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % curCmds.length; renderCmds(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + curCmds.length) % curCmds.length; renderCmds(); }
+    else if (e.key === "Enter") { e.preventDefault(); const item = curCmds[cmdIdx]; cmdDialog.close(); if (item) item.run(); }
+  });
 
   document.addEventListener("keydown", function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (cmdDialog && cmdDialog.open) closeCmdPalette();
-      else openCmdPalette();
+      if (cmdDialog.open) cmdDialog.close(); else openCmd();
+    }
+    if (e.key.toLowerCase() === "e" && !e.metaKey && !e.ctrlKey && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      if (!document.getElementById("view-studio").hidden && currentStudioTool === "anatomy") {
+        anatomyExploded = !anatomyExploded;
+        renderStudioTool("anatomy");
+      }
     }
   });
 })();

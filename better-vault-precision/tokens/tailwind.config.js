@@ -1,10 +1,11 @@
 /**
  * Better-Vault Design System (System 03 · better-vault-precision)
- * Dual-World Tailwind CSS v3 / Portable JS Theme Configuration
+ * Complete Dual-World + Product App + All 14 Studio Tools Tailwind Config
  *
  * Bridges:
- *   - World A: Marketing Chromatic Editorial & Pixel-Night (--color-*)
- *   - World B: Panel UI (@panelui), shadcn v4 (base-nova), @kloq & Fumadocs OKLCH
+ *   - World A: Marketing Chromatic Editorial, Pixel-Night & Storybook Ground Locks
+ *   - World B: Panel UI (@panelui), shadcn v4 (base-nova), @kloq, Fumadocs OKLCH,
+ *              6 Semantic Frosted Vault Folders, 5-Scene Onboarding, Bots & 14 Studio Tools
  *
  * Prerequisite: import "./tokens/tokens.css" in your root stylesheet.
  */
@@ -60,6 +61,14 @@ module.exports = {
         "section-h2": [
           "var(--text-section-h2)",
           { lineHeight: "1.00", letterSpacing: "-0.02em", fontWeight: "800" },
+        ],
+        "quiz-q": [
+          "var(--text-quiz-q)",
+          { lineHeight: "1.08", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "flashcard-front": [
+          "var(--text-flashcard-front)",
+          { lineHeight: "1.12", letterSpacing: "-0.02em", fontWeight: "600" },
         ],
         "note-h2": [
           "var(--text-note-h2)",
@@ -152,6 +161,22 @@ module.exports = {
           4: "var(--chart-4)",
           5: "var(--chart-5)",
         },
+
+        /* Storybook Ground Locks (App & Studio) */
+        pad: {
+          DEFAULT: "var(--pad)",
+          deep: "var(--pad-deep)",
+        },
+        "on-pad": "var(--on-pad)",
+        sky: "var(--sky)",
+        ice: "var(--ice)",
+        peach: "var(--peach)",
+        bird: {
+          DEFAULT: "var(--bird)",
+          cyan: "var(--bird-cyan)",
+        },
+
+        /* Frosted-Glass Vault Folders + 6 Semantic Hues */
         vault: {
           sheet: "var(--vault-sheet)",
           "sheet-ink": "var(--vault-sheet-ink)",
@@ -159,6 +184,74 @@ module.exports = {
           back: "var(--vault-back)",
           "front-from": "var(--vault-front-from)",
           "front-to": "var(--vault-front-to)",
+          green: "var(--vault-green-tint)",
+          blue: "var(--vault-blue-tint)",
+          amber: "var(--vault-amber-tint)",
+          rose: "var(--vault-rose-tint)",
+          violet: "var(--vault-violet-tint)",
+          neutral: "var(--vault-neutral-tint)",
+        },
+
+        /* All 14 Studio Tools, Onboarding & Bot Customizer */
+        anatomy: {
+          bg: "var(--anatomy-bg)",
+          "bg-dark": "var(--anatomy-bg-dark)",
+          "bg-light": "var(--anatomy-bg-light)",
+          page: "var(--anatomy-page)",
+          top: "var(--anatomy-top)",
+          lit: "var(--anatomy-lit)",
+          left: "var(--anatomy-left)",
+          right: "var(--anatomy-right)",
+          wire: "var(--anatomy-wire)",
+          stroke: "var(--anatomy-stroke)",
+          red: "var(--anatomy-red)",
+          green: "var(--anatomy-green)",
+          blue: "var(--anatomy-blue)",
+          highlight: "var(--anatomy-highlight)",
+        },
+        wb: {
+          dot: "var(--wb-grid-dot)",
+          ink: "var(--wb-ink-stroke)",
+          grey: "var(--wb-grey-stroke)",
+          red: "var(--wb-red-stroke)",
+          green: "var(--wb-green-stroke)",
+          blue: "var(--wb-blue-stroke)",
+          amber: "var(--wb-amber-stroke)",
+          violet: "var(--wb-violet-stroke)",
+        },
+        compare: {
+          agree: "var(--compare-agree)",
+          differ: "var(--compare-differ)",
+          conflict: "var(--compare-conflict)",
+          "only-one": "var(--compare-only-one)",
+        },
+        usage: {
+          ok: "var(--usage-ok)",
+          warn: "var(--usage-warn)",
+          crit: "var(--usage-crit)",
+          track: "var(--usage-track)",
+        },
+        onboarding: {
+          night: "var(--onboarding-night)",
+          "sign-ink": "var(--onboarding-sign-ink)",
+          caret: "var(--onboarding-caret)",
+          bracket: "var(--onboarding-bracket)",
+          "pip-active": "var(--onboarding-pip-active)",
+          "pip-idle": "var(--onboarding-pip-idle)",
+        },
+        bot: {
+          green: "var(--bot-ramp-green)",
+          blue: "var(--bot-ramp-blue)",
+          violet: "var(--bot-ramp-violet)",
+          amber: "var(--bot-ramp-amber)",
+          red: "var(--bot-ramp-red)",
+          ink: "var(--bot-ramp-ink)",
+          teal: "var(--bot-ramp-teal)",
+          indigo: "var(--bot-ramp-indigo)",
+          rose: "var(--bot-ramp-rose)",
+          orange: "var(--bot-ramp-orange)",
+          lime: "var(--bot-ramp-lime)",
+          slate: "var(--bot-ramp-slate)",
         },
 
         /* World A — Marketing Chromatic Editorial & Pixel-Night Palette */
@@ -192,13 +285,18 @@ module.exports = {
         },
       },
       borderRadius: {
+        "flashcard-stage": "var(--radius-flashcard-stage)",
         stage: "var(--radius-stage)",
         plan: "var(--radius-plan)",
         bento: "var(--radius-bento)",
+        "quiz-option": "var(--radius-quiz-option)",
         "4xl": "var(--radius-4xl)",
+        "recent-card": "var(--radius-recent-card)",
         "3xl": "var(--radius-3xl)",
         flashcard: "var(--radius-flashcard)",
+        "onboarding-cta": "var(--radius-onboarding-cta)",
         popover: "var(--radius-popover)",
+        "chat-ref": "var(--radius-chat-ref)",
         "2xl": "var(--radius-2xl)",
         panel: "var(--radius-panel)",
         xl: "var(--radius-xl)",
@@ -219,11 +317,13 @@ module.exports = {
         "note-tab": "var(--shadow-note-tab)",
         "panel-btn": "var(--shadow-panel-btn)",
         "panel-menu": "var(--shadow-panel-menu)",
+        "vault-folder": "var(--vault-folder-shadow)",
       },
       spacing: {
         "page-inset": "var(--page-inset)",
         "page-frame": "var(--page-frame)",
         "bento-gap": "var(--bento-gap)",
+        "vault-sidebar": "var(--vault-sidebar-w)",
         "docs-sidebar": "var(--docs-sidebar-w)",
       },
       maxWidth: {
@@ -235,6 +335,10 @@ module.exports = {
       transitionTimingFunction: {
         "vault-spring": "var(--ease-vault-spring)",
         crisp: "var(--ease-crisp)",
+        snap: "var(--ease-snap)",
+      },
+      transitionDuration: {
+        "vault-spring": "var(--duration-vault-spring)",
       },
     },
   },

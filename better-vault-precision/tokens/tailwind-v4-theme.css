@@ -2,7 +2,9 @@
  * Better-Vault Design System (System 03 · better-vault-precision)
  * Native Tailwind CSS v4 (@tailwindcss/postcss & @tailwindcss/vite) @theme Layer
  *
- * Matches Better-Vault v0.15.0 (Next.js 16.4.6 site/ + Vite 8.3.5 src/styles/globals.css).
+ * Covers World A (Marketing Editorial), World B (Panel UI & Fumadocs OKLCH),
+ * 6 Semantic Frosted Vault Folders, Storybook Ground Locks, 5-Scene Onboarding,
+ * 12-Ramp Bots, and All 14 Registered Studio Tools.
  *
  * Usage in globals.css:
  *   @import "tailwindcss";
@@ -14,7 +16,7 @@
 
 @theme inline {
   /* ==========================================================================
-     1. Quad-Font Optical Stack
+     1. Quad-Font + Hand-Drawn Whiteboard Optical Stack
      ========================================================================== */
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
@@ -73,15 +75,71 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  /* ==========================================================================
+     3. Storybook Ground Locks & 6 Semantic Frosted Vault Folders
+     ========================================================================== */
+  --color-pad: var(--pad);
+  --color-pad-deep: var(--pad-deep);
+  --color-on-pad: var(--on-pad);
+  --color-sky: var(--sky);
+  --color-ice: var(--ice);
+  --color-peach: var(--peach);
+  --color-night: var(--night);
+  --color-night-edge: var(--night-edge);
+  --color-night-line: var(--night-line);
+  --color-bird: var(--bird);
+  --color-bird-cyan: var(--bird-cyan);
+
   --color-vault-sheet: var(--vault-sheet);
   --color-vault-sheet-ink: var(--vault-sheet-ink);
   --color-vault-sheet-edge: var(--vault-sheet-edge);
   --color-vault-back: var(--vault-back);
   --color-vault-front-from: var(--vault-front-from);
   --color-vault-front-to: var(--vault-front-to);
+  --color-vault-green: var(--vault-green-tint);
+  --color-vault-blue: var(--vault-blue-tint);
+  --color-vault-amber: var(--vault-amber-tint);
+  --color-vault-rose: var(--vault-rose-tint);
+  --color-vault-violet: var(--vault-violet-tint);
+  --color-vault-neutral: var(--vault-neutral-tint);
 
   /* ==========================================================================
-     3. World A — Marketing Chromatic Editorial & Pixel-Night Tokens
+     4. All 14 Studio Tools, Onboarding & Bot Customizer Semantic Colors
+     ========================================================================== */
+  --color-anatomy-bg: var(--anatomy-bg);
+  --color-anatomy-bg-dark: var(--anatomy-bg-dark);
+  --color-anatomy-bg-light: var(--anatomy-bg-light);
+  --color-anatomy-top: var(--anatomy-top);
+  --color-anatomy-lit: var(--anatomy-lit);
+  --color-anatomy-left: var(--anatomy-left);
+  --color-anatomy-right: var(--anatomy-right);
+  --color-anatomy-wire: var(--anatomy-wire);
+  --color-anatomy-highlight: var(--anatomy-highlight);
+
+  --color-wb-dot: var(--wb-grid-dot);
+  --color-wb-ink: var(--wb-ink-stroke);
+  --color-wb-grey: var(--wb-grey-stroke);
+  --color-wb-red: var(--wb-red-stroke);
+  --color-wb-green: var(--wb-green-stroke);
+  --color-wb-blue: var(--wb-blue-stroke);
+  --color-wb-amber: var(--wb-amber-stroke);
+  --color-wb-violet: var(--wb-violet-stroke);
+
+  --color-compare-agree: var(--compare-agree);
+  --color-compare-differ: var(--compare-differ);
+  --color-compare-conflict: var(--compare-conflict);
+  --color-compare-only-one: var(--compare-only-one);
+
+  --color-usage-ok: var(--usage-ok);
+  --color-usage-warn: var(--usage-warn);
+  --color-usage-crit: var(--usage-crit);
+
+  --color-onboarding-sign-ink: var(--onboarding-sign-ink);
+  --color-onboarding-bracket: var(--onboarding-bracket);
+  --color-onboarding-pip-active: var(--onboarding-pip-active);
+
+  /* ==========================================================================
+     5. World A — Marketing Chromatic Editorial & Pixel-Night Tokens
      ========================================================================== */
   --color-bv-ground: var(--color-ground);
   --color-bv-white: var(--color-white);
@@ -110,13 +168,15 @@
   --color-bv-lamp: var(--color-lamp);
 
   /* ==========================================================================
-     4. Typography Scale, Concentric Radii, Shadows & Springs
+     6. Typography Scale, Concentric Radii, Shadows & Springs
      ========================================================================== */
   --text-hero-h1: var(--text-hero-h1);
   --text-subpage-h1: var(--text-subpage-h1);
   --text-price-num: var(--text-price-num);
   --text-usage-num: var(--text-usage-num);
   --text-section-h2: var(--text-section-h2);
+  --text-quiz-q: var(--text-quiz-q);
+  --text-flashcard-front: var(--text-flashcard-front);
   --text-note-h2: var(--text-note-h2);
   --text-bento-h3: var(--text-bento-h3);
   --text-docs-h1: var(--text-docs-h1);
@@ -136,6 +196,9 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --radius-panel: var(--radius-panel);
+  --radius-flashcard-stage: var(--radius-flashcard-stage);
+  --radius-quiz-option: var(--radius-quiz-option);
+  --radius-recent-card: var(--radius-recent-card);
   --radius-stage: var(--radius-stage);
   --radius-plan: var(--radius-plan);
   --radius-bento: var(--radius-bento);
@@ -152,9 +215,11 @@
   --shadow-note-tab: var(--shadow-note-tab);
   --shadow-panel-btn: var(--shadow-panel-btn);
   --shadow-panel-menu: var(--shadow-panel-menu);
+  --shadow-vault-folder: var(--vault-folder-shadow);
 
   --ease-vault-spring: var(--ease-vault-spring);
   --ease-crisp: var(--ease-crisp);
+  --ease-snap: var(--ease-snap);
 }
 
 /* ============================================================================
@@ -164,6 +229,12 @@
   background-color: var(--panel);
   border: 1px solid var(--panel-line);
   border-radius: var(--radius-panel);
+}
+
+@utility vault-pocket {
+  clip-path: var(--vault-pocket-clip);
+  backdrop-filter: var(--vault-pocket-blur);
+  -webkit-backdrop-filter: var(--vault-pocket-blur);
 }
 
 @utility site-display {

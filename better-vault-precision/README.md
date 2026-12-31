@@ -1,14 +1,14 @@
 # Better-Vault Design System — "Ultramarine Chromatic Editorial & OKLCH Panel Precision"
 
-> **System `03` in [`ShyCircuit/design-systems`](../README.md)** · Forensic-extracted **Dual-World** design system, **3-Registry component architecture** (`Panel UI @panelui` on `@base-ui/react` + `shadcn/ui v4 base-nova` + `@kloq` calendar + `Hugeicons 1.5px` + `Fumadocs UI`), 7-pillar Retina crispness specification, W3C + Tailwind v3/v4 + `components.json` token suite, 6-template AI coding-agent prompt kit, 4-page interactive HTML showcase, and **14** ground-truth `@2x`/`@3x` Retina reference boards from [`better-vault.dev`](https://www.better-vault.dev/) (`v0.15.0`) and [`github.com/better-vault/better-vault`](https://github.com/better-vault/better-vault).
+> **System `03` in [`ShyCircuit/design-systems`](../README.md)** · Forensic-extracted **Dual-World** design system, **3-Registry component architecture** (`Panel UI @panelui` on `@base-ui/react` + `shadcn/ui v4 base-nova` + `@kloq` calendar + `Hugeicons 1.5px` + `Fumadocs UI`), **Vault Home Frosted-Glass Tabbed Folders + 5-Scene Pixel Onboarding + All 14 Studio Tools**, 7-pillar Retina crispness specification, W3C + Tailwind v3/v4 + `components.json` token suite, **8-template** AI coding-agent prompt kit, 4-page interactive HTML showcase (including the **7-screen App & 14-Studio-Tools Dashboard**), and **28** ground-truth `@2x`/`@3x` Retina reference boards from [`better-vault.dev`](https://www.better-vault.dev/) (`v0.15.0`) and [`github.com/better-vault/better-vault`](https://github.com/better-vault/better-vault).
 
-| Pixel-Art Night Hero, `Gabarito 800` & Paper-Plane Flight | Chromatic Pastel Bento & Bottom-Right Bleed UI Wells |
+| Pixel-Art Night Hero, `Gabarito 800` & Paper-Plane Flight | Vault Home `4:3` Frosted-Glass Tabbed Folders (`Panel UI`) |
 | :---: | :---: |
-| [![Better-Vault Pixel-Art Night Sky Hero and Flying Paper Plane](./inspiration/01-hero-pixel-sky-and-flight.png)](./inspiration/README.md#01--pixel-art-night-sky-hero-7344px-gabarito-800-h1--live-heroflight--paper-plane) | [![Better-Vault Chromatic Bento Grid: Cited PDF Popover, Wiki-Links, SVG Graph, and Audio Overview](./inspiration/03-bento-citations-wikilinks-and-graph.png)](./inspiration/README.md#03--asymmetric-chromatic-bento-i--cited-pdf-7-popover-wiki-links-svg-graph--podcast) |
-| **Zero-Chroma OKLCH `Panel UI` Studio & `Fumadocs` Shell** | **Chromatic `30px` Pricing Tiers (`53px / 0.90` Numerals)** |
-| [![Dark-Mode Fumadocs Shell Framing the Panel UI 12-Tool Studio Workspace](./inspiration/11-docs-dark-mode-and-studio-app.png)](./inspiration/README.md#11--docs-dark-mode--zero-chroma-oklch-fumadocs-shell--embedded-dark-panel-ui-studio-app) | [![Better-Vault 3-Tier Chromatic Pricing Plan Cards](./inspiration/07-pricing-plans-and-credits.png)](./inspiration/README.md#07--pricing--3-tier-flat-chromatic-plancards-30px-radius--53px--090-gabarito-800-numerals) |
+| [![Better-Vault Pixel-Art Night Sky Hero and Flying Paper Plane](./inspiration/01-hero-pixel-sky-and-flight.png)](./inspiration/README.md#01--pixel-art-night-sky-hero-7344px-gabarito-800-h1--live-heroflight--paper-plane) | [![Dark-Mode Vault Home with Borderless Frame Sidebar and 5 Frosted-Glass Tabbed Folders](./inspiration/15-vault-home-frosted-folders-dark.png)](./inspiration/README.md#15--vault-home-dark-mode--borderless---frame-sidebar-workpreview-miniatures--5-frosted-glass-tabbed-folders) |
+| **Isometric 3D `Anatomy` CAD (`#0B0B0B` + Orthogonal Leaders)** | **Chromatic Pastel Bento & Bottom-Right Bleed UI Wells** |
+| [![Studio Anatomy Isometric 3D CAD Wireframe and Take Apart Explode Dock](./inspiration/23-studio-anatomy-isometric-3d.png)](./inspiration/README.md#23--studio-tool-08-anatomy--0b0b0b-isometric-3d-cad-wireframe-orthogonal-leaders--take-apart-explode) | [![Better-Vault Chromatic Bento Grid: Cited PDF Popover, Wiki-Links, SVG Graph, and Audio Overview](./inspiration/03-bento-citations-wikilinks-and-graph.png)](./inspiration/README.md#03--asymmetric-chromatic-bento-i--cited-pdf-7-popover-wiki-links-svg-graph--podcast) |
 
-**[Forensic Teardown (`./FORENSIC_ANALYSIS.md`) →](./FORENSIC_ANALYSIS.md)** · **[Design Specification (`./DESIGN.md`) →](./DESIGN.md)** · **[AI Prompt Kit (`./AI_PROMPT_KIT.md`) →](./AI_PROMPT_KIT.md)** · **[All 14 Retina Boards (`./inspiration/README.md`) →](./inspiration/README.md)** · **[Open Interactive Lab (`./index.html`) →](./index.html)**
+**[Marketing & Docs Forensics (`./FORENSIC_ANALYSIS.md`) →](./FORENSIC_ANALYSIS.md)** · **[Product App & 14 Studio Tools Forensics (`./PRODUCT_APP_AND_STUDIO_FORENSICS.md`) →](./PRODUCT_APP_AND_STUDIO_FORENSICS.md)** · **[Design Specification (`./DESIGN.md`) →](./DESIGN.md)** · **[AI Prompt Kit (`./AI_PROMPT_KIT.md`) →](./AI_PROMPT_KIT.md)** · **[All 28 Retina Boards (`./inspiration/README.md`) →](./inspiration/README.md)** · **[Open Interactive Lab (`./index.html`) →](./index.html)**
 
 ---
 
@@ -34,30 +34,33 @@
 
 ```text
 better-vault-precision/
-├── FORENSIC_ANALYSIS.md                # Live Playwright DOM/CSS + open-source repo teardown & 7-pillar crispness proof
-├── DESIGN.md                           # Authoritative Dual-World specification, 3-Registry verdict & A-to-Z blueprints
-├── AI_PROMPT_KIT.md                    # 6 copy-pasteable prompts (System, Bento Landing, Panel UI Studio, Fumadocs, Pricing, Setup)
+├── FORENSIC_ANALYSIS.md                # Live Playwright DOM/CSS teardown of marketing site, Bento & Fumadocs chrome
+├── PRODUCT_APP_AND_STUDIO_FORENSICS.md # Deep teardown of Vault Home frosted folders, 5-scene onboarding, All 14 Studio tools, Bots & BYOK
+├── DESIGN.md                           # Authoritative Dual-World specification, 3-Registry verdict, 7-pillar playbook & A-to-Z blueprints
+├── AI_PROMPT_KIT.md                    # 8 copy-pasteable prompts (System, Bento Landing, Panel UI, Fumadocs, Pricing, Setup, Vault Home, 14 Studio Tools)
 ├── README.md                           # System 03 quickstart, Dual-World token table & framework integration guide
 ├── tokens/
-│   ├── tokens.css                      # Canonical World A (.marketing) + World B (OKLCH Dark/Light + 7 [data-accent]) variables
+│   ├── tokens.css                      # Canonical World A (.marketing) + World B (OKLCH Dark/Light, 6 Folder Hues, 14 Studio Tools & 8 Accents)
 │   ├── design-tokens.json              # W3C Design Tokens Community Group (DTCG) JSON export
 │   ├── tailwind.config.js              # Tailwind CSS v3 preset
 │   ├── tailwind-v4-theme.css           # Tailwind CSS v4 @theme block
 │   ├── panelui-shadcn-preset.json      # Portable components.json mapping @panelui, shadcn v4 base-nova, Hugeicons & @kloq
-│   └── raw-extracted-tokens.json       # Ground-truth computed typography, OKLCH & HEX extraction from better-vault.dev
+│   ├── raw-extracted-tokens.json       # Ground-truth computed typography, OKLCH & HEX extraction from better-vault.dev
+│   └── studio-app-extracted-tokens.json# Ground-truth tokens for Vault Home glass folders, 5-scene onboarding, All 14 Studio tools, Bots & 20 BYOK providers
 ├── inspiration/
-│   ├── README.md                       # Annotated visual gallery & token breakdown of all 14 @2x/@3x Retina captures
-│   └── 01-hero-pixel-sky-and-flight.png .. 14-mobile-hero-390x844.png
-├── index.html                          # 01 · Interactive Crispness Deconstructor, Dual-World Swatches & Panel UI Lab
+│   ├── README.md                       # Annotated visual gallery & token breakdown of all 28 @2x/@3x Retina captures (01..28)
+│   ├── 01-hero-pixel-sky-and-flight.png .. 14-mobile-hero-390x844.png
+│   └── 15-vault-home-frosted-folders-dark.png .. 28-privacy-sticky-target-toc.png
+├── index.html                          # 01 · Interactive Crispness Deconstructor, Dual-World Swatches, Panel UI & Section 05 Studio Primitives Lab
 ├── inspiration-landing.html            # 02 · Flagship Pixel-Sky Hero, 1320px 3-Pane Note Stage, 7-Widget Bento & 0px Footer
-├── inspiration-dashboard.html          # 03 · Panel UI 12-Tool Studio, Cited Chat, @kloq Schedule, MCP Queue & Fumadocs Shell
-├── inspiration-gallery.html            # 04 · Interactive 14-Board Forensic & Retina Lightbox Gallery
+├── inspiration-dashboard.html          # 03 · 7-Screen App: Vault Home & 5-Scene Onboarding, All 14 Studio Tools, Canvas, @kloq, Bots, BYOK & Fumadocs
+├── inspiration-gallery.html            # 04 · Interactive 28-Board Forensic & Retina Lightbox Gallery
 └── assets/
     ├── swatches/                       # 14x14 GitHub-compatible SVG chips (17115c, 2b3cff, e3e0ff, cfebff, 0a0a0a)
-    ├── kit.css / kit.js                # Styles, live 7-pillar A/B crispness toggles & copyable HTML/CSS drawers (index.html)
+    ├── kit.css / kit.js                # Styles, live 7-pillar A/B crispness toggles & copyable Studio/Vault drawers (index.html)
     ├── landing.css / landing.js        # Styles, <HeroFlight /> paper planes, note switcher & Bento widgets (inspiration-landing.html)
-    ├── dashboard.css / dashboard.js    # Styles, OKLCH Dark/Light + 7-Accent engine, Studio, @kloq & Fumadocs (inspiration-dashboard.html)
-    └── gallery.css / gallery.js        # Styles, category filters, token copy & <dialog> Retina lightbox (inspiration-gallery.html)
+    ├── dashboard.css / dashboard.js    # Styles, 7-screen App, All 14 Studio tools, 40x25 pixel wipe & OKLCH engine (inspiration-dashboard.html)
+    └── gallery.css / gallery.js        # Styles, 28-board category filters, token copy & <dialog> Retina lightbox (inspiration-gallery.html)
 ```
 
 ---
@@ -77,8 +80,8 @@ Then open in your browser:
 - **Monorepo Design Systems Hub**: `http://localhost:8080/index.html`
 - **01 · Crispness & Panel UI Lab**: `http://localhost:8080/better-vault-precision/index.html`
 - **02 · Pixel-Sky & Chromatic Bento Landing**: `http://localhost:8080/better-vault-precision/inspiration-landing.html`
-- **03 · Vault Studio, App & Fumadocs Shell**: `http://localhost:8080/better-vault-precision/inspiration-dashboard.html`
-- **04 · Forensic & Retina Boards (`14 Captures`)**: `http://localhost:8080/better-vault-precision/inspiration-gallery.html`
+- **03 · 7-Screen App, All 14 Studio Tools & Fumadocs**: `http://localhost:8080/better-vault-precision/inspiration-dashboard.html`
+- **04 · Forensic & Retina Boards (`28 Captures`)**: `http://localhost:8080/better-vault-precision/inspiration-gallery.html`
 
 > Use the sticky top `.suite-switcher` bar on any page to jump across all four Better-Vault surfaces, toggle **OKLCH Dark (`#0A0A0A`) / Light (`#FFFFFF`)** + **7 User Accents**, or return to `← All Systems` (`../index.html`).
 
@@ -173,6 +176,6 @@ export function setVaultAppearance(theme: VaultTheme, accent: VaultAccent = 'neu
 
 ## Using With AI Coding Agents
 
-1. Drop [`DESIGN.md`](./DESIGN.md), [`tokens/tokens.css`](./tokens/tokens.css), and [`tokens/panelui-shadcn-preset.json`](./tokens/panelui-shadcn-preset.json) into your repository.
+1. Drop [`DESIGN.md`](./DESIGN.md), [`PRODUCT_APP_AND_STUDIO_FORENSICS.md`](./PRODUCT_APP_AND_STUDIO_FORENSICS.md), [`tokens/tokens.css`](./tokens/tokens.css), and [`tokens/panelui-shadcn-preset.json`](./tokens/panelui-shadcn-preset.json) into your repository.
 2. Paste **Prompt 1 (Master Dual-World System Prompt)** from [`AI_PROMPT_KIT.md`](./AI_PROMPT_KIT.md) into `.cursorrules`, `CLAUDE.md`, or `AGENTS.md`.
-3. Run **Prompts 2–6** (*Chromatic Bento & Pixel-Night Landing Page*, *Panel UI + Base UI OKLCH Knowledge/AI Studio App*, *Fumadocs Dual-Theme Documentation Shell*, *Chromatic Pricing & Plugin Directory Page*, or *Panel UI + `shadcn base-nova` + `@kloq` + Hugeicons Setup*) to generate razor-sharp surfaces on the first pass.
+3. Run **Prompts 2–8** (*Chromatic Bento & Pixel-Night Landing Page*, *Panel UI + Base UI OKLCH Knowledge/AI Studio App*, *Fumadocs Dual-Theme Documentation Shell*, *Chromatic Pricing & Plugin Directory Page*, *Panel UI + `shadcn base-nova` + `@kloq` + Hugeicons Setup*, ***Vault Home Frosted-Glass Folders, 5-Scene Pixel Onboarding & 20-Provider BYOK Sheet***, or ***All 14 Studio Tools — Quiz/Flashcards, Isometric 3D Anatomy CAD, RoughJS Whiteboard & Spatial Canvas***) to generate razor-sharp surfaces on the first pass.

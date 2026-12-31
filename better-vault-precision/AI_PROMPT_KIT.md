@@ -1,13 +1,13 @@
 # Better-Vault Precision — AI Coding-Agent Prompt Kit (`AI_PROMPT_KIT.md`)
 
-> **6 Copy-Pasteable, Forensic-Calibrated Prompt Templates** for **Antigravity, Cursor, Claude Code, Windsurf, GitHub Copilot, v0, and Google Stitch**.  
-> Engineered directly from the live Playwright DOM/CSS teardown of [`https://www.better-vault.dev/`](https://www.better-vault.dev/) (`v0.15.0`) and cross-verified against [`github.com/better-vault/better-vault`](https://github.com/better-vault/better-vault) ([`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md) & [`DESIGN.md`](./DESIGN.md)) to reproduce Better-Vault's Dual-World crispness with zero generic AI template drift.
+> **8 Copy-Pasteable, Forensic-Calibrated Prompt Templates** for **Antigravity, Cursor, Claude Code, Windsurf, GitHub Copilot, v0, and Google Stitch**.  
+> Engineered directly from the live Playwright DOM/CSS & open-source teardowns of [`https://www.better-vault.dev/`](https://www.better-vault.dev/) (`v0.15.0`) and [`github.com/better-vault/better-vault`](https://github.com/better-vault/better-vault) ([`FORENSIC_ANALYSIS.md`](./FORENSIC_ANALYSIS.md), [`PRODUCT_APP_AND_STUDIO_FORENSICS.md`](./PRODUCT_APP_AND_STUDIO_FORENSICS.md) & [`DESIGN.md`](./DESIGN.md)) to reproduce Better-Vault's Dual-World crispness, Frosted Vault Folders, 5-Scene Pixel Onboarding, and All 14 Studio Tools with zero generic AI template drift.
 
 ## Quick Setup
 
 1. Copy [`DESIGN.md`](./DESIGN.md), [`tokens/tokens.css`](./tokens/tokens.css), and [`tokens/panelui-shadcn-preset.json`](./tokens/panelui-shadcn-preset.json) (plus [`tokens/tailwind-v4-theme.css`](./tokens/tailwind-v4-theme.css) or [`tokens/tailwind.config.js`](./tokens/tailwind.config.js) if using Tailwind) into your project.
 2. Paste **Prompt 1 (Master Dual-World System Prompt)** into `.cursorrules`, `CLAUDE.md`, `AGENTS.md`, or your persistent workspace instructions.
-3. Select **Prompts 2–6** below for the exact surface you are building and replace `[BRACKETED_PLACEHOLDERS]` with your product details.
+3. Select **Prompts 2–8** below for the exact surface you are building and replace `[BRACKETED_PLACEHOLDERS]` with your product details.
 
 ---
 
@@ -187,4 +187,61 @@ Configure or refactor this React + Tailwind CSS v4 repository to match Better-Va
    - Give primary/outline `@panelui` buttons top specular rim highlights (`box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.12)`) and `focus-visible:ring-3 focus-visible:ring-ring/40`.
    - Standardize all icons across `@panelui`, `@/components/ui`, and `@kloq` on `Hugeicons` (`24x24`, `strokeWidth={1.5}`), and load Variable `Geist` + `Geist Mono` with `-webkit-font-smoothing: antialiased`.
    - If the repo also hosts `Fumadocs UI`, import `@import "fumadocs-ui/css/shadcn.css"` after `tokens.css` so `/docs` shares the exact same zero-chroma OKLCH surfaces in Dark and Light modes.
+```
+
+---
+
+## 7. Vault Home Frosted-Glass Folder Grid, 5-Scene Pixel Onboarding & 20-Provider BYOK Sheet Prompt
+
+> **Best for**: Local-first desktop/web home screens, tactile notebook/project browsers, theatrical pixel-art onboarding modals, and zero-server BYOK AI provider panels modeled on [`PRODUCT_APP_AND_STUDIO_FORENSICS.md §A, §B, §F`](./PRODUCT_APP_AND_STUDIO_FORENSICS.md) and [`inspiration-dashboard.html`](./inspiration-dashboard.html).
+
+```markdown
+Using `@DESIGN.md`, `@PRODUCT_APP_AND_STUDIO_FORENSICS.md`, and `@tokens/tokens.css`, build the **Vault Home, 5-Scene Pixel Onboarding & 20-Provider BYOK Settings** experience for **[APP_NAME]** across both Dark (`#0A0A0A`) and Light (`#FFFFFF`) OKLCH modes + all 8 `html[data-accent]` presets:
+
+1. FINDER-INSPIRED FRAME-VS-PANEL SHELL (`--frame` vs `.page-panel`):
+   - Render the outer shell on `var(--frame)` (`#0A0A0A` Dark / `#F6F6F6` Light) with a borderless `256px` (`w-64`, collapsible to `60px` icon rail) `VaultSidebar`: wordmark + fold button, `Search ⌘K` (`bg-foreground/[0.045]`), `Library` (`Recent`, `All notebooks`, `Notes`, `Skills`, `Calendar`, `Bots`, `Automations` — `34px` rows, `10px` radius, active row `bg-foreground text-background`), `Vaults` (`My vault`, `Work`, `+ New vault`), and bottom `Settings · Saved on this device` trigger.
+   - Float the main workspace inside a `16px`-radius `.page-panel` (`background: var(--panel)` `#111111` Dark / `#FFFFFF` Light; `border: 1px solid var(--panel-line)` `#1A1A1A` / `#EDEDED`; `margin: 8px 8px 8px 0`), with `< >` history buttons, editable `[VAULT_NAME]` header, Grid/List + sort controls, `+ New notebook` (`N` shortcut), and a bottom `44px` drag-target breadcrumb bar.
+
+2. `PICK UP WHERE YOU LEFT OFF` MINIATURES & `4:3` FROSTED-GLASS TABBED FOLDERS:
+   - Top 3-column grid of `22px`-radius (`bg-card ring-1 ring-border`) recent cards rendering live `16:9` `<WorkPreview />` miniatures (isometric 3D Anatomy figure, cited Chat turn, Note mini-graph).
+   - Main folder grid (`repeat(auto-fill, minmax(11rem, 1fr))`): each `.vault-frame` (`aspect-ratio: 4 / 3`, `border-radius: 11% / 14.7%`, `box-shadow: 0 10px 30px -12px oklch(0 0 0 / 0.55)`) layers:
+     1. `--vault-back` backplate (`oklch(0.145 0 0 / 0.10)` Light / `oklch(1 0 0 / 0.06)` Dark).
+     2. 1–3 tilted `.vault-sheet` white paper cards (`-2.5deg` `0ms`, `1deg` `45ms`, `2.5deg` `90ms`, `border-radius: 9% / 12%`) that spring-lift `translateY(-7%) rotate(calc(var(--turn) * 1.4))` over `420ms cubic-bezier(0.34, 1.56, 0.64, 1)` on `:hover`!
+     3. Front **20-point `clip-path` tabbed frosted pocket** (`top: 16%`, `polygon(0% 100%, 0% 15%, 0.4% 8%, 1.8% 3%, 4% 0.6%, 6.5% 0%, 31% 0%, 34.5% 1.2%, 37.5% 5.5%, 41% 14.5%, 43.8% 20.5%, 47% 23.2%, 50.5% 24%, 93.5% 24%, 96% 24.7%, 98.2% 27%, 99.6% 31.5%, 100% 38%, 100% 100%)`), `backdrop-filter: blur(9px) saturate(1.5)`, top white/18 specular sheen, OKLCH radial pigment mix (`62%/78%` Light vs `74%/84%` Dark across 6 hues: Green, Blue, Amber, Coral-Rose, Violet, Ink), and bare bottom-left SVG source-format marks (`PDF`, `M↓`, `W`, `YouTube`, `<>`).
+
+3. 5-SCENE PIXEL ONBOARDING MODAL (`40x25` CELL-BY-CELL CANVAS PIXEL WIPE):
+   - Full-viewport `#0E0A47` (`--night`) `12:7` `container-type: inline-size` `image-rendering: pixelated` modal progressing across `1. Evening -> 2. Wooden Vault Door -> 3. 3-Light Model Cards -> 4. Library Dropzone -> 5. Dawn`.
+   - Transition between steps using an HTML5 `<canvas>` **`40 x 25` cell-by-cell pixel wipe** (`1150ms` radiating from `[0.9 * cols, 0.88 * rows]`) — zero blurry opacity cross-fades!
+   - Include the live-editable **`5.4cqw` `Pixelify Sans` `#4A2F06` wooden door lintel sign**, 3-column model cards flipping the selected option to `.theme-light` (`#FFFFFF` / `#17115C`) with key-prefix auto-detection (`sk-ant-`, `sk-`, `AIza`), four `26x26px` `6px` `#34D6FF` `steps(4)` pulsing dropzone L-brackets, and `14x14px` `#FFC23D` square progress pips.
+
+4. 20-PROVIDER BYOK SETTINGS SHEET & LOOPBACK `127.0.0.1` MCP PANEL:
+   - Slide-over `AI providers` sheet with live search, `In use: Ollama · Ready` (`#00BC7D` status dot) + `LM Studio`, `ChatGPT` / `OpenCode` bridges, and 14 Cloud BYOK rows (`OpenAI`, `Anthropic`, `Google Gemini`, `DeepSeek`, `OpenRouter`, `Kimi`, `Mistral`, `xAI`, etc.) where pasting a key auto-enables the provider locally, alongside the Desktop `127.0.0.1:<port>/mcp` panel (`Read-only` lock + 7 granular write switches + 4 client config generators).
+```
+
+---
+
+## 8. All 14 Studio Tools — Storybook Quiz/Flashcards, Isometric 3D Anatomy CAD, RoughJS Whiteboard & Spatial Canvas Prompt
+
+> **Best for**: Building generative study studios, interactive STEM explainers, 3D isometric CAD diagrams, theme-adaptive hand-drawn whiteboards, and spatial canvases modeled on [`PRODUCT_APP_AND_STUDIO_FORENSICS.md §D`](./PRODUCT_APP_AND_STUDIO_FORENSICS.md).
+
+```markdown
+Using `@DESIGN.md`, `@PRODUCT_APP_AND_STUDIO_FORENSICS.md`, and `@tokens/tokens.css`, build the **14-Tool Generative Studio Suite & Cited Chat Composer** for **[NOTEBOOK_TITLE]** inside a zero-chroma OKLCH `.page-panel` supporting both Dark (`#0A0A0A`) and Light (`#FFFFFF`) themes:
+
+1. 2-COLUMN `StudioSheet` LAUNCHER & UPGRADED CITED CHAT COMPOSER:
+   - Left `2-column` grid of `56px`-tall (`rounded-2xl bg-muted/70`) tool tiles covering all **14 Studio tools** (`Audio Overview`, `Report`, `Flashcards`, `Quiz`, `Mind map`, `Data table`, `Source compare New`, `Anatomy New`, `Slide deck`, `Infographic`, `Artifacts New`, `Whiteboard New`, `Canvas New`, `Notes New`), badging `New` in `bg-info/15 text-info` (`#2B7FFF`).
+   - Floating `max-w-3xl` Panel `Prompt` with bidirectional `#2B7FFF` (`--info`) `[1][2][3]` citation ↔ reference highlights, borderless `18px` `bg-foreground/7` leaning-sheet (`-rotate-5`) cards, **`ComposerModelPicker`** (`⌥S` favorite, `⌥1..9` hotkeys, 8 `Effort` levels `Default..Max`), and **`16x16px` SVG Context `Usage` Ring** (`<70%` `#2B7FFF`, `70–90%` `#FE9A00`, `>=90%` `#FF6467` + `RollingNumber` breakdown).
+
+2. STORYBOOK GROUND-LOCKED LEARNING TOOLS (`Quiz` `#E3E0FF` & `Flashcards` `#CFEBFF`):
+   - Even when the app is in Dark Mode, lock learning stages to `.theme-light` pastel grounds with `#17115C` (`--on-pad`) ink:
+     - **`Quiz` (`#E3E0FF` Lavender Pad)**: Segmented `8px` progress bar, left reactive mascot pose (`think` -> `yes` / `puzzled` -> `cheer`), `44px` question H3, **`2 x 2` `26px`-radius `#FFFFFF` option cards** (`44x44px` `#E3E0FF` `A..D` badges; correct inverts to `#17115C` + `#00BC7D` tick; wrong blushes `#FFE1D6` Peach), and expandable `Show a hint` drawer.
+     - **`Flashcards` (`#CFEBFF` Sky Pad)**: Hopping mascot peeking over an `aspect-[16/9]` **`36px`-radius `[perspective:1800px]` `rotateX(180deg)` 3D flip deck** (`#FFFFFF` `40px` prompt front -> `#17115C` `28px` cited answer back) + dual `76px` `Still learning` / `I knew it` tally cards.
+
+3. EXPLODABLE ISOMETRIC 3D `Anatomy` CAD STAGE (`#0B0B0B` DARK / `#F2F2EF` LIGHT):
+   - Technical isometric 3D SVG assembly (`0.6px` `vector-effect: non-scaling-stroke`, shaded CAD faces `#181818..#0F0F0F` Dark / `#F4F4F1..#DCDCD9` Light) where hovering/clicking a part blends `24%` `--info` (`#2B7FFF`) in `oklab` (`1.2px` `--info` stroke) and routes **collision-avoiding orthogonal elbow leader lines (`RISE=30, RUN=18`)** to outer margin pills.
+   - Bottom `64px` tour dock (`< 1 / N >`, `6s` auto-play bar, and **`[Take apart]` (`E` hotkey) explode toggle** smoothly separating 3D parts along explode vectors!) + right `24.5rem` `How it works | Parts` inspector + 1-click **`Annotate`** handoff to `Whiteboard`.
+
+4. THEME-ADAPTIVE `Whiteboard` (`roughjs` + `Excalifont`), `Source Compare`, `Pele` `Mind Map` & OBSIDIAN `Canvas`:
+   - **`Whiteboard`**: Dotted canvas rendering cross-hatched `roughjs` shapes and `Excalifont` handwritten labels bound to **7 semantic OKLCH `BoardColor` tokens** (`ink`, `grey`, `red`, `green`, `blue`, `amber`, `violet` mixed `18%/30%` with `--background` so sketches automatically invert between Dark and Light!), floating draggable `PanelToolbar`, and bottom `AskAiBar` with Whisper voice.
+   - **`Source Compare`**: Sticky `Topic` column + 2–4 cited source columns + semantic Verdict `<Badge>` column (`Agree` `success`, `Differ` `warning`, `Conflict` `destructive`, `Only one` `secondary`).
+   - **`Mind Map`, `Audio Overview`, `Slide Deck` & Spatial `Canvas`**: `Tree | Diagram` `Pele` Mermaid switcher, 120-bar dual-host gradient `Soundwave`, `cqw`-scaled `16:9` slides, and edge-faded dot Obsidian `.canvas` with cubic-Bezier node connectors.
 ```

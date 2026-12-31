@@ -1059,4 +1059,182 @@
       });
     }
   });
+
+  /* ========================================================================
+     10. Section 05 · Product App, Frosted Folders & 14-Studio Primitives
+     ======================================================================== */
+  // 10.1 Storybook Ground Lock: Quiz (#E3E0FF) <-> Flashcards (#CFEBFF) switcher + live grading
+  var sbModeBtns = document.querySelectorAll("[data-sb-mode]");
+  var sbQuizPane = document.getElementById("sb-quiz-pane");
+  var sbCardsPane = document.getElementById("sb-cards-pane");
+
+  sbModeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-sb-mode");
+      sbModeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      if (sbQuizPane && sbCardsPane) {
+        if (mode === "flashcards") {
+          sbQuizPane.setAttribute("hidden", "");
+          sbCardsPane.removeAttribute("hidden");
+        } else {
+          sbCardsPane.setAttribute("hidden", "");
+          sbQuizPane.removeAttribute("hidden");
+        }
+      }
+    });
+  });
+
+  var quizOpts = document.querySelectorAll("[data-quiz-choice]");
+  var quizHintText = document.getElementById("quiz-hint-text");
+  quizOpts.forEach(function (opt) {
+    opt.addEventListener("click", function () {
+      var choice = opt.getAttribute("data-quiz-choice");
+      quizOpts.forEach(function (o) {
+        var c = o.getAttribute("data-quiz-choice");
+        if (c === "B") {
+          o.setAttribute("data-grade", "correct");
+        } else if (o === opt) {
+          o.setAttribute("data-grade", "wrong");
+        } else {
+          o.removeAttribute("data-grade");
+        }
+      });
+      if (quizHintText) {
+        quizHintText.textContent =
+          choice === "B"
+            ? "✓ Correct! ATP synthase across the inner mitochondrial membrane produces ~28 of 32 ATP [PDF 7]."
+            : "Not quite — glycolysis in the cytoplasm nets 2 ATP; check the mitochondria!";
+      }
+    });
+  });
+
+  var btnQuizHint = document.getElementById("btn-quiz-hint");
+  if (btnQuizHint && quizHintText) {
+    btnQuizHint.addEventListener("click", function () {
+      quizHintText.textContent = "💡 Hint: Look for the double-membrane organelle housing the Krebs cycle & ATP synthase.";
+    });
+  }
+
+  var sky3dCard = document.getElementById("sky-3d-card");
+  var nibHopEl = document.getElementById("sky-peeking-nib");
+  if (sky3dCard) {
+    sky3dCard.addEventListener("click", function () {
+      var flipped = sky3dCard.getAttribute("data-flipped") === "true";
+      sky3dCard.setAttribute("data-flipped", flipped ? "false" : "true");
+      var faceText = document.getElementById("sky-3d-text");
+      var faceMeta = document.getElementById("sky-3d-meta");
+      if (faceText) {
+        faceText.textContent = flipped
+          ? "What drives protons back through ATP synthase?"
+          : "Chemiosmosis — the electrochemical H+ gradient across the inner mitochondrial membrane [1][3].";
+      }
+      if (faceMeta) {
+        faceMeta.textContent = flipped ? "Front · #FFFFFF on #CFEBFF Sky (Click to 3D flip)" : "Back · Inverted #17115C bg-on-pad";
+      }
+      if (nibHopEl && !reducedMotion) {
+        nibHopEl.style.transform = "translateY(-7px)";
+        setTimeout(function () {
+          nibHopEl.style.transform = "translateY(0)";
+        }, 260);
+      }
+    });
+  }
+
+  // 10.2 Isometric 3D Anatomy CAD Wireframe: Part selection + [Take apart] Explode toggle
+  var anatomySvg = document.getElementById("anatomy-cad-svg");
+  var btnExplode = document.getElementById("btn-anatomy-explode");
+  var anatomyStepBtn = document.getElementById("btn-anatomy-step");
+  var anatomyStepLabel = document.getElementById("anatomy-step-label");
+
+  if (btnExplode && anatomySvg) {
+    btnExplode.addEventListener("click", function () {
+      var exploded = anatomySvg.getAttribute("data-exploded") === "true";
+      anatomySvg.setAttribute("data-exploded", exploded ? "false" : "true");
+      btnExplode.setAttribute("aria-pressed", exploded ? "false" : "true");
+      btnExplode.textContent = exploded ? "↗ Take apart" : "↙ Put together";
+    });
+  }
+
+  document.querySelectorAll("[data-anatomy-part]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var part = el.getAttribute("data-anatomy-part");
+      document.querySelectorAll("[data-anatomy-part]").forEach(function (node) {
+        node.setAttribute("data-lit", node.getAttribute("data-anatomy-part") === part ? "true" : "false");
+      });
+    });
+  });
+
+  if (anatomyStepBtn && anatomyStepLabel) {
+    var heavyLoad = false;
+    anatomyStepBtn.addEventListener("click", function () {
+      heavyLoad = !heavyLoad;
+      anatomyStepLabel.textContent = heavyLoad ? "2 / 2 · Twice the load (1.0 kg · stretch 8)" : "1 / 2 · A light load (0.5 kg · stretch 4)";
+    });
+  }
+
+  // 10.3 Whiteboard tool dock & 5-scene pixel wipe trigger
+  var wbTools = document.querySelectorAll("[data-wb-tool]");
+  wbTools.forEach(function (tb) {
+    tb.addEventListener("click", function () {
+      wbTools.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === tb ? "true" : "false");
+      });
+    });
+  });
+
+  var btnPixelSteps = document.getElementById("btn-cycle-onboarding-pip");
+  if (btnPixelSteps) {
+    var pipStep = 2;
+    var stepNames = ["1/5 Evening", "2/5 Door Sign", "3/5 Three Lights", "4/5 Library Drop", "5/5 Dawn Ready"];
+    btnPixelSteps.addEventListener("click", function () {
+      pipStep = (pipStep % 5) + 1;
+      document.querySelectorAll("[data-onboarding-pip]").forEach(function (p, i) {
+        p.classList.toggle("is-lit", i < pipStep);
+      });
+      btnPixelSteps.textContent = stepNames[pipStep - 1] + " →";
+    });
+  }
+
+  // 10.4 ComposerModelPicker Effort Cycling + 16px Context Usage Ring + AI Providers toggle
+  var effortBtn = document.getElementById("btn-cycle-effort");
+  var effortLevels = ["Default", "Low", "Medium", "High", "XHigh", "Max"];
+  var effortIdx = 0;
+  if (effortBtn) {
+    effortBtn.addEventListener("click", function () {
+      effortIdx = (effortIdx + 1) % effortLevels.length;
+      effortBtn.textContent = "Effort: " + effortLevels[effortIdx] + " ▾";
+    });
+  }
+
+  var usageBtn = document.getElementById("btn-cycle-usage");
+  var usageCircle = document.getElementById("usage-ring-progress");
+  var usagePctLabel = document.getElementById("usage-ring-label");
+  var usageStates = [
+    { pct: 42, color: "var(--info)", label: "42% · 53k/128k" },
+    { pct: 78, color: "var(--warning)", label: "78% · 99k/128k" },
+    { pct: 94, color: "var(--destructive)", label: "94% · 120k/128k" }
+  ];
+  var usageIdx = 0;
+  if (usageBtn && usageCircle && usagePctLabel) {
+    usageBtn.addEventListener("click", function () {
+      usageIdx = (usageIdx + 1) % usageStates.length;
+      var st = usageStates[usageIdx];
+      var circ = 37.7; // 2 * pi * 6
+      var offset = circ * (1 - st.pct / 100);
+      usageCircle.setAttribute("stroke-dashoffset", offset.toFixed(2));
+      usageCircle.style.stroke = st.color;
+      usagePctLabel.textContent = st.label;
+    });
+  }
+
+  document.querySelectorAll("[data-provider-toggle]").forEach(function (pRow) {
+    pRow.addEventListener("click", function () {
+      var ready = pRow.getAttribute("data-ready") === "true";
+      pRow.setAttribute("data-ready", ready ? "false" : "true");
+      var st = pRow.querySelector(".js-provider-status");
+      if (st) st.textContent = ready ? "Off" : "Ready";
+    });
+  });
 })();

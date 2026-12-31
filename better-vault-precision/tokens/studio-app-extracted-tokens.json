@@ -1,0 +1,666 @@
+{
+  "metadata": {
+    "product": "better-vault (App + Studio + Bots + Calendar + Settings + Legal/Compare)",
+    "version": "0.15.0",
+    "productionSite": "https://www.better-vault.dev/",
+    "repository": "https://github.com/better-vault/better-vault",
+    "forensicComplementTo": "tokens/raw-extracted-tokens.json (Marketing Site & Docs Chrome)",
+    "extractedAt": "2026-12-31",
+    "uiPrimitives": "Panel UI (src/components/panelui/*) built on @base-ui/react + Tailwind CSS v4 @theme inline + Hugeicons (@hugeicons/core-free-icons strokeWidth 1.75–2)",
+    "dualThemeScreenshotAssets": 26,
+    "registeredStudioToolsCount": 14
+  },
+  "coreAppTokens": {
+    "fonts": {
+      "--font-sans": "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "var(--font-geist-mono), ui-monospace, monospace",
+      "--font-hand": "\"Excalifont\", \"Aref Ruqaa\", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+      "--font-pixel": "var(--font-pixel) /* Pixelify Sans 400 — onboarding wooden door sign & pixel badges */"
+    },
+    "radii": {
+      "--radius": "0.625rem (10px)",
+      "--radius-sm": "0.375rem (6px — calc(var(--radius) * 0.6))",
+      "--radius-md": "0.5rem (8px — calc(var(--radius) * 0.8))",
+      "--radius-lg": "0.625rem (10px — var(--radius))",
+      "--radius-xl": "0.875rem (14px — calc(var(--radius) * 1.4))",
+      "--radius-2xl": "1.125rem (18px — calc(var(--radius) * 1.8))",
+      "--radius-3xl": "1.375rem (22px — calc(var(--radius) * 2.2))",
+      "--radius-4xl": "1.625rem (26px — calc(var(--radius) * 2.6))",
+      "pagePanelRadius": "1rem (16px — .page-panel md:rounded-2xl)",
+      "flashcardStageRadius": "2.25rem (36px)",
+      "quizOptionRadius": "1.625rem (26px)",
+      "onboardingDoorWindowRadius": "2rem 0 0 2rem (32px left corners)"
+    },
+    "surfacesAndSemantic": {
+      "light": {
+        "--background": { "raw": "oklch(1 0 0)", "hex": "#FFFFFF" },
+        "--foreground": { "raw": "oklch(0.145 0 0)", "hex": "#0A0A0A" },
+        "--frame": { "raw": "oklch(0.973 0 0)", "hex": "#F6F6F6", "role": "Borderless VaultSidebar ground surrounding floating .page-panel" },
+        "--panel": { "raw": "oklch(1 0 0)", "hex": "#FFFFFF", "role": "Main .page-panel card surface" },
+        "--panel-line": { "raw": "oklch(0.946 0 0)", "hex": "#EDEDED", "role": "1px hairline around .page-panel" },
+        "--card": { "raw": "oklch(1 0 0)", "hex": "#FFFFFF" },
+        "--popover": { "raw": "oklch(1 0 0)", "hex": "#FFFFFF" },
+        "--primary": { "raw": "oklch(0.205 0 0)", "hex": "#171717" },
+        "--primary-foreground": { "raw": "oklch(0.985 0 0)", "hex": "#FAFAFA" },
+        "--secondary": { "raw": "oklch(0.97 0 0)", "hex": "#F5F5F5" },
+        "--muted": { "raw": "oklch(0.97 0 0)", "hex": "#F5F5F5" },
+        "--muted-foreground": { "raw": "oklch(0.556 0 0)", "hex": "#737373" },
+        "--border": { "raw": "oklch(0.922 0 0)", "hex": "#E5E5E5" },
+        "--input": { "raw": "oklch(0.922 0 0)", "hex": "#E5E5E5" },
+        "--ring": { "raw": "oklch(0.708 0 0)", "hex": "#A1A1A1" },
+        "--info": { "raw": "oklch(0.623 0.214 259.815)", "hex": "#2B7FFF" },
+        "--info-foreground": { "raw": "oklch(0.985 0 0)", "hex": "#FAFAFA" },
+        "--success": { "raw": "oklch(0.696 0.17 162.48)", "hex": "#00BC7D" },
+        "--warning": { "raw": "oklch(0.769 0.188 70.08)", "hex": "#FE9A00" },
+        "--destructive": { "raw": "oklch(0.577 0.245 27.325)", "hex": "#E7000B" }
+      },
+      "dark": {
+        "--background": { "raw": "oklch(0.145 0 0)", "hex": "#0A0A0A" },
+        "--foreground": { "raw": "oklch(0.985 0 0)", "hex": "#FAFAFA" },
+        "--frame": { "raw": "oklch(0.145 0 0)", "hex": "#0A0A0A", "role": "Borderless VaultSidebar ground surrounding floating .page-panel" },
+        "--panel": { "raw": "oklch(0.178 0 0)", "hex": "#111111", "role": "Main .page-panel card surface (+3.3% L lift over --frame)" },
+        "--panel-line": { "raw": "oklch(0.218 0 0)", "hex": "#1A1A1A", "role": "1px hairline around .page-panel" },
+        "--card": { "raw": "oklch(0.205 0 0)", "hex": "#171717" },
+        "--popover": { "raw": "oklch(0.205 0 0)", "hex": "#171717" },
+        "--primary": { "raw": "oklch(0.922 0 0)", "hex": "#E5E5E5" },
+        "--primary-foreground": { "raw": "oklch(0.205 0 0)", "hex": "#171717" },
+        "--secondary": { "raw": "oklch(0.269 0 0)", "hex": "#262626" },
+        "--muted": { "raw": "oklch(0.269 0 0)", "hex": "#262626" },
+        "--muted-foreground": { "raw": "oklch(0.708 0 0)", "hex": "#A1A1A1" },
+        "--border": { "raw": "oklch(1 0 0 / 10%)", "rgba": "rgba(255, 255, 255, 0.10)" },
+        "--input": { "raw": "oklch(1 0 0 / 15%)", "rgba": "rgba(255, 255, 255, 0.15)" },
+        "--ring": { "raw": "oklch(0.556 0 0)", "hex": "#737373" },
+        "--info": { "raw": "oklch(0.623 0.214 259.815)", "hex": "#2B7FFF" },
+        "--info-foreground": { "raw": "oklch(0.985 0 0)", "hex": "#FAFAFA" },
+        "--success": { "raw": "oklch(0.696 0.17 162.48)", "hex": "#00BC7D" },
+        "--warning": { "raw": "oklch(0.769 0.188 70.08)", "hex": "#FE9A00" },
+        "--destructive": { "raw": "oklch(0.704 0.191 22.216)", "hex": "#FF6467" }
+      }
+    },
+    "chartSeriesRamp": {
+      "light": {
+        "--chart-1": "#262626",
+        "--chart-2": "#3B82F6",
+        "--chart-3": "#10B981",
+        "--chart-4": "#F59E0B",
+        "--chart-5": "#8B5CF6"
+      },
+      "dark": {
+        "--chart-1": "#FAFAFA",
+        "--chart-2": "#60A5FA",
+        "--chart-3": "#34D399",
+        "--chart-4": "#FBBF24",
+        "--chart-5": "#A78BFA"
+      }
+    },
+    "nibAndStorybookPalette": {
+      "note": "Theme-invariant flat grounds and pixel-night colors used across Onboarding, Quiz, Flashcards, Audio Overview, Subscription header, and EmptyWeek.",
+      "--pad": "#E3E0FF",
+      "--pad-deep": "#CFCBFF",
+      "--on-pad": "#17115C",
+      "--sky": "#CFEBFF",
+      "--ice": "#E6F8FF",
+      "--peach": "#FFE1D6",
+      "--night": "#0E0A47",
+      "--night-edge": "#150F66",
+      "--night-line": "#7C8CFF",
+      "--bird": "#2B3CFF",
+      "--bird-cyan": "#34D6FF",
+      "--lamp": "#FFC23D",
+      "--sign-ink": "#4A2F06"
+    },
+    "appearanceAccents": {
+      "attribute": "html[data-accent=\"<preset>\"]",
+      "presets": {
+        "default": { "lightPrimary": "oklch(0.205 0 0)", "darkPrimary": "oklch(0.922 0 0)" },
+        "blue": {
+          "light": { "--primary": "oklch(0.546 0.215 262.9)", "--ring": "oklch(0.707 0.165 254.6)" },
+          "dark": { "--primary": "oklch(0.707 0.165 254.6)", "--primary-foreground": "oklch(0.205 0.04 265)", "--ring": "oklch(0.546 0.215 262.9)" }
+        },
+        "violet": {
+          "light": { "--primary": "oklch(0.541 0.247 293)", "--ring": "oklch(0.702 0.183 293.5)" },
+          "dark": { "--primary": "oklch(0.702 0.183 293.5)", "--primary-foreground": "oklch(0.21 0.05 293)", "--ring": "oklch(0.541 0.247 293)" }
+        },
+        "teal": {
+          "light": { "--primary": "oklch(0.511 0.096 186.4)", "--ring": "oklch(0.704 0.123 182.5)" },
+          "dark": { "--primary": "oklch(0.777 0.134 181.9)", "--primary-foreground": "oklch(0.2 0.03 186)", "--ring": "oklch(0.511 0.096 186.4)" }
+        },
+        "green": {
+          "light": { "--primary": "oklch(0.527 0.137 150.1)", "--ring": "oklch(0.723 0.192 149.6)" },
+          "dark": { "--primary": "oklch(0.792 0.191 151.7)", "--primary-foreground": "oklch(0.21 0.04 150)", "--ring": "oklch(0.527 0.137 150.1)" }
+        },
+        "amber": {
+          "light": { "--primary": "oklch(0.555 0.146 49)", "--ring": "oklch(0.769 0.188 70.1)" },
+          "dark": { "--primary": "oklch(0.828 0.171 81.5)", "--primary-foreground": "oklch(0.25 0.05 60)", "--ring": "oklch(0.555 0.146 49)" }
+        },
+        "orange": {
+          "light": { "--primary": "oklch(0.577 0.2 41.1)", "--ring": "oklch(0.705 0.187 47.6)" },
+          "dark": { "--primary": "oklch(0.75 0.183 55.9)", "--primary-foreground": "oklch(0.22 0.05 45)", "--ring": "oklch(0.577 0.2 41.1)" }
+        },
+        "rose": {
+          "light": { "--primary": "oklch(0.586 0.222 17.6)", "--ring": "oklch(0.712 0.194 13.4)" },
+          "dark": { "--primary": "oklch(0.712 0.194 13.4)", "--primary-foreground": "oklch(0.21 0.05 15)", "--ring": "oklch(0.586 0.222 17.6)" }
+        }
+      }
+    }
+  },
+  "onboardingTokens": {
+    "backdrop": "fixed inset-0 z-40 overflow-hidden bg-night text-white (#0E0A47)",
+    "sceneCanvas": {
+      "aspectRatio": "12 / 7",
+      "width": "max(100vw, 171.43dvh)",
+      "containerType": "inline-size",
+      "scenes": [
+        { "step": "welcome", "animated": "/art/scenes/evening.webp", "reducedMotion": "/art/scenes/evening-still.webp" },
+        { "step": "name", "animated": "/art/scenes/door.webp", "reducedMotion": "/art/scenes/door-still.webp" },
+        { "step": "model", "animated": "/art/scenes/lights.webp", "reducedMotion": "/art/scenes/lights-still.webp" },
+        { "step": "source", "animated": "/art/scenes/library.webp", "reducedMotion": "/art/scenes/library-still.webp" },
+        { "step": "ready", "animated": "/art/scenes/dawn.webp", "reducedMotion": "/art/scenes/dawn-still.webp" }
+      ]
+    },
+    "pixelWipeTransition": {
+      "grid": "40 x 25 cells",
+      "durationMs": 1150,
+      "origin": "[0.9 * cols, 0.88 * rows] (radiates from bottom-right CTA)",
+      "rendering": "image-rendering: pixelated; fillStyle = currentColor (--night #0E0A47)"
+    },
+    "woodenDoorSign": {
+      "position": "top: 52.9%; left: 36%; width: 28%; height: 10.6%",
+      "font": "400 5.4cqw / 1 var(--font-pixel)",
+      "color": "#4A2F06 (--sign-ink)",
+      "caretColor": "#2B3CFF (--bird)",
+      "avatarFramePosition": "top: 69.7%; left: 29.4%; width: 6.7%; height: 11.4%"
+    },
+    "libraryDropzone": {
+      "width": "min(34.75rem, 86%)",
+      "background": "#0E0A47 (--night)",
+      "cornerBrackets": "26px x 26px, 6px border-width, #34D6FF (--bird-cyan)",
+      "animation": "onboarding-corner 2.4s steps(4) infinite (pulses to scale(1.5))"
+    },
+    "footerAndProgress": {
+      "pipSize": "14px x 14px (size-3.5 square pixel pips)",
+      "pipActiveOrDone": "#FFC23D (bg-lamp)",
+      "pipUpcoming": "rgba(124, 140, 255, 0.45) (bg-night-line/45)",
+      "ctaButton": "height: 4rem (64px); border-radius: 1.25rem (20px); background: #FFFFFF; color: #17115C; focus-visible: 0 0 0 4px #34D6FF"
+    }
+  },
+  "vaultHomeAndFolderGlassPhysics": {
+    "sidebar": {
+      "expandedWidth": "16rem (256px / w-64)",
+      "foldedRailWidth": "3.75rem–5rem (w-15 icon rail)",
+      "rowHeight": "2.125rem (34px / h-8.5)",
+      "rowRadius": "0.625rem (10px / rounded-lg)",
+      "activeRow": "bg-foreground text-background",
+      "libraryItems": ["Recents", "All notebooks", "Notes", "Skills", "Calendar", "Bots", "Automations"]
+    },
+    "recentWorkCards": {
+      "columns": "grid-cols-1 sm:grid-cols-3 gap-3",
+      "radius": "1.375rem (22px / rounded-[1.375rem])",
+      "surface": "bg-card ring-1 ring-border"
+    },
+    "frostedFolderTile": {
+      "gridTemplate": "repeat(auto-fill, minmax(11rem, 1fr))",
+      "aspectRatio": "4 / 3",
+      "outerFrameRadius": "11% / 14.7%",
+      "outerShadow": "0 10px 30px -12px oklch(0 0 0 / 0.55)",
+      "outerRing": "1px inset/ring oklch(var(--foreground) / 0.08)",
+      "paperSheets": {
+        "radius": "9% / 12%",
+        "springTransition": "transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "hoverLift": "translateY(-7%) rotate(calc(var(--turn, 0deg) * 1.4))",
+        "threeSheetLayout": [
+          { "left": "8%", "width": "48%", "top": "11%", "--turn": "-2.5deg", "--delay": "0ms" },
+          { "left": "27%", "width": "48%", "top": "9%", "--turn": "1deg", "--delay": "45ms" },
+          { "left": "45%", "width": "47%", "top": "12%", "--turn": "2.5deg", "--delay": "90ms" }
+        ]
+      },
+      "tabbedGlassPocket": {
+        "topOffset": "16%",
+        "clipPathPolygon": "polygon(0% 100%, 0% 15%, 0.4% 8%, 1.8% 3%, 4% 0.6%, 6.5% 0%, 31% 0%, 34.5% 1.2%, 37.5% 5.5%, 41% 14.5%, 43.8% 20.5%, 47% 23.2%, 50.5% 24%, 93.5% 24%, 96% 24.7%, 98.2% 27%, 99.6% 31.5%, 100% 38%, 100% 100%)",
+        "backdropFilter": "blur(9px) saturate(1.5)",
+        "tintedRadialBackground": "radial-gradient(125% 110% at 15% 5%, color-mix(in oklch, <tint> var(--vault-glass), oklch(0.95 0 0) 10%) 0%, color-mix(in oklch, <tint> var(--vault-glass-deep), oklch(0.16 0 0) 12%) 100%)",
+        "neutralFolderBackground": "linear-gradient(165deg, var(--vault-front-from) 0%, var(--vault-front-to) 100%)",
+        "topSpecularSheen": "bg-linear-to-b from-white/18 via-white/4 to-transparent"
+      },
+      "glassTokens": {
+        "light": {
+          "--vault-sheet": "oklch(1 0 0)",
+          "--vault-sheet-edge": "oklch(0 0 0 / 0.14)",
+          "--vault-back": "oklch(0.145 0 0 / 0.1)",
+          "--vault-glass": "62%",
+          "--vault-glass-deep": "78%",
+          "--vault-front-from": "oklch(0.8 0 0 / 0.74)",
+          "--vault-front-to": "oklch(0.62 0 0 / 0.86)"
+        },
+        "dark": {
+          "--vault-sheet": "oklch(0.97 0 0)",
+          "--vault-sheet-edge": "oklch(0 0 0 / 0)",
+          "--vault-back": "oklch(1 0 0 / 0.06)",
+          "--vault-glass": "74%",
+          "--vault-glass-deep": "84%",
+          "--vault-front-from": "oklch(0.56 0 0 / 0.72)",
+          "--vault-front-to": "oklch(0.29 0 0 / 0.86)"
+        }
+      },
+      "itemColorPalette": [
+        { "id": "blue", "token": "var(--chart-2)", "lightHex": "#3B82F6", "darkHex": "#60A5FA" },
+        { "id": "green", "token": "var(--chart-3)", "lightHex": "#10B981", "darkHex": "#34D399" },
+        { "id": "amber", "token": "var(--chart-4)", "lightHex": "#F59E0B", "darkHex": "#FBBF24" },
+        { "id": "violet", "token": "var(--chart-5)", "lightHex": "#8B5CF6", "darkHex": "#A78BFA" },
+        { "id": "red", "token": "var(--destructive)", "lightHex": "#E7000B", "darkHex": "#FF6467" },
+        { "id": "ink", "token": "var(--chart-1)", "lightHex": "#262626", "darkHex": "#FAFAFA" }
+      ],
+      "brandFormatMarks": {
+        "pdf": "/formats/pdf.svg",
+        "docx": "/formats/microsoft-word.svg",
+        "xlsx": "/formats/microsoft-excel.svg",
+        "pptx": "/formats/microsoft-powerpoint.svg",
+        "markdown": "/formats/markdown.svg",
+        "html": "/formats/html5.svg",
+        "youtube": "/formats/youtube.svg",
+        "json": "/formats/json.svg"
+      }
+    }
+  },
+  "workspaceSourcesAndChatTokens": {
+    "supportedSourceFormats": [
+      "text", "markdown", "pdf", "web", "youtube", "csv", "tsv",
+      "json", "xml", "yaml", "html", "code", "log", "docx", "xlsx", "pptx", "epub"
+    ],
+    "inlineCitationChip": {
+      "offset": "-top-[0.45em]",
+      "height": "1.35em",
+      "minWidth": "1.35em",
+      "radius": "0.4em",
+      "typography": "font-mono text-[0.68em] font-semibold tabular-nums",
+      "restSurface": "bg-muted text-muted-foreground",
+      "activeOrLitSurface": "bg-info text-info-foreground (#2B7FFF / #FAFAFA)",
+      "hoverCard": "w-72 rounded-2xl p-3.5 text-sm"
+    },
+    "chatReferenceAndActionCard": {
+      "surface": "rounded-[1.125rem] (18px) bg-foreground/7 hover:bg-foreground/11 (borderless)",
+      "leaningSheetArt": "aspect-[5/6] w-11 -rotate-5 hover:-translate-y-1.25 hover:-rotate-2 transition-transform duration-300 ease-out",
+      "highlightedLineInk": "color-mix(in oklch, var(--info) 24%, transparent)",
+      "writingAnimation": "card-line 1.6s ease-in-out infinite"
+    },
+    "modelPickerAndEffort": {
+      "triggerVariant": "rail (compact pill inside Prompt.Bar)",
+      "shortcuts": { "favorite": "Alt+S / ⌥S", "quickSelect": "Alt+1..9 / ⌥1..9" },
+      "effortLevels": ["default", "none", "minimal", "low", "medium", "high", "xhigh", "max"]
+    },
+    "contextUsageRing": {
+      "ringGeometry": "16px SVG viewBox 0 0 16 16, r=6, strokeWidth=2",
+      "thresholds": {
+        "under70Percent": "var(--info) (#2B7FFF)",
+        "70To90Percent": "var(--warning) (#FE9A00)",
+        "90PercentAndAbove": "var(--destructive) (#E7000B / #FF6467)"
+      },
+      "popoverWidth": "15rem (240px) rounded-xl with RollingNumber token breakdown"
+    }
+  },
+  "studioToolsCatalog": [
+    {
+      "order": 1,
+      "id": "audio-overview",
+      "label": "Audio Overview",
+      "hugeicon": "AudioWave01Icon",
+      "tileTint": "text-chart-3",
+      "isNew": false,
+      "mode": "ai-plus-elevenlabs-tts",
+      "layoutFlags": { "immersive": true, "bleed": true, "fill": true, "contained": true },
+      "options": { "length": ["short", "default", "long"], "focus": "string <= 2000", "voices": "Host A + Host B ElevenLabs voice IDs" },
+      "exports": ["mp3", "md"],
+      "visualSignature": {
+        "grid": "lg:grid-cols-[minmax(20rem,3fr)_4fr]",
+        "hostsStage": "rounded-[1.75rem] bg-pad text-on-pad dark:bg-night-edge dark:text-ice",
+        "hostAColors": { "--host-top": "var(--success)", "--host-shade": "var(--chart-3)", "--host-tongue": "var(--peach)" },
+        "hostBColors": { "--host-top": "var(--bird)", "--host-shade": "var(--chart-5)", "--host-tongue": "var(--peach)" },
+        "activeTranscriptTurn": "Host A bg-chart-3/10, Host B bg-chart-5/10, text-xl lg:text-2xl font-medium",
+        "soundwave": "120-bar OfflineAudioContext peak waveform tinted from --chart-3 (Host A) to --chart-5 (Host B)"
+      }
+    },
+    {
+      "order": 2,
+      "id": "report",
+      "label": "Report",
+      "hugeicon": "News01Icon",
+      "tileTint": "text-chart-2",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "wideDialog": true },
+      "options": { "template": ["briefing", "study-guide", "blog-post", "faq", "timeline", "custom"], "length": ["short", "standard", "long"] },
+      "exports": ["docx", "md"],
+      "visualSignature": {
+        "tocWidth": "18.75rem (300px) sticky top-8 with 220-WPM reading-time pill",
+        "paperCard": "rounded-3xl bg-card ring-1 ring-border px-14 py-14",
+        "typography": ".markdown-document max-w-[43.75rem], 18px/1.7 body, 22.9px lead paragraph, 32px H2, border-s-4 border-chart-2/60 blockquotes"
+      }
+    },
+    {
+      "order": 3,
+      "id": "flashcards",
+      "label": "Flashcards",
+      "hugeicon": "Cards01Icon",
+      "tileTint": "text-chart-4",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "ground": "sky" },
+      "options": { "count": ["fewer", "standard", "more"], "difficulty": ["easy", "medium", "hard"] },
+      "exports": ["docx", "csv (Anki front/back)"],
+      "visualSignature": {
+        "stageGround": "theme-light rounded-3xl bg-sky text-on-pad (#CFEBFF / #17115C)",
+        "card3D": "[perspective:1800px] aspect-[16/9] rounded-[2.25rem] duration-500 rotate-x-180",
+        "cardFront": "bg-card (#FFFFFF) text-on-pad 40px sm:text-[2.5rem] font-semibold",
+        "cardBack": "bg-on-pad (#17115C) text-white 28px sm:text-[1.75rem]",
+        "progressSegments": "bg-bird (current), bg-success (knew), bg-chart-4 (learning), bg-card (unseen)"
+      }
+    },
+    {
+      "order": 4,
+      "id": "quiz",
+      "label": "Quiz",
+      "hugeicon": "HelpSquareIcon",
+      "tileTint": "text-chart-3",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "ground": "pad" },
+      "options": { "count": ["fewer", "standard", "more"], "difficulty": ["easy", "medium", "hard"] },
+      "exports": ["docx", "md"],
+      "visualSignature": {
+        "stageGround": "theme-light rounded-3xl bg-pad text-on-pad (#E3E0FF / #17115C)",
+        "splitLayout": "lg:grid-cols-[minmax(15rem,24rem)_1fr] with reactive Nib pose (think / yes / puzzled / cheer)",
+        "questionHeading": "text-[2.75rem] (44px) font-semibold tracking-tight",
+        "optionCards": "2x2 min-h-31 rounded-[1.625rem] bg-card; right -> bg-on-pad text-white + bg-success tick; wrong -> bg-peach (#FFE1D6) + bg-chart-4 cross"
+      }
+    },
+    {
+      "order": 5,
+      "id": "mind-map",
+      "label": "Mind map",
+      "hugeicon": "HierarchySquare02Icon",
+      "tileTint": "text-chart-5",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "immersive": true, "bleed": true, "fill": true },
+      "options": {
+        "diagram": ["mindmap", "flowchart", "timeline", "sequence", "state", "class", "er", "quadrant", "journey", "ishikawa", "kanban", "gantt"],
+        "detail": ["concise", "standard", "detailed"]
+      },
+      "exports": ["png", "svg", "mmd"],
+      "visualSignature": {
+        "modes": "Floating Segmented pill switching interactive MindMapTree vs Pele (pele@1.9.0) SVG diagram",
+        "peleTokens": "--pele-bg: var(--background); --pele-fg: var(--foreground); --pele-surface: var(--card); --pele-accent: var(--info)"
+      }
+    },
+    {
+      "order": 6,
+      "id": "data-table",
+      "label": "Data table",
+      "hugeicon": "GridTableIcon",
+      "tileTint": "text-chart-2",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "contained": true },
+      "options": { "focus": "string <= 2000" },
+      "exports": ["xlsx", "csv"],
+      "visualSignature": {
+        "views": "Table | Cards | Chart Segmented switcher + live search + Copy Markdown",
+        "columnTypes": {
+          "number": "tabular-nums + inline proportional bar in bg-bird dark:bg-bird-cyan",
+          "check": "size-6 rounded-lg bg-success text-white tick or bg-muted dash",
+          "tag": "cycling rounded-lg pills: bg-pad, bg-sky, bg-peach, bg-ice (text-on-pad)",
+          "text": "Markdown with inline [n] Citation chips"
+        },
+        "inspector": "Slide-over 25rem RowPanel with 'Ask in chat' handoff button"
+      }
+    },
+    {
+      "order": 7,
+      "id": "compare",
+      "label": "Source compare",
+      "hugeicon": "ArrowDataTransferHorizontalIcon",
+      "tileTint": "text-chart-4",
+      "isNew": true,
+      "mode": "ai (requires 2–4 sources)",
+      "layoutFlags": { "contained": true },
+      "options": { "focus": "string <= 2000" },
+      "exports": ["csv", "md"],
+      "visualSignature": {
+        "matrix": "Sticky start-0 w-44 Topic column + per-source cited cells + Verdict Badge column",
+        "verdictTones": { "agree": "success", "differ": "warning", "conflict": "destructive", "only-one": "secondary" }
+      }
+    },
+    {
+      "order": 8,
+      "id": "anatomy",
+      "label": "Anatomy",
+      "hugeicon": "CubeIcon",
+      "tileTint": "text-chart-3",
+      "isNew": true,
+      "mode": "ai (procedural 3D isometric CAD scene)",
+      "layoutFlags": { "fill": true },
+      "options": { "focus": "string <= 2000" },
+      "exports": ["png (3x scale)", "svg"],
+      "visualSignature": {
+        "cadPaletteLight": {
+          "--anatomy-page": "#F2F2EF",
+          "--anatomy-top": "#ECECE9",
+          "--anatomy-lit": "#F4F4F1",
+          "--anatomy-left": "#E4E4E1",
+          "--anatomy-right": "#DCDCD9",
+          "--anatomy-stroke": "#1C1C1A",
+          "--anatomy-red": "#E5484D",
+          "--anatomy-green": "#30A46C",
+          "--anatomy-blue": "#3E63DD"
+        },
+        "cadPaletteDark": {
+          "--anatomy-page": "#0B0B0B",
+          "--anatomy-top": "#141414",
+          "--anatomy-lit": "#181818",
+          "--anatomy-left": "#111111",
+          "--anatomy-right": "#0F0F0F",
+          "--anatomy-stroke": "#E6E6E3",
+          "--anatomy-red": "#FF6B6B",
+          "--anatomy-green": "#6BE0A0",
+          "--anatomy-blue": "#6B9BFF"
+        },
+        "activePartHighlight": "color-mix(in oklab, var(--anatomy-top) 76%, var(--info)) with 1.2px --info stroke & orthogonal SVG leader line (RISE=30, RUN=18) to bg-info pill tag",
+        "controls": "6s auto-tour dock + Explode / Assemble toggle (E hotkey) + 24.5rem How it works / Parts Tabs panel"
+      }
+    },
+    {
+      "order": 9,
+      "id": "slide-deck",
+      "label": "Slide deck",
+      "hugeicon": "Presentation01Icon",
+      "tileTint": "text-chart-4",
+      "isNew": false,
+      "mode": "ai",
+      "layoutFlags": { "fill": true, "measured": true },
+      "options": { "format": ["detailed", "presenter"], "length": ["short", "default"] },
+      "exports": ["pptx (pptxgenjs in light scope)", "pdf (@page deck 13.333in x 7.5in)"],
+      "visualSignature": {
+        "layouts": ["title", "section", "bullets", "two-column", "comparison", "stats", "quote", "timeline", "closing"],
+        "scaling": "[container-type:size] aspect-video stage using cqw typography (e.g. 5.2cqw title, 5cqw stats numerals in --chart-2..5)",
+        "rails": "Left w-44 thumbnail rail (ring-2 ring-info active) + collapsible speaker notes (N) + Fullscreen Presenter (F)"
+      }
+    },
+    {
+      "order": 10,
+      "id": "infographic",
+      "label": "Infographic",
+      "hugeicon": "ChartBarBigIcon",
+      "tileTint": "text-chart-5",
+      "isNew": false,
+      "mode": "ai-plus-image-model (OpenAI GPT Image / Gemini Image)",
+      "layoutFlags": { "fill": true, "measured": true, "needsImageKey": true },
+      "options": {
+        "orientation": ["landscape", "portrait", "square"],
+        "style": ["auto", "editorial", "blueprint", "chalkboard", "minimal", "bold-poster", "retro"],
+        "detail": ["concise", "standard", "detailed"]
+      },
+      "exports": ["png", "native raster"],
+      "visualSignature": {
+        "stage": "Pan-zoom Panel Canvas + top-right Annotate pill + bottom-right +/-/Fit dock",
+        "inspector": "22rem Brief / Details Tabs sidebar with spelling-verified cited key figures & copyable image prompt"
+      }
+    },
+    {
+      "order": 11,
+      "id": "artifact",
+      "label": "Artifacts",
+      "hugeicon": "WebDesign01Icon",
+      "tileTint": "text-chart-3",
+      "isNew": true,
+      "mode": "ai (sandboxed interactive HTML/CSS/JS mini-app)",
+      "layoutFlags": { "fill": true },
+      "options": { "kind": ["explainer", "simulator", "practice", "custom"], "prompt": "string <= 2000" },
+      "exports": ["html"],
+      "visualSignature": {
+        "sandbox": "<SandboxFrame /> via /plugin-host.html (sandbox='allow-scripts', opaque origin, zero network CSP, live :root Panel theme CSS variable & font injection)",
+        "groundingBar": "Bottom cited-passages pill strip ([n] Source Title)"
+      }
+    },
+    {
+      "order": 12,
+      "id": "whiteboard",
+      "label": "Whiteboard",
+      "hugeicon": "WhiteboardIcon",
+      "tileTint": "text-chart-1",
+      "isNew": true,
+      "mode": "local-instant + optional AskAiBar + Whisper voice",
+      "layoutFlags": { "immersive": true, "bleed": true, "fill": true },
+      "options": {},
+      "exports": ["png (2x)", "svg", "json (theme-following semantic tokens)"],
+      "visualSignature": {
+        "engines": "roughjs + perfect-freehand + Excalifont / Aref Ruqaa",
+        "boardColors": {
+          "ink": { "stroke": "var(--foreground)", "fill": "color-mix(in oklch, var(--foreground) 18%, var(--background))" },
+          "grey": { "stroke": "var(--muted-foreground)", "fill": "color-mix(in oklch, var(--muted-foreground) 18%, var(--background))" },
+          "red": { "stroke": "var(--destructive)", "fill": "color-mix(in oklch, var(--destructive) 30%, var(--background))" },
+          "green": { "stroke": "var(--success)", "fill": "color-mix(in oklch, var(--success) 30%, var(--background))" },
+          "blue": { "stroke": "var(--info)", "fill": "color-mix(in oklch, var(--info) 30%, var(--background))" },
+          "amber": { "stroke": "var(--warning)", "fill": "color-mix(in oklch, var(--warning) 30%, var(--background))" },
+          "violet": { "stroke": "var(--chart-5)", "fill": "color-mix(in oklch, var(--chart-5) 30%, var(--background))" }
+        },
+        "controls": "Draggable pill PanelToolbar (tone='info') + left w-60 PropertiesPanel + bottom 30rem AskAiBar with DrawingNib animation"
+      }
+    },
+    {
+      "order": 13,
+      "id": "canvas",
+      "label": "Canvas",
+      "hugeicon": "DashboardSquare02Icon",
+      "tileTint": "text-chart-5",
+      "isNew": true,
+      "mode": "local-instant (Obsidian JSON Canvas .canvas)",
+      "layoutFlags": { "immersive": true, "bleed": true, "fill": true },
+      "options": {},
+      "exports": ["canvas (JSON Canvas 1.0)"],
+      "visualSignature": {
+        "stage": "Panel <Canvas> with <Canvas.Pattern variant='dots' fade='edges' /> radial-gradient vignette",
+        "nodeTypes": ["text (Markdown)", "file (vault .md note)", "link (URL card)", "group (dashed rounded-2xl region)"],
+        "colorPresets": {
+          "1": "--destructive",
+          "2": "--warning",
+          "3": "--chart-4",
+          "4": "--success",
+          "5": "--info",
+          "6": "--chart-5"
+        },
+        "edges": "Cubic-Bezier SVG connectors with 4 hover crosshair handles and bg-background/90 haloed labels"
+      }
+    },
+    {
+      "order": 14,
+      "id": "notes",
+      "label": "Notes",
+      "hugeicon": "Note01Icon",
+      "tileTint": "text-chart-2",
+      "isNew": true,
+      "mode": "local-workspace-shortcut (opens NotesWorkspace scoped to notebook)",
+      "layoutFlags": {},
+      "options": {},
+      "exports": ["md (Obsidian vault Markdown)"],
+      "visualSignature": {
+        "panes": "w-56 xl:w-[17rem] NoteList + CodeMirror 6 Live-Preview editor (15px/1.7, max-w-46rem) + 17rem xl:20rem NoteDetails (Backlinks, Unlinked mentions, Outline, Mini-graph)",
+        "wikilinks": "Light: var(--bird) #2B3CFF; Dark: var(--bird-cyan) #34D6FF; missing notes get dashed underline",
+        "graphLooks": {
+          "classic": { "engine": "d3-force", "charge": -620, "linkDistance": 140, "edgeColor": "var(--night-line)" },
+          "constellation": { "engine": "dendrogram radialLayout + d3-force", "nodeColor": "var(--chart-4)", "curvedEdges": true, "labels": "10px uppercase Geist Mono" }
+        }
+      }
+    }
+  ],
+  "botsKloqCalendarAndAutomations": {
+    "bots": {
+      "layout": "Dual side-by-side .page-panel cards: md:w-70 BotRoster + flex-1 BotThread",
+      "characterRig": {
+        "resolution": "400x400 2D canvas layering plain.webp + 17-shade recolored paint.webp",
+        "bodyPoses": ["idle", "thinking", "waiting", "happy"],
+        "colorRampsCount": 12,
+        "colorRampNames": ["green (chart-3)", "blue (chart-2)", "violet (chart-5)", "amber (chart-4)", "red (destructive)", "ink (chart-1)", "teal", "indigo", "rose", "orange", "lime", "slate"],
+        "accessorySlots": { "headItems": 16, "faceItems": 12, "neckItems": 9 }
+      },
+      "approvalGate": "ApprovalCard / ApprovalGroup with eye-preview modal, batch item checkboxes, 'Not now' secondary vs specific verb primary CTA"
+    },
+    "kloqCalendar": {
+      "engine": "Coss @kloq calendar ([data-kloq-root]) persisted to Dexie/SQLite calendar table + ICS feeds",
+      "tokenMapping": {
+        "--kloq-background": "var(--panel)",
+        "--kloq-foreground": "var(--foreground)",
+        "--kloq-border": "var(--border)",
+        "--kloq-draft": "var(--primary)",
+        "--kloq-now": "var(--brand, #EF4444)",
+        "--ease-snap": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      },
+      "emptyWeekCard": "Bottom-right theme-light bg-pad (#E3E0FF) text-on-pad (#17115C) card with sleeping Nib"
+    },
+    "automations": {
+      "container": "Single .page-panel max-w-[47.5rem] (760px), hotkey A",
+      "composer": "Natural-language Prompt -> /api/automations/draft + notebook scope pill + Shield01Icon 'Ask first' toggle",
+      "triggers": ["schedule (daily / weekly / interval)", "source-added (new source in notebook)", "calendar-entry (daysBefore event)"]
+    }
+  },
+  "settingsProvidersMcpAndPlugins": {
+    "providerIds": [
+      "openai", "chatgpt", "opencode", "anthropic", "google", "xai", "groq", "deepseek",
+      "mistral", "openrouter", "vercel", "together", "fireworks", "perplexity", "cohere",
+      "kimi", "ollama", "lmstudio", "elevenlabs", "bettervault"
+    ],
+    "cloudStorageProviders": ["google-drive (OAuth)", "onedrive (OAuth)", "s3 (Access Key)", "r2 (Cloudflare Account + Key)"],
+    "mcpLoopbackServer": {
+      "transport": "Desktop loopback HTTP 127.0.0.1:<port> with Bearer token",
+      "masterLock": "Read-only switch",
+      "granularWriteSwitches": ["Notebooks", "Sources", "Notes", "Skills", "Calendar", "Automations", "Plugins", "Vault script (Beta)"],
+      "clientConfigGenerators": ["Claude Code", "Cursor", "Codex", "Claude Desktop"]
+    },
+    "pluginSandbox": {
+      "hostDocument": "/plugin-host.html",
+      "iframeSandbox": "allow-scripts (NO allow-same-origin — opaque origin)",
+      "csp": "Zero network / connect-src 'none' for pure UI views; permission-gated postMessage bridge ('bv:call')"
+    },
+    "subscriptionPlans": {
+      "headerSurface": "rounded-t-[28px] bg-pad theme-light text-on-pad (#E3E0FF / #17115C) with 48px credits readout & bottle Nib",
+      "pro": { "price": "$4.99/mo", "credits": 1250, "cloudStorage": "20 GB" },
+      "max": { "price": "$9.99/mo", "credits": 3500, "cloudStorage": "50 GB" },
+      "overageCaps": ["$5", "$10", "$20"]
+    }
+  },
+  "archivedScreenshots15To28": [
+    "15-vault-home-frosted-folders-dark.png",
+    "16-vault-home-frosted-folders-light.png",
+    "17-sources-tab-and-formats.png",
+    "18-chat-prompt-model-picker-and-usage.png",
+    "19-studio-audio-overview-player.png",
+    "20-studio-quiz-interactive-pad.png",
+    "21-studio-flashcards-sky-pad.png",
+    "22-studio-mind-map-and-diagrams.png",
+    "23-studio-anatomy-isometric-3d.png",
+    "24-studio-slide-deck-presenter.png",
+    "25-studio-whiteboard-hand-drawn-light.png",
+    "26-bots-roster-and-kloq-schedule.png",
+    "27-settings-byok-providers-and-ollama.png",
+    "28-privacy-sticky-target-toc.png"
+  ]
+}

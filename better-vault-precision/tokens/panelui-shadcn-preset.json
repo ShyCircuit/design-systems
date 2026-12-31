@@ -30,6 +30,8 @@
     "productVersion": "0.15.0",
     "sourceRepository": "https://github.com/better-vault/better-vault",
     "cliVersion": "shadcn@^4.23.0",
+    "registeredStudioToolsCount": 14,
+    "byokProvidersCount": 20,
     "surfaces": {
       "productApp": {
         "primaryRegistry": {
@@ -69,7 +71,7 @@
             "tooltip",
             "usage"
           ],
-          "installExample": "npx shadcn@latest add @panelui/button @panelui/button-group @panelui/prompt @panelui/model-picker @panelui/soundwave @panelui/sheet @panelui/command @panelui/rolling-number"
+          "installExample": "npx shadcn@latest add @panelui/button @panelui/button-group @panelui/prompt @panelui/model-picker @panelui/soundwave @panelui/sheet @panelui/command @panelui/rolling-number @panelui/canvas @panelui/usage"
         },
         "fallbackRegistry": {
           "namespace": "shadcn",
@@ -99,15 +101,36 @@
           "author": "Coss (coss.com/kloq)",
           "urlTemplate": "https://coss.com/kloq/r/{name}.json",
           "targetDirectory": "components/kloq/",
-          "adaptationNotes": "Icons re-wired to Hugeicons (@hugeicons/react ^1.1.10, 24x24 viewBox, stroke-width: 1.5) and calendar tokens bridged onto zero-chroma OKLCH tokens.css via src/styles/calendar.css.",
+          "adaptationNotes": "Icons re-wired to Hugeicons (@hugeicons/react ^1.1.10, 24x24 viewBox, stroke-width: 1.5) and calendar tokens (--kloq-background, --kloq-foreground, --kloq-border, --kloq-draft, --kloq-now) bridged onto zero-chroma OKLCH tokens.css via src/styles/calendar.css.",
           "installExample": "npx shadcn@latest add @kloq/event-calendar"
         },
+        "studioTools14": [
+          "audio-overview (ElevenLabs dual-host + 120-bar Soundwave)",
+          "report (sticky TOC + .markdown-document)",
+          "flashcards (.storybook-sky 36px 3D flip deck)",
+          "quiz (.storybook-lilac 2x2 26px option cards + Nib poses)",
+          "mind-map (Tree | Pele 12 Mermaid diagram types)",
+          "data-table (Table | Cards | Chart + proportional bars)",
+          "compare (New — 2-4 source matrix + 4 verdict tones)",
+          "anatomy (New — #0B0B0B/#F2F2EF isometric 3D CAD + orthogonal callouts + E explode)",
+          "slide-deck (9 cqw 16:9 layouts + pptxgenjs/PDF export)",
+          "infographic (Panel Canvas + cited Brief)",
+          "artifact (New — /plugin-host.html opaque-origin SandboxFrame)",
+          "whiteboard (New — roughjs + perfect-freehand + Excalifont + 7 OKLCH strokes)",
+          "canvas (New — Obsidian JSON Canvas .canvas edge-faded dot matrix)",
+          "notes (New — 3-pane CodeMirror 6 Live-Preview + Classic/Constellation d3-force graph)"
+        ],
+        "byokProviders20": [
+          "openai", "chatgpt", "opencode", "anthropic", "google", "xai", "groq",
+          "deepseek", "mistral", "openrouter", "vercel", "together", "fireworks",
+          "perplexity", "cohere", "kimi", "ollama", "lmstudio", "elevenlabs", "bettervault"
+        ],
         "iconSystem": {
           "packages": [
             "@hugeicons/react@^1.1.10",
             "@hugeicons/core-free-icons@^4.3.5"
           ],
-          "geometry": "24x24 viewBox, stroke-width: 1.5, stroke-linecap: round, stroke-linejoin: round"
+          "geometry": "24x24 viewBox, stroke-width: 1.5–1.75, stroke-linecap: round, stroke-linejoin: round"
         }
       },
       "documentation": {

@@ -400,15 +400,15 @@ body.bv-gallery-page[data-canvas="dark"] {
 .bv-filter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 35px;
-  padding: 0 13px;
+  gap: 5px;
+  min-height: 33px;
+  padding: 0 11px;
   border-radius: var(--radius-toolbar, 12px);
   border: 1.5px solid var(--gal-pill-border);
   background: transparent;
   color: var(--gal-ink);
   font-family: var(--font-sans, "Geist", system-ui, sans-serif);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;

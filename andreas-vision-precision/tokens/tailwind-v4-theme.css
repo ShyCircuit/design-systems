@@ -1,0 +1,265 @@
+/**
+ * Andreas.vision Design System (System 04 · andreas-vision-precision)
+ * Native Tailwind CSS v4 (@tailwindcss/vite & @tailwindcss/postcss) @theme Layer
+ *
+ * Bridges @andreaskruszakin/cheval Light & Dark 334-variable architecture,
+ * [data-density="studio"], 5 pre-paint Visitor Ink accents ([data-ink]),
+ * 10 pastel --pill-* semantic triads, 0.5px @2x Retina hairlines, 13-stop
+ * perceptually eased scrims, perforated ticket masks, and /play spatial physics.
+ *
+ * Usage in globals.css:
+ *   @import "tailwindcss";
+ *   @import "./tokens/tokens.css";
+ *   @import "./tokens/tailwind-v4-theme.css";
+ */
+
+@custom-variant dark (&:where([data-appearance="dark"], [data-appearance="dark"] *, [data-look="operator"], [data-look="operator"] *, .dark, .dark *));
+@custom-variant studio (&:where([data-density="studio"], [data-density="studio"] *));
+@custom-variant ink-blue (&:where([data-ink="blue"], [data-ink="blue"] *));
+@custom-variant ink-orange (&:where([data-ink="orange"], [data-ink="orange"] *));
+@custom-variant ink-pink (&:where([data-ink="pink"], [data-ink="pink"] *));
+@custom-variant ink-green (&:where([data-ink="green"], [data-ink="green"] *));
+@custom-variant ink-purple (&:where([data-ink="purple"], [data-ink="purple"] *));
+
+@theme inline {
+  /* ==========================================================================
+     1. Typography Stacks & Zero-CLS Calibrated Fallbacks
+     ========================================================================== */
+  --font-site: var(--font-site);
+  --font-sans: var(--font-site);
+  --font-highlight: var(--font-site-highlight);
+  --font-display: var(--font-site-highlight);
+  --font-serif: var(--font-brand-serif);
+  --font-mono: var(--font-brand-mono);
+  --font-code: var(--font-code);
+  --font-studio: var(--font-studio);
+
+  /* ==========================================================================
+     2. Fluid Editorial Clamps & Cheval xs..display Type Scale
+     ========================================================================== */
+  --text-hero-display: var(--type-display);
+  --text-editorial-title: var(--type-title);
+  --text-study-statement: var(--type-statement);
+  --text-cheval-h1: var(--font-size-h1);
+  --text-cheval-display: var(--font-size-display);
+  --text-cheval-xxl: var(--font-size-xxl);
+  --text-cheval-xl: var(--font-size-xl);
+  --text-cheval-lg: var(--font-size-lg);
+  --text-cheval-body: var(--font-size-body);
+  --text-cheval-base: var(--font-size-base);
+  --text-cheval-md: var(--font-size-md);
+  --text-cheval-sm: var(--font-size-sm);
+  --text-cheval-xs: var(--font-size-xs);
+
+  /* ==========================================================================
+     3. Cheval Core Grayscale Ramp & Chromatic Palette
+     ========================================================================== */
+  --color-palette-b0: var(--palette-b0);
+  --color-palette-b10: var(--palette-b10);
+  --color-palette-b20: var(--palette-b20);
+  --color-palette-b40: var(--palette-b40);
+  --color-palette-b60: var(--palette-b60);
+  --color-palette-b80: var(--palette-b80);
+  --color-palette-b100: var(--palette-b100);
+
+  --color-palette-blue: var(--palette-blue);
+  --color-palette-blue-light: var(--palette-blue-light);
+  --color-palette-orange: var(--palette-orange);
+  --color-palette-orange-light: var(--palette-orange-light);
+  --color-palette-pink: var(--palette-pink);
+  --color-palette-pink-light: var(--palette-pink-light);
+  --color-palette-purple: var(--palette-purple);
+  --color-palette-purple-light: var(--palette-purple-light);
+  --color-palette-green: var(--palette-green);
+  --color-palette-green-light: var(--palette-green-light);
+  --color-palette-teal: var(--palette-teal);
+  --color-palette-teal-light: var(--palette-teal-light);
+  --color-palette-yellow: var(--palette-yellow);
+  --color-palette-yellow-light: var(--palette-yellow-light);
+  --color-palette-red: var(--palette-red);
+  --color-palette-red-light: var(--palette-red-light);
+  --color-palette-brown: var(--palette-brown);
+  --color-palette-brown-light: var(--palette-brown-light);
+
+  /* ==========================================================================
+     4. Semantic Surfaces, Text / Ink, Links & 5-Tone Pixel Sky
+     ========================================================================== */
+  --color-surface-paper: var(--surface-paper);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-side: var(--surface-side);
+  --color-surface-ground: var(--surface-ground);
+  --color-surface-hole: var(--surface-hole);
+  --color-surface-card: var(--surface-card);
+  --color-surface-float: var(--surface-float);
+  --color-surface-pill: var(--surface-pill);
+  --color-surface-input: var(--input-background);
+  --color-surface-sidebar: var(--sidebar-background);
+  --color-surface-popover: var(--popover-background);
+  --color-surface-modal: var(--modal-background);
+  --color-surface-tooltip: var(--tooltip-background);
+
+  --color-ink: var(--text-primary);
+  --color-ink-strong: var(--text-strong);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-ink-inverse: var(--text-inverse);
+  --color-ink-accent: var(--ink-accent);
+  --color-ink-accent-light: var(--ink-accent-light);
+
+  --color-link: var(--link-default);
+  --color-link-hover: var(--link-default-hover);
+  --color-link-visited: var(--link-visited);
+  --color-link-tint: var(--link-tint);
+
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-mid: var(--sky-mid);
+  --color-sky-pale: var(--sky-pale);
+  --color-sky-tone-1: var(--sky-tone-1);
+  --color-sky-tone-2: var(--sky-tone-2);
+  --color-sky-tone-3: var(--sky-tone-3);
+  --color-sky-tone-4: var(--sky-tone-4);
+  --color-sky-tone-5: var(--sky-tone-5);
+
+  /* ==========================================================================
+     5. Cheval Buttons & All 10 Pastel --pill-* Semantic Triads
+     ========================================================================== */
+  --color-button-primary: var(--button-primary-background);
+  --color-button-primary-hover: var(--button-primary-background-hover);
+  --color-button-primary-text: var(--button-primary-text);
+  --color-button-secondary: var(--button-secondary-background);
+  --color-button-secondary-hover: var(--button-secondary-background-hover);
+  --color-button-secondary-text: var(--button-secondary-text);
+  --color-button-danger: var(--button-danger);
+  --color-button-danger-hover: var(--button-danger-hover);
+  --color-button-danger-text: var(--button-danger-text);
+  --color-button-success-text: var(--button-success-text);
+  --color-button-warning-text: var(--button-warning-text);
+
+  --color-pill-blue: var(--pill-blue);
+  --color-pill-blue-hover: var(--pill-blue-hover);
+  --color-pill-blue-ink: var(--pill-blue-ink);
+  --color-pill-orange: var(--pill-orange);
+  --color-pill-orange-hover: var(--pill-orange-hover);
+  --color-pill-orange-ink: var(--pill-orange-ink);
+  --color-pill-pink: var(--pill-pink);
+  --color-pill-pink-hover: var(--pill-pink-hover);
+  --color-pill-pink-ink: var(--pill-pink-ink);
+  --color-pill-purple: var(--pill-purple);
+  --color-pill-purple-hover: var(--pill-purple-hover);
+  --color-pill-purple-ink: var(--pill-purple-ink);
+  --color-pill-green: var(--pill-green);
+  --color-pill-green-hover: var(--pill-green-hover);
+  --color-pill-green-ink: var(--pill-green-ink);
+  --color-pill-teal: var(--pill-teal);
+  --color-pill-teal-hover: var(--pill-teal-hover);
+  --color-pill-teal-ink: var(--pill-teal-ink);
+  --color-pill-yellow: var(--pill-yellow);
+  --color-pill-yellow-hover: var(--pill-yellow-hover);
+  --color-pill-yellow-ink: var(--pill-yellow-ink);
+  --color-pill-red: var(--pill-red);
+  --color-pill-red-hover: var(--pill-red-hover);
+  --color-pill-red-ink: var(--pill-red-ink);
+  --color-pill-gray: var(--pill-gray);
+  --color-pill-gray-hover: var(--pill-gray-hover);
+  --color-pill-gray-ink: var(--pill-gray-ink);
+  --color-pill-brown: var(--pill-brown);
+  --color-pill-brown-hover: var(--pill-brown-hover);
+  --color-pill-brown-ink: var(--pill-brown-ink);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ==========================================================================
+     6. Radii, Spatial Geometry, 0.5px Retina Shadows & Physics Easings
+     ========================================================================== */
+  --radius-cheval-xxs: var(--radius-xxs);
+  --radius-cheval-xs: var(--radius-xs);
+  --radius-cheval-sm: var(--radius-sm);
+  --radius-cheval-md: var(--radius-md);
+  --radius-cheval-lg: var(--radius-lg);
+  --radius-cheval-xl: var(--radius-xl);
+  --radius-cheval-xxl: var(--radius-xxl);
+  --radius-cheval-xxxl: var(--radius-xxxl);
+  --radius-control: var(--radius-control);
+  --radius-surface: var(--radius-surface);
+  --radius-card: var(--radius-card);
+  --radius-play-tile: var(--play-tile-radius);
+  --radius-nav-pill: var(--nav-pill-radius);
+
+  --spacing-pixel-grid: var(--pixel-grid);
+  --spacing-play-tile: var(--play-tile-size);
+  --spacing-play-gap: var(--play-tile-gap);
+  --spacing-nav-pill: var(--nav-pill-height);
+
+  --shadow-edge: var(--shadow-edge);
+  --shadow-edge-hover: var(--shadow-edge-hover);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-pass-dock: var(--shadow-pass-dock);
+  --shadow-glass: var(--glass-shadow);
+  --shadow-glass-hover: var(--glass-shadow-hover);
+
+  --ease-quad-split: var(--ease-quad-split);
+  --ease-flip-open: var(--ease-flip-open);
+  --ease-lightbox-flip: var(--ease-lightbox-flip);
+  --ease-nav-drawer: var(--ease-nav-drawer);
+  --ease-arrow-relay: var(--ease-arrow-relay);
+}
+
+/* ============================================================================
+   Andreas.vision Tailwind v4 Custom Optical & Spatial Utilities
+   ============================================================================ */
+@utility davinci-display {
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@utility scrim-13 {
+  background-image: var(--scrim-13-stop);
+}
+
+@utility hairline-card {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@utility hairline-float {
+  background-color: var(--surface-float);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-float);
+}
+
+@utility liquid-glass {
+  background-color: var(--glass-background);
+  box-shadow: var(--glass-shadow), var(--glass-outer-shadow);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+@utility perforated-ticket {
+  position: relative;
+  background-color: var(--surface-card);
+  -webkit-mask-image: var(--perforated-ticket-mask);
+  -webkit-mask-size: 12px 51%;
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-repeat: repeat-x;
+  mask-image: var(--perforated-ticket-mask);
+  mask-size: 12px 51%;
+  mask-position: top center, bottom center;
+  mask-repeat: repeat-x;
+  filter: var(--perforated-ticket-shadow);
+}

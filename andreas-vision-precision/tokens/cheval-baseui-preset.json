@@ -1,0 +1,454 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "preset": "cheval-baseui",
+  "version": "1.0.0",
+  "system": {
+    "systemId": "04",
+    "slug": "andreas-vision-precision",
+    "name": "Andreas.vision — Cheval Tactile Editorial & /play Spatial Precision",
+    "author": "Andreas Kruszakin (Andreas Kruszakin-Liboska)",
+    "sourceUrls": [
+      "https://andreas.vision/",
+      "https://andreas.vision/play",
+      "https://andreas.vision/about",
+      "https://andreas.vision/notes",
+      "https://andreas.vision/work/design-studio",
+      "https://andreas.vision/work/cal-discover",
+      "https://andreas.vision/work/schneider",
+      "https://andreas.vision/pass/128"
+    ],
+    "designSystemPackage": "@andreaskruszakin/cheval",
+    "prototypingStudio": "Everytake",
+    "headlessEngine": "@base-ui/react",
+    "cssEngine": "@emotion/react + @emotion/styled (compat key 'css', SSR <style data-emotion>)",
+    "bundlerAndRuntime": "Vite SSG + React 19 (hydrateRoot) + React Compiler (react/compiler-runtime)",
+    "spatialEngines": [
+      "Three.js OrthographicCamera + Custom Rounded-Box SDF ShaderMaterial (GlWall on /play)",
+      "Procedural 2D Path2D 5-Tone Checkerboard Pixel-Sky Engine (22px cell quantization)",
+      "Web Animations API 17-Keyframe Analytic clip-path: inset(... round 28/R px) FLIP Lightbox"
+    ],
+    "shadcnOrRadixOrTailwindInProduction": false
+  },
+  "tokensStylesheet": "./tokens/tokens.css",
+  "w3cTokensFile": "./tokens/design-tokens.json",
+  "tailwindBridges": {
+    "v3Config": "./tokens/tailwind.config.js",
+    "v4Theme": "./tokens/tailwind-v4-theme.css"
+  },
+  "densityModes": {
+    "attribute": "data-density",
+    "default": "default",
+    "modes": {
+      "default": {
+        "selector": ":root, [data-density=\"default\"]",
+        "fontFamilyVar": "--font-site",
+        "baseFontSize": "14px",
+        "proseFontSize": "16px",
+        "scaleFactor": 1,
+        "controls": {
+          "2xs": "20px",
+          "xs": "24px",
+          "sm": "28px",
+          "md": "32px",
+          "lg": "36px",
+          "xl": "44px",
+          "siteNavPill": "48px",
+          "playLayoutDock": "54px"
+        },
+        "field": {
+          "height": "36px",
+          "radius": "12px"
+        },
+        "menuItemHeight": "32px",
+        "radii": {
+          "control": "8px",
+          "surface": "12px",
+          "card": "16px",
+          "playTile": "28px",
+          "pill": "9999px"
+        }
+      },
+      "studio": {
+        "selector": "[data-density=\"studio\"]",
+        "description": "High-density workspace chrome powering Everytake prototyping studio and Schneider Electric operator inspectors.",
+        "fontFamilyVar": "--font-studio",
+        "baseFontSize": "13px",
+        "lineHeight": "18px",
+        "scaleFactor": 0.875,
+        "controls": {
+          "2xs": "18px",
+          "xs": "22px",
+          "sm": "24px",
+          "md": "28px",
+          "lg": "32px",
+          "xl": "36px"
+        },
+        "field": {
+          "height": "28px",
+          "radius": "8px"
+        },
+        "menuItemHeight": "26px",
+        "radii": {
+          "control": "6px",
+          "surface": "10px",
+          "card": "12px"
+        }
+      }
+    }
+  },
+  "appearances": {
+    "attribute": "data-appearance",
+    "default": "light",
+    "variableParityCount": 334,
+    "modes": {
+      "light": {
+        "selector": ":root, [data-appearance=\"light\"]",
+        "colorScheme": "light",
+        "role": "Primary editorial paper portfolio shell, /play infinite wall, and Everytake light workspace.",
+        "ramp": {
+          "--palette-b0": "#FFFFFF",
+          "--palette-b10": "#F8F8F8",
+          "--palette-b20": "#CACACA",
+          "--palette-b40": "#9B9B9B",
+          "--palette-b60": "#646464",
+          "--palette-b80": "#333333",
+          "--palette-b100": "#000000"
+        },
+        "surfaces": {
+          "--surface-paper": "#FFFFFF",
+          "--surface-subtle": "#F8F8F8",
+          "--surface-side": "#FAFAFA",
+          "--surface-ground": "#F5F5F5",
+          "--surface-card": "#FFFFFF",
+          "--surface-float": "#FFFFFF"
+        },
+        "hairlineShadow": "0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 8%, transparent)"
+      },
+      "dark": {
+        "selector": "[data-appearance=\"dark\"], [data-look=\"operator\"]",
+        "colorScheme": "dark",
+        "role": "Embedded industrial & studio dark surfaces (Schneider Electric green-hydrogen operator SLD, dark tooltips, and Cheval dark mode).",
+        "ramp": {
+          "--palette-b0": "#000000",
+          "--palette-b10": "#101010",
+          "--palette-b20": "#414141",
+          "--palette-b40": "#656565",
+          "--palette-b60": "#A3A3A3",
+          "--palette-b80": "#E4E4E4",
+          "--palette-b100": "#FAFAFA"
+        },
+        "surfaces": {
+          "--surface-paper": "#000000",
+          "--surface-subtle": "#101010",
+          "--surface-side": "#111111",
+          "--surface-ground": "#0A0A0A",
+          "--surface-card": "#191919",
+          "--surface-float": "#1C1C1C"
+        },
+        "hairlineShadow": "0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 12%, transparent)"
+      }
+    }
+  },
+  "visitorInks": {
+    "attribute": "data-ink",
+    "storageKey": "pass:pass",
+    "prePaintScript": "try { const p = JSON.parse(localStorage.getItem('pass:pass') || '{}'); if (p.ink) document.documentElement.dataset.ink = p.ink; } catch {}",
+    "mockupIsolationSelector": "[data-ink] [data-screen], [data-ink] .keeps-blue",
+    "accents": {
+      "blue": {
+        "selector": ":root, [data-ink=\"blue\"]",
+        "light": {
+          "accent": "#00AAFF",
+          "accentLight": "#77CCFF",
+          "linkDefault": "#0069B7",
+          "linkHover": "#006DBD",
+          "linkTint": "rgba(0, 170, 255, 0.10)",
+          "skyTones": ["#00AAFF", "#3DBBFF", "#77CCFF", "#BBE6FF", "#FFFFFF"]
+        },
+        "dark": {
+          "accent": "#66BBFF",
+          "accentLight": "#99DDFF",
+          "linkDefault": "#4AB1FF",
+          "linkHover": "#77C2FF",
+          "linkTint": "rgba(102, 187, 255, 0.20)"
+        }
+      },
+      "orange": {
+        "selector": "[data-ink=\"orange\"]",
+        "light": {
+          "accent": "#FF9900",
+          "accentLight": "#FFBB66",
+          "linkDefault": "#8A5300",
+          "linkHover": "#945900",
+          "linkTint": "rgba(138, 83, 0, 0.08)",
+          "skyTones": ["#FF9900", "#FFAA33", "#FFBB66", "#FFDDB3", "#FFFFFF"]
+        },
+        "dark": {
+          "accent": "#FF9900",
+          "accentLight": "#FFCC88",
+          "linkDefault": "#FFB347",
+          "linkHover": "#FFCC88",
+          "linkTint": "rgba(255, 153, 0, 0.18)"
+        }
+      },
+      "pink": {
+        "selector": "[data-ink=\"pink\"]",
+        "light": {
+          "accent": "#FF44AA",
+          "accentLight": "#FF88CC",
+          "linkDefault": "#A82D70",
+          "linkHover": "#B53079",
+          "linkTint": "rgba(168, 45, 112, 0.08)",
+          "skyTones": ["#FF44AA", "#FF66BB", "#FF88CC", "#FFC4E6", "#FFFFFF"]
+        },
+        "dark": {
+          "accent": "#FF44FF",
+          "accentLight": "#FFAADD",
+          "linkDefault": "#FF77CC",
+          "linkHover": "#FFAADD",
+          "linkTint": "rgba(255, 68, 255, 0.18)"
+        }
+      },
+      "green": {
+        "selector": "[data-ink=\"green\"]",
+        "light": {
+          "accent": "#44CC88",
+          "accentLight": "#88CCAA",
+          "linkDefault": "#246C48",
+          "linkHover": "#27744E",
+          "linkTint": "rgba(36, 108, 72, 0.08)",
+          "skyTones": ["#44CC88", "#66CC99", "#88CCAA", "#C4E6D5", "#FFFFFF"]
+        },
+        "dark": {
+          "accent": "#00DD55",
+          "accentLight": "#99EE00",
+          "linkDefault": "#44EE88",
+          "linkHover": "#88FFBB",
+          "linkTint": "rgba(0, 221, 85, 0.18)"
+        }
+      },
+      "purple": {
+        "selector": "[data-ink=\"purple\"]",
+        "light": {
+          "accent": "#8800FF",
+          "accentLight": "#BB33FF",
+          "linkDefault": "#8100F2",
+          "linkHover": "#8800FF",
+          "linkTint": "rgba(129, 0, 242, 0.08)",
+          "skyTones": ["#8800FF", "#A21AFF", "#BB33FF", "#DD99FF", "#FFFFFF"]
+        },
+        "dark": {
+          "accent": "#AA66FF",
+          "accentLight": "#CC88FF",
+          "linkDefault": "#C494FF",
+          "linkHover": "#DAB8FF",
+          "linkTint": "rgba(170, 102, 255, 0.18)"
+        }
+      }
+    }
+  },
+  "baseUiPrimitives": {
+    "package": "@base-ui/react",
+    "dataAttributes": [
+      "data-base-ui-focusable",
+      "data-base-ui-focus-guard",
+      "data-base-ui-inert",
+      "data-base-ui-portal",
+      "data-base-ui-scroll-locked",
+      "data-base-ui-click-trigger",
+      "data-base-ui-tooltip-trigger",
+      "data-checked",
+      "data-unchecked",
+      "data-open",
+      "data-closed",
+      "data-popup-open",
+      "data-highlighted",
+      "data-disabled"
+    ],
+    "components": {
+      "Button": {
+        "emotionTarget": "e9ntuj70",
+        "variants": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "faded",
+          "surface",
+          "wash",
+          "glass",
+          "blue",
+          "purple",
+          "intelligence",
+          "destructive",
+          "danger",
+          "success",
+          "warning",
+          "inverted"
+        ],
+        "heights": ["--control-2xs", "--control-xs", "--control-sm", "--control-md", "--control-lg"],
+        "microTiming": {
+          "hoverIn": "var(--duration-hover-in) /* 90ms */",
+          "hoverOut": "var(--duration-hover-out) /* 140ms */",
+          "activeScale": 0.99
+        }
+      },
+      "Dialog": {
+        "triggerAttr": "data-base-ui-click-trigger",
+        "portalAttr": "data-base-ui-portal",
+        "scrollLockAttr": "data-base-ui-scroll-locked",
+        "tokens": ["--modal-backdrop", "--modal-background", "--modal-shadow"],
+        "playFlipVariant": {
+          "emotionTarget": "e9rgf4e0",
+          "keyframes": 17,
+          "clipPathFormula": "inset(${T/R}px ${G}px ${J}px ${L/R}px round ${28/R}px)",
+          "open": "520ms cubic-bezier(0.23, 1, 0.32, 1)",
+          "close": "340ms cubic-bezier(0.23, 1, 0.32, 1)"
+        }
+      },
+      "PopoverAndMenu": {
+        "triggerAttr": "data-base-ui-click-trigger",
+        "portalAttr": "data-base-ui-portal",
+        "tokens": [
+          "--popover-background",
+          "--popover-background-liquid",
+          "--popover-hover",
+          "--popover-active",
+          "--popover-shadow",
+          "--menu-item-height",
+          "--popup-enter-duration"
+        ]
+      },
+      "Tooltip": {
+        "triggerAttr": "data-base-ui-tooltip-trigger",
+        "hoverDelayMs": 400,
+        "tokens": ["--tooltip-background", "--tooltip-text", "--tooltip-detail"]
+      },
+      "SwitchAndToggle": {
+        "stateAttrs": ["data-checked", "data-unchecked"],
+        "tokens": ["--toggle-background", "--toggle-hover", "--toggle-shadow", "--knob-background", "--knob-hover"]
+      },
+      "TabsAndGlidingChips": {
+        "emotionTarget": "e1vjtdtd0",
+        "glidingOverlay": "clip-path: inset(top right bottom left round 16px)",
+        "inchwormTiming": {
+          "leadingEdgeMs": 160,
+          "trailingEdgeMs": 220,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "tokens": ["--tab-default", "--tab-hover", "--tab-active", "--tab-filled", "--tab-text-selected"]
+      },
+      "FieldAndInput": {
+        "focusAttr": "data-base-ui-focusable",
+        "tokens": [
+          "--field-fill",
+          "--field-height",
+          "--field-radius",
+          "--input-background",
+          "--input-placeholder",
+          "--input-shadow-default",
+          "--input-shadow-focus"
+        ]
+      }
+    }
+  },
+  "emotionContainerQueries": {
+    "cacheKey": "css",
+    "compat": true,
+    "containerName": "frame",
+    "containerType": "inline-size",
+    "pageGrid": {
+      "--page-max": "1264px",
+      "--page-margin": "clamp(20px, 6.1cqi, 88px)",
+      "--page-gutter": "max(var(--page-margin), (100cqi - var(--page-max)) / 2)",
+      "pixelGridCell": "22px",
+      "sotdRibbonSnap": "top: round(down, 50% - 88px, 22px); left: round(down, 100% - 44px, 22px);"
+    },
+    "breakpoints": {
+      "desktop": "@container frame (min-width: 1200px)",
+      "tablet": "@container frame (max-width: 1199.98px)",
+      "mobile": "@container frame (max-width: 809.98px)",
+      "coarseTouchTarget": "@media (max-width: 820px) and (pointer: coarse)"
+    },
+    "playWallResponsiveGrid": {
+      "mobile_lte_480": { "tile": 168, "gap": 24, "step": 192, "radius": 28, "band": 40 },
+      "tablet_481_to_810": { "tile": 232, "gap": 36, "step": 268, "radius": 28, "band": 48 },
+      "desktop_811_to_1599": { "tile": 320, "gap": 52, "step": 372, "radius": 28, "band": 56 },
+      "xl_gte_1600": { "tile": 400, "gap": 64, "step": 464, "radius": 28, "band": 64 }
+    }
+  },
+  "motionPresets": {
+    "springs": {
+      "reveal": {
+        "type": "spring",
+        "stiffness": 180,
+        "damping": 18,
+        "usage": "Section & card entrance reveals, stage paper-card settle"
+      },
+      "menu": {
+        "type": "spring",
+        "stiffness": 500,
+        "damping": 30,
+        "duration": 0.3,
+        "usage": "Base UI popovers, context menus, and compact drawers"
+      },
+      "snap": {
+        "type": "spring",
+        "stiffness": 640,
+        "damping": 36,
+        "usage": "High-tension magnetic pills, toggles, and active chip detents"
+      }
+    },
+    "cssCurves": {
+      "quadSplit": {
+        "var": "--ease-quad-split",
+        "value": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+        "durationMs": 320,
+        "usage": "/play Mix <-> Sort 7x7 pixel-sky tile splitting into four scale(0.8) quadrants (36% overshoot)"
+      },
+      "flipOpen": {
+        "var": "--ease-flip-open",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "durationMs": 220,
+        "usage": "Cheval --ease-move gliding chips, tabs, and 3D pass flip"
+      },
+      "lightboxFlip": {
+        "var": "--ease-lightbox-flip",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "openMs": 520,
+        "closeMs": 340,
+        "usage": "17-keyframe analytic clip-path + scale FLIP lightbox modal on /play"
+      },
+      "arrowRelay": {
+        "var": "--ease-arrow-relay",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "durationMs": 600,
+        "usage": "-45deg dual-SVG arrow swap on 'Book a call' split CTA"
+      },
+      "navDrawer": {
+        "var": "--ease-nav-drawer",
+        "value": "cubic-bezier(0.2, 0.715, 0.205, 0.99)",
+        "openMs": 500,
+        "closeMs": 260,
+        "usage": "Mobile #site-menu clip-path: inset(0 round 16px) drawer reveal"
+      }
+    },
+    "playToroidalPhysics": {
+      "frameLerp": 0.12,
+      "wheelMultiplier": 0.8,
+      "arrowKeyStepPx": 120,
+      "dragThresholdPx": 6,
+      "velocityWindowMs": 100,
+      "throwVelocityClampPxPerSec": [40, 4000],
+      "throwDurationMs": 900,
+      "windowParallaxRatio": 0.04,
+      "totalActivePieces": 114,
+      "categories": [
+        { "id": "animation", "label": "Animations", "count": 23 },
+        { "id": "interface", "label": "Interface", "count": 30 },
+        { "id": "branding", "label": "Branding", "count": 18 },
+        { "id": "photo", "label": "Photos", "count": 36 },
+        { "id": "thanks", "label": "Thank you", "count": 7 }
+      ]
+    }
+  }
+}

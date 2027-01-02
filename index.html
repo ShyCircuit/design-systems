@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23010514'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%232076FA'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23F5F5F4'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%232DFFAB'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23E3E0FF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Geist+Mono:wght@500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #F7F9FC;
@@ -921,6 +921,197 @@
       color: #2B3CFF;
     }
 
+    /* ---------- 04 · Andreas.vision Cheval Tactile Editorial & /play Spatial Precision ---------- */
+    .system-card--andreas-vision {
+      background: #FFFFFF;
+      border-color: transparent;
+      border-radius: 28px;
+      color: #000000;
+      box-shadow:
+        0 0 0 0.5px rgba(0, 0, 0, 0.11),
+        0 18px 44px -18px rgba(0, 105, 183, 0.16),
+        0 4px 12px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .preview-stage--av-sky {
+      background:
+        linear-gradient(180deg, rgba(0, 170, 255, 0.12) 0%, rgba(119, 204, 255, 0.08) 38%, #F8F8F8 100%);
+      border-color: transparent;
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+    }
+
+    .preview-stage--av-sky .preview-stage__main {
+      background: #FFFFFF;
+      border-color: transparent;
+      border-radius: 16px;
+      box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.09);
+    }
+
+    .preview-stage--av-sky .preview-stage__badge {
+      background: rgba(0, 0, 0, 0.82);
+      color: #FFFFFF;
+    }
+
+    .preview-stage--av-sky .filmstrip-thumb {
+      background: #FFFFFF;
+      border-color: rgba(0, 0, 0, 0.07);
+    }
+
+    .preview-stage--av-sky .filmstrip-thumb:hover {
+      border-color: #77CCFF;
+    }
+
+    .preview-stage--av-sky .filmstrip-thumb.is-active {
+      border-color: #00AAFF;
+      box-shadow: 0 0 0 2px rgba(0, 170, 255, 0.22);
+    }
+
+    .system-index-badge--av {
+      background: #E0EFFD;
+      color: #10406B;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 105, 183, 0.22);
+    }
+
+    .system-card--andreas-vision .system-slug {
+      background: #F8F8F8;
+      color: #000000;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+    }
+
+    .system-card--andreas-vision .system-title {
+      color: #000000;
+      letter-spacing: -0.032em;
+    }
+
+    .system-title__davinci {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      letter-spacing: -0.02em;
+      color: #0069B7;
+    }
+
+    .system-card--andreas-vision .system-desc {
+      color: #333333;
+    }
+
+    .system-card--andreas-vision .system-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 0.08rem 0.34rem;
+      border-radius: 5px;
+      background: #F8F8F8;
+      color: #000000;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+    }
+
+    .system-card--andreas-vision .system-tag {
+      background: #F8F8F8;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+      color: #000000;
+    }
+
+    .system-card--andreas-vision .system-tag--cheval {
+      background: #000000;
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    .system-card--andreas-vision .system-tag--sky {
+      background: #E0EFFD;
+      color: #10406B;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 105, 183, 0.2);
+    }
+
+    .system-card--andreas-vision .system-tag--pink {
+      background: #FBE5F2;
+      color: #68234D;
+    }
+
+    .system-card--andreas-vision .block-label {
+      color: #646464;
+    }
+
+    .system-card--andreas-vision .swatch-btn {
+      background: #F8F8F8;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.11);
+      color: #000000;
+    }
+
+    .system-card--andreas-vision .swatch-btn:hover {
+      background: #E0EFFD;
+      color: #0069B7;
+      box-shadow: inset 0 0 0 1px #00AAFF;
+    }
+
+    .launch-btn--av-black {
+      background: #000000;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding-inline: 1rem;
+    }
+
+    .launch-btn--av-black:hover {
+      background: #222222;
+    }
+
+    .launch-btn--av-sky {
+      background: #00AAFF;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding-inline: 1rem;
+    }
+
+    .launch-btn--av-sky:hover {
+      background: #008FD6;
+    }
+
+    .launch-btn--av-pill {
+      background: #F8F8F8;
+      color: #000000;
+      border-radius: 999px;
+      padding-inline: 1rem;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+    }
+
+    .launch-btn--av-pill:hover {
+      background: #E4E4E4;
+    }
+
+    .launch-btn--av-tint {
+      background: #E0EFFD;
+      color: #10406B;
+      border-radius: 999px;
+      padding-inline: 1rem;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 105, 183, 0.22);
+    }
+
+    .launch-btn--av-tint:hover {
+      background: #D1E2F3;
+    }
+
+    .system-card--andreas-vision .artifact-links {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .system-card--andreas-vision .artifact-link {
+      background: #F8F8F8;
+      border-color: transparent;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+      color: #000000;
+    }
+
+    .system-card--andreas-vision .artifact-link:hover {
+      background: #E0EFFD;
+      color: #0069B7;
+      box-shadow: inset 0 0 0 1px #00AAFF;
+    }
+
     /* ---------- 03 · Blueprint Card (_template) ---------- */
     .blueprint-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #F3F7FD 100%);
@@ -1066,14 +1257,14 @@
       <a href="./index.html" class="hub-repo-brand" aria-label="ShyCircuit/design-systems Registry Home">
         <span class="hub-repo-mark" aria-hidden="true">
           <span style="background:#2076FA;"></span>
-          <span style="background:#F5F5F4;"></span>
           <span style="background:#2DFFAB;"></span>
-          <span style="background:#E8BA8A;"></span>
+          <span style="background:#E3E0FF;"></span>
+          <span style="background:#00AAFF;"></span>
         </span>
         <span class="hub-repo-path">
           ShyCircuit<span class="hub-repo-slash">/</span><strong>design-systems</strong>
         </span>
-        <span class="hub-count-pill tabular-nums">03 Active · _template Ready</span>
+        <span class="hub-count-pill tabular-nums">04 Active · _template Ready</span>
       </a>
 
       <div class="hub-topbar__actions">
@@ -1107,8 +1298,8 @@
       </div>
 
       <div class="hub-filter-pills" role="group" aria-label="Filter Registry Entries">
-        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (4)</button>
-        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (3)</button>
+        <button type="button" class="hub-filter-pill is-active" data-hub-filter="all">All Entries (5)</button>
+        <button type="button" class="hub-filter-pill" data-hub-filter="system">Active Systems (4)</button>
         <button type="button" class="hub-filter-pill" data-hub-filter="blueprint">Starter Blueprint (1)</button>
       </div>
     </div>
@@ -1684,11 +1875,209 @@
     </article>
 
     <!-- ===================================================================
-         04 · Next Design System Starter Blueprint (_template)
+         04 · Andreas.vision — Cheval Tactile Editorial & /play Spatial Precision
+         =================================================================== -->
+    <article class="system-card system-card--andreas-vision" data-entry-type="system" data-search-text="04 andreas.vision andreas vision kruszakin cheval @andreaskruszakin/cheval base-ui @base-ui/react emotion container queries three.js webgl sdf shader glwall play v17 infinite spatial wall mix sort toroidal flip lightbox 17-keyframe clip-path trjn davinci italic geist variable google sans code 5-tone 22px pixel sky checkerboard dithering 0.5px retina hairlines 13-stop scrim perforated visitor pass no 128 stamp album everytake cal discover schneider dark operator 00aaff 000000 f8f8f8 ff44aa ff9900 44cc88 8800ff">
+      <div class="system-card__layout">
+
+        <!-- Left Column: 5-Tone Sky-Tinted Paper Stage + 10-Slide /play, FLIP, Pixel-Sky & Visitor Pass Filmstrip -->
+        <div class="preview-stage preview-stage--av-sky" data-filmstrip-stage>
+          <a href="./andreas-vision-precision/inspiration-dashboard.html" class="preview-stage__main" aria-label="Launch Andreas.vision 1:1 /play Infinite Spatial Wall &amp; Studio">
+            <img
+              data-stage-preview
+              src="./andreas-vision-precision/inspiration/01-play-infinite-webgl-wall-mix-mode.png"
+              alt="Andreas.vision /play Infinite 2D WebGL SDF Wall in Mix Mode with 320px rounded tiles, floating split Cheval SiteNav, Awwwards ribbon, and Mix Sky Sort dock"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="sync"
+              class="preview-stage__img"
+            >
+            <span class="preview-stage__badge" data-stage-caption>01 / 20 · /play Infinite WebGL SDF Wall (Mix Mode)</span>
+          </a>
+
+          <!-- Interactive 10-Slide (5×2) /play Wall, FLIP Lightbox, 5-Tone Pixel Sky & Visitor Pass Filmstrip -->
+          <div class="preview-filmstrip preview-filmstrip--10" role="group" aria-label="Preview Andreas.vision /play Spatial Wall, FLIP Lightbox, Pixel Sky, and Visitor Pass Retina captures">
+            <button
+              type="button"
+              class="filmstrip-thumb is-active"
+              data-preview-src="./andreas-vision-precision/inspiration/01-play-infinite-webgl-wall-mix-mode.png"
+              data-preview-caption="01 / 20 · /play Infinite WebGL SDF Wall (Mix Mode)"
+              aria-label="Preview Andreas.vision Capture 01: /play Infinite WebGL SDF Wall">
+              <img src="./andreas-vision-precision/inspiration/01-play-infinite-webgl-wall-mix-mode.png" alt="Andreas.vision Capture 01 /play Mix Wall thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/03-play-sort-mode-category-lanes.png"
+              data-preview-caption="03 / 20 · /play Sort Swimlanes &amp; Split-Quarter Sky Dock"
+              aria-label="Preview Andreas.vision Capture 03: /play Sort Mode Category Lanes">
+              <img src="./andreas-vision-precision/inspiration/03-play-sort-mode-category-lanes.png" alt="Andreas.vision Capture 03 /play Sort Lanes thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/05-play-flip-lightbox-dialog-experiment.png"
+              data-preview-caption="05 / 20 · 17-Keyframe Analytic clip-path FLIP Lightbox"
+              aria-label="Preview Andreas.vision Capture 05: 17-Keyframe FLIP Lightbox">
+              <img src="./andreas-vision-precision/inspiration/05-play-flip-lightbox-dialog-experiment.png" alt="Andreas.vision Capture 05 FLIP Lightbox thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/07-play-layout-dock-closeup-split-sky-tile.png"
+              data-preview-caption="07 / 20 · Mix | 7×7 Split-Quarter Pixel-Sky | Sort Dock"
+              data-preview-fit="contain"
+              aria-label="Preview Andreas.vision Capture 07: Split-Quarter Pixel-Sky Dock">
+              <img src="./andreas-vision-precision/inspiration/07-play-layout-dock-closeup-split-sky-tile.png" alt="Andreas.vision Capture 07 Layout Dock thumbnail" width="1120" height="420" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/11-home-hero-pixel-sky-and-davinci-display.png"
+              data-preview-caption="11 / 20 · 5-Tone 22px Pixel-Sky Hero &amp; 132px DaVinci Italic"
+              aria-label="Preview Andreas.vision Capture 11: 5-Tone Pixel-Sky Hero">
+              <img src="./andreas-vision-precision/inspiration/11-home-hero-pixel-sky-and-davinci-display.png" alt="Andreas.vision Capture 11 Pixel-Sky Hero thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/16-visitor-pass-ticket-and-ink-customizer.png"
+              data-preview-caption="16 / 20 · Perforated Visitor Pass No. 128 Over Pixel Sky"
+              aria-label="Preview Andreas.vision Capture 16: Perforated Visitor Pass No. 128">
+              <img src="./andreas-vision-precision/inspiration/16-visitor-pass-ticket-and-ink-customizer.png" alt="Andreas.vision Capture 16 Visitor Pass No. 128 thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/17-play-pink-visitor-ink-accent-theme.png"
+              data-preview-caption="17 / 20 · Pre-Paint Pink Visitor Ink (#FF44AA) on /play"
+              aria-label="Preview Andreas.vision Capture 17: Pink Visitor Ink Accent">
+              <img src="./andreas-vision-precision/inspiration/17-play-pink-visitor-ink-accent-theme.png" alt="Andreas.vision Capture 17 Pink Visitor Ink thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/12-home-work-everytake-studio-replica.png"
+              data-preview-caption="12 / 20 · Inline [Sky] Badge &amp; Everytake Studio Replica"
+              aria-label="Preview Andreas.vision Capture 12: Everytake Studio Replica">
+              <img src="./andreas-vision-precision/inspiration/12-home-work-everytake-studio-replica.png" alt="Andreas.vision Capture 12 Everytake Studio thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/14-home-taste-notes-postage-stamps.png"
+              data-preview-caption="14 / 20 · Perforated 5-Tone Postage-Stamp Taste Notes"
+              aria-label="Preview Andreas.vision Capture 14: Perforated Postage Stamps">
+              <img src="./andreas-vision-precision/inspiration/14-home-taste-notes-postage-stamps.png" alt="Andreas.vision Capture 14 Postage Stamps thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+            <button
+              type="button"
+              class="filmstrip-thumb"
+              data-preview-src="./andreas-vision-precision/inspiration/18-work-schneider-case-study-dark-vs-light.png"
+              data-preview-caption="18 / 20 · Schneider Dark Operator UI &amp; Decision Diffs"
+              aria-label="Preview Andreas.vision Capture 18: Schneider Dark Operator Case Study">
+              <img src="./andreas-vision-precision/inspiration/18-work-schneider-case-study-dark-vs-light.png" alt="Andreas.vision Capture 18 Schneider Dark UI thumbnail" width="2880" height="1800" loading="eager">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Cheval & /play Metadata, Swatches, 4 Direct Launchers & Specs -->
+        <div class="system-info">
+          <div class="system-info__top">
+            <div class="system-header-row">
+              <span class="system-index-badge system-index-badge--av">04 · Cheval &amp; /play Spatial System</span>
+              <code class="system-slug">./andreas-vision-precision/</code>
+            </div>
+
+            <h2 class="system-title">Andreas.vision — <span class="system-title__davinci">Cheval Tactile Editorial</span> &amp; /play Spatial Precision</h2>
+            <p class="system-desc">
+              A-to-Z forensic codification of <code>andreas.vision</code> &amp; <code>/play</code> (<code>Play v17</code>): <code>@andreaskruszakin/cheval</code> multi-density Light/Dark tokens (<code>334</code> vars) + <code>@base-ui/react</code>, <code>0.5px</code> Retina spread hairlines, 5-tone <code>22px</code> checkerboard-dithered pixel skies across <strong>5 pre-paint Visitor Inks</strong>, <code>132px</code> <code>TRJN DaVinci Italic</code>, <strong>Perforated Visitor Pass No. 128</strong>, and the <strong>11-subsystem <code>/play</code> WebGL SDF Wall</strong> (<code>114</code> pieces, <code>Mix/Sort</code> split-quarter dock, 13-stop scrims &amp; 17-keyframe <code>clip-path</code> FLIP Lightbox).
+            </p>
+
+            <div class="system-tags" aria-label="Andreas.vision Stack and Crispness Characteristics">
+              <span class="system-tag system-tag--cheval">@andreaskruszakin/cheval · @base-ui/react · Three.js SDF · 0.5px Retina</span>
+              <span class="system-tag system-tag--sky">5-Tone 22px Pixel Sky · 17-Step FLIP · 5 Visitor Inks</span>
+              <span class="system-tag tabular-nums">TRJN DaVinci Italic + Geist · 20 Retina Captures</span>
+            </div>
+          </div>
+
+          <!-- Click-to-Copy Palette Strip -->
+          <div class="palette-block">
+            <span class="block-label">Canonical Cheval &amp; Visitor Ink Primitives (Click to Copy HEX)</span>
+            <div class="palette-strip">
+              <button type="button" class="swatch-btn" data-copy-cmd="#00AAFF" title="Copy Default Visitor Sky Blue #00AAFF">
+                <span class="swatch-dot" style="background:#00AAFF;"></span>
+                <span>#00AAFF</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#000000" title="Copy Cheval Primary Ink --palette-b100 #000000">
+                <span class="swatch-dot" style="background:#000000;"></span>
+                <span>#000000</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#F8F8F8" title="Copy Floating Pill &amp; Dock Surface --palette-b10 #F8F8F8">
+                <span class="swatch-dot" style="background:#F8F8F8;"></span>
+                <span>#F8F8F8</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#FF44AA" title="Copy Visitor Pink Ink Accent #FF44AA">
+                <span class="swatch-dot" style="background:#FF44AA;"></span>
+                <span>#FF44AA</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#FF9900" title="Copy Visitor Orange Ink Accent #FF9900">
+                <span class="swatch-dot" style="background:#FF9900;"></span>
+                <span>#FF9900</span>
+              </button>
+              <button type="button" class="swatch-btn" data-copy-cmd="#44CC88" title="Copy Visitor Green Ink Accent #44CC88">
+                <span class="swatch-dot" style="background:#44CC88;"></span>
+                <span>#44CC88</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Direct Interactive Suite Launch Buttons -->
+          <div class="palette-block">
+            <span class="block-label">Interactive Browser Surfaces</span>
+            <div class="launch-grid">
+              <a href="./andreas-vision-precision/index.html" class="launch-btn launch-btn--av-black">
+                <span>01 · Cheval &amp; Crispness Lab</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./andreas-vision-precision/inspiration-landing.html" class="launch-btn launch-btn--av-sky">
+                <span>02 · Editorial &amp; Pixel-Sky Stage</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./andreas-vision-precision/inspiration-dashboard.html" class="launch-btn launch-btn--av-pill">
+                <span>03 · /play Spatial Wall &amp; Studio</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./andreas-vision-precision/inspiration-gallery.html" class="launch-btn launch-btn--av-tint">
+                <span>04 · Forensic &amp; Retina Archive (20)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Forensic, Spec & Cheval Preset Exports -->
+          <div class="artifact-links" aria-label="Andreas.vision Forensic, Specification, and Token Files">
+            <a href="./andreas-vision-precision/PLAY_COMPONENTS_FORENSICS.md" class="artifact-link">PLAY_COMPONENTS_FORENSICS.md</a>
+            <a href="./andreas-vision-precision/FORENSIC_ANALYSIS.md" class="artifact-link">FORENSIC_ANALYSIS.md</a>
+            <a href="./andreas-vision-precision/DESIGN.md" class="artifact-link">DESIGN.md</a>
+            <a href="./andreas-vision-precision/AI_PROMPT_KIT.md" class="artifact-link">AI_PROMPT_KIT.md</a>
+            <a href="./andreas-vision-precision/tokens/tokens.css" class="artifact-link">tokens/tokens.css</a>
+            <a href="./andreas-vision-precision/tokens/cheval-baseui-preset.json" class="artifact-link">cheval-baseui-preset.json</a>
+            <a href="./andreas-vision-precision/tokens/raw-extracted-tokens.json" class="artifact-link">raw-extracted-tokens.json</a>
+            <a href="./andreas-vision-precision/inspiration/README.md" class="artifact-link">inspiration/README.md</a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================
+         05 · Next Design System Starter Blueprint (_template)
          =================================================================== -->
     <article class="blueprint-card" data-entry-type="blueprint" data-search-text="template starter blueprint next design system scaffold onboarding checklist w3c tailwind">
       <div>
-        <span class="blueprint-badge">04 · Extensible Monorepo Blueprint</span>
+        <span class="blueprint-badge">05 · Extensible Monorepo Blueprint</span>
         <h2 class="blueprint-title">Next Design System (<code>./_template/</code>)</h2>
         <p class="blueprint-desc">
           Ready-to-clone architectural contract for adding future design systems to <code>ShyCircuit/design-systems</code>. Standardized around portable <code>DESIGN.md</code> specs, AI coding prompts, W3C &amp; Tailwind token exports, interactive offline HTML previews, and numbered source reference boards.
@@ -1724,6 +2113,7 @@
         <a href="./startive-luminous-precision/index.html">01 · Startive Suite</a>
         <a href="./agently-precision/index.html">02 · Agently Precision</a>
         <a href="./better-vault-precision/index.html">03 · Better-Vault Precision</a>
+        <a href="./andreas-vision-precision/index.html">04 · Andreas.vision</a>
         <a href="./_template/README.md">_template Guide</a>
       </div>
     </div>

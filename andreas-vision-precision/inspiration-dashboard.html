@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="light" data-density="default" data-ink="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>03 · /play Spatial Wall &amp; Studio (Play v17) — Andreas Vision Precision</title>
+  <meta name="description" content="1:1 interactive replica of https://andreas.vision/play (Play v17): Infinite 2D toroidal pan &amp; velocity-throw spatial wall, 4% viewport-center parallax, Mix / Sort 7x7 split-quarter pixel-sky dock, 17-keyframe analytic clip-path FLIP lightbox, and Cheval component sandbox.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300AAFF'/%3E%3Crect x='6' y='6' width='10' height='10' fill='%23FFFFFF'/%3E%3Crect x='16' y='6' width='10' height='10' fill='%2377CCFF'/%3E%3Crect x='6' y='16' width='10' height='10' fill='%2377CCFF'/%3E%3Crect x='16' y='16' width='10' height='10' fill='%23000000'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&amp;family=Geist:wght@300..700&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/dashboard.css">
+</head>
+<body class="play-page" data-active-view="wall">
+
+  <!-- ====================================================================
+       SHARED COMPACT SINGLE-ROW SUITE SWITCHER + VIEW A/B PILL + 5 INKS
+       ==================================================================== -->
+  <header class="suite-switcher" id="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">
+          <span>← All<span class="suite-switcher__hub-text-extra"> Systems</span></span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__links" aria-label="Andreas Vision Precision Suite">
+        <a href="./index.html" class="suite-switcher__link">01 · Cheval &amp; Crispness Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Editorial &amp; Pixel-Sky Stage</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link is-active" aria-current="page">03 · /play Spatial Wall &amp; Studio</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Retina Archive</a>
+      </nav>
+
+      <div class="suite-switcher__controls">
+        <div class="view-mode-pill" role="tablist" aria-label="Switch between 1:1 /play Wall and Interactive Sandbox">
+          <button type="button" role="tab" id="tab-view-wall" class="view-mode-btn" aria-selected="true" aria-controls="view-wall" data-view-target="wall">
+            <span>View A<span class="view-mode-btn__long"> · /play Spatial Wall (1:1)</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-view-sandbox" class="view-mode-btn" aria-selected="false" aria-controls="view-sandbox" data-view-target="sandbox">
+            <span>View B<span class="view-mode-btn__long"> · Piece Sandbox &amp; Specs</span></span>
+          </button>
+        </div>
+
+        <div class="ink-dots" role="radiogroup" aria-label="Visitor Ink Theme">
+          <button type="button" role="radio" class="ink-dot" style="--dot-color:#00AAFF" data-set-ink="blue" aria-checked="true" aria-label="Sky Blue Ink (#00AAFF)" title="Blue Ink (#00AAFF)"></button>
+          <button type="button" role="radio" class="ink-dot" style="--dot-color:#FF9900" data-set-ink="orange" aria-checked="false" aria-label="Amber Orange Ink (#FF9900)" title="Orange Ink (#FF9900)"></button>
+          <button type="button" role="radio" class="ink-dot" style="--dot-color:#FF44AA" data-set-ink="pink" aria-checked="false" aria-label="Magenta Pink Ink (#FF44AA)" title="Pink Ink (#FF44AA)"></button>
+          <button type="button" role="radio" class="ink-dot" style="--dot-color:#44CC88" data-set-ink="green" aria-checked="false" aria-label="Emerald Green Ink (#44CC88)" title="Green Ink (#44CC88)"></button>
+          <button type="button" role="radio" class="ink-dot" style="--dot-color:#8800FF" data-set-ink="purple" aria-checked="false" aria-label="Violet Purple Ink (#8800FF)" title="Purple Ink (#8800FF)"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       VIEW A — 1:1 INTERACTIVE /play (Play v17) LOCKED SPATIAL STAGE
+       ==================================================================== -->
+  <main id="view-wall" class="play-frame" role="tabpanel" aria-labelledby="tab-view-wall">
+    <div class="play-site-card" data-site-card="0">
+      <section class="play-section" id="play-section" aria-labelledby="play-live-v17" data-mode="cloud">
+        <h1 id="play-live-v17" class="sr-only">Play v17 — Infinite Spatial Wall</h1>
+
+        <!-- 02. Infinite 2D Toroidal Pan, Glide & Throw Stage -->
+        <div class="play-stage" id="play-stage" role="group" tabindex="0" aria-label="Infinite 2D /play experiment wall — drag, scroll, or use arrow keys to pan">
+          <!-- 06. Sort Mode Category Swimlane Headers -->
+          <div class="play-lanes-layer" id="play-lanes-layer" aria-hidden="true"></div>
+
+          <!-- 03. Virtual Pooled SDF-Crisp Rounded Tiles (28px radius, 0.5px 8% ink border, 4% parallax) -->
+          <div class="play-tiles-layer" id="play-tiles-layer"></div>
+
+          <!-- 04. Dual-Slot Ping-Pong 13-Stop Perceptually Eased Scrim Captions -->
+          <div class="play-hover" id="play-hover-0" aria-hidden="true">
+            <span class="play-caption" id="play-caption-0"></span>
+          </div>
+          <div class="play-hover" id="play-hover-1" aria-hidden="true">
+            <span class="play-caption" id="play-caption-1"></span>
+          </div>
+
+          <!-- 05. Keyboard Focus-Ring & Auto-Pan Accessibility Overlay -->
+          <div class="play-focus-layer" id="play-focus-layer"></div>
+        </div>
+
+        <!-- 07. Floating Bottom Mix | [42x42 7x7 Split-Quarter Pixel-Sky] | Sort Dock -->
+        <nav class="play-layout-dock" id="play-layout-dock" data-mode="cloud" aria-label="Layout">
+          <button type="button" class="play-dock-word" id="btn-mode-mix" data-layout-mode="cloud" aria-pressed="true">Mix</button>
+          <button type="button" class="play-dock-tile" id="btn-mode-tile" aria-label="Toggle between Mix cloud and Sort category lanes">
+            <span class="whole"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+            <span class="quarter q0"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+            <span class="quarter q1"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+            <span class="quarter q2"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+            <span class="quarter q3"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+          </button>
+          <button type="button" class="play-dock-word" id="btn-mode-sort" data-layout-mode="grid" aria-pressed="false">Sort</button>
+        </nav>
+
+        <!-- 08. 17-Keyframe Analytic clip-path + scale FLIP Lightbox Modal -->
+        <div class="play-lightbox" id="play-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+          <div class="play-lightbox__backdrop" id="lightbox-backdrop"></div>
+          <div class="play-lightbox__scroll-host">
+            <div class="play-lightbox__media" id="lightbox-media">
+              <div class="play-lightbox__stage" id="lightbox-stage"></div>
+            </div>
+            <div class="play-lightbox__words" id="lightbox-words">
+              <div class="play-lightbox__header-row">
+                <div class="play-lightbox__title-group">
+                  <h2 class="play-lightbox__title" id="lightbox-title">Loading</h2>
+                  <span class="play-lightbox__badge" id="lightbox-badge">Animations</span>
+                </div>
+                <button type="button" class="play-lightbox__recipe-toggle" id="lightbox-recipe-btn" aria-expanded="false" aria-controls="lightbox-recipe-panel">
+                  <span>Component Physics &amp; CSS Recipe</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+              </div>
+              <div class="play-lightbox__recipe" id="lightbox-recipe-panel" hidden>
+                <div class="play-lightbox__recipe-top">
+                  <span class="play-lightbox__recipe-meta" id="lightbox-recipe-meta">17-keyframe analytic clip-path: inset(... round 28/R px) FLIP · 520ms open / 340ms close</span>
+                  <button type="button" class="copy-pill-btn" id="lightbox-copy-btn">Copy CSS &amp; Physics</button>
+                </div>
+                <pre class="recipe-pre"><code id="lightbox-recipe-code"></code></pre>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="play-lightbox__close" id="lightbox-close" aria-label="Close experiment lightbox">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 09. Floating Split SiteNav (5-Part Cheval Galloping Horse Rig + Book a call -45deg Arrow Swap) -->
+        <div class="play-sitenav-wrap">
+          <div class="play-nav-scrim" id="play-nav-scrim"></div>
+          <header class="play-sitenav" aria-label="Andreas Vision Site Chrome">
+            <div class="play-sitenav__left">
+              <div class="play-sitenav__pill">
+                <button type="button" class="play-horse-btn" id="cheval-horse-trigger" aria-label="Gallop Cheval Horse mark">
+                  <svg class="cheval-horse" id="cheval-horse-svg" viewBox="0 0 25 21" fill="currentColor" aria-hidden="true">
+                    <!-- Torso & Back Hindquarters -->
+                    <path d="M6.4 8.2C8.7 7.6 13.8 7.6 17.5 8.5C19.4 9.0 20.4 10.5 20.1 12.8L19.4 19.2H16.8L17.2 13.8C14.4 14.3 10.5 14.3 7.8 13.6L6.4 8.2Z"/>
+                    <!-- Articulated Tail Curl (.horse-curl) -->
+                    <g class="horse-curl">
+                      <path d="M19.5 9.6C21.8 9.4 23.8 10.9 24.2 13.4C24.4 14.7 23.6 15.8 22.3 15.9C21.5 15.9 21.0 15.1 21.4 14.3C21.8 13.5 21.3 12.2 19.6 12.0Z"/>
+                    </g>
+                    <!-- Articulated Neck & Head (.horse-head) -->
+                    <g class="horse-head">
+                      <path d="M6.8 9.5L4.8 4.2L2.1 6.2L1.1 4.6L5.2 1.2C6.4 0.4 7.9 0.9 8.5 2.3L10.4 8.6Z"/>
+                    </g>
+                    <!-- Articulated Front Leg & Fetlock Hoof (.horse-leg + .horse-hoof) -->
+                    <g class="horse-leg">
+                      <circle cx="6.2" cy="12.6" r="1.5"/>
+                      <path d="M5.1 12.4H7.5L6.5 16.8H4.2L5.1 12.4Z"/>
+                      <g class="horse-hoof">
+                        <circle cx="5.2" cy="16.8" r="1.2"/>
+                        <path d="M4.2 16.8H6.4L5.6 20.1H3.3L4.2 16.8Z"/>
+                      </g>
+                    </g>
+                    <!-- Anchor Rear Support Leg -->
+                    <path d="M13.2 13.4H15.5L14.9 19.8H12.5L13.2 13.4Z"/>
+                  </svg>
+                </button>
+
+                <nav class="play-sitenav__links" aria-label="Portfolio Routes">
+                  <a href="./inspiration-landing.html" class="play-sitenav__link">Work</a>
+                  <a href="./inspiration-landing.html#about" class="play-sitenav__link">About</a>
+                  <a href="./inspiration-gallery.html" class="play-sitenav__link">Writing</a>
+                  <a href="./inspiration-dashboard.html" class="play-sitenav__link" aria-current="page">Play</a>
+                </nav>
+
+                <button type="button" class="play-sitenav__toggle" id="play-menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Toggle route drawer">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <rect x="6.5" y="3.5" width="3" height="3" rx="1"/>
+                    <rect x="6.5" y="9.5" width="3" height="3" rx="1"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Expandable Compact Route Drawer (#site-menu) with 64x64 22% Squircle Pixel-Sky Thumbs -->
+              <div id="site-menu" class="play-site-menu" role="region" aria-label="Mobile Navigation Drawer">
+                <ul class="play-site-menu__rows">
+                  <li class="play-site-menu__row">
+                    <a href="./inspiration-landing.html" class="play-site-menu__item">
+                      <span class="play-site-menu__thumb"><canvas class="pixelated" width="64" height="64" data-drawer-icon="work"></canvas></span>
+                      <span class="play-site-menu__meta">
+                        <span class="play-site-menu__title">Work</span>
+                        <span class="play-site-menu__note">Everytake, Cal.com &amp; Schneider</span>
+                      </span>
+                    </a>
+                    <hr class="play-site-menu__hr">
+                  </li>
+                  <li class="play-site-menu__row">
+                    <a href="./inspiration-landing.html#about" class="play-site-menu__item">
+                      <span class="play-site-menu__thumb"><canvas class="pixelated" width="64" height="64" data-drawer-icon="about"></canvas></span>
+                      <span class="play-site-menu__meta">
+                        <span class="play-site-menu__title">About</span>
+                        <span class="play-site-menu__note">Story, values &amp; engineering craft</span>
+                      </span>
+                    </a>
+                    <hr class="play-site-menu__hr">
+                  </li>
+                  <li class="play-site-menu__row">
+                    <a href="./inspiration-gallery.html" class="play-site-menu__item">
+                      <span class="play-site-menu__thumb"><canvas class="pixelated" width="64" height="64" data-drawer-icon="writing"></canvas></span>
+                      <span class="play-site-menu__meta">
+                        <span class="play-site-menu__title">Writing</span>
+                        <span class="play-site-menu__note">Taste notes &amp; 20 Retina boards</span>
+                      </span>
+                    </a>
+                    <hr class="play-site-menu__hr">
+                  </li>
+                  <li class="play-site-menu__row">
+                    <a href="./inspiration-dashboard.html" class="play-site-menu__item">
+                      <span class="play-site-menu__thumb"><canvas class="pixelated" width="64" height="64" data-drawer-icon="play"></canvas></span>
+                      <span class="play-site-menu__meta">
+                        <span class="play-site-menu__title">Play</span>
+                        <span class="play-site-menu__note">114 experiments on the spatial wall</span>
+                      </span>
+                    </a>
+                    <hr class="play-site-menu__hr">
+                  </li>
+                </ul>
+
+                <ul class="play-site-menu__socials" aria-label="Social Links">
+                  <li><button type="button" class="site-footer-pill" data-toast="Copied LinkedIn profile handle">in · LinkedIn</button></li>
+                  <li><button type="button" class="site-footer-pill" data-toast="Copied X (@andreaskruszakin)">𝕏 · X</button></li>
+                  <li><button type="button" class="site-footer-pill" data-toast="Copied GitHub handle">GitHub</button></li>
+                  <li><button type="button" class="site-footer-pill" data-toast="Copied Instagram handle">Instagram</button></li>
+                  <li><button type="button" class="site-footer-pill" data-toast="Copied hello@andreas.vision">Email</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 9d. Right Split CTA + -45deg Dual-Arrow Swap Relay -->
+            <button type="button" class="play-cta" id="play-book-cta" aria-label="Book a call or inspect interactive sandbox">
+              <span class="play-cta__pill">Book a call</span>
+              <span class="play-cta__pill play-cta__pill--round" aria-hidden="true">
+                <span class="arrow-swap">
+                  <svg class="arrow-swap__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 10h11M10.5 5l5 5-5 5"/>
+                  </svg>
+                  <svg class="arrow-swap__icon arrow-swap__icon--trail" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 10h11M10.5 5l5 5-5 5"/>
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </header>
+        </div>
+
+        <!-- 10. 22px-Grid-Snapped Awwwards Site of the Day Ribbon -->
+        <a href="#sotd" class="play-sotd-ribbon" id="play-sotd-ribbon" aria-label="Awwwards Site of the Day — 22px pixel-grid snapped ribbon">
+          <span class="play-sotd-ribbon__w">W.</span>
+          <span class="play-sotd-ribbon__label">Site of the Day</span>
+        </a>
+
+        <!-- 11. Bottom-Left StudioCubePass Perforated Visitor Pass Dock Trigger -->
+        <button type="button" class="play-pass-dock" id="open-pass-dock" aria-label="Open Visitor Pass No. 128 Customizer">
+          <span class="play-pass-dock__cube">
+            <canvas id="dock-mini-pass-sky" class="pixelated" width="40" height="40"></canvas>
+          </span>
+          <span class="play-pass-dock__slot" aria-hidden="true"></span>
+          <span class="play-pass-dock__tooltip">Visitor pass · No. 128</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       GLOBAL PERFORATED VISITOR PASS NO. 128 MODAL (3D Flip + 5-Tone Sky)
+       ==================================================================== -->
+  <div class="pass-modal" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading" hidden>
+    <canvas class="pass-modal__sky pixelated" id="pass-backdrop-sky"></canvas>
+    <button type="button" class="pass-modal__close" id="close-pass-modal" aria-label="Close Visitor Pass">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M5 5l10 10M15 5L5 15"/>
+      </svg>
+    </button>
+
+    <div class="pass-modal__dialog">
+      <div class="pass-ticket-scene">
+        <div class="pass-ticket-flipper" id="modal-pass-flipper">
+          <!-- Front Face -->
+          <div class="perforated-ticket-face">
+            <div>
+              <div class="pass-ticket__head">
+                <span>Visitor pass</span>
+                <span class="tabular-nums">No. 128</span>
+              </div>
+              <div class="pass-ticket__sky-box">
+                <canvas id="modal-pass-sky" class="pixelated" width="256" height="256"></canvas>
+              </div>
+              <p class="pass-ticket__holder" id="modal-pass-name-out">Andreas Visitor</p>
+              <p class="pass-ticket__role" id="modal-pass-role-out">Designer</p>
+              <p class="pass-ticket__note">The 128th person to pick up a pass here.</p>
+            </div>
+            <div>
+              <div class="pass-ticket__tear"></div>
+              <div class="pass-ticket__facts tabular-nums">
+                <span class="pass-ticket__fact-label">First visit</span>
+                <span class="pass-ticket__fact-val">20 December 2026</span>
+                <span class="pass-ticket__fact-label">Visits</span>
+                <span class="pass-ticket__fact-val">4</span>
+                <span class="pass-ticket__fact-label">Pass ID</span>
+                <span class="pass-ticket__fact-val">
+                  <canvas id="modal-pass-barcode" class="pass-barcode-canvas" width="48" height="6"></canvas>
+                  <span id="modal-pass-code-out">D2PK-ZTAU</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Face: 42-Slot Taste Notes Stamp Album -->
+          <div class="perforated-ticket-face perforated-ticket-face--back">
+            <div>
+              <div class="pass-ticket__head">
+                <span>Taste Notes Album</span>
+                <span class="tabular-nums">4 / 42 Earned</span>
+              </div>
+              <div class="stamp-album-grid" id="modal-stamp-grid"></div>
+            </div>
+            <div>
+              <div class="pass-ticket__tear"></div>
+              <p class="pass-ticket__note">Flip back to customize your personal 16×16 pixel sky and site-wide Visitor Ink.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pass Customizer Form -->
+      <div class="pass-customizer-card">
+        <h2 class="pass-customizer-card__title" id="pass-modal-heading">Your visitor pass</h2>
+        <p class="pass-customizer-card__sub">Perforated <code>radial-gradient</code> mask + alpha-following <code>drop-shadow</code>. Ink changes repaint <code>/play</code> live.</p>
+
+        <div class="cheval-field">
+          <label class="cheval-label" for="modal-pass-name-in">Holder name</label>
+          <input class="cheval-input" id="modal-pass-name-in" type="text" maxlength="28" value="Andreas Visitor">
+        </div>
+
+        <div class="cheval-field">
+          <span class="cheval-label">Here as</span>
+          <div class="role-chips" id="modal-role-chips">
+            <button type="button" class="role-chip" data-role="Designer" aria-pressed="true">Designer</button>
+            <button type="button" class="role-chip" data-role="Design Engineer" aria-pressed="false">Design Engineer</button>
+            <button type="button" class="role-chip" data-role="Founder" aria-pressed="false">Founder</button>
+            <button type="button" class="role-chip" data-role="Curious Friend" aria-pressed="false">Curious Friend</button>
+          </div>
+        </div>
+
+        <div class="cheval-field">
+          <span class="cheval-label">Site-wide Visitor Ink (<code>html[data-ink]</code>)</span>
+          <div class="ink-dots" style="padding:6px 10px; gap:10px;">
+            <button type="button" class="ink-dot" style="--dot-color:#00AAFF; width:20px; height:20px;" data-set-ink="blue" aria-checked="true" aria-label="Blue Ink"></button>
+            <button type="button" class="ink-dot" style="--dot-color:#FF9900; width:20px; height:20px;" data-set-ink="orange" aria-checked="false" aria-label="Orange Ink"></button>
+            <button type="button" class="ink-dot" style="--dot-color:#FF44AA; width:20px; height:20px;" data-set-ink="pink" aria-checked="false" aria-label="Pink Ink"></button>
+            <button type="button" class="ink-dot" style="--dot-color:#44CC88; width:20px; height:20px;" data-set-ink="green" aria-checked="false" aria-label="Green Ink"></button>
+            <button type="button" class="ink-dot" style="--dot-color:#8800FF; width:20px; height:20px;" data-set-ink="purple" aria-checked="false" aria-label="Purple Ink"></button>
+          </div>
+        </div>
+
+        <div class="pass-actions-row">
+          <button type="button" class="cheval-btn" id="btn-modal-reseed">↻ New sky</button>
+          <button type="button" class="cheval-btn cheval-btn--dark" id="btn-modal-flip">Flip 180° ⇄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       VIEW B — /play INTERACTIVE PIECE SANDBOX & CHEVAL STUDIO WORKBENCH
+       ==================================================================== -->
+  <section id="view-sandbox" class="sandbox-workbench" role="tabpanel" aria-labelledby="tab-view-sandbox" hidden>
+    <div class="sandbox-hero">
+      <div class="sandbox-hero__inner">
+        <div>
+          <span class="sandbox-eyebrow">
+            <span class="sandbox-eyebrow__dot"></span>
+            <span>Play v17 · Standalone Interactive Piece Workbench &amp; Cheval Studio</span>
+          </span>
+          <h2 class="sandbox-title">Interactive /play Sandbox</h2>
+          <p class="sandbox-lead">Manipulate, stress-test, and copy production-ready code for 6 signature interactive pieces &amp; Cheval multi-density primitives dissected from <code>https://andreas.vision/play</code>.</p>
+        </div>
+        <div class="sandbox-hero__stats">
+          <div class="sandbox-stat-pill">
+            <strong>114</strong>
+            <span>Curated /play pieces</span>
+          </div>
+          <div class="sandbox-stat-pill">
+            <strong>17 steps</strong>
+            <span>Analytic clip-path FLIP</span>
+          </div>
+          <div class="sandbox-stat-pill">
+            <strong>0.5px</strong>
+            <span>Retina 8% ink hairlines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sandbox-container">
+      <div class="sandbox-bento">
+
+        <!-- 01. €4.9k - €9.8k Money / Carbon Calculator -->
+        <article class="sb-card">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">01 · Interface Piece (#10)</span>
+              <h3 class="sb-card__title">Portfolio Savings · Money / Carbon Slider</h3>
+              <p class="sb-card__desc">Segmented pill toggle, rolling <code>tabular-nums</code> range readout, and reactive isometric wireframe building.</p>
+            </div>
+          </div>
+
+          <div class="sb-stage">
+            <div class="calc-widget" id="sb-calc-widget">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="art-savings__pill-tag">Your portfolio</span>
+                  <div class="art-savings__seg" role="group" aria-label="Metric Mode">
+                    <button type="button" class="is-on" data-calc-unit="money">Money</button>
+                    <button type="button" data-calc-unit="carbon">Carbon</button>
+                  </div>
+                </div>
+                <div class="calc-widget__value" id="sb-calc-display">€4.9k – €9.8k</div>
+                <div style="font-size:12px; color:#646464;" id="sb-calc-sub">Annual savings · Midpoint €7.3k (30% efficiency)</div>
+                <input type="range" class="calc-range" id="sb-calc-slider" min="15" max="60" value="30" aria-label="Portfolio efficiency savings percentage">
+                <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#646464;" class="tabular-nums">
+                  <span id="sb-calc-low">€4.9k Low</span>
+                  <span id="sb-calc-mid" style="color:#4C1D95; font-weight:600;">€7.3k Midpoint</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg id="sb-calc-iso" width="136" height="136" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <polygon points="60,14 104,36 60,58 16,36" fill="#F4F1FF" stroke="#CFC5F7" stroke-width="1"/>
+                  <polygon points="16,36 60,58 60,104 16,82" fill="#FAF9FE" stroke="#DCD5FA" stroke-width="1"/>
+                  <polygon points="104,36 60,58 60,104 104,82" fill="#EFEAFE" stroke="#C5B8F6" stroke-width="1"/>
+                  <polygon id="iso-floor-1" points="60,44 96,62 60,80 24,62" fill="#7C5CFF" fill-opacity="0.22" stroke="#7C5CFF" stroke-width="1"/>
+                  <polygon id="iso-floor-2" points="60,29 96,47 60,65 24,47" fill="#7C5CFF" fill-opacity="0.34" stroke="#7C5CFF" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">tabular-nums</span>
+                <span class="sb-tag">0.5px 8% hairline</span>
+                <span class="sb-tag">#7C5CFF accent</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-1">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-1" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-1">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-1"><code>.savings-card {
+  border-radius: 28px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 8px 24px -6px rgba(0,0,0,0.05);
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. "What's your dog like?" Spring Personality Slider -->
+        <article class="sb-card">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">02 · Interface Piece (#2)</span>
+              <h3 class="sb-card__title">“What’s your dog like?” Spring Quiz Card</h3>
+              <p class="sb-card__desc">Continuous ear-angle, pupil-focus, and tail-wag posture interpolation across <code>SHY — NORMAL — HIGH ENERGY</code>.</p>
+            </div>
+          </div>
+
+          <div class="sb-stage sb-stage--mint">
+            <div class="dog-sandbox">
+              <div class="art-dog__steps"><i></i><i></i><i></i><i></i></div>
+              <h4 style="margin:0; font-size:22px; font-weight:650; letter-spacing:-0.02em;">What’s your dog like?</h4>
+              <svg id="sb-dog-svg" width="126" height="108" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                <!-- Tail -->
+                <path id="sb-dog-tail" d="M78 72 Q96 62 94 48" stroke="#E9D5FF" stroke-width="7" stroke-linecap="round"/>
+                <path id="sb-dog-tail-line" d="M78 72 Q96 62 94 48" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <!-- Body -->
+                <path d="M46 52 C44 68 44 84 48 88 L76 88 C80 80 78 62 72 52 Z" fill="#F3E8FF" stroke="#0A0A0A" stroke-width="2.2"/>
+                <!-- Star chest badge -->
+                <polygon id="sb-dog-star" points="60,60 62.5,65 68,65.6 64,69.4 65,74.8 60,72 55,74.8 56,69.4 52,65.6 57.5,65" fill="#FACC15" stroke="#0A0A0A" stroke-width="1.4"/>
+                <!-- Head & Snout -->
+                <path d="M45 28 C34 28 28 35 29 41 C30 46 38 47 46 47 L52 53 L70 51 C74 42 72 26 59 24 C52 23 48 26 45 28 Z" fill="#F3E8FF" stroke="#0A0A0A" stroke-width="2.2"/>
+                <circle cx="31" cy="37" r="3.2" fill="#0A0A0A"/>
+                <!-- Ears -->
+                <ellipse id="sb-dog-ear" cx="67" cy="40" rx="6.5" ry="13" transform="rotate(-8 67 40)" fill="#9333EA" stroke="#0A0A0A" stroke-width="2.2"/>
+                <!-- Eyes -->
+                <ellipse cx="48" cy="31" rx="4" ry="5.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
+                <ellipse cx="56" cy="31" rx="4" ry="5.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
+                <circle id="sb-dog-pupil-l" cx="47.5" cy="31.5" r="2" fill="#0A0A0A"/>
+                <circle id="sb-dog-pupil-r" cx="55.5" cy="31.5" r="2" fill="#0A0A0A"/>
+              </svg>
+              <input type="range" class="dog-range" id="sb-dog-slider" min="0" max="100" value="50" aria-label="Dog energy level">
+              <div style="width:100%; max-width:360px; display:flex; justify-content:space-between; font-size:10.5px; font-weight:600; letter-spacing:0.04em;">
+                <span>SHY</span>
+                <span id="sb-dog-readout">NORMAL (50%)</span>
+                <span>HIGH ENERGY</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">#47E891 surface</span>
+                <span class="sb-tag">stiffness: 500, damping: 30</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-2">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-2" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-2">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-2"><code>// Ear &amp; tail spring response mapped from [0..100] slider
+const earAngle = -24 + (energy / 100) * 44; // -24deg shy -> +20deg zoomies
+earEl.setAttribute("transform", `rotate(${earAngle.toFixed(1)} 67 40)`);</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. Gridd Derivative Matrix with [Take over] Agent Mode -->
+        <article class="sb-card">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">03 · Animations Piece (#1)</span>
+              <h3 class="sb-card__title">Gridd · Derivative Matrix &amp; [Take over] Agent</h3>
+              <p class="sb-card__desc">Autonomous solver pulses geometric derivative blocks until you click <strong>Take over</strong> to paint cells directly.</p>
+            </div>
+          </div>
+
+          <div class="sb-stage sb-stage--dark">
+            <div class="gridd-sandbox">
+              <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#A3A3A3;">
+                <span><strong style="color:#FFF;">Gridd</strong> · Calculus I / Derivatives</span>
+                <span id="sb-gridd-status" class="tabular-nums">Agent solving…</span>
+              </div>
+              <div class="gridd-board" id="sb-gridd-board" role="grid" aria-label="Interactive 8x8 Derivative Matrix"></div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="art-gridd__chip" id="sb-gridd-takeover" style="font-size:12px; padding:6px 12px;">✎ Take over</button>
+                <button type="button" class="art-gridd__chip" id="sb-gridd-step" style="font-size:12px; padding:6px 12px;">↻ Permute d/dx</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">#141414 canvas</span>
+                <span class="sb-tag">Bauhaus glyph tiles</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-3">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-3" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-3">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-3"><code>.gridd-matrix {
+  background-color: #141414;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 0.5px, transparent 0.5px);
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04. Mix / Sort Split-Quarter 7x7 Pixel-Sky Dock Lab -->
+        <article class="sb-card">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">04 · /play Chrome Subsystem (#07)</span>
+              <h3 class="sb-card__title">Mix / Sort Split-Quarter 7×7 Pixel-Sky Dock</h3>
+              <p class="sb-card__desc">Test the <code>320ms cubic-bezier(0.34, 1.36, 0.64, 1)</code> 36% overshoot spring in real time or <code>0.25×</code> slow motion.</p>
+            </div>
+          </div>
+
+          <div class="sb-stage" style="align-items:center; gap:18px;">
+            <nav class="play-layout-dock" id="sb-dock-demo" data-mode="cloud" aria-label="Sandbox Layout Switcher" style="position:relative; left:auto; bottom:auto; transform:none;">
+              <button type="button" class="play-dock-word" data-sb-dock="cloud" aria-pressed="true">Mix</button>
+              <button type="button" class="play-dock-tile" data-sb-dock="toggle" aria-label="Toggle Split Quarter Tile">
+                <span class="whole"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+                <span class="quarter q0"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+                <span class="quarter q1"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+                <span class="quarter q2"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+                <span class="quarter q3"><img class="dock-sky-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></span>
+              </button>
+              <button type="button" class="play-dock-word" data-sb-dock="grid" aria-pressed="false">Sort</button>
+            </nav>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="role-chip" id="sb-dock-slowmo" aria-pressed="false">0.25× Slow-Mo (1280ms)</button>
+              <button type="button" class="role-chip" id="sb-dock-reseed">↻ Reseed 7×7 Sky</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">198×54px #F8F8F8</span>
+                <span class="sb-tag">scale(0.8) quadrants</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-4">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-4" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-4">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-4"><code>.dock-tile .quarter {
+  width: 21px; height: 21px;
+  transition: transform 320ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+[data-mode="grid"] .dock-tile .quarter { transform: scale(0.8); }</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05. Perforated Visitor Pass Customizer (3D rotateY Flip) -->
+        <article class="sb-card sb-card--wide">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">05 · Site-Wide Pass Engine (#11)</span>
+              <h3 class="sb-card__title">Perforated Visitor Pass No. 128 · Customizer &amp; 3D Stamp Book</h3>
+              <p class="sb-card__desc">Punched <code>3.5px</code> radial teeth on a <code>12px</code> pitch wrapped in alpha-following <code>filter: drop-shadow()</code>, paired with live 5-tone pixel-sky generation &amp; <code>rotateY(180deg)</code> flip.</p>
+            </div>
+            <button type="button" class="cheval-btn cheval-btn--dark" style="flex:0 0 auto;" id="sb-open-full-pass">Open Fullscreen Pixel-Sky Modal ↗</button>
+          </div>
+
+          <div class="sb-stage" style="padding:28px;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap;">
+              <div class="pass-ticket-scene" style="width:300px;">
+                <div class="pass-ticket-flipper" id="sb-pass-flipper" style="height:508px;">
+                  <div class="perforated-ticket-face">
+                    <div>
+                      <div class="pass-ticket__head"><span>Visitor pass</span><span class="tabular-nums">No. 128</span></div>
+                      <div class="pass-ticket__sky-box"><canvas id="sb-pass-sky" class="pixelated" width="256" height="256"></canvas></div>
+                      <p class="pass-ticket__holder" id="sb-pass-name-out">Andreas Visitor</p>
+                      <p class="pass-ticket__role" id="sb-pass-role-out">Designer</p>
+                    </div>
+                    <div>
+                      <div class="pass-ticket__tear"></div>
+                      <div class="pass-ticket__facts tabular-nums">
+                        <span class="pass-ticket__fact-label">Pass ID</span>
+                        <span class="pass-ticket__fact-val">
+                          <canvas id="sb-pass-barcode" class="pass-barcode-canvas" width="48" height="6"></canvas>
+                          <span id="sb-pass-code-out">D2PK-ZTAU</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="perforated-ticket-face perforated-ticket-face--back">
+                    <div>
+                      <div class="pass-ticket__head"><span>Taste Notes Stamp Book</span><span>#12–#15</span></div>
+                      <div class="stamp-album-grid" id="sb-stamp-grid"></div>
+                    </div>
+                    <div>
+                      <div class="pass-ticket__tear"></div>
+                      <p class="pass-ticket__note">Click any slot above to stamp or unstamp an essay badge.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="width:340px; max-width:100%;">
+                <div class="cheval-field">
+                  <label class="cheval-label" for="sb-pass-name-in">Pass holder</label>
+                  <input class="cheval-input" id="sb-pass-name-in" type="text" maxlength="28" value="Andreas Visitor">
+                </div>
+                <div class="cheval-field">
+                  <span class="cheval-label">Role chip</span>
+                  <div class="role-chips" id="sb-role-chips">
+                    <button type="button" class="role-chip" data-role="Designer" aria-pressed="true">Designer</button>
+                    <button type="button" class="role-chip" data-role="Design Engineer" aria-pressed="false">Design Engineer</button>
+                    <button type="button" class="role-chip" data-role="Founder" aria-pressed="false">Founder</button>
+                  </div>
+                </div>
+                <div class="pass-actions-row">
+                  <button type="button" class="cheval-btn" id="sb-pass-reseed">↻ New 16×16 Sky</button>
+                  <button type="button" class="cheval-btn cheval-btn--dark" id="sb-pass-flip">3D Flip Pass ⇄</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">radial-gradient 12px pitch</span>
+                <span class="sb-tag">drop-shadow(0 0 0.5px 28%)</span>
+                <span class="sb-tag">rotateY(180deg)</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-5">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-5" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-5">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-5"><code>.perforated-ticket-scene {
+  filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.28)) drop-shadow(0 16px 28px rgba(0,0,0,0.14));
+}
+.perforated-ticket {
+  mask-image:
+    radial-gradient(circle at 6px 0, transparent 3.5px, #000 4px),
+    radial-gradient(circle at 6px 100%, transparent 3.5px, #000 4px);
+  mask-size: 12px 51%;
+  mask-repeat: repeat-x;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06. Cheval [data-density="studio"] Dark / Light Property Inspector -->
+        <article class="sb-card sb-card--wide">
+          <div class="sb-card__head">
+            <div>
+              <span class="sb-card__num">06 · @andreaskruszakin/cheval Studio Density</span>
+              <h3 class="sb-card__title">Cheval <code>[data-density="studio"]</code> Light &amp; Dark Property Inspector</h3>
+              <p class="sb-card__desc">Switch between Light (<strong>Everytake Studio</strong>) and Dark (<strong>Schneider Electric EMS Operator</strong>) token parity while scrubbing live tile physics.</p>
+            </div>
+          </div>
+
+          <div class="studio-inspector" id="sb-studio-inspector" data-density="studio" data-appearance="dark">
+            <div class="studio-bar">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <strong>Cheval Inspector</strong>
+                <span class="sb-tag" style="background:rgba(128,128,128,0.16); color:inherit;">data-density="studio"</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="role-chip" data-studio-theme="light" aria-pressed="false">☀ Everytake Light</button>
+                <button type="button" class="role-chip" data-studio-theme="dark" aria-pressed="true">☾ Schneider Operator Dark</button>
+              </div>
+            </div>
+
+            <div class="studio-grid">
+              <div>
+                <div class="studio-prop-row">
+                  <span>Corner Radius</span>
+                  <input type="range" id="st-radius-in" min="0" max="44" value="28" aria-label="Corner radius">
+                  <span class="tabular-nums" id="st-radius-val">28px</span>
+                </div>
+                <div class="studio-prop-row">
+                  <span>Hairline Alpha</span>
+                  <input type="range" id="st-alpha-in" min="4" max="30" value="10" aria-label="Hairline alpha">
+                  <span class="tabular-nums" id="st-alpha-val">10%</span>
+                </div>
+                <div class="studio-prop-row">
+                  <span>Parallax Depth</span>
+                  <input type="range" id="st-parallax-in" min="0" max="12" value="4" aria-label="Parallax depth">
+                  <span class="tabular-nums" id="st-parallax-val">4.0%</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;" class="tabular-nums">
+                  <div style="padding:10px; border-radius:10px; background:var(--st-card); box-shadow:inset 0 0 0 0.5px var(--st-edge);">
+                    <div style="font-size:10.5px; color:var(--st-muted);">UTILITY FEED</div>
+                    <div style="font-size:15px; font-weight:600; color:#44CC88;">205.90 MW</div>
+                  </div>
+                  <div style="padding:10px; border-radius:10px; background:var(--st-card); box-shadow:inset 0 0 0 0.5px var(--st-edge);">
+                    <div style="font-size:10.5px; color:var(--st-muted);">SOLAR ARRAY</div>
+                    <div style="font-size:15px; font-weight:600;">95.23 MW</div>
+                  </div>
+                  <div style="padding:10px; border-radius:10px; background:var(--st-card); box-shadow:inset 0 0 0 0.5px var(--st-edge);">
+                    <div style="font-size:10.5px; color:var(--st-muted);">H₂ OUTPUT</div>
+                    <div style="font-size:15px; font-weight:600;">2,000 kg/h</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-preview-well" id="st-preview-well">
+                <div id="st-preview-box" style="width:144px; height:144px; border-radius:28px; background:linear-gradient(135deg, var(--palette-blue) 0%, var(--palette-blue-light) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22); display:grid; place-items:center; color:#FFF; font-weight:600; transition:transform 80ms ease-out;">
+                  <span class="tabular-nums" id="st-preview-label">r = 28px</span>
+                </div>
+                <span style="font-size:11.5px; color:var(--st-muted);">Move pointer over well to test live window parallax</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sb-card__foot">
+              <div class="sb-spec-tags">
+                <span class="sb-tag">334 Light/Dark tokens</span>
+                <span class="sb-tag">--control-md: 32px</span>
+                <span class="sb-tag">@base-ui/react headless</span>
+              </div>
+              <button type="button" class="play-lightbox__recipe-toggle" data-toggle-code="code-sb-6">Code Recipe ▾</button>
+            </div>
+            <div class="sb-code-drawer" id="code-sb-6" hidden>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="copy-pill-btn" data-copy-target="pre-sb-6">Copy Snippet</button>
+              </div>
+              <pre class="recipe-pre" id="pre-sb-6"><code>[data-appearance="dark"][data-density="studio"] {
+  --palette-b0: #000000;
+  --palette-b10: #101010;
+  --surface-card: #191919;
+  --shadow-edge: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 12%, transparent);
+}</code></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Concise 11-Subsystem /play Engineering Reference Matrix -->
+      <div class="forensic-table-wrap">
+        <table class="forensic-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>/play (Play v17) Subsystem</th>
+              <th>Measured Geometry</th>
+              <th>Physics, Shader &amp; Easing Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tabular-nums">01</td>
+              <td><strong>Locked Spatial Viewport</strong></td>
+              <td><code>100svh</code> (min <code>560px</code>)</td>
+              <td><code>container: frame / inline-size; overflow: hidden</code> — zero page scroll</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">02</td>
+              <td><strong>Toroidal Pan &amp; Throw Stage</strong></td>
+              <td><code>320px</code> tile / <code>52px</code> gap (<code>168px</code> mob)</td>
+              <td><code>0.12</code> frame lerp · <code>900ms</code> cubic-out throw · <code>0.8×</code> wheel · <code>±120px</code> arrows</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">03</td>
+              <td><strong>SDF Rounded Tile &amp; Parallax</strong></td>
+              <td><code>28px</code> radius · <code>1.08×</code> overscan</td>
+              <td><code>0.5px</code> <code>8%</code> ink inner border + <code>±4%</code> (<code>±12.8px</code>) viewport-center parallax</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">04</td>
+              <td><strong>Dual-Slot Ping-Pong Caption</strong></td>
+              <td><code>padding-top: 42%</code> · <code>16px/500</code></td>
+              <td>13-stop perceptually eased <code>color-mix</code> black scrim (zero Mach banding)</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">05</td>
+              <td><strong>Keyboard Focus &amp; Auto-Pan</strong></td>
+              <td><code>3px solid #000</code> (<code>4px</code> offset)</td>
+              <td>Auto-pans camera when focused piece enters <code>24px</code> X / <code>96px</code> Y safe margins</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">06</td>
+              <td><strong>Sort Category Swimlanes</strong></td>
+              <td><code>56px</code> band · <code>88px</code> left gutter</td>
+              <td><code>Animations (23)</code> · <code>Interface (30)</code> · <code>Branding (18)</code> · <code>Photos (36)</code> · <code>Thank you (7)</code></td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">07</td>
+              <td><strong>Mix / Sort Split-Quarter Dock</strong></td>
+              <td><code>198×54px</code> <code>#F8F8F8</code> · <code>42×42</code> sky</td>
+              <td><code>4</code> quadrants shrink to <code>scale(0.8)</code> via <code>320ms cubic-bezier(0.34, 1.36, 0.64, 1)</code></td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">08</td>
+              <td><strong>17-Step Analytic FLIP Lightbox</strong></td>
+              <td><code>max 1040px</code> · <code>48×48</code> <code>×</code> close</td>
+              <td><code>clip-path: inset(... round 28/R px)</code> · <code>520ms</code> open / <code>340ms</code> interruptible close</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">09</td>
+              <td><strong>Floating Split SiteNav</strong></td>
+              <td><code>48px</code> <code>#F8F8F8</code> &amp; <code>#000</code> pills</td>
+              <td>5-part Cheval Horse gallop (<code>1500ms</code>) + <code>-45°</code> dual-arrow relay (<code>600ms</code>)</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">10</td>
+              <td><strong>22px-Snapped SOTD Ribbon</strong></td>
+              <td><code>54×176px</code> (<code>2×8</code> sky cells)</td>
+              <td><code>top: round(down, 50% - 88px, 22px)</code> locked to integer pixel-sky boundaries</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums">11</td>
+              <td><strong>StudioCubePass &amp; Ticket</strong></td>
+              <td><code>48×48px</code> dock · <code>360×584px</code> pass</td>
+              <td><code>radial-gradient</code> <code>3.5px</code> holes + <code>drop-shadow</code> rim + <code>rotateY(180deg)</code> stamp album</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Toast -->
+  <div class="cheval-toast" id="cheval-toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/dashboard.js" defer></script>
+</body>
+</html>

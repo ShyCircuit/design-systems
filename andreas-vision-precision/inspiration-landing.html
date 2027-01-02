@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="light" data-ink="blue" data-selection-ink="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andreas Kruszakin — Designer who ships with vision | Editorial &amp; Pixel-Sky Stage</title>
+  <meta name="description" content="Andreas.vision Editorial Portfolio, 5-Tone 22px Checkerboard-Dithered Pixel-Sky Hero, Cheval Multi-Density Work Replicas (Everytake Studio, Cal Discover Spatial Globe, Schneider Electric Dark Operator Console), Taste Notes Stamps, and Perforated Visitor Pass No. 128.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300AAFF'/%3E%3Crect x='4' y='4' width='12' height='12' fill='%2377CCFF'/%3E%3Crect x='16' y='16' width='12' height='12' fill='%23FFFFFF'/%3E%3Cpath d='M8 11h5l2-3v3l2-3v3c2 1 3 3.5 3.2 6.5H24c1.8 0 3 1.4 3 3.2 0 1.4-.7 2.5-1.8 3.1-.1-1.9-1-3.1-2.4-3.1-1.3 0-2.1.9-2.2 2.6h-3.8l.8-2.4h-3.5l-1.1 2.4H8.5l2.6-6.3H8V11Z' fill='%23000000'/%3E%3Ccircle cx='12.2' cy='13.2' r='1' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('pass:pass');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && /^(blue|orange|pink|green|purple)$/.test(parsed.ink)) {
+            document.documentElement.dataset.ink = parsed.ink;
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&family=Geist:wght@300..700&family=Instrument+Serif:ital@1&family=Inter:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/landing.css">
+</head>
+<body class="av-landing-body">
+
+  <!-- =======================================================================
+       SHARED SINGLE-ROW DESKTOP SUITE SWITCHER + 5 VISITOR INK DOTS
+       ======================================================================= -->
+  <nav class="suite-switcher" id="suite-switcher" aria-label="Andreas.vision Design System Suite Switcher">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link">← All Systems</a>
+        <div class="suite-switcher__links" role="list">
+          <a href="./index.html" class="suite-switcher__link" role="listitem">01 · Cheval &amp; Crispness Lab</a>
+          <a href="./inspiration-landing.html" class="suite-switcher__link is-active" aria-current="page" role="listitem">02 · Editorial &amp; Pixel-Sky Stage</a>
+          <a href="./inspiration-dashboard.html" class="suite-switcher__link" role="listitem">03 · /play Spatial Wall &amp; Studio</a>
+          <a href="./inspiration-gallery.html" class="suite-switcher__link" role="listitem">04 · Forensic &amp; Retina Archive</a>
+        </div>
+      </div>
+
+      <div class="suite-switcher__inks" role="group" aria-label="Visitor Pass Ink Theme">
+        <span class="suite-switcher__ink-label">Ink</span>
+        <button type="button" class="av-ink-dot is-active" data-ink-select="blue" aria-label="Blue Visitor Ink (#00AAFF)" aria-pressed="true" title="Blue Ink (#00AAFF)">
+          <span class="av-ink-dot__swatch" style="--dot-color:#00AAFF"></span>
+        </button>
+        <button type="button" class="av-ink-dot" data-ink-select="orange" aria-label="Orange Visitor Ink (#FF9900)" aria-pressed="false" title="Orange Ink (#FF9900)">
+          <span class="av-ink-dot__swatch" style="--dot-color:#FF9900"></span>
+        </button>
+        <button type="button" class="av-ink-dot" data-ink-select="pink" aria-label="Pink Visitor Ink (#FF44AA)" aria-pressed="false" title="Pink Ink (#FF44AA)">
+          <span class="av-ink-dot__swatch" style="--dot-color:#FF44AA"></span>
+        </button>
+        <button type="button" class="av-ink-dot" data-ink-select="green" aria-label="Green Visitor Ink (#44CC88)" aria-pressed="false" title="Green Ink (#44CC88)">
+          <span class="av-ink-dot__swatch" style="--dot-color:#44CC88"></span>
+        </button>
+        <button type="button" class="av-ink-dot" data-ink-select="purple" aria-label="Purple Visitor Ink (#8800FF)" aria-pressed="false" title="Purple Ink (#8800FF)">
+          <span class="av-ink-dot__swatch" style="--dot-color:#8800FF"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Felt-Tip Absorbent Paper Highlighter Overlay Layer -->
+  <div class="av-highlighter-overlay" id="highlighter-overlay" data-highlighters-overlay="true" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       CONTAINER-QUERY FRAME & PAPER-CARD STAGE ([data-stage="true"])
+       ======================================================================= -->
+  <div class="av-frame" id="av-frame">
+
+    <!-- Floating Split SiteNav (Left #F8F8F8 Cheval Rig Pill + Mobile 4-Route Sky Drawer + Right #000 Dual-Arrow CTA) -->
+    <div class="av-sitenav-wrap" id="sitenav-wrap">
+      <div class="av-sitenav-scrim" id="sitenav-scrim" aria-hidden="true"></div>
+
+      <header class="av-sitenav" id="sitenav">
+        <div class="av-sitenav__left">
+          <div class="av-sitenav__pill">
+            <a href="#hero-stage" class="av-horse-link" id="cheval-horse-trigger" aria-label="Andreas Kruszakin home — Click to gallop Cheval rig">
+              <!-- 5-Part Articulated Galloping Cheval Horse SVG Rig -->
+              <svg class="cheval-horse is-galloping" viewBox="0 0 25 21" width="26" height="22" fill="none" aria-hidden="true">
+                <!-- Part 1: Torso / Arching Neck & Back -->
+                <g class="cheval-horse__body">
+                  <path d="M6.4 8.8L11.6 4.2C13.1 5.6 14.1 8.1 14.5 11.1L19.8 11.4C20.5 11.5 21.1 12.1 21.1 13.0L19.6 15.8H11.2L8.9 14.8L4.3 14.8L6.4 8.8Z" fill="currentColor"/>
+                  <path d="M12.2 14.8L14.4 15.2L13.1 19.8H10.7L11.8 16.5L9.8 16.5L12.2 14.8Z" fill="currentColor"/>
+                </g>
+                <!-- Part 2: Muzzle, Twin Ears & Negative-Space Eye (Pivot 7.2px 6px) -->
+                <g class="cheval-horse__head">
+                  <path d="M2.2 4.2H8.4L10.7 1.4V4.1L12.7 1.4V4.5C13.2 5.6 13.4 7.0 13.2 8.6H2.2V4.2Z" fill="currentColor"/>
+                  <circle cx="7.3" cy="5.6" r="0.95" fill="var(--palette-b10)"/>
+                </g>
+                <!-- Part 3: Upper Foreleg & Shoulder Pivot (Pivot 4.6px 14.6px) -->
+                <g class="cheval-horse__leg">
+                  <circle cx="5.2" cy="14.4" r="1.55" fill="currentColor"/>
+                  <path d="M3.9 13.8L6.7 14.3L5.1 18.0L2.6 17.4L3.9 13.8Z" fill="currentColor"/>
+                  <!-- Part 4: Lower Fetlock & Hoof (Pivot 3.24px 17.51px) -->
+                  <g class="cheval-horse__hoof">
+                    <circle cx="3.7" cy="17.4" r="1.3" fill="currentColor"/>
+                    <path d="M2.6 17.1L4.9 17.4L3.8 20.4H1.4L2.6 17.1Z" fill="currentColor"/>
+                  </g>
+                </g>
+                <!-- Part 5: Articulated Drooping Tail Curl (Pivot 19.84px 11.85px) -->
+                <g class="cheval-horse__curl">
+                  <path d="M19.3 11.3C22.4 11.5 24.4 13.8 24.4 16.8C24.4 18.4 23.4 19.7 21.8 20.3C22.0 18.0 21.2 16.5 19.7 16.5C18.3 16.5 17.6 17.8 17.5 20.2H15.1L16.4 14.5L19.3 11.3Z" fill="currentColor"/>
+                </g>
+              </svg>
+            </a>
+
+            <nav class="av-sitenav__links" aria-label="Primary portfolio sections">
+              <a href="#work" class="av-sitenav__link is-current" data-nav-target="work">Work</a>
+              <a href="#about" class="av-sitenav__link" data-nav-target="about">About</a>
+              <a href="#writing" class="av-sitenav__link" data-nav-target="writing">Writing</a>
+              <a href="./inspiration-dashboard.html" class="av-sitenav__link">Play</a>
+            </nav>
+
+            <!-- Mobile Asymmetric 2-Dot Toggle (border-radius: 8px 20px 20px 8px) -->
+            <button type="button" class="av-sitenav__toggle" id="sitenav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open route menu">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="6.5" y="3.5" width="3" height="3" rx="1" fill="currentColor"/>
+                <rect x="6.5" y="9.5" width="3" height="3" rx="1" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mobile Expandable Route-Sky Drawer (#site-menu with four 64x64 22%-squircle pixel-sky canvases & 5 social pills) -->
+          <div id="site-menu" class="av-sitenav__drawer" aria-hidden="true">
+            <ul class="av-drawer-routes" role="list">
+              <li class="av-drawer-routes__item" style="--row-idx:0">
+                <a href="#work" class="av-drawer-routes__link" data-drawer-link>
+                  <canvas class="av-drawer-sky pixelated" width="64" height="64" data-route-sky="work" aria-hidden="true"></canvas>
+                  <span class="av-drawer-routes__copy">
+                    <span class="av-drawer-routes__title">Work</span>
+                    <span class="av-drawer-routes__note">Everytake, Cal Discover &amp; Schneider EMS</span>
+                  </span>
+                </a>
+                <hr class="av-drawer-routes__hr">
+              </li>
+              <li class="av-drawer-routes__item" style="--row-idx:1">
+                <a href="#about" class="av-drawer-routes__link" data-drawer-link>
+                  <canvas class="av-drawer-sky pixelated" width="64" height="64" data-route-sky="about" aria-hidden="true"></canvas>
+                  <span class="av-drawer-routes__copy">
+                    <span class="av-drawer-routes__title">About</span>
+                    <span class="av-drawer-routes__note">Story, design engineering values &amp; community</span>
+                  </span>
+                </a>
+                <hr class="av-drawer-routes__hr">
+              </li>
+              <li class="av-drawer-routes__item" style="--row-idx:2">
+                <a href="#writing" class="av-drawer-routes__link" data-drawer-link>
+                  <canvas class="av-drawer-sky pixelated" width="64" height="64" data-route-sky="writing" aria-hidden="true"></canvas>
+                  <span class="av-drawer-routes__copy">
+                    <span class="av-drawer-routes__title">Writing</span>
+                    <span class="av-drawer-routes__note">Perforated taste notes &amp; sensibility essays</span>
+                  </span>
+                </a>
+                <hr class="av-drawer-routes__hr">
+              </li>
+              <li class="av-drawer-routes__item" style="--row-idx:3">
+                <a href="./inspiration-dashboard.html" class="av-drawer-routes__link">
+                  <canvas class="av-drawer-sky pixelated" width="64" height="64" data-route-sky="play" aria-hidden="true"></canvas>
+                  <span class="av-drawer-routes__copy">
+                    <span class="av-drawer-routes__title">Play</span>
+                    <span class="av-drawer-routes__note">114 interactive spatial pieces on the wall</span>
+                  </span>
+                </a>
+                <hr class="av-drawer-routes__hr">
+              </li>
+            </ul>
+
+            <ul class="av-social-pills" role="list" aria-label="Social profiles">
+              <li>
+                <a href="#footer-community" class="av-social-pill" data-drawer-link>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5" fill="currentColor" opacity="0.82"/><path d="M5.2 6.8V11M5.2 4.9v.05M7.8 11V8.4c0-.9.6-1.5 1.4-1.5.8 0 1.3.5 1.3 1.5V11" stroke="#F8F8F8" stroke-width="1.35" stroke-linecap="round"/></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="#footer-community" class="av-social-pill" data-drawer-link>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.8h2.3l2.9 4.1 3.3-4.1H13L9 7.7l4.3 5.5H11L7.8 8.8l-3.6 4.4H2.7L7 8 3 2.8Z" fill="currentColor"/></svg>
+                  <span>X</span>
+                </a>
+              </li>
+              <li>
+                <a href="#footer-community" class="av-social-pill" data-drawer-link>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 2a6 6 0 0 0-1.9 11.7c.3.05.4-.13.4-.29v-1.1c-1.67.36-2.02-.7-2.02-.7-.27-.7-.67-.88-.67-.88-.55-.37.04-.36.04-.36.6.04.92.62.92.62.54.92 1.4.65 1.75.5.05-.39.21-.65.38-.8-1.33-.15-2.73-.67-2.73-2.96 0-.66.23-1.19.62-1.61-.06-.15-.27-.76.06-1.59 0 0 .5-.16 1.65.61a5.7 5.7 0 0 1 3 0c1.15-.77 1.65-.61 1.65-.61.33.83.12 1.44.06 1.59.39.42.62.95.62 1.61 0 2.3-1.4 2.81-2.74 2.96.22.19.41.56.41 1.13v1.67c0 .16.1.35.41.29A6 6 0 0 0 8 2Z" fill="currentColor"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a href="#footer-community" class="av-social-pill" data-drawer-link>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="11.3" cy="4.7" r="0.75" fill="currentColor"/></svg>
+                  <span>Instagram</span>
+                </a>
+              </li>
+              <li>
+                <a href="#footer-community" class="av-social-pill" data-drawer-link>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2" fill="currentColor"/><path d="M3.2 5l4.8 3.4L12.8 5" stroke="#F8F8F8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Email</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Split #000000 "Book a call" Pill + 48x48 Circular -45deg Dual-Arrow Swap Relay -->
+        <button type="button" class="av-split-cta" id="book-call-btn" aria-label="Book a 20-minute intro call with Andreas">
+          <span class="av-split-cta__pill">Book a call</span>
+          <span class="av-split-cta__circle" aria-hidden="true">
+            <span class="av-arrow-swap">
+              <svg class="av-arrow-swap__icon av-arrow-swap__icon--lead" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="av-arrow-swap__icon av-arrow-swap__icon--trail" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Right-Edge 22px-Grid-Snapped Awwwards "W. Site of the Day" Vertical Ribbon -->
+    <a href="#about-awards" class="av-sotd-ribbon" aria-label="Awwwards Site of the Day Honoree">
+      <span class="av-sotd-ribbon__w">W.</span>
+      <span class="av-sotd-ribbon__label">Site of the Day</span>
+    </a>
+
+    <!-- Bottom-Left 48x48 StudioCubePass Dock -->
+    <div class="av-pass-dock" id="pass-dock-wrap">
+      <button type="button" class="av-pass-dock__btn" id="pass-dock-btn" aria-label="Open Visitor Pass No. 128 Customizer">
+        <span class="av-pass-dock__slot" aria-hidden="true"></span>
+        <canvas class="av-pass-dock__cube pixelated" id="dock-sky-canvas" width="40" height="40" aria-hidden="true"></canvas>
+      </button>
+      <span class="av-pass-dock__tooltip" role="tooltip">Visitor pass · No. 128</span>
+    </div>
+
+    <!-- =====================================================================
+         MAIN STAGE ([data-stage="true"])
+         ===================================================================== -->
+    <main class="av-stage" id="av-stage" data-stage="true" tabindex="-1">
+
+      <!-- ===================================================================
+           SECTION 1 & 2: 5-TONE PROCEDURAL 22PX CHECKERBOARD PIXEL-SKY HERO
+           =================================================================== -->
+      <section class="av-hero" id="hero-stage" aria-labelledby="hero-display-title">
+        <canvas class="av-hero__sky pixelated" id="hero-sky-canvas" aria-hidden="true"></canvas>
+
+        <div class="av-hero__clearing">
+          <h1 class="av-hero__title" id="hero-display-title" data-highlightable>
+            <span>Designer who</span>
+            <span>ships with vision</span>
+          </h1>
+
+          <p class="av-hero__prose" id="hero-intro-prose" data-highlightable>
+            I'm Andreas, making <span id="sample-highlight-phrase">precise, joyful interfaces</span> and the tools to build them, from first sketch to production so that your team ships and your business grows.
+          </p>
+
+          <!-- Felt-Tip Absorbent Paper Highlighter Hint Chip -->
+          <div class="av-hero__meta-bar">
+            <button type="button" class="av-highlighter-chip" id="demo-highlighter-btn" title="Select any prose on the page or click here to test Andreas's organic felt-tip paper highlighter">
+              <span class="av-highlighter-chip__nib" aria-hidden="true"></span>
+              <span id="highlighter-chip-text">Select prose for Felt-Tip Paper Highlighter · or click to test</span>
+            </button>
+
+            <button type="button" class="av-pass-trigger-pill" data-open-pass>
+              <span class="av-pass-trigger-pill__ticket" aria-hidden="true">№128</span>
+              <span>Pick up your Visitor Pass</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: WHITE PAPER-CARD STAGE OVER PIXEL-SKY & 3 WORK REPLICAS
+           =================================================================== -->
+      <section class="av-paper-card" id="work" aria-labelledby="work-statement-heading">
+
+        <!-- Scrolled Inline Pixel-Sky Statement Bridge (from inspiration/12) -->
+        <div class="av-statement-bridge">
+          <p class="av-statement-bridge__eyebrow">Selected work &amp; live Cheval systems · 2024–2027</p>
+          <h2 class="av-statement-bridge__title" id="work-statement-heading" data-highlightable>
+            Design
+            <button type="button" class="av-inline-sky-badge" id="reseed-hero-sky-btn" title="Click to re-seed the 22px 5-tone pixel sky" aria-label="Re-seed 5-tone pixel sky">
+              <canvas id="inline-sky-badge-canvas" class="pixelated" width="88" height="88" aria-hidden="true"></canvas>
+            </button>
+            Engineer<br>who ships growth
+          </h2>
+        </div>
+
+        <div class="av-work-stack">
+
+          <!-- ===============================================================
+               REPLICA 01: EVERYTAKE — MULTI-DENSITY DESIGN & PROTOTYPING STUDIO
+               ([data-density="studio"] Light UI, 13px Inter, 0.5px hairlines)
+               =============================================================== -->
+          <article class="av-work-item" id="study-everytake">
+            <div class="av-work-frame av-work-frame--sky">
+              <canvas class="av-work-frame__sky-band pixelated" id="everytake-sky-canvas" height="154" aria-hidden="true"></canvas>
+
+              <button type="button" class="av-frame-corner-cta" data-toggle-decision="decision-everytake" aria-expanded="false" aria-controls="decision-everytake" title="Inspect design decisions">
+                <span class="av-arrow-swap">
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--lead" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--trail" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- Live Interactive Everytake Studio Window ([data-density="studio"], .keeps-blue) -->
+              <div class="et-window keeps-blue" data-density="studio" data-screen="true" id="et-studio-app">
+                <!-- Studio Top Chrome -->
+                <div class="et-topbar">
+                  <div class="et-topbar__brand">
+                    <svg width="16" height="14" viewBox="0 0 25 21" fill="none" aria-hidden="true">
+                      <path d="M2.2 4.2H8.4L10.7 1.4V4.1L12.7 1.4V4.5C13.8 6.3 14.3 8.5 14.5 11.1L19.8 11.4C22.5 11.6 24.4 13.8 24.4 16.8C24.4 18.4 23.4 19.7 21.8 20.3C22 18 21.2 16.5 19.7 16.5C18.3 16.5 17.6 17.8 17.5 20.2H15.1L15.9 16.2H12.9L11.8 19.8H9.5L10.7 15.8H6.1L4.1 20.2H1.7L5.8 9.2H2.2V4.2Z" fill="#000000"/>
+                      <circle cx="7.3" cy="5.6" r="1" fill="#FFFFFF"/>
+                    </svg>
+                    <strong>Everytake</strong>
+                  </div>
+
+                  <div class="et-topbar__crumbs">
+                    <span class="et-crumb-icon" aria-hidden="true">▢</span>
+                    <span>Inbox</span>
+                    <span class="et-crumb-sep">/</span>
+                    <span class="et-crumb-active" id="et-active-branch-label">Thread list that reads in one pass ▾</span>
+                  </div>
+
+                  <div class="et-topbar__actions">
+                    <span class="et-density-badge" id="et-density-readout">studio · 13px</span>
+                    <button type="button" class="et-share-btn" id="et-share-btn">Share</button>
+                    <button type="button" class="et-play-btn" id="et-preview-pulse-btn" aria-label="Run live prototype pulse">▷</button>
+                  </div>
+                </div>
+
+                <!-- 3-Pane Studio Workspace -->
+                <div class="et-workspace">
+                  <!-- Pane 1: Layers / Studio / Guide Sidebar -->
+                  <aside class="et-sidebar" aria-label="Everytake project layers">
+                    <label class="et-search">
+                      <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.3" stroke="currentColor" stroke-width="1.3"/><path d="M9.4 9.4L12.4 12.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      <input type="text" id="et-layer-filter" placeholder="Search layers..." aria-label="Search Everytake layers">
+                      <kbd>⌘K</kbd>
+                    </label>
+
+                    <!-- Cheval Gliding Segmented Control -->
+                    <div class="et-segmented" role="tablist" aria-label="Studio mode">
+                      <button type="button" role="tab" class="et-segmented__tab is-active" aria-selected="true" data-et-tab="layers">Layers</button>
+                      <button type="button" role="tab" class="et-segmented__tab" aria-selected="false" data-et-tab="studio">Studio</button>
+                      <button type="button" role="tab" class="et-segmented__tab" aria-selected="false" data-et-tab="guide">Guide</button>
+                    </div>
+
+                    <div class="et-subtabs">
+                      <button type="button" class="et-subtab is-active" data-et-sub="files">Files</button>
+                      <button type="button" class="et-subtab" data-et-sub="decisions">Decisions <span class="tabular-nums">3</span></button>
+                    </div>
+
+                    <ul class="et-tree" id="et-tree-list" role="list">
+                      <li class="et-tree__item is-group"><span>▷</span> <span>Inbox v12 · Cheval Lab</span></li>
+                      <li class="et-tree__item is-selected" data-et-variant="v12"><span>⊞</span> <span>v12: unread bold + 0.5px ring</span></li>
+                      <li class="et-tree__item" data-et-variant="v11"><span>#</span> <span>v11: senders get avatars</span></li>
+                      <li class="et-tree__item" data-et-variant="v1"><span>#</span> <span>v1: one dense flat list</span></li>
+                      <li class="et-tree__item" data-et-variant="views"><span>#</span> <span>Saved views beside filter</span></li>
+                    </ul>
+                  </aside>
+
+                  <!-- Pane 2: Dot-Grid Prototyping Artboard Canvas -->
+                  <div class="et-canvas">
+                    <div class="et-canvas__toolbar">
+                      <div class="et-device-pills" role="group" aria-label="Viewport preset">
+                        <button type="button" class="et-device-pill is-active" data-et-cols="2" title="Compare Side-by-Side">▣ Compare</button>
+                        <button type="button" class="et-device-pill" data-et-cols="1" title="Focus Shipped v12">▢ Focus v12</button>
+                      </div>
+                      <span class="et-canvas__hint">Click any inbox row to toggle unread state · scrub tokens on right</span>
+                    </div>
+
+                    <div class="et-artboards" id="et-artboards">
+                      <!-- Artboard A: v11 Iteration -->
+                      <div class="et-artboard" data-artboard="v11">
+                        <div class="et-artboard__head">
+                          <span>▷ v11 · Iteration</span>
+                          <span class="et-artboard__tag">1px border</span>
+                        </div>
+                        <div class="et-inbox-card et-inbox-card--legacy">
+                          <div class="et-inbox-card__bar">
+                            <strong>Cheval Lab</strong>
+                            <span class="tabular-nums">4 threads</span>
+                          </div>
+                          <button type="button" class="et-thread-row" data-thread-toggle>
+                            <span class="et-avatar" style="--av-bg:#FFE7D3;--av-fg:#6A3210">FG</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>Figma</strong><time class="tabular-nums">09:42</time></span>
+                              <span class="et-thread-row__sub">Notes from today's Cheval token workshop</span>
+                            </span>
+                          </button>
+                          <button type="button" class="et-thread-row is-read" data-thread-toggle>
+                            <span class="et-avatar" style="--av-bg:#EFEFEF;--av-fg:#424242">GH</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>GitHub</strong><time class="tabular-nums">08:19</time></span>
+                              <span class="et-thread-row__sub">#418 Replace 1px border with 0.5px spread shadow</span>
+                            </span>
+                          </button>
+                          <button type="button" class="et-thread-row" data-thread-toggle>
+                            <span class="et-avatar" style="--av-bg:#E0EFFD;--av-fg:#10406B">CL</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>Cal.com</strong><time class="tabular-nums">Yesterday</time></span>
+                              <span class="et-thread-row__sub">Discover globe city pins &amp; timezone chips</span>
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Artboard B: v12 Shipped (Live Token Scrubbable) -->
+                      <div class="et-artboard is-shipped" data-artboard="v12">
+                        <div class="et-artboard__head">
+                          <span>▷ v12 · Shipped to production</span>
+                          <span class="et-artboard__tag et-artboard__tag--shipped">✓ 0.5px Retina</span>
+                        </div>
+                        <div class="et-inbox-card" id="et-live-inbox-card">
+                          <div class="et-inbox-card__bar">
+                            <strong>Inbox · One-Pass Hierarchy</strong>
+                            <span class="et-unread-pill tabular-nums" id="et-unread-count">2 unread</span>
+                          </div>
+                          <button type="button" class="et-thread-row is-unread" data-thread-toggle>
+                            <span class="et-unread-dot" aria-hidden="true"></span>
+                            <span class="et-avatar" style="--av-bg:#E0EFFD;--av-fg:#10406B">AK</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>Andreas Kruszakin</strong><time class="tabular-nums">11:04</time></span>
+                              <span class="et-thread-row__sub">Shipped v12: unread weight 600 + 8% hairline ring</span>
+                            </span>
+                          </button>
+                          <button type="button" class="et-thread-row is-unread" data-thread-toggle>
+                            <span class="et-unread-dot" aria-hidden="true"></span>
+                            <span class="et-avatar" style="--av-bg:#DAF6E3;--av-fg:#104A2F">VC</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>Vercel Edge</strong><time class="tabular-nums">10:51</time></span>
+                              <span class="et-thread-row__sub">andreas.vision SSG build ready in 1.4s (0 CLS)</span>
+                            </span>
+                          </button>
+                          <button type="button" class="et-thread-row is-read" data-thread-toggle>
+                            <span class="et-unread-dot" aria-hidden="true"></span>
+                            <span class="et-avatar" style="--av-bg:#FBE5F2;--av-fg:#68234D">KS</span>
+                            <span class="et-thread-row__body">
+                              <span class="et-thread-row__top"><strong>Kenji Sato</strong><time class="tabular-nums">09:15</time></span>
+                              <span class="et-thread-row__sub">Feedback on the 17-step clip-path FLIP curve</span>
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pane 3: Live Cheval Property & Token Scrubber Inspector -->
+                  <aside class="et-inspector" aria-label="Cheval live token inspector">
+                    <div class="et-inspector__title">
+                      <span>Cheval Inspector</span>
+                      <code>@base-ui</code>
+                    </div>
+
+                    <div class="et-prop-group">
+                      <div class="et-prop-row">
+                        <label for="et-scrub-radius">Card radius</label>
+                        <output id="et-out-radius" class="tabular-nums">14px</output>
+                      </div>
+                      <input type="range" id="et-scrub-radius" min="4" max="24" value="14" class="et-range">
+                    </div>
+
+                    <div class="et-prop-group">
+                      <div class="et-prop-row">
+                        <label for="et-scrub-gap">Thread spacing</label>
+                        <output id="et-out-gap" class="tabular-nums">4px</output>
+                      </div>
+                      <input type="range" id="et-scrub-gap" min="0" max="12" value="4" class="et-range">
+                    </div>
+
+                    <div class="et-prop-group">
+                      <div class="et-prop-row">
+                        <label for="et-scrub-ring">Retina ring alpha</label>
+                        <output id="et-out-ring" class="tabular-nums">8%</output>
+                      </div>
+                      <input type="range" id="et-scrub-ring" min="4" max="22" value="8" class="et-range">
+                    </div>
+
+                    <div class="et-prop-group">
+                      <span class="et-prop-label">Cheval Density</span>
+                      <div class="et-density-switch" role="group" aria-label="Toggle Cheval density">
+                        <button type="button" class="et-density-btn is-active" data-et-density="studio">Studio 13px</button>
+                        <button type="button" class="et-density-btn" data-et-density="default">Default 15px</button>
+                      </div>
+                    </div>
+
+                    <div class="et-token-readout" id="et-token-formula">
+                      <code>0 0 0 0.5px rgb(0 0 0 / 8%)</code>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Caption & Expandable Case-Study Decision Diff Drawer -->
+            <div class="av-work-meta">
+              <div class="av-pill-row">
+                <span class="av-pill av-pill--gray">Design tool</span>
+                <span class="av-pill av-pill--gray">Design engineering</span>
+                <span class="av-pill av-pill--purple">AI &amp; Agents</span>
+              </div>
+              <div class="av-work-meta__row">
+                <div>
+                  <h3 class="av-work-meta__title" data-highlightable>Product prototyping made 90% faster and more traceable for teamwork</h3>
+                  <p class="av-work-meta__sub">Everytake, my own multi-density prototyping studio built on <code>@andreaskruszakin/cheval</code></p>
+                </div>
+                <button type="button" class="av-decision-toggle" data-toggle-decision="decision-everytake" aria-expanded="false" aria-controls="decision-everytake">
+                  <span>Decisions behind the screens</span>
+                  <span class="av-decision-toggle__chev" aria-hidden="true">▾</span>
+                </button>
+              </div>
+
+              <div class="av-decision-drawer" id="decision-everytake" hidden>
+                <div class="av-decision-grid">
+                  <div class="av-decision-card av-decision-card--chosen">
+                    <span class="av-decision-badge av-decision-badge--chosen">✓ I chose</span>
+                    <h4>Live DOM versions on one infinite dot-grid canvas</h4>
+                    <p data-highlightable>Keeping <code>v1</code>, <code>v11</code>, and <code>v12</code> mounted side-by-side in real React + Emotion with <code>[data-density="studio"]</code> (`13px` Inter, `0.5px` spread hairlines) meant design reviews tested real keyboard focus, truncation, and spring timings — zero Figma-to-code handoff drift.</p>
+                  </div>
+                  <div class="av-decision-card av-decision-card--rejected">
+                    <span class="av-decision-badge av-decision-badge--rejected">× I turned down</span>
+                    <h4>Static vector mockups with separate spec docs</h4>
+                    <p>Static frames hide scroll inertia, `tabular-nums` jitter, and sub-pixel border heaviness on `@2x` displays until engineering has already built the wrong thing.</p>
+                  </div>
+                </div>
+                <p class="av-decision-cost"><strong>What it cost</strong> Building a container-query token isolation layer (`container: frame / inline-size`) so embedded apps never collide with studio chrome.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===============================================================
+               REPLICA 02: CAL DISCOVER — SPATIAL COMMUNITY & SCHEDULING
+               (Interactive Orthographic Dotted Globe Canvas + Pastel --pill-* Cards)
+               =============================================================== -->
+          <article class="av-work-item" id="study-cal-discover">
+            <div class="av-work-frame av-work-frame--ground">
+              <button type="button" class="av-frame-corner-cta" data-toggle-decision="decision-cal" aria-expanded="false" aria-controls="decision-cal" title="Inspect design decisions">
+                <span class="av-arrow-swap">
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--lead" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--trail" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <div class="cal-window" data-screen="true">
+                <!-- Cal.com Header -->
+                <div class="cal-topbar">
+                  <div class="cal-topbar__logo">
+                    <strong>Cal.com</strong>
+                    <span class="cal-topbar__tag">Discover</span>
+                  </div>
+
+                  <div class="cal-city-switcher" role="tablist" aria-label="Select city pin on globe">
+                    <button type="button" role="tab" class="cal-city-btn is-active" aria-selected="true" data-globe-city="amsterdam">Amsterdam</button>
+                    <button type="button" role="tab" class="cal-city-btn" aria-selected="false" data-globe-city="sf">San Francisco</button>
+                    <button type="button" role="tab" class="cal-city-btn" aria-selected="false" data-globe-city="seoul">Seoul</button>
+                    <button type="button" role="tab" class="cal-city-btn" aria-selected="false" data-globe-city="tokyo">Tokyo</button>
+                  </div>
+
+                  <span class="cal-topbar__cta">List your session</span>
+                </div>
+
+                <!-- Sentence Header + Gliding Category Filter -->
+                <div class="cal-hero-bar">
+                  <div class="cal-sentence">
+                    <span>Community nights in</span>
+                    <strong class="cal-sentence__city" id="cal-active-city-heading">Amsterdam</strong>
+                    <span class="cal-sentence__tz tabular-nums" id="cal-active-city-meta">CET · 52.37°N, 4.90°E</span>
+                  </div>
+
+                  <!-- Gliding clip-path Category Filter Chips -->
+                  <div class="cal-filter-track" id="cal-filter-track" role="tablist" aria-label="Filter community sessions">
+                    <span class="cal-filter-indicator" id="cal-filter-indicator" aria-hidden="true"></span>
+                    <button type="button" role="tab" class="cal-filter-chip is-active" aria-selected="true" data-cal-cat="all">All sessions <span class="tabular-nums">12</span></button>
+                    <button type="button" role="tab" class="cal-filter-chip" aria-selected="false" data-cal-cat="design">Design nights</button>
+                    <button type="button" role="tab" class="cal-filter-chip" aria-selected="false" data-cal-cat="ai">AI &amp; Agents</button>
+                    <button type="button" role="tab" class="cal-filter-chip" aria-selected="false" data-cal-cat="craft">Frontend craft</button>
+                  </div>
+                </div>
+
+                <!-- Split Spatial Globe + Pastel --pill-* Event Cards -->
+                <div class="cal-body">
+                  <!-- Interactive Rotating Orthographic Dotted Globe Canvas -->
+                  <div class="cal-globe-stage">
+                    <canvas id="cal-globe-canvas" width="320" height="320" aria-label="Interactive orthographic dotted community globe showing Amsterdam, San Francisco, Seoul, and Tokyo"></canvas>
+                    <div class="cal-globe-caption">
+                      <span class="cal-globe-dot" aria-hidden="true"></span>
+                      <span>Drag globe or click city pins to fly</span>
+                    </div>
+                  </div>
+
+                  <!-- Pastel --pill-* Semantic Event Cards -->
+                  <div class="cal-events-grid" id="cal-events-grid" aria-live="polite">
+                    <!-- Populated & interactively filtered by landing.js (with static SSR default cards below for instant paint!) -->
+                    <div class="cal-event-card" data-city="amsterdam" data-cat="design">
+                      <div class="cal-event-card__top">
+                        <span class="av-pill av-pill--pink">Design nights</span>
+                        <span class="cal-event-card__time tabular-nums">Thu · 19:00 CET</span>
+                      </div>
+                      <h4 class="cal-event-card__title">Grok Bot Amsterdam · Tactile Interfaces &amp; Shaders</h4>
+                      <p class="cal-event-card__host">Hosted by Andreas &amp; 42 builders · Canal Studio</p>
+                      <div class="cal-event-card__foot">
+                        <span class="cal-spots tabular-nums">4 spots left</span>
+                        <button type="button" class="cal-rsvp-btn" data-rsvp-btn>RSVP · 20m</button>
+                      </div>
+                    </div>
+
+                    <div class="cal-event-card" data-city="amsterdam" data-cat="craft">
+                      <div class="cal-event-card__top">
+                        <span class="av-pill av-pill--blue">Frontend craft</span>
+                        <span class="cal-event-card__time tabular-nums">Fri · 17:30 CET</span>
+                      </div>
+                      <h4 class="cal-event-card__title">Base UI &amp; 0.5px Retina Hairline Critique</h4>
+                      <p class="cal-event-card__host">Cal.com Design Engineering · Herengracht</p>
+                      <div class="cal-event-card__foot">
+                        <span class="cal-spots tabular-nums">7 spots left</span>
+                        <button type="button" class="cal-rsvp-btn" data-rsvp-btn>RSVP · 45m</button>
+                      </div>
+                    </div>
+
+                    <div class="cal-event-card" data-city="sf" data-cat="ai">
+                      <div class="cal-event-card__top">
+                        <span class="av-pill av-pill--purple">AI &amp; Agents</span>
+                        <span class="cal-event-card__time tabular-nums">Sat · 10:30 PST</span>
+                      </div>
+                      <h4 class="cal-event-card__title">SF Lock-In: Agentic Scheduling &amp; MCP Servers</h4>
+                      <p class="cal-event-card__host">Mission District · Coffee &amp; live demos</p>
+                      <div class="cal-event-card__foot">
+                        <span class="cal-spots tabular-nums">6 spots left</span>
+                        <button type="button" class="cal-rsvp-btn" data-rsvp-btn>RSVP · 60m</button>
+                      </div>
+                    </div>
+
+                    <div class="cal-event-card" data-city="seoul" data-cat="design">
+                      <div class="cal-event-card__top">
+                        <span class="av-pill av-pill--green">Design nights</span>
+                        <span class="cal-event-card__time tabular-nums">Sun · 18:30 KST</span>
+                      </div>
+                      <h4 class="cal-event-card__title">Seoul Type &amp; Motion Walk — Seongsu Cafes</h4>
+                      <p class="cal-event-card__host">Seongsu-dong · Bring one interaction sketch</p>
+                      <div class="cal-event-card__foot">
+                        <span class="cal-spots tabular-nums">9 spots left</span>
+                        <button type="button" class="cal-rsvp-btn" data-rsvp-btn>RSVP · 90m</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="av-work-meta">
+              <div class="av-pill-row">
+                <span class="av-pill av-pill--blue">Cal.com</span>
+                <span class="av-pill av-pill--green">Spatial UI</span>
+                <span class="av-pill av-pill--orange">Marketplace</span>
+              </div>
+              <div class="av-work-meta__row">
+                <div>
+                  <h3 class="av-work-meta__title" data-highlightable>Turning scheduling links into a living spatial directory of local builders</h3>
+                  <p class="av-work-meta__sub">Cal Discover — orthographic community globe, sentence search &amp; semantic pastel triads</p>
+                </div>
+                <button type="button" class="av-decision-toggle" data-toggle-decision="decision-cal" aria-expanded="false" aria-controls="decision-cal">
+                  <span>Decisions behind the screens</span>
+                  <span class="av-decision-toggle__chev" aria-hidden="true">▾</span>
+                </button>
+              </div>
+
+              <div class="av-decision-drawer" id="decision-cal" hidden>
+                <div class="av-decision-grid">
+                  <div class="av-decision-card av-decision-card--chosen">
+                    <span class="av-decision-badge av-decision-badge--chosen">✓ I chose</span>
+                    <h4>Natural-language sentence header + orthographic city globe</h4>
+                    <p data-highlightable>Leading with <em>“Services &amp; community nights in [City]”</em> alongside glowing orthographic pins and soft <code>--pill-*</code> pastel category chips made discovery feel human instead of like an enterprise database form.</p>
+                  </div>
+                  <div class="av-decision-card av-decision-card--rejected">
+                    <span class="av-decision-badge av-decision-badge--rejected">× I turned down</span>
+                    <h4>4-field multi-dropdown search bar above a table</h4>
+                    <p>Cold filter tables caused first-time visitors to bounce before seeing the energy of local hosts in Amsterdam, Seoul, Tokyo, and SF.</p>
+                  </div>
+                </div>
+                <p class="av-decision-cost"><strong>What it cost</strong> Custom spherical backface culling and smooth quaternion-like slerp easing so city jumps never stutter on mobile GPUs.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===============================================================
+               REPLICA 03: SCHNEIDER ELECTRIC — DARK OPERATOR TELEMETRY SYSTEM
+               ([data-appearance="dark"] #000000 / #101010 / #191919 Card)
+               =============================================================== -->
+          <article class="av-work-item" id="study-schneider">
+            <div class="av-work-frame av-work-frame--dark">
+              <button type="button" class="av-frame-corner-cta av-frame-corner-cta--dark" data-toggle-decision="decision-schneider" aria-expanded="false" aria-controls="decision-schneider" title="Inspect Dark vs Light decision">
+                <span class="av-arrow-swap">
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--lead" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="av-arrow-swap__icon av-arrow-swap__icon--trail" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- Embedded Cheval [data-appearance="dark"] Industrial Operator Card -->
+              <div class="se-console" id="se-console" data-appearance="dark" data-look="operator" data-screen="true">
+                <!-- Operator Header -->
+                <div class="se-topbar">
+                  <div class="se-topbar__brand">
+                    <span class="se-status-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>EcoStruxure EMS</strong>
+                      <span class="se-topbar__plant">Green hydrogen plant · SLD Telemetry</span>
+                    </div>
+                  </div>
+
+                  <div class="se-tabs" role="tablist" aria-label="Plant telemetry view">
+                    <button type="button" role="tab" class="se-tab is-active" aria-selected="true" data-se-preset="nominal">Nominal SLD</button>
+                    <button type="button" role="tab" class="se-tab" aria-selected="false" data-se-preset="wind-surge">Wind Surge</button>
+                    <button type="button" role="tab" class="se-tab" aria-selected="false" data-se-preset="peak-tariff">Peak Tariff</button>
+                  </div>
+
+                  <div class="se-topbar__right">
+                    <button type="button" class="se-hall-toggle" id="se-appearance-toggle" title="Preview turned-down Light Hall Backup vs Chosen Dark Operator mode">
+                      Mode: <strong id="se-mode-label">Dark Operator</strong>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 5 High-Contrast Tabular Operator KPI Gauges (#66BBFF, #00DD55, #FF9900) -->
+                <div class="se-kpi-strip">
+                  <div class="se-kpi-card">
+                    <span class="se-kpi-card__label">Total Supply</span>
+                    <div class="se-kpi-card__val tabular-nums">
+                      <strong id="se-val-supply">205.90</strong> <span class="se-unit">MW</span>
+                    </div>
+                    <span class="se-kpi-card__delta se-delta--green tabular-nums" id="se-delta-supply">+3.1% grid sync</span>
+                  </div>
+
+                  <div class="se-kpi-card">
+                    <span class="se-kpi-card__label">Electrolyzers</span>
+                    <div class="se-kpi-card__val tabular-nums">
+                      <strong id="se-val-elec">95.23</strong> <span class="se-unit">MW</span>
+                    </div>
+                    <span class="se-kpi-card__delta se-delta--blue tabular-nums" id="se-delta-elec">5 / 5 stacks active</span>
+                  </div>
+
+                  <div class="se-kpi-card">
+                    <span class="se-kpi-card__label">H₂ Output</span>
+                    <div class="se-kpi-card__val tabular-nums">
+                      <strong id="se-val-h2">2,000</strong> <span class="se-unit">kg/h</span>
+                    </div>
+                    <span class="se-kpi-card__delta se-delta--green tabular-nums">+1.8% purity 99.99%</span>
+                  </div>
+
+                  <div class="se-kpi-card">
+                    <span class="se-kpi-card__label">H₂ Buffer Tank</span>
+                    <div class="se-kpi-card__val tabular-nums">
+                      <strong id="se-val-bar">350</strong> <span class="se-unit">bar</span>
+                    </div>
+                    <span class="se-kpi-card__delta se-delta--amber tabular-nums" id="se-delta-bar">78% SoC · NH₃ feed</span>
+                  </div>
+
+                  <div class="se-kpi-card">
+                    <span class="se-kpi-card__label">Active Alarms</span>
+                    <div class="se-kpi-card__val tabular-nums">
+                      <strong id="se-val-alarms">0</strong> <span class="se-unit">faults</span>
+                    </div>
+                    <span class="se-kpi-card__delta se-delta--muted">ISO-11064 nominal</span>
+                  </div>
+                </div>
+
+                <!-- Single-Line Diagram (SLD) Busbar & Stack Matrix -->
+                <div class="se-sld-grid">
+                  <!-- Sources Row -->
+                  <div class="se-sources">
+                    <div class="se-node">
+                      <span class="se-node__tag se-node__tag--blue">⚡ Utility Grid</span>
+                      <strong class="se-node__mw tabular-nums" id="se-src-utility">200.00 MW</strong>
+                      <div class="se-meter"><span class="se-meter__fill se-meter__fill--blue" id="se-bar-utility" style="width:88%"></span></div>
+                    </div>
+                    <div class="se-node">
+                      <span class="se-node__tag se-node__tag--green">✳ Wind Array</span>
+                      <strong class="se-node__mw tabular-nums" id="se-src-wind">5.20 MW</strong>
+                      <div class="se-meter"><span class="se-meter__fill se-meter__fill--green" id="se-bar-wind" style="width:62%"></span></div>
+                    </div>
+                    <div class="se-node">
+                      <span class="se-node__tag se-node__tag--amber">☀ Solar PV</span>
+                      <strong class="se-node__mw tabular-nums" id="se-src-solar">0.40 MW</strong>
+                      <div class="se-meter"><span class="se-meter__fill se-meter__fill--amber" id="se-bar-solar" style="width:28%"></span></div>
+                    </div>
+                    <div class="se-node">
+                      <span class="se-node__tag se-node__tag--blue">▣ BESS Storage</span>
+                      <strong class="se-node__mw tabular-nums" id="se-src-bess">0.30 MW</strong>
+                      <div class="se-meter"><span class="se-meter__fill se-meter__fill--green" id="se-bar-bess" style="width:92%"></span></div>
+                    </div>
+                  </div>
+
+                  <!-- SVG Animated Power Flow Busbar -->
+                  <div class="se-busbar" aria-hidden="true">
+                    <svg viewBox="0 0 800 54" preserveAspectRatio="none" class="se-busbar__svg">
+                      <line x1="80" y1="4" x2="80" y2="27" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <line x1="290" y1="4" x2="290" y2="27" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <line x1="510" y1="4" x2="510" y2="27" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <line x1="720" y1="4" x2="720" y2="27" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <line x1="60" y1="27" x2="740" y2="27" stroke="#00DD55" stroke-width="2" stroke-dasharray="6 6" class="se-busbar__flow"/>
+                      <line x1="210" y1="27" x2="210" y2="50" stroke="#00DD55" stroke-width="1.5"/>
+                      <line x1="480" y1="27" x2="480" y2="50" stroke="#66BBFF" stroke-width="1.5"/>
+                      <line x1="690" y1="27" x2="690" y2="50" stroke="#FF9900" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+
+                  <!-- Electrolyzer Stacks & NH3 Synthesis -->
+                  <div class="se-stacks">
+                    <div class="se-stack-card">
+                      <div class="se-stack-card__head">
+                        <strong>Stack 1 · PEM Electrolyzers</strong>
+                        <span class="se-pill-ok tabular-nums">57.14 MW · 3/3 running</span>
+                      </div>
+                      <div class="se-rings">
+                        <div class="se-ring"><span class="se-ring__circle tabular-nums">96%</span><small>1A · 19.05 MW</small></div>
+                        <div class="se-ring"><span class="se-ring__circle tabular-nums">96%</span><small>1B · 19.05 MW</small></div>
+                        <div class="se-ring"><span class="se-ring__circle tabular-nums">95%</span><small>1C · 19.04 MW</small></div>
+                      </div>
+                    </div>
+
+                    <div class="se-stack-card">
+                      <div class="se-stack-card__head">
+                        <strong>Stack 2 · PEM Electrolyzers</strong>
+                        <span class="se-pill-blue tabular-nums">38.09 MW · 2/2 running</span>
+                      </div>
+                      <div class="se-rings">
+                        <div class="se-ring"><span class="se-ring__circle se-ring__circle--blue tabular-nums">95%</span><small>2A · 19.05 MW</small></div>
+                        <div class="se-ring"><span class="se-ring__circle se-ring__circle--blue tabular-nums">95%</span><small>2B · 19.04 MW</small></div>
+                      </div>
+                    </div>
+
+                    <div class="se-stack-card">
+                      <div class="se-stack-card__head">
+                        <strong>Compressor &amp; NH₃ Loop</strong>
+                        <span class="se-pill-amber tabular-nums">32.45 MW</span>
+                      </div>
+                      <div class="se-nh3-stats tabular-nums">
+                        <div><span>H₂ Compressor</span><strong>13.25 MW · 350 bar</strong></div>
+                        <div><span>NH₃ Synthesis</span><strong>19.20 MW · 210 kg/h</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive 24h Grid Load & Dispatch Timeline -->
+                <div class="se-timeline">
+                  <div class="se-timeline__head">
+                    <span class="se-timeline__title">24h Grid Dispatch &amp; Tariff Scrubber</span>
+                    <div class="se-timeline__legend">
+                      <span><i style="background:#66BBFF"></i>Grid MW</span>
+                      <span><i style="background:#00DD55"></i>H₂ Dispatch</span>
+                      <span><i style="background:#FF9900"></i>Tariff Ceiling</span>
+                    </div>
+                    <output for="se-hour-slider" id="se-hour-readout" class="se-timeline__time tabular-nums">14:00 UTC · €42/MWh</output>
+                  </div>
+                  <canvas id="se-timeline-canvas" width="760" height="68" aria-hidden="true"></canvas>
+                  <input type="range" id="se-hour-slider" min="0" max="23" value="14" class="se-timeline__slider" aria-label="Scrub 24-hour plant telemetry">
+                </div>
+              </div>
+            </div>
+
+            <div class="av-work-meta">
+              <div class="av-pill-row">
+                <span class="av-pill av-pill--green">Industrial HMI</span>
+                <span class="av-pill av-pill--gray">Dark Mode Parity</span>
+                <span class="av-pill av-pill--orange">Telemetry</span>
+              </div>
+              <div class="av-work-meta__row">
+                <div>
+                  <h3 class="av-work-meta__title" data-highlightable>Dense SCADA schematics distilled into a 3-meter-legible green-hydrogen operator console</h3>
+                  <p class="av-work-meta__sub">Schneider Electric EcoStruxure EMS — proving Cheval's 334-token <code>[data-appearance="dark"]</code> parity</p>
+                </div>
+                <button type="button" class="av-decision-toggle" data-toggle-decision="decision-schneider" aria-expanded="true" aria-controls="decision-schneider">
+                  <span>Decisions behind the screens</span>
+                  <span class="av-decision-toggle__chev" aria-hidden="true">▾</span>
+                </button>
+              </div>
+
+              <!-- Open by default to showcase the iconic "Dark or light?" decision diff from inspiration/18 -->
+              <div class="av-decision-drawer" id="decision-schneider">
+                <div class="av-decision-grid">
+                  <div class="av-decision-card av-decision-card--chosen">
+                    <span class="av-decision-badge av-decision-badge--chosen">✓ I chose · Dark (`#000000` / `#101010` / `#191919`)</span>
+                    <h4>Dark operator surface with megawatts as the loudest signal</h4>
+                    <p data-highlightable>For a stand lit green and an operator room where status anomalies must pop at a 3-meter glance, numbers win over illustration: `#00DD55` active PEM stacks, `#66BBFF` grid supply, and `#FF9900` pressure warnings on `#101010` cards with `0.5px` `12%` white hairlines.</p>
+                  </div>
+                  <div class="av-decision-card av-decision-card--rejected">
+                    <span class="av-decision-badge av-decision-badge--rejected">× I turned down · Light on solid white</span>
+                    <h4>Light hall backup theme (toggle “Mode” inside console above!)</h4>
+                    <p>Built as a backup for a bright exhibition hall, where pure `#FFFFFF` washed out subtle green energized busbars from across the aisle.</p>
+                  </div>
+                </div>
+                <p class="av-decision-cost"><strong>What it cost</strong> Light is often easier for reading dense numbers up close, so every dark metric required strict `tabular-nums` alignment and AAA `#FAFAFA` contrast.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mini /play Wall Teaser Strip (Linking to ./inspiration-dashboard.html) -->
+        <div class="av-play-teaser">
+          <div class="av-play-teaser__head">
+            <div>
+              <span class="av-pill av-pill--blue">/play · Play v17</span>
+              <h3>114 small interaction experiments that leave the joy in</h3>
+            </div>
+            <a href="./inspiration-dashboard.html" class="av-split-link">
+              <span class="av-split-link__pill">Explore infinite /play wall</span>
+              <span class="av-split-link__circle" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="av-play-teaser__grid">
+            <a href="./inspiration-dashboard.html" class="av-mini-piece">
+              <div class="av-mini-piece__art av-mini-piece__art--dark">
+                <div class="mini-cd-chip">
+                  <span class="mini-cd-disc" aria-hidden="true"></span>
+                  <span class="mini-cd-meta"><strong>Sands of Time</strong><small>Fluid CD Player</small></span>
+                  <span class="mini-cd-play">▶ Play</span>
+                </div>
+              </div>
+              <span class="av-mini-piece__scrim">A fluid CD player</span>
+            </a>
+
+            <a href="./inspiration-dashboard.html" class="av-mini-piece">
+              <div class="av-mini-piece__art av-mini-piece__art--mint">
+                <div class="mini-dog-card">
+                  <strong>What's your dog like?</strong>
+                  <span class="mini-dog-ear">🐶</span>
+                  <span class="mini-dog-track"><i></i></span>
+                </div>
+              </div>
+              <span class="av-mini-piece__scrim">What's your dog like?</span>
+            </a>
+
+            <a href="./inspiration-dashboard.html" class="av-mini-piece">
+              <div class="av-mini-piece__art av-mini-piece__art--charcoal">
+                <div class="mini-gridd">
+                  <i style="background:#00AAFF"></i><i style="background:#FF9900"></i><i style="background:#FF44AA"></i>
+                  <i style="background:#44CC88"></i><i style="background:#FFFFFF"></i><i style="background:#8800FF"></i>
+                </div>
+                <span class="mini-gridd-btn">✓ Take over</span>
+              </div>
+              <span class="av-mini-piece__scrim">Loading · Gridd Derivatives</span>
+            </a>
+
+            <a href="./inspiration-dashboard.html" class="av-mini-piece">
+              <div class="av-mini-piece__art av-mini-piece__art--paper">
+                <div class="mini-savings tabular-nums">
+                  <small>Annual savings</small>
+                  <strong>€4.9k – €9.8k</strong>
+                  <span class="mini-savings-bar"><i></i></span>
+                </div>
+              </div>
+              <span class="av-mini-piece__scrim">Details always matter</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4A: ABOUT SECTION (104.8px Calligraphic Italic Display Title)
+           =================================================================== -->
+      <section class="av-about" id="about" aria-labelledby="about-display-title">
+        <div class="av-about__grid">
+          <div class="av-about__bio">
+            <h2 class="av-subpage-title" id="about-display-title" data-highlightable>A builder with a feeling.</h2>
+
+            <p class="av-prose" data-highlightable>
+              I'm Andreas, a <a href="#work" class="av-inline-link">senior product design engineer</a> currently building next generation time infrastructure at <span class="av-app-chip"><i class="av-app-chip__dot" style="background:#000"></i>Cal.com</span>. Lately I've been having the most fun building my own prototyping studio <span class="av-app-chip"><i class="av-app-chip__dot" style="background:#44CC88"></i>Everytake</span>, a fast test browser for AI agents called <span class="av-app-chip"><i class="av-app-chip__dot" style="background:#00AAFF"></i>Bonker</span>, and small interaction experiments that leave the joy in ;)
+            </p>
+
+            <p class="av-prose" data-highlightable>Outside the work, I'm:</p>
+            <ul class="av-bullet-list" data-highlightable>
+              <li>hosting design nights in Amsterdam, Seoul &amp; San Francisco</li>
+              <li>running long city loops before shipping morning builds</li>
+              <li>laughing at my own jokes</li>
+            </ul>
+
+            <p class="av-prose" data-highlightable>
+              To befriend me, reach out on X, LinkedIn, or pick up your <button type="button" class="av-text-btn" data-open-pass>Visitor Pass No. 128</button>. I'm in Seoul 🇰🇷 right now.
+            </p>
+          </div>
+
+          <!-- Right Column: Testimonials / Experience / Tools Tabs + "Ask about my practice" -->
+          <div class="av-about__panel">
+            <div class="av-pill-tabs" role="tablist" aria-label="About details">
+              <button type="button" role="tab" class="av-pill-tab is-active" aria-selected="true" data-about-tab="testimonials">Testimonials</button>
+              <button type="button" role="tab" class="av-pill-tab" aria-selected="false" data-about-tab="experience">Experience</button>
+              <button type="button" role="tab" class="av-pill-tab" aria-selected="false" data-about-tab="tools">Tools &amp; Stack</button>
+            </div>
+
+            <div class="av-about__tabpanes">
+              <div class="av-tabpane is-active" data-about-pane="testimonials">
+                <blockquote class="av-quote-card">
+                  <p data-highlightable>“Andreas doesn't just design, he delivers. Acts fast on feedback, communicates clearly, and ships thoughtful UI directly in production code every time.”</p>
+                  <footer><strong>Peer Engineering Lead</strong> · Cal.com Infrastructure</footer>
+                </blockquote>
+                <blockquote class="av-quote-card">
+                  <p data-highlightable>“Andreas has the ability to translate abstract ideas into clear designs. Whether it's branding, pitch decks or complex operator products.”</p>
+                  <footer><strong>Tim Van Den Bosch</strong> · Founder of New Designers</footer>
+                </blockquote>
+              </div>
+
+              <div class="av-tabpane" data-about-pane="experience" hidden>
+                <ul class="av-exp-list">
+                  <li><strong>Cal.com</strong><span>Senior Product Design Engineer</span><time class="tabular-nums">2025 – Now</time></li>
+                  <li><strong>Everytake &amp; Cheval</strong><span>Creator · Design System &amp; Studio</span><time class="tabular-nums">2024 – Now</time></li>
+                  <li><strong>Schneider Electric (via Studio)</strong><span>Lead HMI Design Engineer</span><time class="tabular-nums">2024</time></li>
+                  <li><strong>Independent Practice</strong><span>Product, Brand &amp; WebGL Craft</span><time class="tabular-nums">2021 – 2025</time></li>
+                </ul>
+              </div>
+
+              <div class="av-tabpane" data-about-pane="tools" hidden>
+                <ul class="av-exp-list">
+                  <li><strong>@andreaskruszakin/cheval</strong><span>334-token dual-density system</span><span class="av-pill av-pill--blue">Private</span></li>
+                  <li><strong>@base-ui/react + Emotion</strong><span>Headless triggers &amp; @container</span><span class="av-pill av-pill--gray">0% shadcn</span></li>
+                  <li><strong>Three.js + GLSL SDF</strong><span>Sub-pixel rounded-box shaders</span><span class="av-pill av-pill--purple">120fps</span></li>
+                  <li><strong>React 19 Compiler + Vite SSG</strong><span>Zero-CLS pre-rendered routes</span><span class="av-pill av-pill--green">0ms shift</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive "Ask about my practice" Prompt Card -->
+            <div class="av-practice-ask">
+              <div class="av-practice-ask__bar">
+                <canvas class="av-practice-ask__sky pixelated" id="ask-sky-canvas" width="32" height="32" aria-hidden="true"></canvas>
+                <span class="av-practice-ask__prompt" id="practice-question-label">Ask about my practice...</span>
+                <span class="av-practice-ask__arrow" aria-hidden="true">↑</span>
+              </div>
+              <p class="av-practice-ask__answer" id="practice-answer-box" data-highlightable>
+                Click a question chip below to inspect how I work across design and production engineering.
+              </p>
+              <div class="av-practice-ask__chips">
+                <button type="button" class="av-ask-chip" data-ask-q="diff">What makes you different as a design engineer?</button>
+                <button type="button" class="av-ask-chip" data-ask-q="cheval">Why Cheval + Base UI instead of Tailwind?</button>
+                <button type="button" class="av-ask-chip" data-ask-q="now">What are you working on now?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Story Cards (Sticky Note Portrait, Awwwards SOTD Trophy, Community) -->
+        <div class="av-story-trio" id="about-awards">
+          <div class="av-story-card">
+            <div class="av-story-card__portrait">
+              <canvas class="av-story-sky pixelated" id="story-sky-canvas" width="176" height="176" aria-hidden="true"></canvas>
+              <div class="av-sticky-note">
+                Designer, ENFJ and community builder with happy dog personality ;)
+              </div>
+              <span class="av-mini-stamp" aria-hidden="true">№15</span>
+            </div>
+            <p class="av-story-card__caption">First sketch to <code>hydrateRoot()</code> without a handoff wall</p>
+          </div>
+
+          <div class="av-story-card">
+            <div class="av-trophies" aria-hidden="true">
+              <div class="av-trophy av-trophy--dark">
+                <span>DIGITAL<br>CREATIVE<br>TALENT<br>2026</span>
+                <i>✷</i>
+              </div>
+              <div class="av-trophy av-trophy--light">
+                <strong>W.</strong>
+                <small>SOTD</small>
+              </div>
+            </div>
+            <p class="av-story-card__caption">Winner of Awwwards Site of the Day and Digital Creative Talent Awards 2026</p>
+          </div>
+
+          <div class="av-story-card">
+            <div class="av-community-stack" aria-hidden="true">
+              <div class="av-comm-badge av-comm-badge--1"><strong>Amsterdam</strong><span>Grok Bot Night · 64 builders</span></div>
+              <div class="av-comm-badge av-comm-badge--2"><strong>San Francisco</strong><span>Lock-In Week · Mission</span></div>
+              <div class="av-comm-badge av-comm-badge--3"><strong>Seoul 🇰🇷</strong><span>Seongsu Cafe Critique</span></div>
+            </div>
+            <p class="av-story-card__caption">Community is why I do things — can't wait to meet you too!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4B: WRITING / TASTE NOTES (104.8px Section Title + Perforated
+           Postage Stamps + Gliding clip-path Index + 60.32px Essay Reader)
+           =================================================================== -->
+      <section class="av-writing" id="writing" aria-labelledby="writing-display-title">
+        <div class="av-writing__head">
+          <div>
+            <h2 class="av-subpage-title" id="writing-display-title" data-highlightable>Taste notes</h2>
+          </div>
+          <div class="av-writing__intro">
+            <p data-highlightable>Writing on design sensibility, engineering craft, and how tools shape what we ship.</p>
+          </div>
+        </div>
+
+        <!-- 4 Tilted Perforated 5-Tone Pixel-Art Postage Stamps (#15 Pink, #14 Orange, #13 Blue, #12 Green) -->
+        <div class="av-stamps-row" role="list" aria-label="Perforated Taste Note Postage Stamps">
+          <div class="av-stamp-wrap" style="--stamp-tilt:-2.2deg" role="listitem">
+            <button type="button" class="av-postage-stamp is-selected" data-note-select="15" style="--stamp-ink:#FF44AA;--stamp-mid:#FF88CC;--stamp-tint:#FBE5F2">
+              <canvas class="av-postage-stamp__art pixelated" width="160" height="160" data-stamp-art="fork" data-stamp-hue="pink" aria-hidden="true"></canvas>
+              <span class="av-postage-stamp__tear" aria-hidden="true"></span>
+              <span class="av-postage-stamp__foot">
+                <span class="av-postage-stamp__meta">
+                  <time class="tabular-nums">2026-12</time>
+                  <em>You have<br>to feel it</em>
+                </span>
+                <strong class="av-postage-stamp__num tabular-nums">15</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="av-stamp-wrap" style="--stamp-tilt:1.7deg" role="listitem">
+            <button type="button" class="av-postage-stamp" data-note-select="14" style="--stamp-ink:#FF9900;--stamp-mid:#FFBB66;--stamp-tint:#FFE7D3">
+              <canvas class="av-postage-stamp__art pixelated" width="160" height="160" data-stamp-art="tape" data-stamp-hue="orange" aria-hidden="true"></canvas>
+              <span class="av-postage-stamp__tear" aria-hidden="true"></span>
+              <span class="av-postage-stamp__foot">
+                <span class="av-postage-stamp__meta">
+                  <time class="tabular-nums">2026-12</time>
+                  <em>The<br>desk</em>
+                </span>
+                <strong class="av-postage-stamp__num tabular-nums">14</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="av-stamp-wrap" style="--stamp-tilt:-1.5deg" role="listitem">
+            <button type="button" class="av-postage-stamp" data-note-select="13" style="--stamp-ink:#00AAFF;--stamp-mid:#77CCFF;--stamp-tint:#E0EFFD">
+              <canvas class="av-postage-stamp__art pixelated" width="160" height="160" data-stamp-art="compass" data-stamp-hue="blue" aria-hidden="true"></canvas>
+              <span class="av-postage-stamp__tear" aria-hidden="true"></span>
+              <span class="av-postage-stamp__foot">
+                <span class="av-postage-stamp__meta">
+                  <time class="tabular-nums">2026-12</time>
+                  <em>Decide<br>in code</em>
+                </span>
+                <strong class="av-postage-stamp__num tabular-nums">13</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="av-stamp-wrap" style="--stamp-tilt:2.1deg" role="listitem">
+            <button type="button" class="av-postage-stamp" data-note-select="12" style="--stamp-ink:#44CC88;--stamp-mid:#88CCAA;--stamp-tint:#DAF6E3">
+              <canvas class="av-postage-stamp__art pixelated" width="160" height="160" data-stamp-art="book" data-stamp-hue="green" aria-hidden="true"></canvas>
+              <span class="av-postage-stamp__tear" aria-hidden="true"></span>
+              <span class="av-postage-stamp__foot">
+                <span class="av-postage-stamp__meta">
+                  <time class="tabular-nums">2026-12</time>
+                  <em>Know what<br>to ask</em>
+                </span>
+                <strong class="av-postage-stamp__num tabular-nums">12</strong>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Essays / Notes Index List with Gliding Highlight & tabular-nums Dates -->
+        <div class="av-notes-index" id="notes-index">
+          <div class="av-notes-index__glider" id="notes-row-glider" aria-hidden="true"></div>
+
+          <button type="button" class="av-note-row is-active" data-note-select="15">
+            <span class="av-note-row__num tabular-nums">#15</span>
+            <span class="av-note-row__title">Sensibility is the craft</span>
+            <span class="av-note-row__tags">
+              <span class="av-pill av-pill--pink">culture</span>
+              <span class="av-pill av-pill--green">career</span>
+            </span>
+            <span class="av-note-row__read tabular-nums">4 min read</span>
+            <time class="av-note-row__date tabular-nums" datetime="2026-12-30">2026-12-30</time>
+          </button>
+
+          <button type="button" class="av-note-row" data-note-select="14">
+            <span class="av-note-row__num tabular-nums">#14</span>
+            <span class="av-note-row__title">The desk: tools shape the hand that uses them</span>
+            <span class="av-note-row__tags">
+              <span class="av-pill av-pill--orange">tools</span>
+              <span class="av-pill av-pill--gray">studio</span>
+            </span>
+            <span class="av-note-row__read tabular-nums">5 min read</span>
+            <time class="av-note-row__date tabular-nums" datetime="2026-12-18">2026-12-18</time>
+          </button>
+
+          <button type="button" class="av-note-row" data-note-select="13">
+            <span class="av-note-row__num tabular-nums">#13</span>
+            <span class="av-note-row__title">Decide in code: why 0.5px hairlines &amp; springs fail in static slides</span>
+            <span class="av-note-row__tags">
+              <span class="av-pill av-pill--blue">engineering</span>
+              <span class="av-pill av-pill--purple">cheval</span>
+            </span>
+            <span class="av-note-row__read tabular-nums">6 min read</span>
+            <time class="av-note-row__date tabular-nums" datetime="2026-12-09">2026-12-09</time>
+          </button>
+
+          <button type="button" class="av-note-row" data-note-select="12">
+            <span class="av-note-row__num tabular-nums">#12</span>
+            <span class="av-note-row__title">Know what to ask when agents write the first draft</span>
+            <span class="av-note-row__tags">
+              <span class="av-pill av-pill--green">agents</span>
+              <span class="av-pill av-pill--pink">taste</span>
+            </span>
+            <span class="av-note-row__read tabular-nums">4 min read</span>
+            <time class="av-note-row__date tabular-nums" datetime="2026-12-02">2026-12-02</time>
+          </button>
+        </div>
+
+        <!-- Expandable Essay Reader (60.32px Calligraphic Italic Title + 16px/24px Geist Prose + Google Sans Code Block) -->
+        <article class="av-essay-reader" id="essay-reader" aria-labelledby="essay-reader-title">
+          <div class="av-essay-reader__top">
+            <div class="av-essay-reader__badge" id="essay-stamp-chip">Note #15 · Stamp Collected</div>
+            <button type="button" class="av-essay-collapse-btn" id="essay-collapse-btn" aria-expanded="true" aria-controls="essay-reader-body">
+              Collapse reader
+            </button>
+          </div>
+
+          <h3 class="av-essay-title" id="essay-reader-title" data-highlightable>Sensibility is the craft</h3>
+
+          <p class="av-essay-deck" id="essay-reader-deck" data-highlightable>
+            An agent can set the type and build the screen. What it can't do is wince at a list that feels stuck and say why. That response is the craft.
+          </p>
+
+          <div class="av-essay-meta">
+            <div class="av-essay-meta__left">
+              <time id="essay-reader-date" class="tabular-nums">30 December 2026</time>
+              <span>·</span>
+              <span id="essay-reader-readtime" class="tabular-nums">4 min read</span>
+              <span id="essay-reader-pills" class="av-essay-meta__pills">
+                <span class="av-pill av-pill--pink">culture</span>
+                <span class="av-pill av-pill--green">career</span>
+              </span>
+            </div>
+
+            <div class="av-essay-meta__right">
+              <button type="button" class="av-like-btn tabular-nums" id="essay-like-btn" aria-pressed="false">
+                <span class="av-like-btn__heart" aria-hidden="true">♥</span>
+                <span id="essay-like-count">4</span>
+              </button>
+              <span class="av-views tabular-nums">👁 <strong id="essay-view-count">190</strong> views</span>
+            </div>
+          </div>
+
+          <div class="av-essay-body" id="essay-reader-body">
+            <h4>In short</h4>
+            <p id="essay-reader-p1" data-highlightable>
+              Design used to pay for command of the materials, and agents have a good part of that now. What's left is the response: noticing that a list feels stuck, saying why, and changing the number. That sensibility is the craft, and a design engineer can act on it without a handoff.
+            </p>
+
+            <dl class="av-in-short-table" id="essay-summary-table">
+              <div>
+                <dt>Sensibility</dt>
+                <dd data-highlightable>Having a physical response to a 0.5px or 40ms detail, and being able to say why</dd>
+              </div>
+              <div>
+                <dt>Where it starts</dt>
+                <dd data-highlightable>Feeling things — joyful and clunky — then inspecting the DOM &amp; math to find out why</dd>
+              </div>
+              <div>
+                <dt>How to explain a choice</dt>
+                <dd data-highlightable>What the market does, what the company stands for, and what our choice cost</dd>
+              </div>
+              <div>
+                <dt>When to overrule data</dt>
+                <dd data-highlightable>When passive defaults flatten character and disagree with lived human feel</dd>
+              </div>
+            </dl>
+
+            <h4 id="essay-reader-subhead">He couldn't tell which one was good</h4>
+            <p id="essay-reader-p2" data-highlightable>
+              When you scale a <code>border-radius: 28px</code> tile into a <code>16:9</code> modal using plain CSS <code>transform: scale()</code>, the corners stretch into warped ovals. Most templates ship the warp. Writing a 17-step inverse-radius <code>clip-path</code> trajectory takes twenty lines of code — and suddenly the tile feels milled out of solid paper stock:
+            </p>
+
+            <div class="av-code-card">
+              <div class="av-code-card__bar">
+                <span>cheval-crispness.ts · Google Sans Code / Geist Mono</span>
+                <button type="button" class="av-copy-code-btn" id="copy-essay-code-btn">Copy snippet</button>
+              </div>
+              <pre class="av-code-pre"><code id="essay-code-block"><span class="tok-comment">// True 1-device-pixel @2x Retina hairline + inverse-scaled 28px FLIP radius</span>
+<span class="tok-kw">export const</span> <span class="tok-fn">chevalCardRing</span> = <span class="tok-str">'0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 8%, transparent)'</span>;
+
+<span class="tok-kw">export function</span> <span class="tok-fn">flipFrameClip</span>(insetTop: <span class="tok-type">number</span>, insetSide: <span class="tok-type">number</span>, scaleR: <span class="tok-type">number</span>) {
+  <span class="tok-kw">const</span> corner = (<span class="tok-num">28</span> / scaleR).<span class="tok-fn">toFixed</span>(<span class="tok-num">2</span>);
+  <span class="tok-kw">return</span> <span class="tok-str">`inset(${(insetTop / scaleR).toFixed(2)}px ${insetSide.toFixed(2)}px round ${corner}px)`</span>;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================
+           MONUMENTAL HATCHED CHEVAL FOOTER & LIVE 3-CITY SUN/MOON CLOCKS
+           (Matching inspiration/15-home-community-and-interactive-footer.png)
+           =================================================================== -->
+      <footer class="av-footer" id="footer-community">
+        <div class="av-footer__top">
+          <div class="av-footer__identity">
+            <p class="av-footer__signature" data-highlightable>
+              <span>Andreas</span>
+              <span>Kruszakin-Liboska</span>
+            </p>
+
+            <div class="av-footer__pills-row">
+              <ul class="av-social-pills" role="list" aria-label="Footer social links">
+                <li><a href="#hero-stage" class="av-social-pill"><span>in</span> <span>LinkedIn</span></a></li>
+                <li><a href="#hero-stage" class="av-social-pill"><span>𝕏</span> <span>X</span></a></li>
+                <li><a href="#hero-stage" class="av-social-pill"><span>⌘</span> <span>GitHub</span></a></li>
+                <li><a href="#hero-stage" class="av-social-pill"><span>◎</span> <span>Instagram</span></a></li>
+                <li><a href="#hero-stage" class="av-social-pill"><span>✉</span> <span>Email</span></a></li>
+              </ul>
+
+              <span class="av-visitor-counter tabular-nums" title="Live @number-flow style visitor count">
+                <span aria-hidden="true">👁</span>
+                <strong id="footer-visitor-count">30,309</strong> visitors
+              </span>
+
+              <button type="button" class="av-footer-pass-btn" data-open-pass>
+                <span>Visitor Pass · No. 128</span>
+              </button>
+            </div>
+          </div>
+
+          <nav class="av-footer__nav" aria-label="Footer navigation">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#writing">Writing</a>
+            <a href="./inspiration-dashboard.html">Play</a>
+          </nav>
+
+          <ul class="av-footer__clocks tabular-nums" role="list" aria-label="Three-city timezones">
+            <li>
+              <span class="av-clock-icon" aria-hidden="true">☀</span>
+              <span class="av-clock-city">Wrocław, PL</span>
+              <time id="clock-wroclaw">13:14</time>
+              <span class="av-clock-tz">GMT+1</span>
+            </li>
+            <li class="is-active">
+              <span class="av-clock-icon" aria-hidden="true">☀</span>
+              <span class="av-clock-city">Amsterdam, NL</span>
+              <time id="clock-amsterdam">13:14</time>
+              <span class="av-clock-tz">GMT+1</span>
+            </li>
+            <li>
+              <span class="av-clock-icon" aria-hidden="true">☾</span>
+              <span class="av-clock-city">San Francisco, US</span>
+              <time id="clock-sf">04:14</time>
+              <span class="av-clock-tz">GMT-8</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Giant Diagonal-Line-Hatched Cheval Horse Monument (Dynamically follows Visitor Ink!) -->
+        <div class="av-footer__monument" aria-hidden="true">
+          <svg viewBox="0 0 600 410" class="av-hatched-horse">
+            <defs>
+              <pattern id="cheval-diagonal-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="var(--palette-blue)" stroke-width="2.35"/>
+              </pattern>
+              <mask id="cheval-monument-mask">
+                <rect width="600" height="410" fill="black"/>
+                <path d="M168 88H272L312 44V88L346 44V96C369 138 382 184 388 236L488 242C542 246 576 286 576 348C576 374 562 394 536 406C539 362 522 334 494 334C466 334 452 360 450 408H126L216 196H168V88Z" fill="white"/>
+                <!-- Negative-Space Circular Eye & Underbody Leg Arch -->
+                <circle cx="242" cy="118" r="14" fill="black"/>
+                <path d="M232 410L256 364H324L304 410H232Z" fill="black"/>
+              </mask>
+            </defs>
+            <rect width="600" height="410" fill="url(#cheval-diagonal-hatch)" mask="url(#cheval-monument-mask)"/>
+          </svg>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       SECTION 5: FULL-SCREEN PIXEL-SKY & PERFORATED VISITOR PASS NO. 128 MODAL
+       (Matching av-05-visitor-pass-modal.png / inspiration/16 1:1)
+       ======================================================================= -->
+  <div class="av-pass-modal" id="visitor-pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading" hidden>
+    <canvas class="av-pass-modal__sky pixelated" id="pass-modal-sky-canvas" aria-hidden="true"></canvas>
+
+    <button type="button" class="av-modal-close" id="pass-modal-close" aria-label="Close Visitor Pass Modal">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="av-pass-modal__stage">
+      <!-- 3D Flipping Perforated Ticket (360x584px proportion, radial-gradient teeth + internal tear holes) -->
+      <div class="av-ticket-scene">
+        <div class="av-ticket-3d" id="pass-ticket-3d">
+
+          <!-- FRONT FACE: Visitor pass · No. 128 -->
+          <div class="av-ticket-face av-ticket-face--front">
+            <div class="av-ticket-drop">
+              <div class="av-ticket-paper">
+                <div class="av-ticket-head">
+                  <span>Visitor pass</span>
+                  <span class="tabular-nums">No. 128</span>
+                </div>
+
+                <div class="av-ticket-art-wrap">
+                  <canvas id="pass-art-canvas" class="av-ticket-art pixelated" width="320" height="320" aria-label="Generative 16x16 5-tone checkerboard-dithered pixel sky"></canvas>
+                </div>
+
+                <div class="av-ticket-holder">
+                  <strong class="av-ticket-holder__name" id="pass-display-name">Andreas Visitor</strong>
+                  <span class="av-ticket-holder__role" id="pass-display-role">Designer</span>
+                  <p class="av-ticket-holder__note">The 128th person to pick up a pass here.</p>
+                </div>
+
+                <!-- Internal Perforated Tear Line (Punched holes let modal pixel sky peek through!) -->
+                <div class="av-ticket-tear" aria-hidden="true"></div>
+
+                <dl class="av-ticket-facts tabular-nums">
+                  <div class="av-ticket-facts__row">
+                    <dt>First visit</dt>
+                    <dd>20 December 2026</dd>
+                  </div>
+                  <div class="av-ticket-facts__row">
+                    <dt>Visits</dt>
+                    <dd id="pass-display-visits">4</dd>
+                  </div>
+                  <div class="av-ticket-facts__row">
+                    <dt>Pass ID</dt>
+                    <dd class="av-ticket-facts__id">
+                      <canvas id="pass-barcode-canvas" class="av-ticket-barcode pixelated" width="72" height="12" aria-hidden="true"></canvas>
+                      <span id="pass-display-code">D2PK-ZTAU</span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK FACE: 42-Slot (6x7) Earned Taste-Note Postage Stamp Album (rotateY(180deg)) -->
+          <div class="av-ticket-face av-ticket-face--back">
+            <div class="av-ticket-drop">
+              <div class="av-ticket-paper av-ticket-paper--back">
+                <div class="av-ticket-head">
+                  <span>Taste-Note Stamp Book</span>
+                  <span class="tabular-nums"><strong id="stamp-book-count">4</strong> / 42</span>
+                </div>
+
+                <p class="av-stamp-book-sub">Collected essays &amp; studio visits · click any empty slot to stamp</p>
+
+                <div class="av-stamp-album" id="pass-stamp-album" role="grid" aria-label="42-slot Visitor Pass stamp album">
+                  <!-- Populated dynamically by landing.js (6x7 = 42 crisp slots) -->
+                </div>
+
+                <div class="av-ticket-tear" aria-hidden="true"></div>
+
+                <div class="av-stamp-book-foot">
+                  <span>Issued at <code>andreas.vision/pass/128</code></span>
+                  <button type="button" class="av-flip-inline-btn" data-flip-pass>Flip to Front ↻</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Companion Live Customizer Card -->
+      <aside class="av-pass-customizer" aria-label="Customize Visitor Pass No. 128">
+        <h2 class="av-pass-customizer__title" id="pass-modal-heading">Your visitor pass</h2>
+        <p class="av-pass-customizer__sub">Personalize your ink, role, and generative 16×16 pixel sky — re-themes the entire portfolio live.</p>
+
+        <div class="av-field">
+          <label for="pass-name-input" class="av-field__label">Holder name</label>
+          <input type="text" id="pass-name-input" class="av-field__input" value="Andreas Visitor" maxlength="28" autocomplete="off">
+        </div>
+
+        <div class="av-field">
+          <span class="av-field__label">Here as</span>
+          <div class="av-role-chips" id="pass-role-chips" role="radiogroup" aria-label="Visitor role">
+            <button type="button" role="radio" aria-checked="true" class="av-role-chip is-active" data-role-val="Designer">Designer</button>
+            <button type="button" role="radio" aria-checked="false" class="av-role-chip" data-role-val="Design Engineer">Design Engineer</button>
+            <button type="button" role="radio" aria-checked="false" class="av-role-chip" data-role-val="Founder">Founder</button>
+            <button type="button" role="radio" aria-checked="false" class="av-role-chip" data-role-val="Friend">Friend</button>
+          </div>
+        </div>
+
+        <div class="av-field">
+          <span class="av-field__label">Visitor Ink (Site-Wide Accent)</span>
+          <div class="av-pass-inks" role="radiogroup" aria-label="Choose Visitor Ink">
+            <button type="button" class="av-pass-ink-swatch is-active" data-ink-select="blue" aria-label="Blue #00AAFF" style="--sw:#00AAFF"><span>Blue</span></button>
+            <button type="button" class="av-pass-ink-swatch" data-ink-select="orange" aria-label="Orange #FF9900" style="--sw:#FF9900"><span>Orange</span></button>
+            <button type="button" class="av-pass-ink-swatch" data-ink-select="pink" aria-label="Pink #FF44AA" style="--sw:#FF44AA"><span>Pink</span></button>
+            <button type="button" class="av-pass-ink-swatch" data-ink-select="green" aria-label="Green #44CC88" style="--sw:#44CC88"><span>Green</span></button>
+            <button type="button" class="av-pass-ink-swatch" data-ink-select="purple" aria-label="Purple #8800FF" style="--sw:#8800FF"><span>Purple</span></button>
+          </div>
+        </div>
+
+        <div class="av-pass-actions-row">
+          <button type="button" class="av-pass-sec-btn" id="pass-new-sky-btn">
+            <span class="av-spin-icon" id="pass-spin-icon" aria-hidden="true">↻</span>
+            <span>New sky</span>
+          </button>
+          <button type="button" class="av-pass-sec-btn" id="pass-flip-btn" data-flip-pass>
+            <span>Flip card (3D)</span>
+          </button>
+        </div>
+
+        <button type="button" class="av-pass-download-btn" id="pass-download-btn">
+          <span>↓ Download @2x PNG Pass</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Quick "Book a call" Cal.com Intro Sheet Dialog -->
+  <dialog class="av-call-dialog" id="book-call-dialog" aria-labelledby="call-dialog-title">
+    <div class="av-call-dialog__card">
+      <div class="av-call-dialog__head">
+        <span class="av-pill av-pill--blue">Cal.com · 20 min</span>
+        <button type="button" class="av-call-dialog__close" id="close-call-dialog" aria-label="Close booking dialog">×</button>
+      </div>
+      <h3 id="call-dialog-title">Intro &amp; Design Engineering Jam</h3>
+      <p>Pick a slot with Andreas (Amsterdam CET / Seoul KST) to talk product design systems, WebGL interfaces, or shipping growth.</p>
+      <div class="av-call-slots tabular-nums">
+        <button type="button" class="av-call-slot is-selected" data-slot="Tomorrow · 10:00 CET">Tomorrow · 10:00 CET</button>
+        <button type="button" class="av-call-slot" data-slot="Tomorrow · 15:30 CET">Tomorrow · 15:30 CET</button>
+        <button type="button" class="av-call-slot" data-slot="Thu · 11:00 CET">Thu · 11:00 CET</button>
+      </div>
+      <button type="button" class="av-pass-download-btn" id="confirm-call-btn">Confirm slot · Cal.com ↗</button>
+    </div>
+  </dialog>
+
+  <!-- Crisp Cheval Micro-Toast -->
+  <div class="av-toast" id="av-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/landing.js" defer></script>
+</body>
+</html>

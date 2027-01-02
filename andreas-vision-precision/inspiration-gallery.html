@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="light" data-ink="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>04 · Forensic &amp; Retina Archive (20) — Andreas.vision Design System</title>
+  <meta name="description" content="Interactive @2x (2880x1800) and @3x (1170x2532) Retina reference archive of all 20 ground-truth andreas.vision and /play (Play v17) forensic captures — documenting @andreaskruszakin/cheval, @base-ui/react, Three.js Rounded-Box SDF GlWall, 17-keyframe analytic clip-path FLIP lightbox, 5-tone 22px checkerboard pixel sky, Split SiteNav, and Perforated Visitor Pass No. 128.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300AAFF'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%2377CCFF'/%3E%3Crect x='12' y='12' width='16' height='16' rx='3' fill='%23FFFFFF'/%3E%3Cpath d='M16 24v-5l3-3 3 2v6h-2v-4l-2 2v2h-2z' fill='%23000000'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&amp;family=Geist:wght@300..700&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
+</head>
+<body class="av-gallery-page">
+
+  <!-- Single-Row Desktop Cross-Page Suite Switcher (max-width: 86rem; flex-wrap: nowrap >= 1180px) -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Andreas.vision Design System Home">
+          <span class="suite-switcher__brand-mark" aria-hidden="true">
+            <svg width="16" height="14" viewBox="0 0 25 21" fill="currentColor">
+              <path d="M5.6 5.2L9.2 1.8L11.4 3.6L14.5 2.1L15.1 5.9L21.8 8.8L23.2 13.6L20.6 14.4L19.4 11.4L16.2 12.1L16.8 19.6H13.9L13.2 13.5L8.9 13.8L6.8 19.6H3.9L5.5 13.1L2.2 10.4L5.6 5.2Z"/>
+            </svg>
+          </span>
+          <span>Andreas.vision</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Andreas.vision Design Suite Pages">
+        <a href="./index.html" class="suite-switcher__link">01 · Cheval &amp; Crispness Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Editorial &amp; Pixel-Sky Stage</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · /play Spatial Wall &amp; Studio</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link active is-active" aria-current="page">04 · Forensic &amp; Retina Archive</a>
+      </nav>
+
+      <div class="av-switcher-controls">
+        <!-- 5 Pre-Paint Visitor Ink Accent Dots -->
+        <div class="av-ink-picker" role="group" aria-label="Visitor Pass Ink Accent">
+          <button type="button" class="av-ink-dot is-active" data-set-ink="blue" aria-label="Blue Visitor Ink (#00AAFF)" aria-pressed="true" title="Blue Ink (#00AAFF)">
+            <span style="background:#00AAFF;"></span>
+          </button>
+          <button type="button" class="av-ink-dot" data-set-ink="orange" aria-label="Orange Visitor Ink (#FF9900)" aria-pressed="false" title="Orange Ink (#FF9900)">
+            <span style="background:#FF9900;"></span>
+          </button>
+          <button type="button" class="av-ink-dot" data-set-ink="pink" aria-label="Pink Visitor Ink (#FF44AA)" aria-pressed="false" title="Pink Ink (#FF44AA)">
+            <span style="background:#FF44AA;"></span>
+          </button>
+          <button type="button" class="av-ink-dot" data-set-ink="green" aria-label="Green Visitor Ink (#44CC88)" aria-pressed="false" title="Green Ink (#44CC88)">
+            <span style="background:#44CC88;"></span>
+          </button>
+          <button type="button" class="av-ink-dot" data-set-ink="purple" aria-label="Purple Visitor Ink (#8800FF)" aria-pressed="false" title="Purple Ink (#8800FF)">
+            <span style="background:#8800FF;"></span>
+          </button>
+        </div>
+
+        <!-- Cheval Light / Dark Appearance Toggle -->
+        <div class="av-theme-toggle" role="group" aria-label="Cheval Light and Dark Appearance">
+          <button type="button" class="av-theme-btn is-active" data-set-appearance="light" aria-pressed="true">Light</button>
+          <button type="button" class="av-theme-btn" data-set-appearance="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5-Tone 22px Checkerboard-Dithered Pixel-Sky Hero & Forensic Stack Matrix -->
+  <section class="av-hero" aria-labelledby="av-gallery-heading">
+    <canvas id="av-hero-sky" class="av-hero__sky pixelated" aria-hidden="true"></canvas>
+
+    <div class="av-rail av-hero__inner">
+      <div class="av-hero__paper-clearing">
+        <div class="av-hero__top">
+          <div class="av-hero__copy">
+            <div class="av-eyebrow">
+              <span class="av-eyebrow__sky-chip pixelated" aria-hidden="true"></span>
+              <span class="av-eyebrow__tag">Play v17 &amp; Cheval Forensics</span>
+              <span class="av-eyebrow__meta tabular-nums">20/20 Captures · 2880×1800 @2x &amp; 1170×2532 @3x · 114 /play Pieces</span>
+            </div>
+
+            <h1 id="av-gallery-heading" class="av-hero__title">
+              Forensic &amp; Retina Archive. <span class="av-hero__title-sub">Twenty optical proofs.</span>
+            </h1>
+
+            <p class="av-hero__lead">
+              Every ground-truth capture across <code>andreas.vision</code> and <code>/play</code> — dissecting <strong><code>@andreaskruszakin/cheval</code></strong> + <strong><code>@base-ui/react</code></strong>, the <strong>Three.js Rounded-Box SDF Shader Wall (<code>GlWall</code>)</strong>, <strong>17-keyframe analytic <code>clip-path</code> FLIP lightbox</strong>, <strong>5-tone <code>22px</code> checkerboard-dithered pixel sky</strong>, <strong><code>0.5px</code> Retina hairlines</strong>, and <strong>Perforated Visitor Pass No. 128</strong>.
+            </p>
+
+            <!-- Featured Click-to-Copy Cheval Crispness Tokens -->
+            <div class="av-featured-tokens" aria-label="Featured Cheval Crispness Tokens (Click to Copy)">
+              <span class="av-featured-tokens__label">Core Tokens:</span>
+              <button type="button" class="av-token-chip" data-copy-token="var(--shadow-edge)" title="Copy Retina 0.5px spread hairline token">
+                <code>--shadow-edge</code>
+              </button>
+              <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)" title="Copy Dynamic Visitor Ink accent token">
+                <span class="av-token-dot" style="background:var(--palette-blue);"></span>
+                <code>--palette-blue</code>
+              </button>
+              <button type="button" class="av-token-chip" data-copy-token="var(--scrim-13-stop)" title="Copy 13-stop perceptually eased /play caption scrim">
+                <code>--scrim-13-stop</code>
+              </button>
+              <button type="button" class="av-token-chip" data-copy-token="var(--ease-quad-split)" title="Copy 320ms cubic-bezier(0.34, 1.36, 0.64, 1) split-quarter spring">
+                <code>--ease-quad-split</code>
+              </button>
+              <button type="button" class="av-token-chip" data-copy-token="var(--glass-shadow)" title="Copy Dual-corner refractive liquid-glass specular rim">
+                <code>--glass-shadow</code>
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Forensic Markdown & Token Export Links -->
+          <div class="av-hero__actions">
+            <a href="./PLAY_COMPONENTS_FORENSICS.md" class="av-cta-pill av-cta-pill--solid">
+              <span>PLAY_COMPONENTS_FORENSICS.md</span>
+              <span class="av-cta-pill__badge tabular-nums">11 Subsystems ↗</span>
+            </a>
+            <a href="./FORENSIC_ANALYSIS.md" class="av-cta-pill av-cta-pill--paper">
+              <span>FORENSIC_ANALYSIS.md</span>
+              <span class="av-cta-pill__badge tabular-nums">8 Pillars ↗</span>
+            </a>
+            <div class="av-hero__sub-links">
+              <a href="./DESIGN.md" class="av-doc-chip">DESIGN.md</a>
+              <a href="./AI_PROMPT_KIT.md" class="av-doc-chip">AI_PROMPT_KIT.md</a>
+              <a href="./tokens/cheval-baseui-preset.json" class="av-doc-chip">cheval-baseui-preset.json</a>
+              <a href="./tokens/raw-extracted-tokens.json" class="av-doc-chip">raw-extracted-tokens.json</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Pillar Cheval & /play Stack Provenance Strip -->
+        <div class="av-prov-grid" aria-label="Andreas.vision Forensic Stack Provenance">
+          <div class="av-prov-card">
+            <div class="av-prov-card__kicker">
+              <span>Design System &amp; Primitives</span>
+              <span class="av-prov-card__count tabular-nums">0% shadcn / Tailwind</span>
+            </div>
+            <h2 class="av-prov-card__title">@andreaskruszakin/cheval + @base-ui/react</h2>
+            <p class="av-prov-card__desc">
+              Private multi-density system (<code>[data-density="default"|"studio"]</code>, <code>334</code> Light &amp; Dark vars) on headless Base UI + Emotion <code>@container frame</code> queries + Vite SSG &amp; React 19 Compiler.
+            </p>
+          </div>
+
+          <div class="av-prov-card">
+            <div class="av-prov-card__kicker">
+              <span>/play Spatial Engine (v17)</span>
+              <span class="av-prov-card__count tabular-nums">Boards 01–08</span>
+            </div>
+            <h2 class="av-prov-card__title">Three.js SDF GlWall &amp; 17-Step FLIP</h2>
+            <p class="av-prov-card__desc">
+              Toroidal <code>114</code>-piece infinite canvas (<code>0.12</code> lerp, <code>900ms</code> throw), GLSL rounded-box SDF with <code>8%</code> ink ring &amp; <code>4%</code> window parallax, and distortion-free <code>round 28/R px</code> FLIP modal.
+            </p>
+          </div>
+
+          <div class="av-prov-card">
+            <div class="av-prov-card__kicker">
+              <span>Optical Crispness Physics</span>
+              <span class="av-prov-card__count tabular-nums">Boards 11, 14–15</span>
+            </div>
+            <h2 class="av-prov-card__title">0.5px Retina, 22px Sky &amp; 13-Stop Scrim</h2>
+            <p class="av-prov-card__desc">
+              1-device-pixel <code>0.5px</code> spread rings, integer <code>22px</code> <code>Path2D</code> pixel skies with <code>50%</code> checkerboard dithering (5 tones from 3 colors), <code>round(down, ..., 22px)</code> chrome, and Mach-band-free scrims.
+            </p>
+          </div>
+
+          <div class="av-prov-card">
+            <div class="av-prov-card__kicker">
+              <span>Identity, Stamps &amp; Studio</span>
+              <span class="av-prov-card__count tabular-nums">Boards 09–10, 12–13, 16–20</span>
+            </div>
+            <h2 class="av-prov-card__title">TRJN DaVinci, Pass No. 128 &amp; Dark UI</h2>
+            <p class="av-prov-card__desc">
+              <code>132px</code> (<code>-0.04em</code>) calligraphic italic vs <code>Geist Variable</code>, 5-part Cheval horse rig, <code>radial-gradient</code> perforated tickets with <code>drop-shadow()</code>, 5 pre-paint Visitor Inks, and Schneider Dark telemetry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Zero-Overlap Category Filter & Density Bar (synced via ResizeObserver) -->
+  <div class="av-toolbar-bar" id="av-toolbar-bar">
+    <div class="av-rail av-toolbar">
+      <div class="av-filter-group" role="group" aria-label="Filter 20 Andreas.vision Retina Captures">
+        <button type="button" class="av-filter-pill is-active" data-filter="all" aria-pressed="true">
+          <span class="av-mini-sky pixelated" aria-hidden="true"></span>
+          <span>All 20 Captures</span>
+          <span class="av-filter-pill__count tabular-nums">20</span>
+        </button>
+        <button type="button" class="av-filter-pill" data-filter="play-wall" aria-pressed="false">
+          <span>/play Spatial Wall &amp; FLIP</span>
+          <span class="av-filter-pill__count tabular-nums">8</span>
+        </button>
+        <button type="button" class="av-filter-pill" data-filter="nav-pass" aria-pressed="false">
+          <span>Split Nav &amp; Visitor Pass</span>
+          <span class="av-filter-pill__count tabular-nums">4</span>
+        </button>
+        <button type="button" class="av-filter-pill" data-filter="sky-editorial" aria-pressed="false">
+          <span>5-Tone Pixel Sky &amp; Editorial</span>
+          <span class="av-filter-pill__count tabular-nums">5</span>
+        </button>
+        <button type="button" class="av-filter-pill" data-filter="cheval-studio" aria-pressed="false">
+          <span>Cheval Studio &amp; Dark Mode</span>
+          <span class="av-filter-pill__count tabular-nums">3</span>
+        </button>
+      </div>
+
+      <div class="av-density-segs" role="group" aria-label="Archive Grid Density">
+        <button type="button" class="av-density-btn is-active" data-view-mode="grid" aria-pressed="true">2-Col Wall</button>
+        <button type="button" class="av-density-btn" data-view-mode="single" aria-pressed="false">1-Col Deep Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 20-Board Retina Forensic Archive (01..20) -->
+  <main class="av-rail av-main">
+    <div id="av-boards-grid" class="av-boards-grid">
+
+      <!-- 01 · /play Infinite WebGL SDF Wall (Mix Mode) -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 01 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/01-play-infinite-webgl-wall-mix-mode.png"
+            alt="/play full viewport in Mix (cloud) mode showing Three.js SDF GlWall 320px rounded tiles, split SiteNav with Cheval horse and Book a call pill, 22px-snapped Awwwards ribbon, and Mix Sky Sort dock"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="sync"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">01</span>
+              <span class="av-board-prov">Three.js SDF GlWall · Mix (cloud)</span>
+            </div>
+            <span class="av-board-route">/play · 1440×900 @2x</span>
+          </div>
+          <h2 class="av-board-title">/play Infinite 2D Toroidal WebGL SDF Wall in Mix Mode</h2>
+          <p class="av-board-desc">
+            Locked <code>100svh</code> spatial stage rendering <code>114</code> pieces across an <code>11×11</code> toroidal wrap matrix (<code>320px</code> tiles, <code>52px</code> gap, <code>28px</code> radius). Custom GLSL rounded-box SDF composites a <code>1px</code> <code>8%</code> ink inner hairline and <code>4%</code> (<code>±12.8px</code>) window parallax at 60–120fps.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-edge)">--shadow-edge</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--play-tile-size)">--play-tile-size: 320px</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--play-tile-radius)">--play-tile-radius: 28px</button>
+            <button type="button" class="av-token-chip" data-copy-token="#F8F8F8"><span class="av-token-dot" style="background:#F8F8F8;"></span>#F8F8F8</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/01-play-infinite-webgl-wall-mix-mode.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · /play Tile Hover 13-Stop Eased Scrim & VideoTexture -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 02 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/02-play-tile-hover-eased-scrim-and-video.png"
+            alt="/play hovering Loading (Gridd Calculus I Derivatives) tile revealing 13-stop perceptually eased color-mix bottom scrim caption and live WebGL VideoTexture"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="sync"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">02</span>
+              <span class="av-board-prov">Dual-Slot .hover[0..1] + VideoTexture</span>
+            </div>
+            <span class="av-board-route">/play · Hover State</span>
+          </div>
+          <h2 class="av-board-title">13-Stop Perceptually Eased Scrim &amp; Ping-Pong Caption</h2>
+          <p class="av-board-desc">
+            Hovering <code>"Loading"</code> swaps to a live <code>THREE.VideoTexture</code> and activates one of two ping-pong <code>.hover &gt; .caption</code> overlays (<code>120ms ease-out</code>) painted with a 13-stop exponential <code>color-mix</code> fade (<code>50% → 36.9% → … → 0.1% → 0%</code>) for zero Mach-band striping.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--scrim-13-stop)">--scrim-13-stop</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--duration-hover-in)">--duration-hover-in: 90ms</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--duration-hover-out)">--duration-hover-out: 140ms</button>
+            <button type="button" class="av-token-chip" data-copy-token="#FFFFFF"><span class="av-token-dot" style="background:#FFFFFF;"></span>16px / 500</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/02-play-tile-hover-eased-scrim-and-video.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · /play Sort Mode Category Swimlanes (Animations & Interface) -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 03 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/03-play-sort-mode-category-lanes.png"
+            alt="/play in Sort (grid) mode organizing work into Animations (23 pieces) and Interface (30 pieces) horizontal wrapping lanes with 2x2 split-quarter pixel-sky dock"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">03</span>
+              <span class="av-board-prov">Sort (grid) · span.kind Swimlanes</span>
+            </div>
+            <span class="av-board-route">/play · [data-mode="grid"]</span>
+          </div>
+          <h2 class="av-board-title">/play Sort Mode: Animations (23) &amp; Interface (30) Swimlanes</h2>
+          <p class="av-board-desc">
+            Switching to <code>Sort</code> deals tiles radially from viewport center (<code>800ms</code> cubic-out, <code>30ms</code> stagger) into 5 infinite horizontal category bands (<code>rowStep = 428px</code>) labeled at <code>left: 88px</code> (<code>--page-gutter</code>) in <code>20px / 600</code> <code>Geist Variable</code> + <code>50%</code> ink <code>tabular-nums</code> counts.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--ease-quad-split)">--ease-quad-split</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--play-tile-gap)">--play-tile-gap: 52px</button>
+            <button type="button" class="av-token-chip" data-copy-token="#000000"><span class="av-token-dot" style="background:#000000;"></span>20px / 600</button>
+            <button type="button" class="av-token-chip" data-copy-token="font-variant-numeric: tabular-nums;">tabular-nums</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/03-play-sort-mode-category-lanes.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 · /play Sort Mode Vertical Wrap (Interface, Branding, Photos, Thank you) -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 04 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/04-play-sort-mode-branding-photos-thanks.png"
+            alt="/play panned vertically in Sort mode showing What's your dog like, €4.9k-€9.8k Details always matter hovered scrim, Mosaic brand, and Grok Bot Amsterdam"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">04</span>
+              <span class="av-board-prov">5 Toroidal Bands · periodY 2140px</span>
+            </div>
+            <span class="av-board-route">/play · Sort Vertical Pan</span>
+          </div>
+          <h2 class="av-board-title">Vertical &amp; Horizontal Category Wrapping Across All 114 Pieces</h2>
+          <p class="av-board-desc">
+            Each row wraps its own pieces horizontally (<code>periodX = N × 372px</code>) while all 5 bands (<code>Animations 23</code>, <code>Interface 30</code>, <code>Branding 18</code>, <code>Photos 36</code>, <code>Thank you 7</code>) wrap infinitely vertically (<code>periodY = 2140px</code>). Notice the 13-stop scrim on the white <code>€4.9k – €9.8k</code> card.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--scrim-13-stop)">--scrim-13-stop</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-card)">--shadow-card</button>
+            <button type="button" class="av-token-chip" data-copy-token="#3CE68A"><span class="av-token-dot" style="background:#3CE68A;"></span>#3CE68A</button>
+            <button type="button" class="av-token-chip" data-copy-token="#7C5CFF"><span class="av-token-dot" style="background:#7C5CFF;"></span>#7C5CFF</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/04-play-sort-mode-branding-photos-thanks.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 · /play 17-Keyframe Analytic clip-path FLIP Lightbox (Experiment) -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 05 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/05-play-flip-lightbox-dialog-experiment.png"
+            alt="/play 17-keyframe analytic clip-path FLIP Lightbox Modal open on Loading (Gridd Calculus I Derivatives, 1.08 aspect) with 48x48 circular close button"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">05</span>
+              <span class="av-board-prov">WAAPI 17-Step FLIP · div.e9rgf4e0</span>
+            </div>
+            <span class="av-board-route">/play · Lightbox (1.08)</span>
+          </div>
+          <h2 class="av-board-title">17-Keyframe Analytic clip-path + scale FLIP Lightbox (Experiment)</h2>
+          <p class="av-board-desc">
+            Pre-computes 17 keyframes combining <code>translate() scale(R)</code> with inverse-scaled <code>clip-path: inset(… round 28/R px)</code> over <code>520ms cubic-bezier(0.23, 1, 0.32, 1)</code> so corners never warp into ovals. Top-right <code>48×48px</code> <code>#F8F8F8</code> <code>×</code> button aligns directly under the <code>↗</code> CTA circle.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--ease-flip-open)">--ease-flip-open</button>
+            <button type="button" class="av-token-chip" data-copy-token="clip-path: inset(0px round 28px);">inset(0px round 28px)</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-edge)">--shadow-edge</button>
+            <button type="button" class="av-token-chip" data-copy-token="#F8F8F8"><span class="av-token-dot" style="background:#F8F8F8;"></span>48×48 close</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/05-play-flip-lightbox-dialog-experiment.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 · /play FLIP Lightbox Aspect-Ratio Framing (Portrait Photography) -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 06 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/06-play-flip-lightbox-dialog-photo.png"
+            alt="/play FLIP Lightbox Modal open on A hike in Korea (0.75 portrait aspect -> 495x660px centered frame) over pure #FFFFFF backdrop"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">06</span>
+              <span class="av-board-prov">3-Stage Media Upgrade · 340ms Reverse</span>
+            </div>
+            <span class="av-board-route">/play · Lightbox (0.75)</span>
+          </div>
+          <h2 class="av-board-title">Aspect-Adaptive FLIP Framing &amp; Mid-Flight Interrupt Reversal</h2>
+          <p class="av-board-desc">
+            <code>Oe(0.75, room)</code> frames portrait photography at <code>495×660px</code> (<code>top: 144px</code>, <code>64px</code> caption clearance), upgrading cached wall thumb → high-res <code>.full</code> poster on <code>[data-loaded]</code>. Closing mid-flight runs <code>grow.updatePlaybackRate(520/340); grow.reverse()</code> with zero jump.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-b0)"><span class="av-token-dot" style="background:#FFFFFF;"></span>--palette-b0</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--ease-flip-open)">520ms / 340ms</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--play-tile-radius)">28px round</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/06-play-flip-lightbox-dialog-photo.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 · Macro Close-Up: Mix | 7x7 Split-Quarter Pixel-Sky | Sort Dock -->
+      <article class="av-board-card" data-board-card data-macro-board data-category="play-wall">
+        <div class="av-board-well av-board-well--macro" role="button" tabindex="0" aria-label="Inspect Board 07 macro close-up in full-resolution 1120x420 Retina lightbox">
+          <img
+            src="./inspiration/07-play-layout-dock-closeup-split-sky-tile.png"
+            alt="Macro @2x crop of nav[aria-label=Layout] 198x54px #F8F8F8 pill in Sort mode showing the 42x42px 7x7 pixel-sky square split into four scale(0.8) quadrants"
+            width="1120"
+            height="420"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">1120×420 @2x Macro · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">07</span>
+              <span class="av-board-prov">nav.e1uyiae0 · 7×7 Seed-12 Canvas</span>
+            </div>
+            <span class="av-board-route">/play · 198×54px Dock</span>
+          </div>
+          <h2 class="av-board-title">Macro Dock Physics: 42×42 Pixel-Sky Split-Quarter Overshoot Spring</h2>
+          <p class="av-board-desc">
+            Anchored at <code>bottom: 28px</code>, the <code>198×54px</code> <code>#F8F8F8</code> pill houses a <code>42×42px</code> procedural <code>7×7</code> pixel-sky button. Selecting <code>Sort</code> fades <code>.whole</code> in <code>60ms</code> and splits <code>.q0..q3</code> to <code>scale(0.8)</code> (<code>16.8×16.8px</code>) via <code>320ms cubic-bezier(0.34, 1.36, 0.64, 1)</code> (<code>36%</code> overshoot!).
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--ease-quad-split)">--ease-quad-split</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)"><span class="av-token-dot" style="background:#00AAFF;"></span>--palette-blue</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-b10)"><span class="av-token-dot" style="background:#F8F8F8;"></span>--palette-b10</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--nav-pill-radius)">--nav-pill-radius</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/07-play-layout-dock-closeup-split-sky-tile.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 · Keyboard Accessibility Focus Ring & Safe-Margin Auto-Pan -->
+      <article class="av-board-card" data-board-card data-category="play-wall">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 08 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/08-play-keyboard-focus-ring-accessibility.png"
+            alt="/play keyboard Tab :focus-visible state on button.piece showing 3px solid #000000 concentric outline at 4px offset around A hike in Korea tile with scrim caption"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">08</span>
+              <span class="av-board-prov">button.piece × 114 · Auto-Pan H()</span>
+            </div>
+            <span class="av-board-route">/play · :focus-visible</span>
+          </div>
+          <h2 class="av-board-title">WebGL Keyboard Accessibility Overlay &amp; Safe-Margin Auto-Pan</h2>
+          <p class="av-board-desc">
+            114 invisible DOM <code>&lt;button class="piece"&gt;</code> proxies track WebGL tile coordinates. Pressing <code>Tab</code> reveals a concentric <code>3px solid #000000</code> ring (<code>outline-offset: 4px</code> around <code>28px</code> radius), shows the caption scrim, and auto-lerps the stage clear of <code>SiteNav</code> &amp; the bottom dock.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="outline: 3px solid var(--palette-b100);">3px solid #000</button>
+            <button type="button" class="av-token-chip" data-copy-token="outline-offset: 4px;">offset: 4px</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--scrim-13-stop)">--scrim-13-stop</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/08-play-keyboard-focus-ring-accessibility.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 · @3x Mobile /play Spatial Wall & Compact Split SiteNav (390x844) -->
+      <article class="av-board-card" data-board-card data-mobile-board data-category="nav-pass">
+        <div class="av-board-well av-board-well--mobile" role="button" tabindex="0" aria-label="Inspect Board 09 @3x mobile capture in full-resolution 1170x2532 Retina lightbox">
+          <img
+            src="./inspiration/09-play-mobile-wall-390x844.png"
+            alt="/play on 390x844 @3x mobile viewport showing 168x168px tiles with 24px gap, compact Cheval horse pill with asymmetric 2-dot toggle, split Book a call CTA, and bottom Mix Sky Sort dock"
+            width="1170"
+            height="2532"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">1170×2532 @3x Mobile · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">09</span>
+              <span class="av-board-prov">@container frame (&lt;=809.98px)</span>
+            </div>
+            <span class="av-board-route">/play · 390×844 @3x</span>
+          </div>
+          <h2 class="av-board-title">@3x Mobile /play Wall &amp; Asymmetric 2-Dot Nav Pill</h2>
+          <p class="av-board-desc">
+            Below <code>480px</code>, <code>fe(width)</code> scales tiles to <code>168×168px</code> (<code>24px</code> gap, keeping <code>28px</code> radius). The left <code>#F8F8F8</code> pill compacts to <code>102.2×48px</code>, pairing the Cheval Horse with a <code>36×40px</code> toggle whose <code>8px 20px 20px 8px</code> radius nests concentrically inside the pill end.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="border-radius: 8px 20px 20px 8px;">8px 20px 20px 8px</button>
+            <button type="button" class="av-token-chip" data-copy-token="--tile: 168px; --gap: 24px;">168px / 24px</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-b10)"><span class="av-token-dot" style="background:#F8F8F8;"></span>--palette-b10</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/09-play-mobile-wall-390x844.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 · @3x Mobile #site-menu Drawer & 64x64 Pixel-Sky Squircles -->
+      <article class="av-board-card" data-board-card data-mobile-board data-category="nav-pass">
+        <div class="av-board-well av-board-well--mobile" role="button" tabindex="0" aria-label="Inspect Board 10 @3x mobile drawer capture in full-resolution 1170x2532 Retina lightbox">
+          <img
+            src="./inspiration/10-play-mobile-expandable-nav-drawer.png"
+            alt="/play mobile #site-menu expanded showing 4 route rows (Work, About, Writing, Play) with 64x64px 22%-squircle 5-tone pixel-sky canvas icons and 5 social pills"
+            width="1170"
+            height="2532"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">1170×2532 @3x Mobile · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">10</span>
+              <span class="av-board-prov">div#site-menu · 64×64 Sky Canvases</span>
+            </div>
+            <span class="av-board-route">/play · Mobile Drawer</span>
+          </div>
+          <h2 class="av-board-title">Expandable #site-menu Drawer &amp; 22%-Squircle Pixel-Sky Icons</h2>
+          <p class="av-board-desc">
+            Unrolls via <code>clip-path: inset(0 round 16px)</code> over <code>500ms cubic-bezier(0.2, 0.715, 0.205, 0.99)</code> above an <code>18%</code> black scrim. Each <code>76px</code> route row renders a live <code>64×64px</code> (<code>border-radius: 22%</code>) 5-tone pixel-sky glyph, staggered left-wiping <code>&lt;hr&gt;</code> rules, and 5 <code>#E4E4E4</code> social pills.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="clip-path: inset(0 round 16px);">inset(0 round 16px)</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)"><span class="av-token-dot" style="background:#00AAFF;"></span>--palette-blue</button>
+            <button type="button" class="av-token-chip" data-copy-token="#E4E4E4"><span class="av-token-dot" style="background:#E4E4E4;"></span>#E4E4E4 pill</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/10-play-mobile-expandable-nav-drawer.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 · Homepage 5-Tone 22px Pixel-Sky & 132px TRJN DaVinci Display Hero -->
+      <article class="av-board-card" data-board-card data-category="sky-editorial">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 11 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/11-home-hero-pixel-sky-and-davinci-display.png"
+            alt="Homepage / hero with 5-tone 22px checkerboard-dithered pixel sky parting around 132px TRJN DaVinci italic headline Designer who ships with vision and 20px Geist Variable deck"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">11</span>
+              <span class="av-board-prov">Path2D 5-Tone Sky + TRJN DaVinci</span>
+            </div>
+            <span class="av-board-route">/ · 1440×900 @2x</span>
+          </div>
+          <h2 class="av-board-title">5-Tone 22px Checkerboard Pixel-Sky &amp; 132px Calligraphic Hero</h2>
+          <p class="av-board-desc">
+            <code>50%</code> pixel checkerboard dithering turns 3 base tokens (<code>#00AAFF</code>, <code>#77CCFF</code>, <code>#FFFFFF</code>) into 5 seamless print-halftone tones snapped to integer <code>22px × dpr</code> cells, framing <code>132px / 1.12</code> (<code>-0.04em</code>) <code>TRJN DaVinci Italic</code> and the <code>round(down, …, 22px)</code> SOTD ribbon.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--pixel-grid)">--pixel-grid: 22px</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)"><span class="av-token-dot" style="background:#00AAFF;"></span>#00AAFF</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue-light)"><span class="av-token-dot" style="background:#77CCFF;"></span>#77CCFF</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--type-display)">--type-display: 132px</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/11-home-hero-pixel-sky-and-davinci-display.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 · Inline [Sky] Scroll Transition & Everytake Studio Replica -->
+      <article class="av-board-card" data-board-card data-category="cheval-studio">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 12 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/12-home-work-everytake-studio-replica.png"
+            alt="Homepage scrolled hero collapsing pixel clouds into inline Design [Sky] Engineer who ships growth badge above live Everytake [data-density=studio] workspace replica"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">12</span>
+              <span class="av-board-prov">@andreaskruszakin/cheval [studio]</span>
+            </div>
+            <span class="av-board-route">/ · Hero → Work Stage</span>
+          </div>
+          <h2 class="av-board-title">Parting Sky Inline Badge &amp; Live Everytake Studio UI Replica</h2>
+          <p class="av-board-desc">
+            As <code>[data-stage]</code> scrolls via <code>Lenis</code>, full-bleed pixel clouds part and dock inline inside <code>"Design [Sky] Engineer who ships growth"</code>, unveiling a live DOM replica of <strong>Everytake</strong> running Cheval <code>[data-density="studio"]</code> (<code>13px</code> UI chrome, <code>0.5px</code> hairlines, clickable <code>Layers / Studio / Guide</code>).
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-edge)">--shadow-edge</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-card)">--shadow-card</button>
+            <button type="button" class="av-token-chip" data-copy-token="[data-density=&quot;studio&quot;]">[data-density="studio"]</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--font-studio)">--font-studio (13px)</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/12-home-work-everytake-studio-replica.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 · Asymmetric 2-Column Work Bento: Everytake, Cal.com Discover & /play Mini-Wall -->
+      <article class="av-board-card" data-board-card data-category="cheval-studio">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 13 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/13-home-work-cal-discover-and-schneider-dark.png"
+            alt="Homepage asymmetric 2-column Work Bento pairing live Everytake and Cal.com Discover interactive DOM replicas on left with an 8-piece interactive /play mini-wall on right"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">13</span>
+              <span class="av-board-prov">covers-B7DOm0qd.js · Live DOM Covers</span>
+            </div>
+            <span class="av-board-route">/ · 62% / 38% Work Grid</span>
+          </div>
+          <h2 class="av-board-title">Asymmetric Work Bento: Live Studio &amp; Cal.com Covers + /play Mini-Wall</h2>
+          <p class="av-board-desc">
+            Zero flat JPEGs: the left <code>62%</code> rail mounts interactive DOM workspaces (<strong>Everytake</strong> decision graph &amp; <strong>Cal.com Discover</strong> sentence search) protected by <code>.keeps-blue</code>, while the right <code>38%</code> rail runs 8 tactile micro-widgets (<code>Sands of Time</code> CD chip, <code>Light Source</code>, <code>Voxel Clock</code>, <code>Piano</code>).
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--glass-shadow)">--glass-shadow</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--surface-card)">--surface-card</button>
+            <button type="button" class="av-token-chip" data-copy-token="#EFEFEF"><span class="av-token-dot" style="background:#EFEFEF;"></span>--pill-gray</button>
+            <button type="button" class="av-token-chip" data-copy-token=".keeps-blue">.keeps-blue</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/13-home-work-cal-discover-and-schneider-dark.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 · Perforated 5-Tone Postage-Stamp Taste Notes (#15..#12) -->
+      <article class="av-board-card" data-board-card data-category="sky-editorial">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 14 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/14-home-taste-notes-postage-stamps.png"
+            alt="Homepage Taste notes section showcasing 4 tilted radial-gradient perforated pixel-art postage stamps in Pink (#15), Orange (#14), Blue (#13), and Green (#12)"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">14</span>
+              <span class="av-board-prov">radial-gradient Mask + drop-shadow()</span>
+            </div>
+            <span class="av-board-route">/ · Taste notes (#15–#12)</span>
+          </div>
+          <h2 class="av-board-title">Perforated 5-Tone Postage-Stamp Taste Notes &amp; Alpha Drop-Shadows</h2>
+          <p class="av-board-desc">
+            Punches circular <code>3.5px</code>-radius teeth on a <code>12px</code> pitch via <code>mask: radial-gradient(circle, transparent 3.5px, black 4px)</code> (<code>0.5px</code> anti-aliased ramp!) and wraps each tilted stamp in <code>filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.28))</code> so the hairline edge hugs every perforation tooth.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="#FF44AA"><span class="av-token-dot" style="background:#FF44AA;"></span>#FF44AA (#15)</button>
+            <button type="button" class="av-token-chip" data-copy-token="#FF9900"><span class="av-token-dot" style="background:#FF9900;"></span>#FF9900 (#14)</button>
+            <button type="button" class="av-token-chip" data-copy-token="#00AAFF"><span class="av-token-dot" style="background:#00AAFF;"></span>#00AAFF (#13)</button>
+            <button type="button" class="av-token-chip" data-copy-token="#44CC88"><span class="av-token-dot" style="background:#44CC88;"></span>#44CC88 (#12)</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/14-home-taste-notes-postage-stamps.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 · Monumental Diagonal-Hatched Cheval Footer, @number-flow & 3-City Clocks -->
+      <article class="av-board-card" data-board-card data-category="sky-editorial">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 15 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/15-home-community-and-interactive-footer.png"
+            alt="Homepage footer featuring TRJN DaVinci Andreas Kruszakin-Liboska signature, 5 social pills, 30,309 visitors counter, 3-city live sun/moon clocks, and diagonal-hatched #00AAFF Cheval horse"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">15</span>
+              <span class="av-board-prov">@number-flow/react + Hatched SVG</span>
+            </div>
+            <span class="av-board-route">/ · Interactive Footer</span>
+          </div>
+          <h2 class="av-board-title">Monumental Hatched Cheval Horse, @number-flow &amp; 3-Timezone Clocks</h2>
+          <p class="av-board-desc">
+            Pairs the calligraphic <code>TRJN DaVinci</code> full-name signature with 5 <code>scale(0.97)</code> social pills, rolling <code>@number-flow/react</code> Shadow-DOM digits (<code>30,309 visitors</code>), live <code>tabular-nums</code> sun/moon clocks (<code>Wrocław</code>, <code>Amsterdam</code>, <code>San Francisco</code>), and a diagonal-hatched <code>--palette-blue</code> Cheval monument.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--font-site-highlight)">--font-site-highlight</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)"><span class="av-token-dot" style="background:#00AAFF;"></span>--palette-blue</button>
+            <button type="button" class="av-token-chip" data-copy-token="font-variant-numeric: tabular-nums;">30,309 tabular-nums</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/15-home-community-and-interactive-footer.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 · Perforated Visitor Pass No. 128 Over 5-Tone Pixel Sky -->
+      <article class="av-board-card" data-board-card data-category="nav-pass">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 16 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/16-visitor-pass-ticket-and-ink-customizer.png"
+            alt="Perforated 360x584px Visitor Pass No. 128 floating over 5-tone pixel sky with 320x320 generative 16x16 sky art, internal dotted tear rule, and 24x3 pixel barcode D2PK-ZTAU"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">16</span>
+              <span class="av-board-prov">pass-CXq16VZ2.js · StudioCubePass</span>
+            </div>
+            <span class="av-board-route">/pass/128 · 360×584px</span>
+          </div>
+          <h2 class="av-board-title">Perforated Visitor Pass No. 128, Pixel Barcode &amp; 3D Stamp Book</h2>
+          <p class="av-board-desc">
+            Auto-minted on visit #3 (or <code>/pass/128</code>) and docked in the <code>48×48px</code> macOS-Genie <code>StudioCubePass</code> pill. Combines <code>radial-gradient</code> top/bottom teeth, internal tear holes, a <code>320×320px</code> 16×16 generative pixel sky, <code>24×3</code> checksum barcode <code>D2PK-ZTAU</code>, <code>rotateY(180deg)</code> 42-slot stamp album flip, and <code>@2x</code> PNG export.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-float)">--shadow-float</button>
+            <button type="button" class="av-token-chip" data-copy-token=".perforated-ticket">.perforated-ticket</button>
+            <button type="button" class="av-token-chip" data-copy-token="transform: rotateY(180deg);">rotateY(180deg)</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--palette-blue)"><span class="av-token-dot" style="background:#00AAFF;"></span>D2PK-ZTAU</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/16-visitor-pass-ticket-and-ink-customizer.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 · Pre-First-Paint Pink Visitor Ink Accent Theme on /play -->
+      <article class="av-board-card" data-board-card data-category="nav-pass">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 17 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/17-play-pink-visitor-ink-accent-theme.png"
+            alt="/play with html[data-ink=pink] active (#FF44AA / #FF88CC), synchronously repainting the bottom Mix Sky Sort dock's 42x42px pixel-sky tile in 5-tone pink"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">17</span>
+              <span class="av-board-prov">html[data-ink="pink"] · Pre-Paint Sync</span>
+            </div>
+            <span class="av-board-route">/play · Visitor Ink Pink</span>
+          </div>
+          <h2 class="av-board-title">Pre-First-Paint Visitor Ink Engine (html[data-ink="pink"])</h2>
+          <p class="av-board-desc">
+            A synchronous <code>&lt;head&gt;</code> script reads <code>localStorage["pass:pass"].ink</code> before first paint and sets <code>html[data-ink]</code> (<code>blue | orange | pink | green | purple</code>), remapping <code>--palette-blue</code> to <code>#FF44AA</code> / <code>#FF88CC</code> so pixel skies and `/play`'s dock tile re-ink with zero flash while <code>[data-screen]</code> stays untouched.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="[data-ink=&quot;pink&quot;]">[data-ink="pink"]</button>
+            <button type="button" class="av-token-chip" data-copy-token="#FF44AA"><span class="av-token-dot" style="background:#FF44AA;"></span>#FF44AA</button>
+            <button type="button" class="av-token-chip" data-copy-token="#FF88CC"><span class="av-token-dot" style="background:#FF88CC;"></span>#FF88CC</button>
+            <button type="button" class="av-token-chip" data-copy-token="#8800FF"><span class="av-token-dot" style="background:#8800FF;"></span>#8800FF</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/17-play-pink-visitor-ink-accent-theme.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 · /work/schneider Case Study: Cheval [data-appearance="dark"] Operator Telemetry -->
+      <article class="av-board-card" data-board-card data-category="cheval-studio">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 18 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/18-work-schneider-case-study-dark-vs-light.png"
+            alt="/work/schneider case study showing left sticky progress TOC and Dark or light decision diff card comparing [data-appearance=dark] #101010/#191919 green-hydrogen operator Single-Line Diagram against light UI"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">18</span>
+              <span class="av-board-prov">[data-appearance="dark"] · 334/334 Vars</span>
+            </div>
+            <span class="av-board-route">/work/schneider</span>
+          </div>
+          <h2 class="av-board-title">Cheval Dark Operator Telemetry &amp; Side-by-Side Decision Diffs</h2>
+          <p class="av-board-desc">
+            Proves full 334-variable Cheval dark parity (<code>--palette-b0: #000000</code>, <code>b10: #101010</code>, <code>--surface-card: #191919</code>, <code>#00DD55</code> live busbars) inside the Schneider Electric green-hydrogen operator SLD, framed by a sticky progress TOC and <code>✓ I chose: Dark</code> (<code>#E0EFFD</code>) vs <code>× I turned down</code> tradeoff ledger.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="[data-appearance=&quot;dark&quot;]">[data-appearance="dark"]</button>
+            <button type="button" class="av-token-chip" data-copy-token="#101010"><span class="av-token-dot" style="background:#101010;"></span>#101010</button>
+            <button type="button" class="av-token-chip" data-copy-token="#191919"><span class="av-token-dot" style="background:#191919;"></span>#191919</button>
+            <button type="button" class="av-token-chip" data-copy-token="#00DD55"><span class="av-token-dot" style="background:#00DD55;"></span>#00DD55</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/18-work-schneider-case-study-dark-vs-light.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 19 · /about Editorial Biography, Inchworm Segmented Control & Pixel-Sky Prompt -->
+      <article class="av-board-card" data-board-card data-category="sky-editorial">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 19 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/19-about-story-values-and-editorial-layout.png"
+            alt="/about page featuring calligraphic A builder with a feeling headline, inline app icon badges (Cal.com, Everytake, Bonker), gliding Testimonials/Experience/Tools tabs, Ask about my practice pixel-sky input, and SOTD trophies"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">19</span>
+              <span class="av-board-prov">about-v58 · Inchworm Segmented Tabs</span>
+            </div>
+            <span class="av-board-route">/about · 1440×900 @2x</span>
+          </div>
+          <h2 class="av-board-title">/about Editorial Narrative, Inchworm Tabs &amp; Practice Ask Bar</h2>
+          <p class="av-board-desc">
+            Combines <code>16px / 24px</code> <code>Geist Variable</code> prose (with inline <code>Cal.com</code>, <code>Everytake</code>, <code>Bonker</code> squircle badges and <code>#0069B7</code> <code>--link-default</code>) alongside an inchworm segmented control (<code>160ms</code> leading / <code>220ms</code> trailing stretch), pixel-sky agent prompt input, and sticky-note Polaroid bento cards.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--type-title)">--type-title: 104.8px</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--link-default)"><span class="av-token-dot" style="background:#0069B7;"></span>--link-default</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--shadow-card)">--shadow-card</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/19-about-story-values-and-editorial-layout.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 · /notes/sensibility-is-the-craft Essay Typography & Pastel --pill-* Triads -->
+      <article class="av-board-card" data-board-card data-category="sky-editorial">
+        <div class="av-board-well" role="button" tabindex="0" aria-label="Inspect Board 20 in full-resolution 2880x1800 Retina lightbox">
+          <img
+            src="./inspiration/20-notes-sensibility-essay-and-stamp.png"
+            alt="/notes/sensibility-is-the-craft essay featuring tilted #15 pink postage stamp, 60.32px TRJN DaVinci H1, pastel culture and career tag pills, heart reaction counter, and In short summary table"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            class="av-board-img"
+          >
+          <span class="av-board-zoom-pill tabular-nums">2880×1800 @2x · Inspect ↗</span>
+        </div>
+        <div class="av-board-body">
+          <div class="av-board-meta">
+            <div class="av-board-badges">
+              <span class="av-board-num tabular-nums">20</span>
+              <span class="av-board-prov">note-v19 · Felt-Tip Highlighter Stage</span>
+            </div>
+            <span class="av-board-route">/notes/sensibility-is-the-craft</span>
+          </div>
+          <h2 class="av-board-title">/notes Essay Precision, Pastel --pill-* Triads &amp; Felt-Tip Selection</h2>
+          <p class="av-board-desc">
+            Tilted <code>#15</code> perforated stamp crowns a <code>60.32px / 1.08</code> (<code>-0.04em</code>) <code>TRJN DaVinci</code> title, <code>20px / 29px</code> lead deck, semantic pastel triads (<code>--pill-pink</code> <code>#FBE5F2/#68234D</code> <code>culture</code>, <code>--pill-green</code> <code>#DAF6E3/#104A2F</code> <code>career</code>), <code>tabular-nums</code> reactions, and the organic Felt-Tip absorbent paper highlighter.
+          </p>
+          <div class="av-token-row" aria-label="Extracted Cheval Tokens">
+            <button type="button" class="av-token-chip" data-copy-token="var(--type-statement)">--type-statement: 60.32px</button>
+            <button type="button" class="av-token-chip" data-copy-token="#FBE5F2"><span class="av-token-dot" style="background:#FBE5F2;"></span>--pill-pink</button>
+            <button type="button" class="av-token-chip" data-copy-token="#DAF6E3"><span class="av-token-dot" style="background:#DAF6E3;"></span>--pill-green</button>
+            <button type="button" class="av-token-chip" data-copy-token="var(--font-code)">--font-code</button>
+          </div>
+          <div class="av-board-footer">
+            <span class="av-board-file">./inspiration/20-notes-sensibility-essay-and-stamp.png</span>
+            <button type="button" class="av-board-open-btn" data-open-board>Retina Lightbox ↗</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Cheval Tactile Editorial Footer -->
+  <footer class="av-footer">
+    <div class="av-rail av-footer__inner">
+      <div class="av-footer__brand">
+        <p class="av-footer__sig">Andreas.vision — Cheval &amp; /play Spatial Precision</p>
+        <p class="av-footer__sub">System 04 · 20/20 Ground-Truth @2x &amp; @3x Retina Captures · Zero-Build Offline Suite</p>
+      </div>
+
+      <div class="av-footer__links">
+        <a href="../index.html" class="av-footer-pill">← All Systems</a>
+        <a href="./index.html" class="av-footer-pill">01 · Cheval Lab</a>
+        <a href="./inspiration-landing.html" class="av-footer-pill">02 · Editorial Stage</a>
+        <a href="./inspiration-dashboard.html" class="av-footer-pill">03 · /play Wall</a>
+        <a href="./PLAY_COMPONENTS_FORENSICS.md" class="av-footer-pill">PLAY_COMPONENTS_FORENSICS.md</a>
+        <a href="./FORENSIC_ANALYSIS.md" class="av-footer-pill">FORENSIC_ANALYSIS.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Full-Resolution Retina Lightbox -->
+  <dialog id="forensic-lightbox" class="av-lightbox" aria-labelledby="lb-title">
+    <div class="av-lightbox__shell">
+      <div class="av-lightbox__bar">
+        <div class="av-lightbox__title-wrap">
+          <span id="lb-num" class="av-lightbox__num tabular-nums">Board 01 · 1 / 20</span>
+          <h2 id="lb-title" class="av-lightbox__title">/play Infinite 2D Toroidal WebGL SDF Wall</h2>
+        </div>
+
+        <div class="av-lightbox__controls">
+          <button type="button" id="lb-prev" class="av-lb-btn" aria-label="Previous Retina capture">← Prev</button>
+          <button type="button" id="lb-next" class="av-lb-btn" aria-label="Next Retina capture">Next →</button>
+          <button type="button" id="lb-zoom" class="av-lb-btn tabular-nums">1:1 Retina (2880px)</button>
+          <button type="button" id="lb-close" class="av-lb-close" aria-label="Close Retina Lightbox">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M5 5l10 10M15 5L5 15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="av-lightbox__stage">
+        <img id="lb-img" src="./inspiration/01-play-infinite-webgl-wall-mix-mode.png" alt="Full-resolution Retina capture preview" class="av-lightbox__img">
+      </div>
+
+      <div class="av-lightbox__foot">
+        <p id="lb-desc" class="av-lightbox__desc"></p>
+        <button type="button" id="lb-path" class="av-lightbox__path" title="Click to copy image relative path">./inspiration/01-play-infinite-webgl-wall-mix-mode.png</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Click-to-Copy & Theme Feedback Toast -->
+  <div id="av-toast" class="av-toast" role="status" aria-live="polite" hidden>
+    <span class="av-toast__dot" aria-hidden="true"></span>
+    <span id="av-toast-text">Copied token</span>
+  </div>
+
+  <script src="./assets/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,1792 @@
+/**
+ * ============================================================================
+ * ANDREAS.VISION DESIGN SYSTEM (System 04 · andreas-vision-precision)
+ * Complete @andreaskruszakin/cheval & /play (Play v17) Token Architecture
+ *
+ * Covers:
+ *   1. Typography & Zero-CLS Metric-Calibrated Fallbacks (TRJN DaVinci /
+ *      Instrument Serif Italic + Geist Variable + Newsreader + Geist Mono +
+ *      Google Sans Code + Inter Studio UI)
+ *   2. Complete 334-Variable Cheval Light (:root, [data-appearance="light"])
+ *      & Dark ([data-appearance="dark"]) Parity + 10 Pastel --pill-* Triads
+ *   3. Multi-Density Architecture ([data-density="default" | "studio"])
+ *   4. All 5 Pre-Paint Visitor Ink Themes ([data-ink="blue" | "orange" |
+ *      "pink" | "green" | "purple"]) + 5-Tone 22px Pixel-Sky Ramps
+ *   5. 0.5px @2x Retina Spread-Shadow Hairlines, Dual-Corner Liquid Glass,
+ *      13-Stop Perceptually Eased Scrims, /play Spatial Physics & Perforated
+ *      Ticket / Postage-Stamp Masks
+ *
+ * Forensic Source: https://andreas.vision/ & https://andreas.vision/play
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+   0. Registered Custom Properties & Zero-CLS Metric-Calibrated @font-face
+   ---------------------------------------------------------------------------- */
+@property --arrow-active {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@font-face {
+  font-family: "DaVinci Georgia";
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Georgia");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 94.3%;
+  ascent-override: 88%;
+  descent-override: 26.5%;
+  line-gap-override: 12.7%;
+}
+
+@font-face {
+  font-family: "DaVinci Noto";
+  src: local("Noto Serif Italic"), local("NotoSerif-Italic");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 91.4%;
+  ascent-override: 90.8%;
+  descent-override: 27.4%;
+  line-gap-override: 13.1%;
+}
+
+@font-face {
+  font-family: "DaVinci Times";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times Italic");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 101.2%;
+  ascent-override: 86.5%;
+  descent-override: 25.5%;
+  line-gap-override: 12%;
+}
+
+@font-face {
+  font-family: "Geist Stand-in";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue");
+  font-style: normal;
+  font-weight: 100 900;
+  size-adjust: 102%;
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono Stand-in";
+  src: local("SF Mono"), local("Menlo"), local("Monaco"), local("Courier New");
+  font-style: normal;
+  font-weight: 100 900;
+  size-adjust: 100%;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Canonical :root & [data-appearance="light"] Contract (Cheval Light Shell)
+   ---------------------------------------------------------------------------- */
+:root,
+[data-appearance="light"],
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Typography Stacks & Zero-CLS Fallbacks --- */
+  --font-site: "Geist", "Geist Variable", "Geist Stand-in", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-site-highlight: "TRJN DaVinci", "Instrument Serif", "Newsreader", "Playfair Display", "DaVinci Georgia", "DaVinci Noto", "DaVinci Times", Georgia, serif;
+  --font-brand: var(--font-site);
+  --font-sans: var(--font-site);
+  --font-display: var(--font-site-highlight);
+  --font-serif: var(--font-site-highlight);
+  --font-brand-serif: "Newsreader", "Newsreader Variable", Georgia, serif;
+  --font-brand-mono: "Geist Mono", "Geist Mono Variable", "SF Mono", "Geist Mono Stand-in", ui-monospace, Menlo, monospace;
+  --font-mono: var(--font-brand-mono);
+  --font-code: "Google Sans Code", "Google Sans Code Variable", "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-studio: -apple-system, BlinkMacSystemFont, "Inter", "Inter Variable", system-ui, sans-serif;
+
+  /* --- Fluid Editorial Display Clamps & Container-Query Equivalents --- */
+  --type-display: clamp(44px, 8.2vw + 18px, 132px);
+  --type-title: clamp(48px, 7vw + 4px, 112px);
+  --type-statement: clamp(32px, 2.8vw + 20px, 64px);
+  --type-display-cqi: clamp(44px, 8.2cqi + 18px, 132px);
+  --type-title-cqi: clamp(56px, 7cqi + 4px, 112px);
+  --type-statement-cqi: clamp(36px, 2.8cqi + 20px, 64px);
+
+  /* --- Cheval xs (11px) .. display (32px) Type Scale, Leading & Tracking --- */
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-body: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-xxl: 24px;
+  --font-size-display: 32px;
+  --font-size-h1: 46px;
+
+  --line-height-xs: 16px;
+  --line-height-sm: 16px;
+  --line-height-md: 18px;
+  --line-height-base: 18px;
+  --line-height-body: 22px;
+  --line-height-lg: 24px;
+  --line-height-xl: 26px;
+  --line-height-xxl: 28px;
+  --line-height-display: 36px;
+  --line-height-h1: 46px;
+
+  --tracking-xs: 0.02em;
+  --tracking-sm: 0.01em;
+  --tracking-md: 0em;
+  --tracking-base: -0.01em;
+  --tracking-body: 0em;
+  --tracking-lg: -0.01em;
+  --tracking-xl: -0.015em;
+  --tracking-xxl: -0.02em;
+  --tracking-display: -0.025em;
+  --tracking-highlight: -0.04em;
+
+  --leading-highlight-hero: 1.12;
+  --leading-highlight-title: 1.00;
+  --leading-highlight-statement: 1.08;
+  --leading-pass-title: 1.05;
+  --leading-lead: 1.45;
+  --leading-prose: 1.50;
+
+  /* Helpful text-size aliases for cross-page ergonomics */
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-md: var(--font-size-md);
+  --text-base: var(--font-size-base);
+  --text-body: var(--font-size-body);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-xxl: var(--font-size-xxl);
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+  --text-statement: var(--type-statement);
+
+  /* --- Core Cheval Grayscale Ramp (Light: #FFFFFF -> #000000) --- */
+  --palette-b0: #FFFFFF;
+  --palette-b10: #F8F8F8;
+  --palette-b20: #CACACA;
+  --palette-b40: #9B9B9B;
+  --palette-b60: #646464;
+  --palette-b80: #333333;
+  --palette-b100: #000000;
+
+  /* --- Core Chromatic Palette (Light) --- */
+  --palette-blue: #00AAFF;
+  --palette-blue-light: #77CCFF;
+  --palette-orange: #FF9900;
+  --palette-orange-light: #FFBB66;
+  --palette-pink: #FF44AA;
+  --palette-pink-light: #FF88CC;
+  --palette-purple: #8800FF;
+  --palette-purple-light: #BB33FF;
+  --palette-green: #44CC88;
+  --palette-green-light: #88CCAA;
+  --palette-teal: #22CCCC;
+  --palette-teal-light: #669999;
+  --palette-yellow: #FFAA00;
+  --palette-yellow-light: #CCBB77;
+  --palette-red: #FF4433;
+  --palette-red-light: #FF8899;
+  --palette-brown: #883300;
+  --palette-brown-light: #EE8866;
+
+  /* Un-themed raw blue locks (used by [data-screen] & .keeps-blue product mockups) */
+  --raw-blue: #00AAFF;
+  --raw-blue-light: #77CCFF;
+  --raw-link: #0069B7;
+  --raw-link-hover: #006DBD;
+  --raw-link-tint: rgba(0, 170, 255, 0.1);
+
+  /* --- Semantic Surfaces & Text / Ink Hierarchy (Light) --- */
+  --surface-paper: #FFFFFF;
+  --surface-subtle: #F8F8F8;
+  --surface-side: color-mix(in srgb, #000000 2%, #FFFFFF);
+  --surface-ground: color-mix(in srgb, #000000 4%, #FFFFFF);
+  --surface-hole: color-mix(in srgb, #000000 5%, transparent);
+  --surface-card: #FFFFFF;
+  --surface-float: #FFFFFF;
+  --surface-float-liquid: rgba(255, 255, 255, 0.92);
+  --surface-pill: #F8F8F8;
+
+  --ink: var(--palette-b100);
+  --text-primary: var(--palette-b100);
+  --text-strong: var(--palette-b80);
+  --text-secondary: var(--palette-b60);
+  --text-muted: var(--palette-b40);
+  --text-subtle: var(--palette-b20);
+  --text-inverse: var(--palette-b0);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+  --ink-subtle: var(--text-subtle);
+  --ink-inverse: var(--text-inverse);
+
+  /* --- Active Visitor Ink, Links & 5-Tone Pixel-Sky Tokens (Default: Blue) --- */
+  --ink-accent: #00AAFF;
+  --ink-accent-light: #77CCFF;
+  --link-default: #0069B7;
+  --link-default-hover: #006DBD;
+  --link-tint: rgba(0, 170, 255, 0.1);
+  --link-visited: #00AAFF;
+
+  --sky-deep: #00AAFF;
+  --sky-mid: #77CCFF;
+  --sky-pale: #FFFFFF;
+  --sky-paper: #FFFFFF;
+  --sky-tone-1: #00AAFF;
+  --sky-tone-2: color-mix(in srgb, #00AAFF 50%, #77CCFF);
+  --sky-tone-3: #77CCFF;
+  --sky-tone-4: color-mix(in srgb, #77CCFF 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+
+  --sky-blue: #00AAFF;
+  --sky-blue-light: #77CCFF;
+  --sky-orange: #FF9900;
+  --sky-orange-light: #FFBB66;
+  --sky-pink: #FF44AA;
+  --sky-pink-light: #FF88CC;
+  --sky-purple: #8800FF;
+  --sky-purple-light: #BB33FF;
+  --sky-green: #44CC88;
+  --sky-green-light: #88CCAA;
+  --sky-wait: rgba(0, 0, 0, 0.098);
+  --sky-wait-light: rgba(0, 0, 0, 0.063);
+
+  --pass-deep: var(--ink-accent);
+  --pass-mid: var(--ink-accent-light);
+  --pass-pale: var(--palette-b0);
+  --highlighter-ink: color-mix(in srgb, var(--ink-accent) 34%, transparent);
+
+  /* --- All 10 Pastel --pill-* Semantic Triads (Light) --- */
+  --pill-blue: #E0EFFD;
+  --pill-blue-hover: #D1E2F3;
+  --pill-blue-ink: #10406B;
+
+  --pill-orange: #FFE7D3;
+  --pill-orange-hover: #F4D9C5;
+  --pill-orange-ink: #6A3210;
+
+  --pill-pink: #FBE5F2;
+  --pill-pink-hover: #F1D7E5;
+  --pill-pink-ink: #68234D;
+
+  --pill-purple: #EFE9FE;
+  --pill-purple-hover: #E2DBF5;
+  --pill-purple-ink: #442A7B;
+
+  --pill-green: #DAF6E3;
+  --pill-green-hover: #CBE9D5;
+  --pill-green-ink: #104A2F;
+
+  --pill-teal: #D9F3F3;
+  --pill-teal-hover: #CAE6E6;
+  --pill-teal-ink: #03464C;
+
+  --pill-yellow: #FBF1C0;
+  --pill-yellow-hover: #EFE4B3;
+  --pill-yellow-ink: #564207;
+
+  --pill-red: #FCE5E4;
+  --pill-red-hover: #F3D6D5;
+  --pill-red-ink: #751F23;
+
+  --pill-gray: #EFEFEF;
+  --pill-gray-hover: #E1E1E1;
+  --pill-gray-ink: #424242;
+
+  --pill-brown: #F2E5DB;
+  --pill-brown-hover: #E6D8CC;
+  --pill-brown-ink: #513423;
+
+  --badge-ink-share: 52%;
+
+  /* --- Cheval Button System (15+ Variants, Light) --- */
+  --button-primary-background: color-mix(in srgb, #000000 8%, #FFFFFF);
+  --button-primary-background-hover: color-mix(in srgb, #000000 11%, #FFFFFF);
+  --button-primary-background-disabled: color-mix(in srgb, #000000 6%, #FFFFFF);
+  --button-primary-text: #000000;
+  --button-primary-text-hover: #333333;
+  --button-shadow-primary-default: 0 0 0 0.5px color-mix(in srgb, #000000 10%, transparent);
+  --button-shadow-primary-hover: 0 0 0 0.5px color-mix(in srgb, #000000 16%, transparent);
+  --button-shadow-primary-active: 0 0 0 0.5px color-mix(in srgb, #000000 10%, transparent);
+
+  --button-secondary-background: color-mix(in srgb, #000000 88%, #FFFFFF);
+  --button-secondary-background-hover: color-mix(in srgb, #000000 80%, #FFFFFF);
+  --button-secondary-hold-background: rgba(230, 230, 230, 0.2);
+  --button-secondary-text: #FFFFFF;
+  --button-secondary-text-hover: #FFFFFF;
+  --button-secondary-text-active: #F8F8F8;
+  --button-secondary-text-disabled: #646464;
+  --button-secondary-disabled-opacity: 1;
+  --button-shadow-secondary-default: none;
+  --button-shadow-secondary-hover: none;
+  --button-shadow-secondary-active: none;
+
+  --button-faded-background: color-mix(in srgb, #000000 8%, #FFFFFF);
+  --button-faded-background-hover: color-mix(in srgb, #000000 11%, #FFFFFF);
+  --button-surface: #FFFFFF;
+  --button-wash: color-mix(in srgb, #000000 4%, transparent);
+  --button-pressed: color-mix(in srgb, #000000 7%, transparent);
+  --button-border: rgba(0, 0, 0, 0.03);
+  --button-color-hover: rgba(0, 0, 0, 0.6);
+  --button-color-disabled: rgba(0, 0, 0, 0.3);
+
+  --button-blue: rgba(0, 170, 255, 0.1);
+  --button-blue-hover: rgba(0, 170, 255, 0.15);
+  --button-purple: rgba(136, 0, 255, 0.1);
+  --button-purple-hover: rgba(136, 0, 255, 0.15);
+  --button-danger: color-mix(in srgb, #FF4433 8%, #FFFFFF);
+  --button-danger-hover: color-mix(in srgb, #FF4433 12%, #FFFFFF);
+  --button-danger-text: color-mix(in srgb, #FF4433 62%, #000000);
+  --button-success-text: color-mix(in srgb, #44CC88 52%, #000000);
+  --button-warning-text: color-mix(in srgb, #FFAA00 52%, #000000);
+  --button-inverted: rgba(255, 255, 255, 0.2);
+  --button-inverted-text: #FFFFFF;
+  --button-hover-inverted: rgba(255, 255, 255, 0.2);
+  --button-hover-inverted-text: #FFFFFF;
+
+  /* --- Inputs, Controls, Dividers, Tabs, Popovers, Modals & Chrome (Light) --- */
+  --field-fill: #FFFFFF;
+  --field-height: 36px;
+  --field-radius: 12px;
+  --input-background: #F6F6F6;
+  --input-background-liquid: rgba(246, 246, 246, 0.7);
+  --input-border: rgba(0, 0, 0, 0.04);
+  --input-check-icon: #F8F8F8;
+  --input-placeholder: #646464;
+  --input-placeholder-focus: #646464;
+  --input-shadow-default: inset 0 0 0 1px color-mix(in srgb, #000000 8%, transparent);
+  --input-shadow-focus: inset 0 0 0 1.5px color-mix(in srgb, #000000 14%, transparent);
+
+  --control-edge: inset 0 0 0 1px color-mix(in srgb, #000000 11%, transparent);
+  --control-edge-hover: inset 0 0 0 1px color-mix(in srgb, #000000 20%, transparent);
+  --focus-ring: inset 0 0 0 1.5px color-mix(in srgb, #000000 44%, transparent);
+  --focus-ring-color: color-mix(in srgb, #000000 44%, transparent);
+  --focus-ring-width: 1.5px;
+
+  --line-faded: rgba(0, 0, 0, 0.03);
+  --line-default: rgba(0, 0, 0, 0.05);
+  --line-hover: rgba(0, 0, 0, 0.09);
+  --line-active: rgba(0, 0, 0, 0.14);
+  --line-inverse: rgba(255, 255, 255, 0.2);
+
+  --row-fill: color-mix(in srgb, #000000 5%, transparent);
+  --row-fill-hover: color-mix(in srgb, #000000 8%, transparent);
+
+  --card-background: rgba(0, 0, 0, 0.03);
+  --card-background-filled: #F1F1F1;
+  --card-background-hover: rgba(0, 0, 0, 0.06);
+
+  --tile-background: #F1F1F1;
+  --tile-background-liquid: #F1F1F1;
+  --tile-focus-outline: rgba(0, 0, 0, 0.03);
+
+  --tab-default: rgba(0, 0, 0, 0.05);
+  --tab-hover: rgba(0, 0, 0, 0.03);
+  --tab-active: rgba(0, 0, 0, 0.065);
+  --tab-selected-hover: rgba(0, 0, 0, 0.05);
+  --tab-text-selected: #000000;
+  --tab-filled: #EAEAEA;
+  --tab-filled-hover: #EEEEEE;
+  --tab-filled-active: #E0E0E0;
+  --tab-transparent: rgba(0, 0, 0, 0.2);
+  --tab-transparent-hover: rgba(0, 0, 0, 0.3);
+
+  --toggle-background: rgba(0, 0, 0, 0.08);
+  --toggle-hover: rgba(0, 0, 0, 0.1);
+  --toggle-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 8%, transparent), 0 1px 1px -1px color-mix(in srgb, #000000 10%, transparent), 0 1px 2px 0 color-mix(in srgb, #000000 5%, transparent);
+  --knob-background: rgba(0, 0, 0, 0.6);
+  --knob-hover: rgba(0, 0, 0, 0.7);
+
+  --popover-background: #FFFFFF;
+  --popover-background-liquid: rgba(255, 255, 255, 0.92);
+  --popover-hover: #F4F4F4;
+  --popover-active: #EBEBEB;
+  --popover-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 9%, transparent), 0 1px 3px color-mix(in srgb, #000000 3%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 6%, transparent);
+  --context-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 9%, transparent), 0 1px 3px color-mix(in srgb, #000000 3%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 6%, transparent);
+
+  --modal-backdrop: rgba(0, 0, 0, 0.22);
+  --modal-background: #FFFFFF;
+  --modal-background-liquid: #FFFFFF;
+  --modal-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 9%, transparent), 0 1px 3px color-mix(in srgb, #000000 3%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 6%, transparent);
+
+  --toast-background: #FFFFFF;
+  --toast-background-liquid: rgba(255, 255, 255, 0.92);
+  --toast-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 9%, transparent), 0 1px 3px color-mix(in srgb, #000000 3%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 6%, transparent);
+
+  --tooltip-background: #1A1A1A;
+  --tooltip-text: #FFFFFF;
+  --tooltip-detail: #A8A8A8;
+
+  --sidebar-background: #F3F3F3;
+  --sidebar-background-unfocused: rgba(0, 0, 0, 0.02);
+  --sidebar-inset-shadow: inset 0px 0px 1px 1px rgba(255, 255, 255, 0.8);
+  --sidebar-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 9%, transparent), 0 1px 3px color-mix(in srgb, #000000 3%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 6%, transparent);
+  --sidebar-top-bar-gradient: linear-gradient(to bottom, rgba(243, 243, 243, 1) 0%, rgba(243, 243, 243, 0.5) 50%, rgba(243, 243, 243, 0) 100%);
+  --sidebar-footer-gradient: linear-gradient(to top, rgba(243, 243, 243, 1) 0%, rgba(243, 243, 243, 0.5) 50%, rgba(243, 243, 243, 0) 100%);
+  --top-bar-background: color-mix(in srgb, #F8F8F8 70%, transparent);
+  --bottom-bar-gradient: linear-gradient(to top, rgb(246, 246, 246) 0%, rgba(246, 246, 246, 1) 70%, rgba(246, 246, 246, 0) 100%);
+
+  --avatar-border: rgba(0, 0, 0, 0.09);
+  --attachment-image-overlay: rgba(255, 255, 255, 0.85);
+  --appearance-preview-shadow: 0 0 0 0.5px color-mix(in srgb, #000000 8%, transparent), 0 1px 1px -1px color-mix(in srgb, #000000 10%, transparent), 0 1px 2px 0 color-mix(in srgb, #000000 5%, transparent);
+  --electric-grid-background: rgba(246, 246, 246, 0);
+  --file-viewer-background: rgba(0, 0, 0, 0.8);
+  --file-viewer-card-background: #F1F1F1;
+  --file-viewer-card-background-hover: #EEEEEE;
+  --file-viewer-card-line: rgba(0, 0, 0, 0.03);
+  --file-viewer-card-line-active: rgba(0, 0, 0, 0.14);
+  --inbox-icon-background: rgba(0, 0, 0, 0.02);
+  --inbox-icon-fill: rgba(0, 0, 0, 0.08);
+  --inbox-icon-stroke: rgba(0, 0, 0, 0.03);
+  --inbox-thread-read-text: color-mix(in srgb, #333333 65%, #646464);
+  --loader-background: rgba(0, 0, 0, 0.15);
+  --spinner-background: rgba(0, 0, 0, 0.4);
+  --message-background: rgba(0, 0, 0, 0.018);
+  --message-background-hover: rgba(0, 0, 0, 0.022);
+  --message-background-selected: rgba(0, 0, 0, 0.022);
+  --scroll-bar-thumb: rgba(0, 0, 0, 0.1);
+  --scroll-bar-thumb-hover: rgba(0, 0, 0, 0.3);
+  --selection-background: rgba(102, 187, 255, 0.1);
+  --selection-inverted: rgba(102, 187, 255, 0.2);
+  --selection-text: rgba(102, 187, 255, 0.3);
+  --tutorial-background: #ECECEC;
+
+  /* --- Fixed Dark / Light Tokens, Traffic Lights, Syntax & Charts (Light) --- */
+  --fixed-dark-background: #000000;
+  --fixed-dark-foreground: #FAFAFA;
+  --fixed-dark-foreground-muted: #E4E4E4;
+  --fixed-dark-foreground-dim: #A3A3A3;
+  --fixed-dark-foreground-subtle: #656565;
+  --fixed-dark-tab-default: rgba(230, 230, 230, 0.08);
+  --fixed-dark-tab-hover: rgba(230, 230, 230, 0.06);
+  --fixed-light-accent: #8800FF;
+  --fixed-light-foreground: #F8F8F8;
+  --fixed-light-line-hover: rgba(0, 0, 0, 0.09);
+
+  --traffic-light-red: #FF5555;
+  --traffic-light-yellow: #FFCC00;
+  --traffic-light-green: #22CC44;
+
+  --syntax-entity: color-mix(in srgb, #00AAFF 60%, #000000);
+  --syntax-property: color-mix(in srgb, #FF9900 56%, #000000);
+  --syntax-string: color-mix(in srgb, #44CC88 56%, #000000);
+
+  --chart-1: #0A90E8;
+  --chart-2: #E2580C;
+  --chart-3: #5A3FC0;
+  --chart-4: #1FA971;
+  --chart-5: #B0307A;
+  --chart-before: color-mix(in srgb, #000000 24%, #FFFFFF);
+  --chart-line: color-mix(in srgb, #000000 7%, transparent);
+  --chart-heat-0: color-mix(in srgb, #000000 5%, #FFFFFF);
+  --chart-heat-1: #7DBDF2;
+  --chart-heat-2: #45A4EE;
+  --chart-heat-3: #1388DE;
+  --chart-heat-4: #0A69B1;
+  --chart-heat-5: #0A487C;
+
+  /* --- Retina 0.5px Hairlines, Elevation Stacks & Refractive Liquid Glass --- */
+  --shadow-edge: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 8%, transparent);
+  --shadow-edge-strong: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 10%, transparent);
+  --shadow-edge-hover: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 16%, transparent);
+  --shadow-card: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 8%, transparent), 0 2px 6px -1px rgba(0, 0, 0, 0.05), 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+  --shadow-card-tight: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 8%, transparent), 0 1px 1px -1px rgba(0, 0, 0, 0.10), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 10%, transparent), 0 12px 36px -8px rgba(0, 0, 0, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --shadow-pass-dock: 0 0 0 0.5px rgba(0, 0, 0, 0.10), 0 12px 32px -8px rgba(0, 0, 0, 0.18);
+
+  --glass-background: rgba(0, 0, 0, 0.03);
+  --glass-background-disabled: rgba(0, 0, 0, 0.04);
+  --glass-outer-shadow: 0px 3px 12px rgba(118, 118, 118, 0.16);
+  --glass-outer-shadow-small: 0px 2px 6px rgba(118, 118, 118, 0.16);
+  --glass-shadow: inset 1.5px 1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9), inset -1.5px -1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9), inset 0 0 2px 0.5px rgba(255, 255, 255, 0.75);
+  --glass-shadow-hover: inset 2px 2px 0.5px -1.6px rgba(255, 255, 255, 0.9), inset -2px -2px 0.5px -1.6px rgba(255, 255, 255, 0.9), inset 0 0 2px 0.5px rgba(255, 255, 255, 0.8);
+  --glass-text-shadow: 0px 2px 12px rgba(0, 0, 0, 0.4);
+  --glass-tint: var(--ink-accent);
+
+  /* --- 13-Stop Perceptually Eased Scrim (Zero Mach-Band Striping on /play) --- */
+  --scrim-13-stop: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.500) 0%,
+    rgba(0, 0, 0, 0.369) 19%,
+    rgba(0, 0, 0, 0.271) 34%,
+    rgba(0, 0, 0, 0.191) 47%,
+    rgba(0, 0, 0, 0.139) 56.5%,
+    rgba(0, 0, 0, 0.097) 65%,
+    rgba(0, 0, 0, 0.063) 73%,
+    rgba(0, 0, 0, 0.038) 80.2%,
+    rgba(0, 0, 0, 0.021) 86.1%,
+    rgba(0, 0, 0, 0.011) 91%,
+    rgba(0, 0, 0, 0.004) 95.2%,
+    rgba(0, 0, 0, 0.001) 98.2%,
+    rgba(0, 0, 0, 0.000) 100%
+  );
+  --play-caption-scrim: var(--scrim-13-stop);
+  --scrim-caption: var(--scrim-13-stop);
+
+  /* --- Perforated Ticket & Postage-Stamp Mask + Alpha Drop-Shadow Physics --- */
+  --ticket-hole-radius: 3.5px;
+  --ticket-hole-edge: 4px;
+  --ticket-hole-pitch: 12px;
+  --perforated-ticket-mask:
+    radial-gradient(circle at 50% 0, transparent var(--ticket-hole-radius), #000000 var(--ticket-hole-edge)),
+    radial-gradient(circle at 50% 100%, transparent var(--ticket-hole-radius), #000000 var(--ticket-hole-edge));
+  --perforated-ticket-shadow:
+    drop-shadow(0 0 0.5px color-mix(in srgb, var(--palette-b100) 28%, transparent))
+    drop-shadow(0 12px 18px rgba(0, 0, 0, 0.12));
+
+  /* --- Container-Query Frame, 22px Pixel-Sky Grid & /play Spatial Tokens --- */
+  --page-max: 1264px;
+  --page-margin: clamp(20px, 6.1vw, 88px);
+  --page-gutter: max(var(--page-margin), (100vw - var(--page-max)) / 2);
+  --suite-max-w: 86rem;
+
+  --pixel-grid: 22px;
+  --cell: 22px;
+
+  --play-tile-size: 320px;
+  --play-tile-gap: 52px;
+  --play-tile-radius: 28px;
+  --play-band-height: 56px;
+  --play-tile-size-mobile: 168px;
+  --play-tile-gap-mobile: 24px;
+  --play-band-height-mobile: 40px;
+  --play-tile-size-tablet: 232px;
+  --play-tile-gap-tablet: 36px;
+  --play-band-height-tablet: 48px;
+  --play-tile-size-xl: 400px;
+  --play-tile-gap-xl: 64px;
+  --play-band-height-xl: 64px;
+  --play-parallax-ratio: 0.04;
+  --play-tile-border: inset 0 0 0 1px color-mix(in srgb, var(--palette-b100) 8%, transparent);
+
+  --play-dock-width: 198px;
+  --play-dock-height: 54px;
+  --play-dock-tile: 42px;
+
+  --nav-pill-radius: 9999px;
+  --nav-pill-height: 48px;
+
+  --pass-width: 360px;
+  --pass-height: 584px;
+
+  /* --- Cheval Radii, Control Heights & Spacing (Default Density) --- */
+  --density-scale: 1;
+  --control-2xs: 20px;
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+  --control-xl: 44px;
+  --menu-item-height: 32px;
+
+  --radius-xxs: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 20px;
+  --radius-xxxl: 28px;
+  --radius-round: 999px;
+  --radius-pill: 9999px;
+  --radius-surface: 12px;
+  --radius-card: 16px;
+  --radius-control-2xs: 4px;
+  --radius-control-xs: 6px;
+  --radius-control-sm: 8px;
+  --radius-control-md: 10px;
+  --radius-control-lg: 12px;
+  --radius-control: 8px;
+
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 10px;
+  --spacing-lg: 15px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 28px;
+
+  /* --- Asymmetric Tactile Micro-Interaction Timings & Physics Easings --- */
+  --arrow-active: 0;
+  --hover-in: 90ms;
+  --hover-out: 140ms;
+  --duration-hover-in: 90ms;
+  --duration-hover-out: 140ms;
+  --duration-fast: 100ms;
+  --motion-quick: 160ms;
+  --duration-quick: 160ms;
+  --motion-standard: 220ms;
+  --duration-standard: 220ms;
+  --popup-enter-duration: 220ms;
+  --motion-calm: 320ms;
+  --duration-calm: 320ms;
+  --motion-slow: 420ms;
+  --duration-slow: 420ms;
+  --duration-nav-drawer-open: 500ms;
+  --duration-nav-drawer-close: 260ms;
+  --duration-flip-open: 520ms;
+  --duration-flip-close: 340ms;
+  --duration-arrow-swap: 600ms;
+  --duration-deal: 800ms;
+  --duration-throw: 900ms;
+  --duration-horse: 1500ms;
+  --horse: 1500ms;
+
+  --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip-open: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lightbox-flip: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-quad-split: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-nav-drawer: cubic-bezier(0.2, 0.715, 0.205, 0.99);
+  --ease-arrow-relay: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-cubic-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --press-scale-subtle: 0.99;
+  --press-scale-pill: 0.97;
+  --press-scale-tile: 0.94;
+
+  /* Safe initial defaults for dynamic JS micro-interaction custom properties */
+  --thumb-left: 0px;
+  --thumb-right: 0px;
+  --stroke-rot: 0deg;
+  --slot-bg: var(--surface-subtle);
+  --slot-fg: var(--text-primary);
+
+  /* --- Layer Elevation Z-Index Scale --- */
+  --z-wall: 10;
+  --z-dock: 40;
+  --z-ribbon: 98;
+  --z-nav: 100;
+  --z-topbar: 120;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+/* Container-query gutter upgrade when mounted inside a named container frame */
+:where([data-frame], .cheval-frame) {
+  container: frame / inline-size;
+  --page-margin: clamp(20px, 6.1cqi, 88px);
+  --page-gutter: max(var(--page-margin), (100cqi - var(--page-max)) / 2);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Complete Cheval Dark Appearance ([data-appearance="dark"]) — 334/334 Parity
+      Powers full dark switching & embedded operator views (e.g. Schneider SLD)
+   ---------------------------------------------------------------------------- */
+[data-appearance="dark"],
+[data-theme="dark"],
+.dark,
+[data-look="operator"] {
+  color-scheme: dark;
+
+  /* --- Core Cheval Grayscale Ramp (Dark: #000000 -> #FAFAFA) --- */
+  --palette-b0: #000000;
+  --palette-b10: #101010;
+  --palette-b20: #414141;
+  --palette-b40: #656565;
+  --palette-b60: #A3A3A3;
+  --palette-b80: #E4E4E4;
+  --palette-b100: #FAFAFA;
+
+  /* --- Core Chromatic Palette (Dark) --- */
+  --palette-blue: #66BBFF;
+  --palette-blue-light: #99DDFF;
+  --palette-orange: #FF9900;
+  --palette-orange-light: #FFCC88;
+  --palette-pink: #FF44FF;
+  --palette-pink-light: #FFAADD;
+  --palette-purple: #AA66FF;
+  --palette-purple-light: #CC88FF;
+  --palette-green: #00DD55;
+  --palette-green-light: #99EE00;
+  --palette-teal: #22DDDD;
+  --palette-teal-light: #99EEEE;
+  --palette-yellow: #FFCC55;
+  --palette-yellow-light: #FFEE88;
+  --palette-red: #FF6655;
+  --palette-red-light: #FF9988;
+  --palette-brown: #883300;
+  --palette-brown-light: #EE8866;
+
+  /* --- Semantic Surfaces & Text / Ink Hierarchy (Dark) --- */
+  --surface-paper: #000000;
+  --surface-subtle: #101010;
+  --surface-side: color-mix(in srgb, #FAFAFA 7%, #000000);
+  --surface-ground: color-mix(in srgb, #FAFAFA 4%, #000000);
+  --surface-hole: color-mix(in srgb, #FAFAFA 8%, transparent);
+  --surface-card: color-mix(in srgb, #FAFAFA 10%, #000000);
+  --surface-float: #1C1C1C;
+  --surface-float-liquid: rgba(28, 28, 28, 0.92);
+  --surface-pill: #101010;
+
+  --ink: var(--palette-b100);
+  --text-primary: var(--palette-b100);
+  --text-strong: var(--palette-b80);
+  --text-secondary: var(--palette-b60);
+  --text-muted: var(--palette-b40);
+  --text-subtle: var(--palette-b20);
+  --text-inverse: var(--palette-b0);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+  --ink-subtle: var(--text-subtle);
+  --ink-inverse: var(--text-inverse);
+
+  /* --- Default Blue Ink & 5-Tone Sky in Dark Appearance --- */
+  --ink-accent: #66BBFF;
+  --ink-accent-light: #99DDFF;
+  --link-default: #4AB1FF;
+  --link-default-hover: #77C2FF;
+  --link-tint: rgba(102, 187, 255, 0.2);
+  --link-visited: #66BBFF;
+
+  --sky-deep: #66BBFF;
+  --sky-mid: #99DDFF;
+  --sky-pale: #000000;
+  --sky-paper: #191919;
+  --sky-tone-1: #66BBFF;
+  --sky-tone-2: color-mix(in srgb, #66BBFF 50%, #99DDFF);
+  --sky-tone-3: #99DDFF;
+  --sky-tone-4: color-mix(in srgb, #99DDFF 38%, #000000);
+  --sky-tone-5: #000000;
+
+  --sky-blue: #2484CE;
+  --sky-blue-light: #1B5680;
+  --sky-orange: #C27A1E;
+  --sky-orange-light: #7D5320;
+  --sky-pink: #C2417F;
+  --sky-pink-light: #7D3157;
+  --sky-purple: #8350D6;
+  --sky-purple-light: #573A89;
+  --sky-green: #1E9A68;
+  --sky-green-light: #16593E;
+  --sky-wait: rgba(255, 255, 255, 0.12);
+  --sky-wait-light: rgba(255, 255, 255, 0.075);
+
+  --pass-deep: var(--ink-accent);
+  --pass-mid: var(--ink-accent-light);
+  --pass-pale: var(--sky-paper);
+  --highlighter-ink: color-mix(in srgb, var(--ink-accent) 32%, transparent);
+
+  /* --- All 10 Pastel --pill-* Semantic Triads (Dark) --- */
+  --pill-blue: #19324B;
+  --pill-blue-hover: #26415B;
+  --pill-blue-ink: #AEDAFF;
+
+  --pill-orange: #452813;
+  --pill-orange-hover: #56361F;
+  --pill-orange-ink: #FDC89B;
+
+  --pill-pink: #492038;
+  --pill-pink-hover: #592E47;
+  --pill-pink-ink: #F9C1E0;
+
+  --pill-purple: #332754;
+  --pill-purple-hover: #413564;
+  --pill-purple-ink: #D8C6FC;
+
+  --pill-green: #163826;
+  --pill-green-hover: #234833;
+  --pill-green-ink: #A2EBBF;
+
+  --pill-teal: #0D373B;
+  --pill-teal-hover: #1B464A;
+  --pill-teal-ink: #9BE7E8;
+
+  --pill-yellow: #392F0F;
+  --pill-yellow-hover: #4A3F1A;
+  --pill-yellow-ink: #F4DE8C;
+
+  --pill-red: #4E2020;
+  --pill-red-hover: #5E2E2D;
+  --pill-red-ink: #FFBEBD;
+
+  --pill-gray: #2B2B2B;
+  --pill-gray-hover: #3A3A3A;
+  --pill-gray-ink: #D4D4D4;
+
+  --pill-brown: #3C291D;
+  --pill-brown-hover: #4B3729;
+  --pill-brown-ink: #E6C7AD;
+
+  --badge-ink-share: 100%;
+
+  /* --- Cheval Button System (Dark) --- */
+  --button-primary-background: color-mix(in srgb, #FAFAFA 17%, #000000);
+  --button-primary-background-hover: color-mix(in srgb, #FAFAFA 20%, #000000);
+  --button-primary-background-disabled: color-mix(in srgb, #FAFAFA 15%, #000000);
+  --button-primary-text: #FAFAFA;
+  --button-primary-text-hover: #E4E4E4;
+  --button-shadow-primary-default: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 12%, transparent);
+  --button-shadow-primary-hover: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 18%, transparent);
+  --button-shadow-primary-active: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 12%, transparent);
+
+  --button-secondary-background: color-mix(in srgb, #FAFAFA 90%, #000000);
+  --button-secondary-background-hover: color-mix(in srgb, #FAFAFA 82%, #000000);
+  --button-secondary-hold-background: rgba(100, 100, 100, 0.2);
+  --button-secondary-text: #000000;
+  --button-secondary-text-hover: #414141;
+  --button-secondary-text-active: #101010;
+  --button-secondary-text-disabled: #101010;
+  --button-secondary-disabled-opacity: 0.6;
+  --button-shadow-secondary-default: none;
+  --button-shadow-secondary-hover: none;
+  --button-shadow-secondary-active: none;
+
+  --button-faded-background: color-mix(in srgb, #FAFAFA 17%, #000000);
+  --button-faded-background-hover: color-mix(in srgb, #FAFAFA 20%, #000000);
+  --button-surface: color-mix(in srgb, #FAFAFA 10%, #000000);
+  --button-wash: color-mix(in srgb, #FAFAFA 7%, transparent);
+  --button-pressed: color-mix(in srgb, #FAFAFA 10%, transparent);
+  --button-border: transparent;
+  --button-color-hover: rgba(230, 230, 230, 0.6);
+  --button-color-disabled: rgba(255, 255, 255, 0.3);
+
+  --button-blue: rgba(102, 187, 255, 0.1);
+  --button-blue-hover: rgba(102, 187, 255, 0.15);
+  --button-purple: rgba(170, 102, 255, 0.1);
+  --button-purple-hover: rgba(170, 102, 255, 0.15);
+  --button-danger: color-mix(in srgb, #FF6655 14%, color-mix(in srgb, #FAFAFA 10%, #000000));
+  --button-danger-hover: color-mix(in srgb, #FF6655 20%, color-mix(in srgb, #FAFAFA 10%, #000000));
+  --button-danger-text: color-mix(in srgb, #FF6655 72%, #FAFAFA);
+  --button-success-text: #00DD55;
+  --button-warning-text: #FFCC55;
+  --button-inverted: rgba(210, 210, 210, 0.1);
+  --button-inverted-text: #D2D2D2;
+  --button-hover-inverted: rgba(0, 0, 0, 0.1);
+  --button-hover-inverted-text: #0D0D0D;
+
+  /* --- Inputs, Controls, Dividers, Tabs, Popovers, Modals & Chrome (Dark) --- */
+  --field-fill: #121212;
+  --input-background: #121212;
+  --input-background-liquid: rgba(18, 18, 18, 0.78);
+  --input-border: transparent;
+  --input-check-icon: #101010;
+  --input-placeholder: #A3A3A3;
+  --input-placeholder-focus: #A3A3A3;
+  --input-shadow-default: inset 0 0 0 1px color-mix(in srgb, #FAFAFA 10%, transparent);
+  --input-shadow-focus: inset 0 0 0 1.5px color-mix(in srgb, #FAFAFA 16%, transparent);
+
+  --control-edge: inset 0 0 0 1px color-mix(in srgb, #FAFAFA 11%, transparent);
+  --control-edge-hover: inset 0 0 0 1px color-mix(in srgb, #FAFAFA 20%, transparent);
+  --focus-ring: inset 0 0 0 1.5px color-mix(in srgb, #FAFAFA 44%, transparent);
+  --focus-ring-color: color-mix(in srgb, #FAFAFA 44%, transparent);
+
+  --line-faded: rgba(230, 230, 230, 0.05);
+  --line-default: rgba(230, 230, 230, 0.08);
+  --line-hover: rgba(230, 230, 230, 0.16);
+  --line-active: rgba(230, 230, 230, 0.24);
+  --line-inverse: rgba(0, 0, 0, 0.1);
+
+  --row-fill: color-mix(in srgb, #FAFAFA 5%, transparent);
+  --row-fill-hover: color-mix(in srgb, #FAFAFA 8%, transparent);
+
+  --card-background: rgba(230, 230, 230, 0.05);
+  --card-background-filled: #1B1B1B;
+  --card-background-hover: rgba(230, 230, 230, 0.08);
+
+  --tile-background: #1B1B1B;
+  --tile-background-liquid: #1B1B1B;
+  --tile-focus-outline: rgba(230, 230, 230, 0.08);
+
+  --tab-default: rgba(230, 230, 230, 0.08);
+  --tab-hover: rgba(230, 230, 230, 0.06);
+  --tab-active: rgba(230, 230, 230, 0.1);
+  --tab-selected-hover: rgba(230, 230, 230, 0.08);
+  --tab-text-selected: #FAFAFA;
+  --tab-filled: #1E1E1E;
+  --tab-filled-hover: #1C1C1C;
+  --tab-filled-active: #242424;
+  --tab-transparent: rgba(230, 230, 230, 0.12);
+  --tab-transparent-hover: rgba(230, 230, 230, 0.18);
+
+  --toggle-background: rgba(255, 255, 255, 0.2);
+  --toggle-hover: rgba(255, 255, 255, 0.2);
+  --toggle-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 10%, transparent), 0 1px 2px 0 color-mix(in srgb, #000000 40%, transparent);
+  --knob-background: rgba(0, 0, 0, 0.7);
+  --knob-hover: rgba(0, 0, 0, 0.9);
+
+  --popover-background: #1C1C1C;
+  --popover-background-liquid: rgba(28, 28, 28, 0.92);
+  --popover-hover: #282828;
+  --popover-active: #303030;
+  --popover-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 14%, transparent), 0 1px 3px color-mix(in srgb, #000000 24%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 44%, transparent);
+  --context-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 14%, transparent), 0 1px 3px color-mix(in srgb, #000000 24%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 44%, transparent);
+
+  --modal-backdrop: rgba(0, 0, 0, 0.4);
+  --modal-background: #1C1C1C;
+  --modal-background-liquid: #1C1C1C;
+  --modal-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 14%, transparent), 0 1px 3px color-mix(in srgb, #000000 24%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 44%, transparent);
+
+  --toast-background: #1C1C1C;
+  --toast-background-liquid: rgba(28, 28, 28, 0.92);
+  --toast-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 14%, transparent), 0 1px 3px color-mix(in srgb, #000000 24%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 44%, transparent);
+
+  --tooltip-background: #2E2E2E;
+  --tooltip-text: #FAFAFA;
+  --tooltip-detail: #A8A8A8;
+
+  --sidebar-background: #0B0B0B;
+  --sidebar-background-unfocused: rgba(230, 230, 230, 0.04);
+  --sidebar-inset-shadow: inset 0px 0px 0px 1px rgba(255, 255, 255, 0.13);
+  --sidebar-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 14%, transparent), 0 1px 3px color-mix(in srgb, #000000 24%, transparent), 0 8px 24px -6px color-mix(in srgb, #000000 44%, transparent);
+  --sidebar-top-bar-gradient: linear-gradient(to bottom, #0B0B0B 0%, rgba(11, 11, 11, 0.5) 50%, rgba(11, 11, 11, 0) 100%);
+  --sidebar-footer-gradient: linear-gradient(to top, #0B0B0B 0%, rgba(11, 11, 11, 0.5) 50%, rgba(11, 11, 11, 0) 100%);
+  --top-bar-background: color-mix(in srgb, #101010 70%, transparent);
+  --bottom-bar-gradient: linear-gradient(to top, rgb(16, 16, 16) 0%, rgba(16, 16, 16, 1) 70%, rgba(16, 16, 16, 0) 100%);
+
+  --avatar-border: rgba(255, 255, 255, 0.1);
+  --attachment-image-overlay: rgba(0, 0, 0, 0.8);
+  --appearance-preview-shadow: 0 0 0 0.5px color-mix(in srgb, #FAFAFA 10%, transparent), 0 1px 2px 0 color-mix(in srgb, #000000 40%, transparent);
+  --electric-grid-background: rgba(14, 14, 14, 0);
+  --file-viewer-background: rgba(0, 0, 0, 0.8);
+  --file-viewer-card-background: #1B1B1B;
+  --file-viewer-card-background-hover: #1C1C1C;
+  --file-viewer-card-line: rgba(230, 230, 230, 0.05);
+  --file-viewer-card-line-active: rgba(230, 230, 230, 0.24);
+  --inbox-icon-background: rgba(230, 230, 230, 0.04);
+  --inbox-icon-fill: rgba(230, 230, 230, 0.08);
+  --inbox-icon-stroke: rgba(230, 230, 230, 0.1);
+  --inbox-thread-read-text: color-mix(in srgb, #E4E4E4 35%, #A3A3A3);
+  --loader-background: rgba(212, 212, 212, 0.15);
+  --spinner-background: rgba(255, 255, 255, 0.4);
+  --message-background: rgba(255, 255, 255, 0.018);
+  --message-background-hover: rgba(255, 255, 255, 0.022);
+  --message-background-selected: rgba(255, 255, 255, 0.022);
+  --scroll-bar-thumb: rgba(230, 230, 230, 0.1);
+  --scroll-bar-thumb-hover: rgba(230, 230, 230, 0.3);
+  --tutorial-background: #313131;
+
+  --traffic-light-red: #FF6666;
+  --traffic-light-yellow: #FFCC33;
+  --traffic-light-green: #22CC99;
+
+  --syntax-entity: #66BBFF;
+  --syntax-property: #FF9900;
+  --syntax-string: #00DD55;
+
+  --chart-1: #3B9EF0;
+  --chart-2: #EE7637;
+  --chart-3: #8C78E6;
+  --chart-4: #1E9A68;
+  --chart-5: #E56BAC;
+  --chart-before: color-mix(in srgb, #FAFAFA 34%, #000000);
+  --chart-line: color-mix(in srgb, #FAFAFA 10%, transparent);
+  --chart-heat-0: color-mix(in srgb, #FAFAFA 16%, #000000);
+  --chart-heat-1: #174A73;
+  --chart-heat-2: #1B6096;
+  --chart-heat-3: #1F77BC;
+  --chart-heat-4: #4A9FE6;
+  --chart-heat-5: #9AD0FB;
+
+  /* --- Dark Retina 0.5px Hairlines & Refractive Liquid Glass --- */
+  --shadow-edge: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 12%, transparent);
+  --shadow-edge-strong: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 14%, transparent);
+  --shadow-edge-hover: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 18%, transparent);
+  --shadow-card: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 10%, transparent), 0 2px 6px -1px rgba(0, 0, 0, 0.36), 0 8px 24px -4px rgba(0, 0, 0, 0.44);
+  --shadow-card-tight: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 10%, transparent), 0 1px 2px 0 rgba(0, 0, 0, 0.40);
+  --shadow-float: 0 0 0 0.5px color-mix(in srgb, var(--palette-b100) 14%, transparent), 0 12px 36px -8px rgba(0, 0, 0, 0.54), 0 4px 12px -2px rgba(0, 0, 0, 0.32);
+  --shadow-pass-dock: 0 0 0 0.5px rgba(250, 250, 250, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.58);
+
+  --glass-background: rgba(255, 255, 255, 0.06);
+  --glass-background-disabled: rgba(255, 255, 255, 0.04);
+  --glass-outer-shadow: 0px 1px 3px rgba(0, 0, 0, 0.7);
+  --glass-outer-shadow-small: 0px 1px 3px rgba(0, 0, 0, 0.6);
+  --glass-shadow: inset 1px 1px 0.5px -0.8px rgba(255, 255, 255, 0.25), inset -1px -1px 0.5px -0.8px rgba(255, 255, 255, 0.25), inset 0 0 1.5px 0.5px rgba(255, 255, 255, 0.1);
+  --glass-shadow-hover: inset 1.5px 1.5px 0.5px -1.3px rgba(255, 255, 255, 0.25), inset -1.5px -1.5px 0.5px -1.3px rgba(255, 255, 255, 0.25), inset 0 0 2px 0.5px rgba(255, 255, 255, 0.15);
+  --glass-text-shadow: 0px 2px 12px rgba(255, 255, 255, 0.4);
+
+  --play-tile-border: inset 0 0 0 1px color-mix(in srgb, var(--palette-b100) 10%, transparent);
+  --perforated-ticket-shadow:
+    drop-shadow(0 0 0.5px color-mix(in srgb, var(--palette-b100) 24%, transparent))
+    drop-shadow(0 14px 24px rgba(0, 0, 0, 0.52));
+}
+
+/* ----------------------------------------------------------------------------
+   3. Cheval Multi-Density System ([data-density="default" | "studio"])
+      Used by Everytake Design Studio & Schneider Operator Inspector Replicas
+   ---------------------------------------------------------------------------- */
+[data-density="default"] {
+  --density-scale: 1;
+  --font-sans: var(--font-site);
+  --control-2xs: 20px;
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+  --control-xl: 44px;
+  --field-height: 36px;
+  --field-radius: 12px;
+  --menu-item-height: 32px;
+  --radius-control-2xs: 4px;
+  --radius-control-xs: 6px;
+  --radius-control-sm: 8px;
+  --radius-control-md: 10px;
+  --radius-control-lg: 12px;
+  --radius-control: 8px;
+  --radius-surface: 12px;
+  --radius-card: 16px;
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 10px;
+  --spacing-lg: 15px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 28px;
+}
+
+[data-density="studio"] {
+  --density-scale: 0.875;
+  --font-sans: var(--font-studio);
+  --control-2xs: 18px;
+  --control-xs: 22px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --control-xl: 36px;
+  --field-height: 28px;
+  --field-radius: 8px;
+  --menu-item-height: 26px;
+  --radius-control-2xs: 4px;
+  --radius-control-xs: 5px;
+  --radius-control-sm: 6px;
+  --radius-control-md: 7px;
+  --radius-control-lg: 8px;
+  --radius-control: 6px;
+  --radius-surface: 10px;
+  --radius-card: 12px;
+  --spacing-xxs: 2px;
+  --spacing-xs: 3px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 22px;
+  font-family: var(--font-studio);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+/* ----------------------------------------------------------------------------
+   4. All 5 Pre-Paint Visitor Ink Themes ([data-ink="blue"|...|"purple"])
+      Switching document.documentElement.dataset.ink dynamically re-inks
+      --palette-blue, --ink-accent, --link-*, and --sky-tone-1..5 site-wide!
+   ---------------------------------------------------------------------------- */
+
+/* 4.1 Blue Visitor Ink (Default) — Light */
+[data-ink="blue"],
+[data-appearance="light"][data-ink="blue"],
+[data-appearance="light"] [data-ink="blue"],
+[data-ink="blue"] [data-appearance="light"] {
+  --palette-blue: #00AAFF;
+  --palette-blue-light: #77CCFF;
+  --ink-accent: #00AAFF;
+  --ink-accent-light: #77CCFF;
+  --link-default: #0069B7;
+  --link-default-hover: #006DBD;
+  --link-visited: #00AAFF;
+  --link-tint: rgba(0, 170, 255, 0.10);
+  --button-blue: rgba(0, 170, 255, 0.10);
+  --button-blue-hover: rgba(0, 170, 255, 0.15);
+  --glass-tint: #00AAFF;
+  --sky-deep: #00AAFF;
+  --sky-mid: #77CCFF;
+  --sky-pale: #FFFFFF;
+  --sky-tone-1: #00AAFF;
+  --sky-tone-2: color-mix(in srgb, #00AAFF 50%, #77CCFF);
+  --sky-tone-3: #77CCFF;
+  --sky-tone-4: color-mix(in srgb, #77CCFF 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+  --pass-deep: #00AAFF;
+  --pass-mid: #77CCFF;
+  --pass-pale: #FFFFFF;
+  --highlighter-ink: color-mix(in srgb, #00AAFF 34%, transparent);
+}
+
+/* 4.2 Orange Visitor Ink — Light */
+[data-ink="orange"],
+[data-appearance="light"][data-ink="orange"],
+[data-appearance="light"] [data-ink="orange"],
+[data-ink="orange"] [data-appearance="light"] {
+  --palette-blue: #FF9900;
+  --palette-blue-light: #FFBB66;
+  --ink-accent: #FF9900;
+  --ink-accent-light: #FFBB66;
+  --link-default: #8A5300;
+  --link-default-hover: #945900;
+  --link-visited: #FF9900;
+  --link-tint: rgba(138, 83, 0, 0.08);
+  --button-blue: rgba(255, 153, 0, 0.12);
+  --button-blue-hover: rgba(255, 153, 0, 0.18);
+  --glass-tint: #FF9900;
+  --sky-deep: #FF9900;
+  --sky-mid: #FFBB66;
+  --sky-pale: #FFFFFF;
+  --sky-tone-1: #FF9900;
+  --sky-tone-2: color-mix(in srgb, #FF9900 50%, #FFBB66);
+  --sky-tone-3: #FFBB66;
+  --sky-tone-4: color-mix(in srgb, #FFBB66 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+  --pass-deep: #FF9900;
+  --pass-mid: #FFBB66;
+  --pass-pale: #FFFFFF;
+  --highlighter-ink: color-mix(in srgb, #FF9900 34%, transparent);
+}
+
+/* 4.3 Pink Visitor Ink — Light */
+[data-ink="pink"],
+[data-appearance="light"][data-ink="pink"],
+[data-appearance="light"] [data-ink="pink"],
+[data-ink="pink"] [data-appearance="light"] {
+  --palette-blue: #FF44AA;
+  --palette-blue-light: #FF88CC;
+  --ink-accent: #FF44AA;
+  --ink-accent-light: #FF88CC;
+  --link-default: #A82D70;
+  --link-default-hover: #B53079;
+  --link-visited: #FF44AA;
+  --link-tint: rgba(168, 45, 112, 0.08);
+  --button-blue: rgba(255, 68, 170, 0.10);
+  --button-blue-hover: rgba(255, 68, 170, 0.16);
+  --glass-tint: #FF44AA;
+  --sky-deep: #FF44AA;
+  --sky-mid: #FF88CC;
+  --sky-pale: #FFFFFF;
+  --sky-tone-1: #FF44AA;
+  --sky-tone-2: color-mix(in srgb, #FF44AA 50%, #FF88CC);
+  --sky-tone-3: #FF88CC;
+  --sky-tone-4: color-mix(in srgb, #FF88CC 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+  --pass-deep: #FF44AA;
+  --pass-mid: #FF88CC;
+  --pass-pale: #FFFFFF;
+  --highlighter-ink: color-mix(in srgb, #FF44AA 32%, transparent);
+}
+
+/* 4.4 Green Visitor Ink — Light */
+[data-ink="green"],
+[data-appearance="light"][data-ink="green"],
+[data-appearance="light"] [data-ink="green"],
+[data-ink="green"] [data-appearance="light"] {
+  --palette-blue: #44CC88;
+  --palette-blue-light: #88CCAA;
+  --ink-accent: #44CC88;
+  --ink-accent-light: #88CCAA;
+  --link-default: #246C48;
+  --link-default-hover: #27744E;
+  --link-visited: #44CC88;
+  --link-tint: rgba(36, 108, 72, 0.08);
+  --button-blue: rgba(68, 204, 136, 0.12);
+  --button-blue-hover: rgba(68, 204, 136, 0.18);
+  --glass-tint: #44CC88;
+  --sky-deep: #44CC88;
+  --sky-mid: #88CCAA;
+  --sky-pale: #FFFFFF;
+  --sky-tone-1: #44CC88;
+  --sky-tone-2: color-mix(in srgb, #44CC88 50%, #88CCAA);
+  --sky-tone-3: #88CCAA;
+  --sky-tone-4: color-mix(in srgb, #88CCAA 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+  --pass-deep: #44CC88;
+  --pass-mid: #88CCAA;
+  --pass-pale: #FFFFFF;
+  --highlighter-ink: color-mix(in srgb, #44CC88 34%, transparent);
+}
+
+/* 4.5 Purple Visitor Ink — Light */
+[data-ink="purple"],
+[data-appearance="light"][data-ink="purple"],
+[data-appearance="light"] [data-ink="purple"],
+[data-ink="purple"] [data-appearance="light"] {
+  --palette-blue: #8800FF;
+  --palette-blue-light: #BB33FF;
+  --ink-accent: #8800FF;
+  --ink-accent-light: #BB33FF;
+  --link-default: #8100F2;
+  --link-default-hover: #8800FF;
+  --link-visited: #8800FF;
+  --link-tint: rgba(129, 0, 242, 0.08);
+  --button-blue: rgba(136, 0, 255, 0.10);
+  --button-blue-hover: rgba(136, 0, 255, 0.15);
+  --glass-tint: #8800FF;
+  --sky-deep: #8800FF;
+  --sky-mid: #BB33FF;
+  --sky-pale: #FFFFFF;
+  --sky-tone-1: #8800FF;
+  --sky-tone-2: color-mix(in srgb, #8800FF 50%, #BB33FF);
+  --sky-tone-3: #BB33FF;
+  --sky-tone-4: color-mix(in srgb, #BB33FF 50%, #FFFFFF);
+  --sky-tone-5: #FFFFFF;
+  --pass-deep: #8800FF;
+  --pass-mid: #BB33FF;
+  --pass-pale: #FFFFFF;
+  --highlighter-ink: color-mix(in srgb, #8800FF 30%, transparent);
+}
+
+/* 4.6 Dark Appearance Visitor Ink Overrides */
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"])[data-ink="blue"],
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) [data-ink="blue"],
+[data-ink="blue"] :is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) {
+  --palette-blue: #66BBFF;
+  --palette-blue-light: #99DDFF;
+  --ink-accent: #66BBFF;
+  --ink-accent-light: #99DDFF;
+  --link-default: #4AB1FF;
+  --link-default-hover: #77C2FF;
+  --link-visited: #66BBFF;
+  --link-tint: rgba(102, 187, 255, 0.20);
+  --button-blue: rgba(102, 187, 255, 0.12);
+  --button-blue-hover: rgba(102, 187, 255, 0.18);
+  --glass-tint: #66BBFF;
+  --sky-deep: #66BBFF;
+  --sky-mid: #99DDFF;
+  --sky-pale: #000000;
+  --sky-tone-1: #66BBFF;
+  --sky-tone-2: color-mix(in srgb, #66BBFF 50%, #99DDFF);
+  --sky-tone-3: #99DDFF;
+  --sky-tone-4: color-mix(in srgb, #99DDFF 38%, #000000);
+  --sky-tone-5: #000000;
+  --pass-deep: #66BBFF;
+  --pass-mid: #99DDFF;
+  --pass-pale: #191919;
+}
+
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"])[data-ink="orange"],
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) [data-ink="orange"],
+[data-ink="orange"] :is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) {
+  --palette-blue: #FF9900;
+  --palette-blue-light: #FFCC88;
+  --ink-accent: #FF9900;
+  --ink-accent-light: #FFCC88;
+  --link-default: #FFB347;
+  --link-default-hover: #FFCC88;
+  --link-visited: #FF9900;
+  --link-tint: rgba(255, 153, 0, 0.18);
+  --button-blue: rgba(255, 153, 0, 0.14);
+  --button-blue-hover: rgba(255, 153, 0, 0.20);
+  --glass-tint: #FF9900;
+  --sky-deep: #FF9900;
+  --sky-mid: #FFCC88;
+  --sky-pale: #000000;
+  --sky-tone-1: #FF9900;
+  --sky-tone-2: color-mix(in srgb, #FF9900 50%, #FFCC88);
+  --sky-tone-3: #FFCC88;
+  --sky-tone-4: color-mix(in srgb, #FFCC88 38%, #000000);
+  --sky-tone-5: #000000;
+  --pass-deep: #FF9900;
+  --pass-mid: #FFCC88;
+  --pass-pale: #191919;
+}
+
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"])[data-ink="pink"],
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) [data-ink="pink"],
+[data-ink="pink"] :is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) {
+  --palette-blue: #FF44FF;
+  --palette-blue-light: #FFAADD;
+  --ink-accent: #FF44FF;
+  --ink-accent-light: #FFAADD;
+  --link-default: #FF77CC;
+  --link-default-hover: #FFAADD;
+  --link-visited: #FF44FF;
+  --link-tint: rgba(255, 68, 255, 0.18);
+  --button-blue: rgba(255, 68, 255, 0.14);
+  --button-blue-hover: rgba(255, 68, 255, 0.20);
+  --glass-tint: #FF44FF;
+  --sky-deep: #FF44FF;
+  --sky-mid: #FFAADD;
+  --sky-pale: #000000;
+  --sky-tone-1: #FF44FF;
+  --sky-tone-2: color-mix(in srgb, #FF44FF 50%, #FFAADD);
+  --sky-tone-3: #FFAADD;
+  --sky-tone-4: color-mix(in srgb, #FFAADD 38%, #000000);
+  --sky-tone-5: #000000;
+  --pass-deep: #FF44FF;
+  --pass-mid: #FFAADD;
+  --pass-pale: #191919;
+}
+
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"])[data-ink="green"],
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) [data-ink="green"],
+[data-ink="green"] :is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) {
+  --palette-blue: #00DD55;
+  --palette-blue-light: #99EE00;
+  --ink-accent: #00DD55;
+  --ink-accent-light: #99EE00;
+  --link-default: #44EE88;
+  --link-default-hover: #88FFBB;
+  --link-visited: #00DD55;
+  --link-tint: rgba(0, 221, 85, 0.18);
+  --button-blue: rgba(0, 221, 85, 0.14);
+  --button-blue-hover: rgba(0, 221, 85, 0.20);
+  --glass-tint: #00DD55;
+  --sky-deep: #00DD55;
+  --sky-mid: #99EE00;
+  --sky-pale: #000000;
+  --sky-tone-1: #00DD55;
+  --sky-tone-2: color-mix(in srgb, #00DD55 50%, #99EE00);
+  --sky-tone-3: #99EE00;
+  --sky-tone-4: color-mix(in srgb, #99EE00 38%, #000000);
+  --sky-tone-5: #000000;
+  --pass-deep: #00DD55;
+  --pass-mid: #99EE00;
+  --pass-pale: #191919;
+}
+
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"])[data-ink="purple"],
+:is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) [data-ink="purple"],
+[data-ink="purple"] :is([data-appearance="dark"], [data-theme="dark"], .dark, [data-look="operator"]) {
+  --palette-blue: #AA66FF;
+  --palette-blue-light: #CC88FF;
+  --ink-accent: #AA66FF;
+  --ink-accent-light: #CC88FF;
+  --link-default: #C494FF;
+  --link-default-hover: #DAB8FF;
+  --link-visited: #AA66FF;
+  --link-tint: rgba(170, 102, 255, 0.18);
+  --button-blue: rgba(170, 102, 255, 0.14);
+  --button-blue-hover: rgba(170, 102, 255, 0.20);
+  --glass-tint: #AA66FF;
+  --sky-deep: #AA66FF;
+  --sky-mid: #CC88FF;
+  --sky-pale: #000000;
+  --sky-tone-1: #AA66FF;
+  --sky-tone-2: color-mix(in srgb, #AA66FF 50%, #CC88FF);
+  --sky-tone-3: #CC88FF;
+  --sky-tone-4: color-mix(in srgb, #CC88FF 38%, #000000);
+  --sky-tone-5: #000000;
+  --pass-deep: #AA66FF;
+  --pass-mid: #CC88FF;
+  --pass-pale: #191919;
+}
+
+/* 4.7 Product Mockup Isolation Guard (Preserves raw blue inside embedded screens) */
+[data-ink] [data-screen],
+[data-ink] .keeps-blue {
+  --palette-blue: var(--raw-blue);
+  --palette-blue-light: var(--raw-blue-light);
+  --link-default: var(--raw-link);
+  --link-default-hover: var(--raw-link-hover);
+  --link-tint: var(--raw-link-tint);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Base Optical Reset, Energy Pause & Reusable Cheval / /play Primitives
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga", "kern";
+  font-optical-sizing: auto;
+}
+
+body {
+  margin: 0;
+  background-color: var(--palette-b0);
+  color: var(--text-primary);
+  font-family: var(--font-site);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-code);
+}
+
+ul {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--ink-accent);
+  outline-offset: 3px;
+}
+
+/* Energy-saving pause when browser window loses focus (Pillar 7) */
+html[data-window-inactive] * {
+  animation-play-state: paused !important;
+}
+
+/* Felt-Tip Absorbent Paper Highlighter selection override (Pillar 8) */
+::selection {
+  background: var(--highlighter-ink);
+}
+
+@media (pointer: fine) and (hover: hover) {
+  html[data-selection-ink] :not(input, textarea)::selection {
+    background: transparent;
+  }
+}
+
+/* --- Typography & Tabular Utilities --- */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "liga" 1, "kern" 1;
+}
+
+:where(.font-highlight, .davinci-display) {
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: var(--tracking-highlight);
+  line-height: var(--leading-highlight-hero);
+  text-wrap: balance;
+}
+
+/* --- Pixel-Sky Crispness Utility --- */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* --- Retina 0.5px Hairline, Liquid-Glass & 13-Stop Scrim Utilities --- */
+:where(.hairline-edge) {
+  box-shadow: var(--shadow-edge);
+}
+
+:where(.hairline-card) {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+:where(.hairline-float) {
+  background: var(--surface-float);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-float);
+}
+
+:where(.liquid-glass) {
+  background: var(--glass-background);
+  box-shadow: var(--glass-shadow), var(--glass-outer-shadow);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+:where(.scrim-13) {
+  background: var(--scrim-13-stop);
+}
+
+/* --- Reusable Perforated Visitor Pass Ticket & Postage-Stamp Primitives --- */
+:where(.perforated-ticket-wrap) {
+  display: inline-block;
+  filter: var(--perforated-ticket-shadow);
+}
+
+:where(.perforated-ticket) {
+  --ticket-pitch: var(--ticket-hole-pitch, 12px);
+  --ticket-hole: var(--ticket-hole-radius, 3.5px);
+  --ticket-edge: var(--ticket-hole-edge, 4px);
+  position: relative;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  -webkit-mask-image:
+    radial-gradient(circle at 50% 0, transparent var(--ticket-hole), #000000 var(--ticket-edge)),
+    radial-gradient(circle at 50% 100%, transparent var(--ticket-hole), #000000 var(--ticket-edge));
+  -webkit-mask-size: var(--ticket-pitch) 51%;
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-repeat: repeat-x;
+  mask-image:
+    radial-gradient(circle at 50% 0, transparent var(--ticket-hole), #000000 var(--ticket-edge)),
+    radial-gradient(circle at 50% 100%, transparent var(--ticket-hole), #000000 var(--ticket-edge));
+  mask-size: var(--ticket-pitch) 51%;
+  mask-position: top center, bottom center;
+  mask-repeat: repeat-x;
+  filter: var(--perforated-ticket-shadow);
+}
+
+:where(.perforated-ticket-wrap > .perforated-ticket) {
+  filter: none;
+}
+
+:where(.perforated-tear) {
+  height: 8px;
+  width: 100%;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    var(--sky-deep) 2.75px,
+    transparent 3.25px
+  );
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* --- Pastel Semantic Pill Helper (10 Cheval Triads) --- */
+:where(.cheval-pill) {
+  --_pill-bg: var(--pill-gray);
+  --_pill-hover: var(--pill-gray-hover);
+  --_pill-ink: var(--pill-gray-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-round);
+  background: var(--_pill-bg);
+  color: var(--_pill-ink);
+  font-family: var(--font-site);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--duration-hover-out) ease-out;
+}
+
+:where(.cheval-pill:hover) {
+  background: var(--_pill-hover);
+  transition-duration: var(--duration-hover-in);
+}
+
+:where(.cheval-pill[data-pill="blue"])   { --_pill-bg: var(--pill-blue);   --_pill-hover: var(--pill-blue-hover);   --_pill-ink: var(--pill-blue-ink); }
+:where(.cheval-pill[data-pill="orange"]) { --_pill-bg: var(--pill-orange); --_pill-hover: var(--pill-orange-hover); --_pill-ink: var(--pill-orange-ink); }
+:where(.cheval-pill[data-pill="pink"])   { --_pill-bg: var(--pill-pink);   --_pill-hover: var(--pill-pink-hover);   --_pill-ink: var(--pill-pink-ink); }
+:where(.cheval-pill[data-pill="purple"]) { --_pill-bg: var(--pill-purple); --_pill-hover: var(--pill-purple-hover); --_pill-ink: var(--pill-purple-ink); }
+:where(.cheval-pill[data-pill="green"])  { --_pill-bg: var(--pill-green);  --_pill-hover: var(--pill-green-hover);  --_pill-ink: var(--pill-green-ink); }
+:where(.cheval-pill[data-pill="teal"])   { --_pill-bg: var(--pill-teal);   --_pill-hover: var(--pill-teal-hover);   --_pill-ink: var(--pill-teal-ink); }
+:where(.cheval-pill[data-pill="yellow"]) { --_pill-bg: var(--pill-yellow); --_pill-hover: var(--pill-yellow-hover); --_pill-ink: var(--pill-yellow-ink); }
+:where(.cheval-pill[data-pill="red"])    { --_pill-bg: var(--pill-red);    --_pill-hover: var(--pill-red-hover);    --_pill-ink: var(--pill-red-ink); }
+:where(.cheval-pill[data-pill="gray"])   { --_pill-bg: var(--pill-gray);   --_pill-hover: var(--pill-gray-hover);   --_pill-ink: var(--pill-gray-ink); }
+:where(.cheval-pill[data-pill="brown"])  { --_pill-bg: var(--pill-brown);  --_pill-hover: var(--pill-brown-hover);  --_pill-ink: var(--pill-brown-ink); }
+
+/* ----------------------------------------------------------------------------
+   6. Shared Cross-Page Suite Switcher (.suite-switcher)
+      Zero-specificity (:where) base so page stylesheets can extend freely;
+      enforces single-row desktop (max-width: 86rem; flex-wrap: nowrap)
+      and overflow-safe mobile responsiveness (scrollWidth <= innerWidth).
+   ---------------------------------------------------------------------------- */
+:where(.suite-switcher) {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  width: 100%;
+  background: color-mix(in srgb, var(--palette-b0) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0.5px 0 0 color-mix(in srgb, var(--palette-b100) 9%, transparent);
+  color: var(--text-primary);
+  font-family: var(--font-site);
+  font-size: var(--font-size-md);
+  line-height: 1.25;
+}
+
+:where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+  width: 100%;
+  max-width: var(--suite-max-w);
+  margin-inline: auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+@media (min-width: 1180px) {
+  :where(.suite-switcher) {
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  :where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+    max-width: 86rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    padding-inline: 20px;
+  }
+}
+
+:where(
+  .suite-switcher__left,
+  .suite-switcher-left,
+  .suite-switcher__right,
+  .suite-switcher-right,
+  .suite-switcher__actions,
+  .suite-switcher-actions,
+  .suite-switcher__controls,
+  .suite-switcher-controls
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+:where(
+  .suite-switcher__hub-link,
+  .suite-switcher-hub-link,
+  .suite-switcher__back,
+  .suite-switcher-back
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--nav-pill-radius);
+  background: var(--palette-b10);
+  box-shadow: var(--shadow-edge);
+  color: var(--text-secondary);
+  font-family: var(--font-site);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-hover-out) ease-out,
+    color var(--duration-hover-out) ease-out,
+    transform var(--duration-fast) ease-out;
+}
+
+:where(
+  .suite-switcher__hub-link:hover,
+  .suite-switcher-hub-link:hover,
+  .suite-switcher__back:hover,
+  .suite-switcher-back:hover
+) {
+  background: color-mix(in srgb, var(--palette-b20) 45%, var(--palette-b10));
+  color: var(--text-primary);
+  transition-duration: var(--duration-hover-in);
+}
+
+:where(.suite-switcher__brand, .suite-switcher-brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-primary);
+  font-family: var(--font-site);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:where(.suite-switcher__brand-mark, .suite-switcher-brand-mark) {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink-accent);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:where(.suite-switcher__version, .suite-switcher-version, .suite-switcher__badge) {
+  padding: 2px 7px;
+  border-radius: var(--nav-pill-radius);
+  background: var(--link-tint);
+  color: var(--link-default);
+  font-family: var(--font-brand-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+:where(.suite-switcher__nav, .suite-switcher-nav, .suite-switcher__links) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:where(.suite-switcher__nav, .suite-switcher-nav, .suite-switcher__links)::-webkit-scrollbar {
+  display: none;
+}
+
+:where(.suite-switcher__link, .suite-switcher-link, .suite-switcher nav a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--nav-pill-radius);
+  color: var(--text-secondary);
+  font-family: var(--font-site);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-hover-out) ease-out,
+    color var(--duration-hover-out) ease-out;
+}
+
+:where(.suite-switcher__link:hover, .suite-switcher-link:hover, .suite-switcher nav a:hover) {
+  background: var(--palette-b10);
+  color: var(--text-primary);
+  transition-duration: var(--duration-hover-in);
+}
+
+:where(
+  .suite-switcher__link.is-active,
+  .suite-switcher__link.active,
+  .suite-switcher__link[aria-current="page"],
+  .suite-switcher-link.is-active,
+  .suite-switcher-link.active,
+  .suite-switcher-link[aria-current="page"],
+  .suite-switcher nav a[aria-current="page"]
+) {
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  :where(.suite-switcher__inner, .suite-switcher-inner, .suite-switcher > .container) {
+    padding: 7px 12px;
+    gap: 6px 8px;
+  }
+
+  :where(.suite-switcher__left, .suite-switcher-left) {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   7. Accessibility — Reduced Motion Fallbacks
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

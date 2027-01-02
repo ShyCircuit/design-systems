@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="light" data-ink="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>01 · Cheval &amp; Crispness Lab — Andreas.vision Precision (System 04)</title>
+  <meta name="description" content="Interactive Cheval Crispness Deconstructor, 5-Visitor-Ink 22px Checkerboard-Dithered Pixel-Sky Engine, 334-Token Light/Dark Palette, Calligraphic Display Playground, and /play Spatial Component Specimens from andreas.vision.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300AAFF'/%3E%3Crect x='16' y='0' width='16' height='16' fill='%2377CCFF' opacity='0.45'/%3E%3Cpath d='M7 10.5h4.2l2.1-2.5.3 1.9 1.8-1.8-.3 2.3c1.6 1.2 2.5 3.1 2.7 5.2h4.2c2.3 0 4 1.6 4 3.8 0 1.4-.8 2.6-2.2 3.1.2-1.8-.5-3-2-3h-2.1l-.7 4.5h-2.4l.4-3.3h-4.4l.4 3.3H10.6l-.5-4.7-2.2 1.8 1.2 1.5-1.5 1.2-2.2-2.8 2.4-2.8.8-3.8H7v-3.9Z' fill='%23FFFFFF'/%3E%3Ccircle cx='10.4' cy='12.2' r='0.8' fill='%2300AAFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&amp;family=Geist:wght@300..700&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./assets/kit.css">
+</head>
+<body class="av-lab">
+
+  <!-- =====================================================================
+       Single-Row Desktop Suite Switcher + Live 5-Visitor-Ink & Light/Dark
+       ===================================================================== -->
+  <header class="suite-switcher" role="banner">
+    <div class="suite-switcher__inner">
+      <div class="suite-switcher__left">
+        <a href="../index.html" class="suite-switcher__hub-link" aria-label="Back to All Design Systems">← All Systems</a>
+        <a href="./index.html" class="suite-switcher__brand" aria-label="Andreas.vision Precision Home">
+          <span class="suite-switcher__mark" aria-hidden="true">
+            <svg width="15" height="13" viewBox="0 0 25 21" fill="currentColor">
+              <path d="M2.2 3.4h4.5L9.1 1l.3 2.1L11.5 1.2l-.4 2.5c2 1.3 3.2 3.6 3.5 6.8h4.2c2.8 0 4.8 1.9 4.8 4.5 0 1.7-1 3.1-2.8 3.8.3-2.2-.6-3.7-2.4-3.7h-2.1L15.5 20h-2.7l.5-4.1H8.4L8.9 20H6.2l-.6-5.6-2.4 2.1 1.4 1.8-1.7 1.3-2.5-3.2 2.9-3.3.9-4.2H2.2V3.4Z"/>
+            </svg>
+          </span>
+          <span>Andreas.vision</span>
+        </a>
+      </div>
+
+      <nav class="suite-switcher__nav" aria-label="Andreas.vision System Pages">
+        <a href="./index.html" class="suite-switcher__link active is-active" aria-current="page">01 · Cheval &amp; Crispness Lab</a>
+        <a href="./inspiration-landing.html" class="suite-switcher__link">02 · Editorial &amp; Pixel-Sky Stage</a>
+        <a href="./inspiration-dashboard.html" class="suite-switcher__link">03 · /play Spatial Wall &amp; Studio</a>
+        <a href="./inspiration-gallery.html" class="suite-switcher__link">04 · Forensic &amp; Retina Archive</a>
+      </nav>
+
+      <div class="suite-switcher__controls" role="group" aria-label="Visitor Ink Accent and Cheval Appearance Controls">
+        <div class="ink-dots-bar" role="group" aria-label="5 Pre-Paint Visitor Inks">
+          <button type="button" class="ink-dot-btn" data-set-ink="blue" aria-pressed="true" aria-label="Blue Visitor Ink #00AAFF" title="Blue Ink (#00AAFF)" style="background:#00AAFF;"></button>
+          <button type="button" class="ink-dot-btn" data-set-ink="orange" aria-pressed="false" aria-label="Orange Visitor Ink #FF9900" title="Orange Ink (#FF9900)" style="background:#FF9900;"></button>
+          <button type="button" class="ink-dot-btn" data-set-ink="pink" aria-pressed="false" aria-label="Pink Visitor Ink #FF44AA" title="Pink Ink (#FF44AA)" style="background:#FF44AA;"></button>
+          <button type="button" class="ink-dot-btn" data-set-ink="green" aria-pressed="false" aria-label="Green Visitor Ink #44CC88" title="Green Ink (#44CC88)" style="background:#44CC88;"></button>
+          <button type="button" class="ink-dot-btn" data-set-ink="purple" aria-pressed="false" aria-label="Purple Visitor Ink #8800FF" title="Purple Ink (#8800FF)" style="background:#8800FF;"></button>
+        </div>
+
+        <div class="appearance-switch" role="group" aria-label="Cheval Light and Dark Appearance">
+          <button type="button" class="appearance-btn" data-set-appearance="light" aria-pressed="true" title="Cheval Light Paper (#FFFFFF)">Light</button>
+          <button type="button" class="appearance-btn" data-set-appearance="dark" aria-pressed="false" title="Cheval Dark Operator (#000000)">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <!-- ===================================================================
+         HERO: Procedural 5-Tone 22px Pixel-Sky & Forensic Stack Verdict
+         =================================================================== -->
+    <div class="hero-stage-wrap">
+      <section class="pixel-sky-hero" aria-labelledby="hero-title">
+        <canvas id="hero-pixel-sky" class="hero-sky-canvas pixelated" aria-hidden="true"></canvas>
+
+        <div class="pixel-sky-hero__top-bar">
+          <div class="hero-status-pill">
+            <span class="hero-status-pill__dot" aria-hidden="true"></span>
+            <span>SYSTEM 04 · <code>@andreaskruszakin/cheval</code> + <code>/play</code> v17 LAB</span>
+          </div>
+
+          <button type="button" id="btn-reseed-hero-sky" class="hero-reseed-btn" aria-label="Reseed 5-Tone 22px Pixel Sky">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M11.8 5.2A5.1 5.1 0 0 0 3.1 3.7L1.9 4.9M2.2 8.8a5.1 5.1 0 0 0 8.7 1.5l1.2-1.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M1.8 2.3v2.7h2.7M12.2 11.7V9H9.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+            </svg>
+            <span id="hero-seed-label" class="tabular-nums">22px Sky · Seed #128</span>
+          </button>
+        </div>
+
+        <div class="pixel-sky-hero__center">
+          <h1 id="hero-title" class="hero-davinci-h1">
+            Cheval crispness &amp;
+            <span class="hero-inline-sky-chip" aria-hidden="true">
+              <canvas id="hero-inline-sky" class="pixelated" width="84" height="84"></canvas>
+            </span>
+            pixel-sky precision
+          </h1>
+
+          <p class="hero-lead">
+            Hardware-pixel optical deconstruction of <strong>andreas.vision</strong>: true <code>0.5px</code> Retina spread hairlines, 5-tone <code>22px</code> checkerboard-dithered skies across 5 Visitor Inks, calligraphic italic tension, and Three.js SDF spatial physics.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="btn-copy-cheval-css" class="cheval-cta-solid">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.2" y="5.2" width="8.3" height="8.3" rx="2" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M10.8 5.2V3.8a1.6 1.6 0 0 0-1.6-1.6H3.8a1.6 1.6 0 0 0-1.6 1.6v5.4a1.6 1.6 0 0 0 1.6 1.6h1.4" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+              </svg>
+              <span>Copy Cheval :root CSS</span>
+            </button>
+
+            <button type="button" id="btn-copy-w3c-json" class="cheval-cta-paper">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.4 4.2 2.3 8l3.1 3.8M10.6 4.2 13.7 8l-3.1 3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.1 2.8 6.9 13.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+              <span>Copy W3C Token JSON</span>
+              <span class="cheval-pill cheval-pill--blue tabular-nums">334 vars</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pixel-sky-hero__bottom">
+          <nav class="hero-jump-bar" aria-label="Laboratory Sections">
+            <a href="#crispness-deconstructor" class="hero-jump-chip">01 · 8-Pillar Crispness Lab</a>
+            <a href="#cheval-color-system" class="hero-jump-chip">02 · 334-Token Palette &amp; 5 Inks</a>
+            <a href="#typography-playground" class="hero-jump-chip">03 · DaVinci &amp; Geist Scale</a>
+            <a href="#component-specimens" class="hero-jump-chip">04 · /play &amp; Cheval Specimens</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Cheval Forensic Stack Verdict Card -->
+      <aside class="stack-verdict-card" aria-labelledby="stack-verdict-heading">
+        <div class="stack-verdict-card__head">
+          <h2 id="stack-verdict-heading" class="stack-verdict-card__title">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
+              <path d="M4.4 7.1 6.2 8.9 9.7 5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Forensic Tech Stack Verdict — Vite SSG + React 19 Compiler + Cheval</span>
+          </h2>
+
+          <div class="zero-badges" aria-label="Zero generic template dependencies">
+            <span class="cheval-pill cheval-pill--green">0% shadcn/ui</span>
+            <span class="cheval-pill cheval-pill--teal">0% Radix UI</span>
+            <span class="cheval-pill cheval-pill--purple">0% Tailwind CSS</span>
+            <span class="cheval-pill cheval-pill--orange">0% Web Audio Clicks</span>
+          </div>
+        </div>
+
+        <div class="stack-verdict-grid">
+          <div class="stack-cell">
+            <div class="stack-cell__label">Private Design System</div>
+            <div class="stack-cell__value">@andreaskruszakin/cheval</div>
+            <div class="stack-cell__proof">Dual-density [data-density="default"|"studio"], 334 Light/Dark CSS vars, 5 pre-paint [data-ink] accents</div>
+          </div>
+          <div class="stack-cell">
+            <div class="stack-cell__label">Headless UI Primitives</div>
+            <div class="stack-cell__value">@base-ui/react (Base UI)</div>
+            <div class="stack-cell__proof">data-base-ui-focusable, portal, scroll-locked, click-trigger, tooltip-trigger, data-checked</div>
+          </div>
+          <div class="stack-cell">
+            <div class="stack-cell__label">CSS &amp; Container Engine</div>
+            <div class="stack-cell__value">@emotion/react + @container</div>
+            <div class="stack-cell__proof">container: frame / inline-size (1199.98px &amp; 809.98px), color-mix(in srgb), round(down, ..., 22px)</div>
+          </div>
+          <div class="stack-cell">
+            <div class="stack-cell__label">WebGL &amp; 2D Pixel Engines</div>
+            <div class="stack-cell__value">Three.js SDF GlWall + Path2D</div>
+            <div class="stack-cell__proof">Custom rounded-box SDF GLSL shader (antialias: false, 8% ink inner border, 4% parallax) + 5-tone sky</div>
+          </div>
+          <div class="stack-cell">
+            <div class="stack-cell__label">Motion &amp; Analytic FLIP</div>
+            <div class="stack-cell__value">WAAPI 17-Step FLIP + Springs</div>
+            <div class="stack-cell__proof">clip-path: inset(... round 28/R px), Motion {180/18, 500/30, 640/36}, Lenis, @number-flow/react</div>
+          </div>
+          <div class="stack-cell">
+            <div class="stack-cell__label">Icons &amp; Selection Craft</div>
+            <div class="stack-cell__value">214 Cheval 14×14 + Felt-Tip</div>
+            <div class="stack-cell__proof">Dual-tone 0.6-alpha Cheval SVGs, Hugeicons 24×24, 5-part Cheval Horse rig, absorbent highlighter</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================================================================
+         SECTION 01: Interactive 8-Pillar "Crispness Deconstructor"
+         =================================================================== -->
+    <section id="crispness-deconstructor" class="lab-section" aria-labelledby="sec01-title">
+      <div class="lab-container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow__pixel" aria-hidden="true"></span>
+              <span>01 · HARDWARE-PIXEL OPTICAL PHYSICS</span>
+            </div>
+            <h2 id="sec01-title" class="section-title">
+              Interactive 8-Pillar <em>Crispness</em> Deconstructor
+            </h2>
+            <p class="section-desc">
+              Toggle Andreas's hardware-pixel optical rules OFF and ON in real time to see why Cheval and <code>/play</code> look sharper than <code>1px solid</code> component templates.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Toggle 1: Pillar 1 — 0.5px Spread Hairline vs 1px Solid Border -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 01 · RETINA HAIRLINES</div>
+                <h3 class="pillar-title">True <code>@2x</code> <code>0.5px</code> Spread Hairline vs. <code>1px solid</code></h3>
+                <p class="pillar-copy">On <code>@2x</code> Retina displays, <code>1px solid</code> spans 2 physical pixels. Cheval uses <code>0 0 0 0.5px color-mix(..., 8%–10%, transparent)</code> for an exact 1-device-pixel edge.</p>
+              </div>
+              <button type="button" class="ab-toggle-btn" data-ab-target="stage-p1" aria-pressed="true">
+                <span class="ab-toggle-btn__track"><span class="ab-toggle-btn__thumb"></span></span>
+                <span class="ab-toggle-label">0.5px Hairline: ON</span>
+              </button>
+            </div>
+
+            <div id="stage-p1" class="pillar-stage" data-ab-off="false">
+              <div class="hairline-demo-grid">
+                <div class="hairline-sample-card">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:4px;">Everytake Decision Card</div>
+                  <div style="font-size:13px;color:var(--palette-b60);"> Whisper-quiet structural containment without heavy 2-pixel wireframe boxes.</div>
+                  <div class="hairline-sample-row">
+                    <span class="hairline-sample-chip">0 0 0 0.5px 8% ink</span>
+                    <span class="cheval-pill cheval-pill--blue">1 physical px</span>
+                  </div>
+                </div>
+
+                <div class="retina-loupe" aria-label="8x Retina Device Pixel Loupe">
+                  <div class="retina-loupe__label">8× @2x Pixel Grid</div>
+                  <div class="retina-loupe__grid">
+                    <div class="retina-px-row"></div>
+                    <div class="retina-px-row"></div>
+                    <div class="retina-px-row retina-px-row--ink-1"></div>
+                    <div class="retina-px-row retina-px-row--ink-2"></div>
+                    <div class="retina-px-row"></div>
+                    <div class="retina-px-row"></div>
+                  </div>
+                  <div class="retina-loupe__caption" id="p1-loupe-readout">1 px @ 10% alpha</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Toggle 2: Pillar 2 — Calligraphic Italic Display + Geist Tension -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 02 · OPTICAL TYPE TENSION</div>
+                <h3 class="pillar-title">Calligraphic Italic (<code>-0.04em</code>) + <code>Geist</code> Contrast</h3>
+                <p class="pillar-copy">Pairing razor-sharp Renaissance italic serifs against geometric <code>Geist Variable</code> prose and <code>size-adjust: 94.3%</code> zero-CLS metric locks creates editorial snap.</p>
+              </div>
+              <button type="button" class="ab-toggle-btn" data-ab-target="stage-p2" aria-pressed="true">
+                <span class="ab-toggle-btn__track"><span class="ab-toggle-btn__thumb"></span></span>
+                <span class="ab-toggle-label">DaVinci Italic: ON</span>
+              </button>
+            </div>
+
+            <div id="stage-p2" class="pillar-stage" data-ab-off="false">
+              <div class="optical-tension-card">
+                <h4 class="optical-tension-h3">Sensibility is the craft</h4>
+                <p style="margin:0;font-size:15px;line-height:1.5;color:var(--palette-b60);">
+                  Body prose stays grounded in <code>Geist Variable</code> at <code>16px / 24px</code> with <code>tabular-nums</code> while titles slice cleanly across pixel clouds.
+                </p>
+                <div class="optical-tension-meta">
+                  <span id="p2-font-readout">italic 400 · tracking -0.04em · LH 1.05</span>
+                  <span>Zero-CLS: size-adjust 94.3%</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Demo 3: Pillar 3 — 22px Grid Quantization & 50% Checkerboard Dithering -->
+          <article class="pillar-card pillar-card--wide">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 03 · 22PX QUANTIZATION &amp; BAYER HALFTONE</div>
+                <h3 class="pillar-title"><code>22px</code> Grid Snapping &amp; <code>50%</code> Checkerboard Dithering (3 Colors → 5 Sky Tones)</h3>
+                <p class="pillar-copy">Passing <code>{ deep, mid, pale }</code> synthesizes 5 seamless sky steps via <code>2×2</code> checkerboard dithering, snapped with <code>Math.round(x * dpr)</code> and CSS <code>round(down, ..., 22px)</code> so adjacent cells never leak sub-pixel seams.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" id="btn-toggle-subpixel" class="ab-toggle-btn" aria-pressed="true">
+                  <span class="ab-toggle-btn__track"><span class="ab-toggle-btn__thumb"></span></span>
+                  <span id="subpixel-label">Integer dpr Snap: ON</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pillar-stage">
+              <div class="dither-visualizer">
+                <div class="dither-formula-col">
+                  <div class="dither-tones-strip" aria-label="5 Generated Sky Tones">
+                    <div class="dither-tone-box">
+                      <canvas class="dither-tone-swatch pixelated" data-tone-index="0" width="96" height="52"></canvas>
+                      <div class="dither-tone-name">1 · Deep</div>
+                      <div class="dither-tone-sub" data-tone-code="0">100% deep</div>
+                    </div>
+                    <div class="dither-tone-box">
+                      <canvas class="dither-tone-swatch pixelated" data-tone-index="1" width="96" height="52"></canvas>
+                      <div class="dither-tone-name">2 · Dither A</div>
+                      <div class="dither-tone-sub">50% 2×2 mix</div>
+                    </div>
+                    <div class="dither-tone-box">
+                      <canvas class="dither-tone-swatch pixelated" data-tone-index="2" width="96" height="52"></canvas>
+                      <div class="dither-tone-name">3 · Mid</div>
+                      <div class="dither-tone-sub" data-tone-code="2">100% mid</div>
+                    </div>
+                    <div class="dither-tone-box">
+                      <canvas class="dither-tone-swatch pixelated" data-tone-index="3" width="96" height="52"></canvas>
+                      <div class="dither-tone-name">4 · Dither B</div>
+                      <div class="dither-tone-sub">50% 2×2 mix</div>
+                    </div>
+                    <div class="dither-tone-box">
+                      <canvas class="dither-tone-swatch pixelated" data-tone-index="4" width="96" height="52"></canvas>
+                      <div class="dither-tone-name">5 · Pale</div>
+                      <div class="dither-tone-sub" data-tone-code="4">100% pale</div>
+                    </div>
+                  </div>
+
+                  <div class="dither-controls-row">
+                    <span style="font-size:12.5px;font-weight:500;">Checkerboard Loupe Magnification:</span>
+                    <div class="dither-zoom-group" role="group" aria-label="Dithering Zoom Level">
+                      <button type="button" class="mini-seg-btn" data-dither-zoom="1" aria-pressed="false">1× (22px)</button>
+                      <button type="button" class="mini-seg-btn" data-dither-zoom="4" aria-pressed="true">4× Macro</button>
+                      <button type="button" class="mini-seg-btn" data-dither-zoom="10" aria-pressed="false">10× Pixel Grid</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dither-loupe-wrap">
+                  <canvas id="dither-loupe-canvas" class="dither-loupe-canvas pixelated" width="520" height="160"></canvas>
+                  <div class="dither-loupe-bar">
+                    <span id="dither-math-readout">w = round((x+22)*dpr) - round(x*dpr) · 0 seams</span>
+                    <span>CSS: round(down, 50% - 88px, 22px)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Toggle 4: Pillar 4 — 13-Stop Perceptually Eased Scrim vs 2-Stop Linear -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 04 · ZERO MACH BANDING</div>
+                <h3 class="pillar-title">13-Stop Perceptually Eased Scrim vs. 2-Stop Linear</h3>
+                <p class="pillar-copy">A 2-stop black fade creates a harsh Mach-band stripe where alpha hits <code>0%</code>. <code>/play</code> uses 13 exponential stops (<code>50% → 36.9% → ... → 0.1% → 0%</code>) over <code>42%</code> tile height.</p>
+              </div>
+              <button type="button" class="ab-toggle-btn" data-ab-target="stage-p4" aria-pressed="true">
+                <span class="ab-toggle-btn__track"><span class="ab-toggle-btn__thumb"></span></span>
+                <span class="ab-toggle-label">13-Stop Scrim: ON</span>
+              </button>
+            </div>
+
+            <div id="stage-p4" class="pillar-stage" data-ab-off="false">
+              <div class="scrim-demo-layout">
+                <div class="scrim-tile-preview">
+                  <div class="scrim-tile-art">
+                    <span>€4.9k – €9.8k</span>
+                    <span class="cheval-pill cheval-pill--purple">Money · Carbon</span>
+                  </div>
+                  <div class="scrim-tile-caption">
+                    <span>Details always matter</span>
+                    <span id="p4-badge-mode" style="font-size:11.5px;opacity:0.82;">13 stops</span>
+                  </div>
+                </div>
+
+                <div class="scrim-curve-box">
+                  <div style="font-family:var(--font-code);font-size:11px;color:var(--palette-b60);margin-bottom:6px;">Alpha Decay Slope (0% → 100%)</div>
+                  <svg class="scrim-curve-svg" viewBox="0 0 220 100" fill="none" aria-label="13-stop exponential ease-out vs 2-stop linear slope">
+                    <line x1="14" y1="86" x2="208" y2="86" stroke="currentColor" stroke-opacity="0.16"/>
+                    <line x1="14" y1="14" x2="14" y2="86" stroke="currentColor" stroke-opacity="0.16"/>
+                    <!-- 2-Stop Linear Dashed Line -->
+                    <line x1="14" y1="16" x2="206" y2="86" stroke="#FF4433" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- 13-Stop Exponential Curve -->
+                    <path d="M14 16 C 48 44, 88 72, 146 82 C 172 85, 192 85.8, 206 86" stroke="var(--sky-deep)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="14" cy="16" r="2.6" fill="var(--sky-deep)"/>
+                    <circle cx="50" cy="34" r="2.2" fill="var(--sky-deep)"/>
+                    <circle cx="80" cy="52" r="2.2" fill="var(--sky-deep)"/>
+                    <circle cx="118" cy="70" r="2.2" fill="var(--sky-deep)"/>
+                    <circle cx="164" cy="83" r="2.2" fill="var(--sky-deep)"/>
+                    <circle cx="206" cy="86" r="2.6" fill="var(--sky-deep)"/>
+                  </svg>
+                  <div style="display:flex;justify-content:space-between;font-family:var(--font-code);font-size:10.5px;color:var(--palette-b60);">
+                    <span style="color:var(--link-default);">● 13-Stop Exponential (C¹ smooth)</span>
+                    <span style="color:#FF4433;">-- 2-Stop Kink</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Demo 5: Pillar 8 — Felt-Tip Absorbent Paper Highlighter -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 05 &amp; 08 · ABSORBENT PAPER SELECTION</div>
+                <h3 class="pillar-title">Felt-Tip Absorbent Paper Highlighter</h3>
+                <p class="pillar-copy">Drag-select any words below (or tap a preset) to trigger Andreas's organic marker stroke engine: <code>scaleY(0.75)</code> chisel height, wavy fibrous edges, and end-cap ink pooling.</p>
+              </div>
+            </div>
+
+            <div class="pillar-stage">
+              <div class="highlighter-toolbar" role="group" aria-label="Felt-Tip Highlighter Presets">
+                <button type="button" class="preset-chip-btn" data-highlight-phrase="sensibility and restraint">Mark "sensibility"</button>
+                <button type="button" class="preset-chip-btn" data-highlight-phrase="0.5px spread hairlines">Mark "0.5px hairlines"</button>
+                <button type="button" class="preset-chip-btn" data-highlight-phrase="absorbent cotton paper">Mark "cotton paper"</button>
+                <button type="button" class="preset-chip-btn" data-highlight-clear="true">Clear Ink</button>
+              </div>
+
+              <div id="felt-paper-sheet" class="felt-paper-sheet">
+                <svg id="felt-highlights-svg" class="felt-highlights-svg" aria-hidden="true"></svg>
+                <p id="felt-prose" class="felt-prose">
+                  Great interface engineering balances sensibility and restraint with tactile physics: true 0.5px spread hairlines, dithered 22px skies, and felt-tip ink that pools softly into absorbent cotton paper as you read.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Toggle 6: Pillar 6 & 7 — Asymmetric 90ms/140ms & Gliding clip-path Chip Highlight -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 06 &amp; 07 · ASYMMETRIC TIMING &amp; CLIP-PATH</div>
+                <h3 class="pillar-title"><code>90ms</code> In / <code>140ms</code> Out &amp; Gliding <code>clip-path</code> Chips</h3>
+                <p class="pillar-copy">Active role chips duplicate the row inside an inverted overlay clipped by <code>clip-path: inset(T R B L round 16px)</code> so text inverts mid-glyph with zero reflow.</p>
+              </div>
+              <button type="button" class="ab-toggle-btn" data-ab-target="stage-p6" aria-pressed="true">
+                <span class="ab-toggle-btn__track"><span class="ab-toggle-btn__thumb"></span></span>
+                <span class="ab-toggle-label">90/140ms Fast: ON</span>
+              </button>
+            </div>
+
+            <div id="stage-p6" class="pillar-stage" data-ab-off="false">
+              <div id="gliding-chips-demo" class="gliding-chips-wrap" role="tablist" aria-label="Visitor Pass Here As Role Chips">
+                <button type="button" class="gliding-chip-btn" role="tab" aria-selected="true" data-chip-idx="0">Designer</button>
+                <button type="button" class="gliding-chip-btn" role="tab" aria-selected="false" data-chip-idx="1">Engineer</button>
+                <button type="button" class="gliding-chip-btn" role="tab" aria-selected="false" data-chip-idx="2">Founder</button>
+                <button type="button" class="gliding-chip-btn" role="tab" aria-selected="false" data-chip-idx="3">Curious</button>
+
+                <div id="gliding-chips-overlay" class="gliding-chips-overlay" aria-hidden="true">
+                  <span class="gliding-chip-clone">Designer</span>
+                  <span class="gliding-chip-clone">Engineer</span>
+                  <span class="gliding-chip-clone">Founder</span>
+                  <span class="gliding-chip-clone">Curious</span>
+                </div>
+              </div>
+
+              <div class="timing-telemetry">
+                <span id="p6-telemetry">clip-path: inset(0px ... round 16px) · 220ms cubic-bezier(0.22,1,0.36,1)</span>
+                <span>--hover-in: 90ms / --hover-out: 140ms</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillars 5 & 6 Deep-Dive: Refractive --glass-shadow & 17-Keyframe Inverse-Radius FLIP -->
+          <article class="pillar-card">
+            <div class="pillar-card__top">
+              <div class="pillar-card__meta">
+                <div class="pillar-num">PILLAR 05 &amp; 06 · INVERSE-RADIUS FLIP &amp; LIQUID GLASS</div>
+                <h3 class="pillar-title">17-Step <code>round calc(28px / R)</code> FLIP vs. Warped Scale</h3>
+                <p class="pillar-copy">Drag the aspect-ratio slider: <code>/play</code> divides <code>clip-path</code> corner radius by scale factor <code>R</code> across 17 WAAPI keyframes so corners never stretch into ovals.</p>
+              </div>
+            </div>
+
+            <div class="pillar-stage">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:12.5px;">
+                <label for="flip-scale-slider" style="font-weight:500;">Aspect Scale <code>R</code>: <strong id="flip-scale-val" class="tabular-nums">1.65×</strong></label>
+                <input id="flip-scale-slider" type="range" min="100" max="185" value="165" style="flex:1;max-width:200px;accent-color:var(--sky-deep);">
+              </div>
+
+              <div class="flip-math-demo">
+                <div class="flip-preview-box">
+                  <div style="text-align:center;">
+                    <div id="flip-analytic-box" class="flip-morph-rect">24/R px ✓</div>
+                    <div style="font-family:var(--font-code);font-size:10.5px;color:var(--palette-b60);margin-top:8px;">Analytic Inverse clip-path</div>
+                  </div>
+                </div>
+                <div class="flip-preview-box">
+                  <div style="text-align:center;">
+                    <div id="flip-naive-box" class="flip-morph-rect" style="opacity:0.78;">scaleX(R) ✗</div>
+                    <div style="font-family:var(--font-code);font-size:10.5px;color:#FF4433;margin-top:8px;">Naive CSS scaleX Warping</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: Cheval 334-Token Palette, 5 Visitor Inks & 10 Pill Triads
+         =================================================================== -->
+    <section id="cheval-color-system" class="lab-section" aria-labelledby="sec02-title">
+      <div class="lab-container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow__pixel" aria-hidden="true"></span>
+              <span>02 · 334 LIGHT/DARK VARIABLES &amp; PRE-PAINT INKS</span>
+            </div>
+            <h2 id="sec02-title" class="section-title">
+              Cheval Palette, 5 Visitor <em>Inks</em> &amp; 10 Pastel Triads
+            </h2>
+            <p class="section-desc">
+              Click any swatch to copy its Cheval <code>var(--*)</code> token or resolved <code>#HEX</code>. Switching appearance in the top bar updates all swatches live across Light paper and Dark operator sheets.
+            </p>
+          </div>
+
+          <div class="copy-format-switch" role="group" aria-label="Swatch Copy Format">
+            <button type="button" class="mini-seg-btn" data-copy-mode="var" aria-pressed="true">Copy CSS var()</button>
+            <button type="button" class="mini-seg-btn" data-copy-mode="hex" aria-pressed="false">Copy #HEX</button>
+          </div>
+        </div>
+
+        <!-- 2A. Grayscale Ramp & Surfaces -->
+        <div class="palette-subhead">
+          <h3>Core Grayscale Ramp (<code>--palette-b0</code> → <code>--palette-b100</code>) &amp; Semantic Surfaces</h3>
+          <span>21:1 AAA primary editorial contrast · 5.92:1 AA secondary metadata</span>
+        </div>
+        <div id="grayscale-swatch-grid" class="swatch-ramp-grid" aria-label="Cheval Grayscale and Surface Swatches"></div>
+
+        <!-- 2B. 5 Pre-First-Paint Visitor Ink Themes -->
+        <div class="palette-subhead">
+          <h3>5 Pre-First-Paint Visitor Ink Accents (<code>html[data-ink]</code>)</h3>
+          <span>Stored in <code>localStorage["pass:pass"].ink</code> · Protected inside <code>[data-screen]</code> product mockups</span>
+        </div>
+        <div id="visitor-inks-grid" class="visitor-inks-grid" aria-label="5 Visitor Ink Themes"></div>
+
+        <!-- 2C. All 10 Semantic Pastel --pill-* Badge Triads -->
+        <div class="palette-subhead">
+          <h3>10 Semantic Pastel <code>--pill-*</code> Badge Triads (<code>bg</code> / <code>hover</code> / <code>ink</code>)</h3>
+          <span>Full Light &amp; Dark parity for Taste-Note tags, role badges, and Cheval status chips</span>
+        </div>
+        <div id="pill-triads-grid" class="pill-triads-grid" aria-label="10 Semantic Pastel Pill Triads"></div>
+
+        <!-- 2D. Live [data-density="default" | "studio"] Comparison Strip -->
+        <div class="density-strip" aria-label="Cheval Multi-Density Comparison">
+          <div class="density-panel" data-density="default">
+            <div class="density-panel__head">
+              <div>
+                <strong style="font-size:15px;">Editorial Default Density</strong>
+                <div style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">:root, [data-density="default"] · Geist 15–16px · 36px controls</div>
+              </div>
+              <span class="cheval-pill cheval-pill--blue">Portfolio &amp; /notes</span>
+            </div>
+            <div class="density-toolbar-mock">
+              <button type="button" class="density-btn-mock density-btn-mock--solid">Publish Note</button>
+              <button type="button" class="density-btn-mock">Share Pass</button>
+              <span class="cheval-pill cheval-pill--pink">culture · #15</span>
+            </div>
+          </div>
+
+          <div class="density-panel" data-density="studio">
+            <div class="density-panel__head">
+              <div>
+                <strong style="font-size:15px;">Everytake Studio Density</strong>
+                <div style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">[data-density="studio"] · Inter 13px · 28px compact chrome</div>
+              </div>
+              <span class="cheval-pill cheval-pill--purple">Everytake &amp; Inspector</span>
+            </div>
+            <div class="density-toolbar-mock keeps-blue" data-screen="true">
+              <button type="button" class="density-btn-mock density-btn-mock--solid">▶ Run v31</button>
+              <button type="button" class="density-btn-mock">Layers</button>
+              <button type="button" class="density-btn-mock">Decisions (4)</button>
+              <span class="cheval-pill" style="background:#E0EFFD;color:#10406B;" title="Protected by [data-screen] raw-blue rule">[data-screen] #00AAFF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: Typography Scale Playground & Hierarchy Matrix
+         =================================================================== -->
+    <section id="typography-playground" class="lab-section" aria-labelledby="sec03-title">
+      <div class="lab-container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow__pixel" aria-hidden="true"></span>
+              <span>03 · QUAD-STACK OPTICAL TYPOGRAPHY</span>
+            </div>
+            <h2 id="sec03-title" class="section-title">
+              <em>DaVinci</em> Calligraphic Display, <code>Geist</code>, <code>Inter</code> &amp; Code Scale
+            </h2>
+            <p class="section-desc">
+              Click inside the live specimen stage to edit copy directly, switch measured route presets, or scrub font-size, tracking, and line-height.
+            </p>
+          </div>
+        </div>
+
+        <div class="type-playground-card">
+          <div class="type-controls-bar">
+            <div class="type-presets-row" role="group" aria-label="Measured Typography Presets">
+              <button type="button" class="mini-seg-btn" data-type-preset="hero" aria-pressed="true">132px Hero H1</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="subpage" aria-pressed="false">104.8px Subpage</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="essay" aria-pressed="false">60.32px Essay H1</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="section" aria-pressed="false">32px Section H2</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="lightbox" aria-pressed="false">20px /play Modal</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="prose" aria-pressed="false">16px/24px Prose</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="studio" aria-pressed="false">13px Studio UI</button>
+              <button type="button" class="mini-seg-btn" data-type-preset="code" aria-pressed="false">13px Sans Code</button>
+            </div>
+
+            <div class="type-sliders-row">
+              <label class="type-slider-field">
+                <span>Size</span>
+                <input id="type-size-slider" type="range" min="11" max="132" value="96">
+                <strong id="type-size-out" class="tabular-nums">96px</strong>
+              </label>
+              <label class="type-slider-field">
+                <span>Tracking</span>
+                <input id="type-track-slider" type="range" min="-6" max="4" step="0.5" value="-4">
+                <strong id="type-track-out" class="tabular-nums">-0.04em</strong>
+              </label>
+              <label class="type-slider-field">
+                <span>Leading</span>
+                <input id="type-lh-slider" type="range" min="95" max="170" value="112">
+                <strong id="type-lh-out" class="tabular-nums">1.12</strong>
+              </label>
+            </div>
+          </div>
+
+          <div id="type-live-stage" class="type-live-stage" contenteditable="true" spellcheck="false" role="textbox" aria-label="Editable Typography Specimen" style="font-family:var(--font-site-highlight);font-style:italic;font-weight:400;font-size:clamp(42px,7vw,96px);line-height:1.12;letter-spacing:-0.04em;">
+            Designer who ships with vision
+          </div>
+
+          <div class="type-live-telemetry">
+            <span id="type-stack-readout">Stack: var(--font-site-highlight) · italic 400 · font-feature-settings: "liga", "kern"</span>
+            <span>-webkit-font-smoothing: antialiased</span>
+          </div>
+        </div>
+
+        <!-- Complete Measured Hierarchy Table -->
+        <div class="type-table-wrap">
+          <table class="type-matrix-table">
+            <thead>
+              <tr>
+                <th>Measured Route / Surface Role</th>
+                <th>Font Stack</th>
+                <th>1440px Size &amp; Fluid Clamp</th>
+                <th>Weight / Style</th>
+                <th>Leading</th>
+                <th>Tracking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="font-family:var(--font-site-highlight);font-style:italic;font-size:26px;letter-spacing:-0.04em;">Homepage Hero H1 (/)</span></td>
+                <td><code>TRJN DaVinci</code> / Serif Italic</td>
+                <td class="tabular-nums"><code>132px</code> · <code>clamp(44px, 8.2cqi+18px, 132px)</code></td>
+                <td><code>400 italic</code></td>
+                <td class="tabular-nums"><code>147.84px (1.12)</code></td>
+                <td class="tabular-nums"><code>-0.04em</code></td>
+              </tr>
+              <tr>
+                <td><span style="font-family:var(--font-site-highlight);font-style:italic;font-size:24px;letter-spacing:-0.04em;">Subpage Title (/about, /notes)</span></td>
+                <td><code>TRJN DaVinci</code> / Serif Italic</td>
+                <td class="tabular-nums"><code>104.8px</code> · <code>clamp(56px, 7cqi+4px, 112px)</code></td>
+                <td><code>400 italic</code></td>
+                <td class="tabular-nums"><code>104.8px (1.00)</code></td>
+                <td class="tabular-nums"><code>-0.04em</code></td>
+              </tr>
+              <tr>
+                <td><span style="font-family:var(--font-site-highlight);font-style:italic;font-size:21px;letter-spacing:-0.04em;">Study &amp; Essay H1 (/work/*)</span></td>
+                <td><code>TRJN DaVinci</code> / Serif Italic</td>
+                <td class="tabular-nums"><code>60.32px</code> · <code>clamp(36px, 2.8cqi+20px, 64px)</code></td>
+                <td><code>400 italic</code></td>
+                <td class="tabular-nums"><code>65.15px (1.08)</code></td>
+                <td class="tabular-nums"><code>-0.04em</code></td>
+              </tr>
+              <tr>
+                <td><strong style="font-size:18px;font-weight:500;letter-spacing:-0.01em;">Section H2 (Work, Taste notes)</strong></td>
+                <td><code>Geist Variable</code></td>
+                <td class="tabular-nums"><code>32px</code> (<code>--font-size-display</code>)</td>
+                <td><code>500 normal</code></td>
+                <td class="tabular-nums"><code>38.4px (1.20)</code></td>
+                <td class="tabular-nums"><code>-0.01em</code></td>
+              </tr>
+              <tr>
+                <td><span style="font-family:var(--font-site-highlight);font-style:italic;font-size:20px;">Visitor Pass Modal Header</span></td>
+                <td><code>TRJN DaVinci</code> / Serif Italic</td>
+                <td class="tabular-nums"><code>32px</code> (<code>28px</code> mobile)</td>
+                <td><code>400 italic</code></td>
+                <td class="tabular-nums"><code>33.6px (1.05)</code></td>
+                <td class="tabular-nums"><code>-0.01em</code></td>
+              </tr>
+              <tr>
+                <td><strong style="font-size:16px;font-weight:600;">/play Lightbox H2 &amp; Sort Band</strong></td>
+                <td><code>Geist Variable</code></td>
+                <td class="tabular-nums"><code>20px</code> (<code>17px</code> tab / <code>15px</code> mob)</td>
+                <td><code>600 normal</code></td>
+                <td class="tabular-nums"><code>24px (1.20)</code></td>
+                <td class="tabular-nums"><code>-0.2px / 0px</code></td>
+              </tr>
+              <tr>
+                <td><span>Editorial Prose, SiteNav &amp; /play Scrim</span></td>
+                <td><code>Geist Variable</code></td>
+                <td class="tabular-nums"><code>16px</code> (<code>--font-size-lg</code>)</td>
+                <td><code>400 / 500</code></td>
+                <td class="tabular-nums"><code>24px / 20px</code></td>
+                <td class="tabular-nums"><code>0em</code></td>
+              </tr>
+              <tr>
+                <td><span style="font-family:var(--font-studio);font-size:13px;font-weight:500;">Cheval Studio Chrome &amp; Tooltips</span></td>
+                <td><code>Inter Variable</code> / <code>Geist</code></td>
+                <td class="tabular-nums"><code>13px</code> (<code>--font-size-md</code>)</td>
+                <td><code>400 / 500</code></td>
+                <td class="tabular-nums"><code>18px (1.38)</code></td>
+                <td class="tabular-nums"><code>0em</code></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:12.5px;">Code Snippets &amp; MCP Schemas</code></td>
+                <td><code>Google Sans Code</code> / <code>Geist Mono</code></td>
+                <td class="tabular-nums"><code>12px–13px</code></td>
+                <td><code>400 / 500</code></td>
+                <td class="tabular-nums"><code>19px–20px</code></td>
+                <td class="tabular-nums"><code>0em</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04: Signature /play & Cheval Component Specimens + Drawers
+         =================================================================== -->
+    <section id="component-specimens" class="lab-section" aria-labelledby="sec04-title">
+      <div class="lab-container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow__pixel" aria-hidden="true"></span>
+              <span>04 · PRODUCTION COMPONENT SPECIMENS</span>
+            </div>
+            <h2 id="sec04-title" class="section-title">
+              Signature <code>/play</code> &amp; <em>Cheval</em> Interactive Specimens
+            </h2>
+            <p class="section-desc">
+              Every specimen runs live procedural physics and includes a copyable <code>HTML / CSS ▾</code> source drawer.
+            </p>
+          </div>
+        </div>
+
+        <div class="specimens-stack">
+          <!-- =============================================================
+               SPECIMEN 01: Floating Split SiteNav + 5-Part Galloping Horse
+               ============================================================= -->
+          <article class="specimen-card" aria-labelledby="spec01-h3">
+            <div class="specimen-card__header">
+              <div class="specimen-card__title-group">
+                <h3 id="spec01-h3">01 · Floating Split <code>SiteNav</code>, 5-Part Galloping Cheval Horse &amp; <code>-45°</code> Arrow Relay</h3>
+                <p>Hover the left <code>#F8F8F8</code> pill (or click Gallop) to fire the <code>1500ms</code> multi-joint horse rig; hover <code>Book a call</code> for the <code>600ms</code> diagonal arrow relay.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" id="btn-trigger-gallop" class="mini-seg-btn" aria-pressed="false" style="background:var(--palette-b10);box-shadow:var(--shadow-edge);">🐎 Trigger 1500ms Gallop</button>
+                <button type="button" id="btn-toggle-horse-xray" class="mini-seg-btn" aria-pressed="false" style="background:var(--palette-b10);box-shadow:var(--shadow-edge);">Joint X-Ray</button>
+              </div>
+            </div>
+
+            <div class="specimen-card__canvas">
+              <div class="sitenav-specimen-bar">
+                <!-- Left #F8F8F8 Pill -->
+                <div class="sitenav-left-pill">
+                  <button type="button" id="cheval-horse-btn" class="cheval-horse-link" aria-label="Cheval Galloping Horse Home Mark">
+                    <svg id="cheval-horse-rig" class="cheval-horse-svg" viewBox="0 0 25 21" fill="currentColor" aria-hidden="true">
+                      <!-- Part 1: Torso & Planted Hind/Fore Support -->
+                      <g class="torso">
+                        <path d="M7.6 5.8 C10.4 5.8 12.2 8.2 12.8 10.6 H17.8 C19.4 10.6 20.5 11.4 20.5 12.8 C20.5 13.8 19.6 14.5 18.2 14.5 H16.5 L15.7 20.2 H13.1 L13.7 15.6 H8.8 L9.3 20.2 H6.7 L5.8 13.2 C5.5 10.4 6.1 7.5 7.6 5.8 Z"/>
+                      </g>
+                      <!-- Part 2: Articulated Chess-Knight Head & Twin Ears (origin: 7.2px 6px) -->
+                      <g class="head">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2.1 3.2 H6.4 L8.6 0.9 L8.9 2.7 L10.9 1.1 L10.5 3.5 C11.6 4.5 12.2 6.1 12.2 7.8 L7.4 9.2 H2.1 V3.2 Z M5.5 5.1 A0.75 0.75 0 1 0 5.5 6.6 A0.75 0.75 0 1 0 5.5 5.1 Z"/>
+                      </g>
+                      <!-- Part 3: Articulated Upper Foreleg (shoulder pivot: 4.6, 14.6) -->
+                      <g class="leg">
+                        <path d="M4.3 11.8 L6.6 13.1 L4.4 17.8 L2.3 16.9 Z"/>
+                        <!-- Part 4: Articulated Fetlock & Hoof (fetlock pivot: 3.24, 17.51) -->
+                        <g class="hoof">
+                          <path d="M2.4 16.8 L4.3 17.4 L5.5 19.5 L3.6 20.4 L1.7 18.1 Z"/>
+                        </g>
+                      </g>
+                      <!-- Part 5: Articulated Curling Tail (tail pivot: 19.84, 11.85) -->
+                      <g class="curl">
+                        <path d="M18.6 10.7 C22.1 10.9 24.4 13.3 24.4 16.3 C24.4 18.1 23.2 19.5 21.3 20.1 C21.6 17.9 20.8 16.2 19.0 15.6 L18.6 10.7 Z"/>
+                      </g>
+                      <!-- Optional Joint Pivot X-Ray Overlay -->
+                      <g class="joint-xray" fill="none">
+                        <circle cx="7.2" cy="6.0" r="1.3" fill="#FF44AA" stroke="#FFF" stroke-width="0.4"/>
+                        <circle cx="4.6" cy="14.6" r="1.5" fill="#00AAFF" stroke="#FFF" stroke-width="0.4"/>
+                        <circle cx="3.24" cy="17.51" r="1.4" fill="#FF9900" stroke="#FFF" stroke-width="0.4"/>
+                        <circle cx="19.84" cy="11.85" r="1.4" fill="#44CC88" stroke="#FFF" stroke-width="0.4"/>
+                      </g>
+                    </svg>
+                  </button>
+
+                  <nav class="sitenav-links" aria-label="Specimen Primary Routes">
+                    <button type="button" class="sitenav-link" data-nav-demo="Work">Work</button>
+                    <button type="button" class="sitenav-link" data-nav-demo="About">About</button>
+                    <button type="button" class="sitenav-link" data-nav-demo="Writing">Writing</button>
+                    <button type="button" class="sitenav-link" data-nav-demo="Play" aria-current="page">Play</button>
+                  </nav>
+                </div>
+
+                <!-- Right Split #000 CTA + 48x48 -45° Dual-Arrow Swap Circle -->
+                <button type="button" class="sitenav-right-cta" aria-label="Book a call diagonal arrow swap demo">
+                  <span class="cta-pill">Book a call</span>
+                  <span class="cta-pill cta-pill--round" aria-hidden="true">
+                    <span class="arrow-swap">
+                      <svg class="arrow-lead" viewBox="0 0 20 20" fill="none">
+                        <path d="M4.2 10h11.6M10.8 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <svg class="arrow-trail" viewBox="0 0 20 20" fill="none">
+                        <path d="M4.2 10h11.6M10.8 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Mobile Asymmetric 2-Dot Button & 22%-Squircle Pixel-Sky Route Icons -->
+              <div class="mobile-drawer-preview">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div class="mobile-compact-pill" title="Mobile @container (max-width: 809.98px) compact pill">
+                    <svg width="22" height="18" viewBox="0 0 25 21" fill="currentColor" aria-hidden="true">
+                      <path d="M2.2 3.4h4.5L9.1 1l.3 2.1L11.5 1.2l-.4 2.5c2 1.3 3.2 3.6 3.5 6.8h4.2c2.8 0 4.8 1.9 4.8 4.5 0 1.7-1 3.1-2.8 3.8.3-2.2-.6-3.7-2.4-3.7h-2.1L15.5 20h-2.7l.5-4.1H8.4L8.9 20H6.2l-.6-5.6-2.4 2.1 1.4 1.8-1.7 1.3-2.5-3.2 2.9-3.3.9-4.2H2.2V3.4Z"/>
+                    </svg>
+                    <button type="button" class="asymmetric-dots-btn" aria-label="Mobile asymmetric 8px 20px 20px 8px 2-dot menu button">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="6.5" y="3.5" width="3" height="3" rx="1"/>
+                        <rect x="6.5" y="9.5" width="3" height="3" rx="1"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <span style="font-size:12.5px;color:var(--palette-b60);">Mobile <code>#site-menu</code> <code>22%</code> squircle 5-tone sky icons:</span>
+                </div>
+
+                <div class="squircle-routes-row">
+                  <div class="squircle-route-item">
+                    <canvas class="squircle-route-canvas pixelated" data-route-icon="work" width="64" height="64"></canvas>
+                    <div><strong style="font-size:13px;display:block;">Work</strong><span style="font-size:11px;color:var(--palette-b60);">Case studies</span></div>
+                  </div>
+                  <div class="squircle-route-item">
+                    <canvas class="squircle-route-canvas pixelated" data-route-icon="about" width="64" height="64"></canvas>
+                    <div><strong style="font-size:13px;display:block;">About</strong><span style="font-size:11px;color:var(--palette-b60);">Story &amp; values</span></div>
+                  </div>
+                  <div class="squircle-route-item">
+                    <canvas class="squircle-route-canvas pixelated" data-route-icon="writing" width="64" height="64"></canvas>
+                    <div><strong style="font-size:13px;display:block;">Writing</strong><span style="font-size:11px;color:var(--palette-b60);">Taste notes</span></div>
+                  </div>
+                  <div class="squircle-route-item">
+                    <canvas class="squircle-route-canvas pixelated" data-route-icon="play" width="64" height="64"></canvas>
+                    <div><strong style="font-size:13px;display:block;">Play</strong><span style="font-size:11px;color:var(--palette-b60);">114 pieces</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="specimen-card__footer">
+              <span style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">header.mark-only.round.split.swap-arrow.eahqtqc0 · --horse: 1500ms · relay: 600ms</span>
+              <button type="button" class="drawer-toggle-btn" data-drawer-target="drawer-spec01" aria-expanded="false">
+                <span>HTML / CSS</span>
+                <span class="drawer-caret">▾</span>
+              </button>
+            </div>
+            <div id="drawer-spec01" class="code-drawer">
+              <div class="code-drawer__bar">
+                <span>SiteNav + 5-Part Cheval Horse Rig + -45° Arrow Swap CSS</span>
+                <button type="button" class="copy-snippet-btn" data-copy-target="code-spec01">Copy Snippet</button>
+              </div>
+              <pre><code id="code-spec01">/* Floating Split SiteNav &amp; 600ms Diagonal Arrow Relay */
+.sitenav-left-pill {
+  height: 48px; padding: 0 28px 0 18px; border-radius: 9999px;
+  background: var(--palette-b10); /* #F8F8F8 */
+}
+.cheval-horse-svg .leg  { transform-origin: 4.6px 14.6px; animation: cheval-leg 1500ms ease-in-out; }
+.cheval-horse-svg .hoof { transform-origin: 3.24px 17.51px; animation: cheval-hoof 1500ms ease-in-out; }
+.sitenav-right-cta { --arrow-active: 0; transition: --arrow-active 600ms cubic-bezier(0.77, 0, 0.175, 1); }
+.sitenav-right-cta:hover { --arrow-active: 1; }
+.arrow-lead  { transform: translate(calc(var(--arrow-active)*150%), calc(var(--arrow-active)*-150%)) rotate(-45deg); }
+.arrow-trail { transform: translate(calc((var(--arrow-active)-1)*150%), calc((1-var(--arrow-active))*150%)) rotate(-45deg); }</code></pre>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               SPECIMEN 02: /play Mix | 7x7 Split-Quarter Sky | Sort Dock
+               ============================================================= -->
+          <article class="specimen-card" aria-labelledby="spec02-h3">
+            <div class="specimen-card__header">
+              <div class="specimen-card__title-group">
+                <h3 id="spec02-h3">02 · <code>/play</code> <code>Mix | 7×7 Split-Quarter Pixel-Sky | Sort</code> Dock (<code>198×54px</code>)</h3>
+                <p>Click <code>Mix</code>, <code>Sort</code>, or the <code>42×42px</code> center sky square to trigger the <code>320ms cubic-bezier(0.34, 1.36, 0.64, 1)</code> 36%-overshoot bento split.</p>
+              </div>
+              <span id="dock-mode-readout" class="cheval-pill cheval-pill--blue">data-mode="cloud" (Mix)</span>
+            </div>
+
+            <div class="specimen-card__canvas">
+              <div class="play-dock-stage">
+                <!-- Interactive Mini Mix/Sort Preview Wall -->
+                <div id="play-mini-wall" class="play-mini-wall" data-mode="cloud">
+                  <div class="play-mini-lanes">
+                    <div class="play-mini-lane-head">
+                      <strong>Animations</strong><span class="tabular-nums">23 pieces</span>
+                    </div>
+                    <div class="play-mini-chip">
+                      <span class="play-mini-dot" style="background:linear-gradient(135deg,#111,#333);"></span>
+                      <div style="min-width:0;"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading</strong><span style="font-size:11px;color:var(--palette-b60);">Canvas · 1.08</span></div>
+                    </div>
+                    <div class="play-mini-chip">
+                      <span class="play-mini-dot" style="background:linear-gradient(135deg,var(--sky-deep),var(--sky-mid));"></span>
+                      <div style="min-width:0;"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Signal to noise</strong><span style="font-size:11px;color:var(--palette-b60);">Shader · 1.68</span></div>
+                    </div>
+                    <div class="play-mini-lane-head">
+                      <strong>Interface</strong><span class="tabular-nums">30 pieces</span>
+                    </div>
+                    <div class="play-mini-chip">
+                      <span class="play-mini-dot" style="background:linear-gradient(135deg,#8800FF,#EFE9FE);"></span>
+                      <div style="min-width:0;"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Details always matter</strong><span style="font-size:11px;color:var(--palette-b60);">€4.9k – €9.8k</span></div>
+                    </div>
+                    <div class="play-mini-chip">
+                      <span class="play-mini-dot" style="background:linear-gradient(135deg,#44CC88,#DAF6E3);"></span>
+                      <div style="min-width:0;"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">What's your dog like?</strong><span style="font-size:11px;color:var(--palette-b60);">Quiz UI · 1.58</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Exact 198x54px /play Layout Switcher Dock -->
+                <nav id="play-dock-specimen" class="play-layout-dock" data-mode="cloud" aria-label="Layout Mode Switcher Specimen">
+                  <button type="button" class="play-dock-word" data-set-dock-mode="cloud" aria-pressed="true">Mix</button>
+                  <button type="button" id="play-dock-center-tile" class="play-dock-tile" aria-label="Toggle Mix or Sort layout">
+                    <span class="whole"><canvas class="dock-sky-canvas pixelated" width="168" height="168"></canvas></span>
+                    <span class="quarter q0"><canvas class="dock-sky-canvas pixelated" width="168" height="168"></canvas></span>
+                    <span class="quarter q1"><canvas class="dock-sky-canvas pixelated" width="168" height="168"></canvas></span>
+                    <span class="quarter q2"><canvas class="dock-sky-canvas pixelated" width="168" height="168"></canvas></span>
+                    <span class="quarter q3"><canvas class="dock-sky-canvas pixelated" width="168" height="168"></canvas></span>
+                  </button>
+                  <button type="button" class="play-dock-word" data-set-dock-mode="grid" aria-pressed="false">Sort</button>
+                </nav>
+              </div>
+            </div>
+
+            <div class="specimen-card__footer">
+              <span style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">nav.filled.nav-font.e1uyiae0 · 198×54px · 7×7 sky seed 12 · scale(0.8) quadrants</span>
+              <button type="button" class="drawer-toggle-btn" data-drawer-target="drawer-spec02" aria-expanded="false">
+                <span>HTML / CSS</span>
+                <span class="drawer-caret">▾</span>
+              </button>
+            </div>
+            <div id="drawer-spec02" class="code-drawer">
+              <div class="code-drawer__bar">
+                <span>/play Floating Layout Dock &amp; Split-Quarter Overshoot Spring</span>
+                <button type="button" class="copy-snippet-btn" data-copy-target="code-spec02">Copy Snippet</button>
+              </div>
+              <pre><code id="code-spec02">.play-layout-dock {
+  width: 198px; height: 54px; padding: 6px 16px; gap: 18px;
+  border-radius: 999px; background: var(--palette-b10); /* #F8F8F8 */
+}
+.play-dock-tile { width: 42px; height: 42px; image-rendering: pixelated; }
+.play-dock-tile:hover  { transform: scale(1.04); }
+.play-dock-tile:active { transform: scale(0.94); }
+.play-dock-tile .quarter {
+  width: 21px; height: 21px;
+  transition: transform 320ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.play-layout-dock[data-mode="grid"] .whole   { opacity: 0; transition: opacity 60ms ease-out; }
+.play-layout-dock[data-mode="grid"] .quarter { transform: scale(0.8); }</code></pre>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               SPECIMEN 03: Perforated Visitor Pass No. 128 + 3D Stamp Flip
+               ============================================================= -->
+          <article class="specimen-card" aria-labelledby="spec03-h3">
+            <div class="specimen-card__header">
+              <div class="specimen-card__title-group">
+                <h3 id="spec03-h3">03 · Perforated <code>Visitor Pass No. 128</code> Ticket &amp; 3D Stamp-Album Flip</h3>
+                <p><code>12px</code>-pitch <code>radial-gradient</code> punched teeth, alpha-following <code>filter: drop-shadow()</code>, internal tear line, <code>16×16</code> sky canvas, <code>24×3</code> barcode, and <code>rotateY(180deg)</code> flip.</p>
+              </div>
+              <button type="button" id="btn-flip-pass-header" class="mini-seg-btn" aria-pressed="false" style="background:var(--palette-b10);box-shadow:var(--shadow-edge);">↻ Flip Ticket (180°)</button>
+            </div>
+
+            <div class="specimen-card__canvas" style="padding:0;">
+              <div class="visitor-pass-stage">
+                <canvas id="pass-backdrop-sky" class="visitor-pass-backdrop-sky pixelated" aria-hidden="true"></canvas>
+
+                <!-- 360x584 Perforated Ticket with 3D Flipper -->
+                <div class="pass-3d-scene">
+                  <div id="pass-3d-flipper" class="pass-3d-flipper">
+                    <!-- FRONT FACE -->
+                    <div class="perforated-ticket-face">
+                      <div>
+                        <div class="pass-top-row">
+                          <span>Visitor pass</span>
+                          <span class="tabular-nums">No. 128</span>
+                        </div>
+                        <div class="pass-sky-art-wrap">
+                          <canvas id="pass-ticket-sky" class="pixelated" width="320" height="320"></canvas>
+                        </div>
+                        <h4 id="pass-name-display" class="pass-holder-name">Andreas Visitor</h4>
+                        <div id="pass-role-display" class="pass-holder-role">Designer</div>
+                        <p class="pass-holder-note">The 128th person to pick up a pass here.</p>
+                      </div>
+
+                      <div>
+                        <div class="pass-tear-line" aria-hidden="true"></div>
+                        <dl class="pass-facts-table tabular-nums">
+                          <dt>First visit</dt>
+                          <dd>20 December 2026</dd>
+                          <dt>Visits</dt>
+                          <dd>4</dd>
+                          <dt>Pass ID</dt>
+                          <dd>
+                            <canvas id="pass-barcode-canvas" class="pass-barcode-canvas pixelated" width="72" height="12"></canvas>
+                            <span style="font-family:var(--font-code);font-size:12.5px;">D2PK-ZTAU</span>
+                          </dd>
+                        </dl>
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE: 42-Slot (6x7) Postage Stamp Album -->
+                    <div class="perforated-ticket-face perforated-ticket-face--back">
+                      <div class="pass-top-row">
+                        <span>Taste-note stamp book</span>
+                        <span class="tabular-nums">4 / 42 earned</span>
+                      </div>
+                      <div id="stamp-album-grid" class="stamp-album-grid" aria-label="42-Slot Taste Note Postage Stamp Album"></div>
+                      <div>
+                        <div class="pass-tear-line" aria-hidden="true"></div>
+                        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--palette-b60);">
+                          <span>Notes #12, #13, #14, #15 stamped</span>
+                          <span class="tabular-nums">No. 128</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Companion Customizer Form Card -->
+                <div class="pass-customizer-card">
+                  <div>
+                    <span class="cheval-pill cheval-pill--blue" style="margin-bottom:8px;">localStorage["pass:pass"]</span>
+                    <h4>Customize your pass</h4>
+                  </div>
+
+                  <div>
+                    <label for="pass-name-input" class="cheval-field-label">Holder name</label>
+                    <input id="pass-name-input" class="cheval-text-input" type="text" maxlength="28" value="Andreas Visitor">
+                  </div>
+
+                  <div>
+                    <span class="cheval-field-label">Here as</span>
+                    <div class="pass-role-chips" role="group" aria-label="Pass Role Selector">
+                      <button type="button" class="pass-role-btn" data-pass-role="Designer" aria-pressed="true">Designer</button>
+                      <button type="button" class="pass-role-btn" data-pass-role="Engineer" aria-pressed="false">Engineer</button>
+                      <button type="button" class="pass-role-btn" data-pass-role="Founder" aria-pressed="false">Founder</button>
+                      <button type="button" class="pass-role-btn" data-pass-role="Curious" aria-pressed="false">Curious</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="cheval-field-label">Site-wide Visitor Ink (<code>data-ink</code>)</span>
+                    <div class="ink-dots-bar" style="padding:6px 10px;gap:10px;">
+                      <button type="button" class="ink-dot-btn" data-set-ink="blue" aria-pressed="true" aria-label="Blue Ink" style="width:22px;height:22px;background:#00AAFF;"></button>
+                      <button type="button" class="ink-dot-btn" data-set-ink="orange" aria-pressed="false" aria-label="Orange Ink" style="width:22px;height:22px;background:#FF9900;"></button>
+                      <button type="button" class="ink-dot-btn" data-set-ink="pink" aria-pressed="false" aria-label="Pink Ink" style="width:22px;height:22px;background:#FF44AA;"></button>
+                      <button type="button" class="ink-dot-btn" data-set-ink="green" aria-pressed="false" aria-label="Green Ink" style="width:22px;height:22px;background:#44CC88;"></button>
+                      <button type="button" class="ink-dot-btn" data-set-ink="purple" aria-pressed="false" aria-label="Purple Ink" style="width:22px;height:22px;background:#8800FF;"></button>
+                    </div>
+                  </div>
+
+                  <div class="pass-actions-row">
+                    <button type="button" id="btn-pass-new-sky" class="pass-action-btn">
+                      <span>✦ New sky</span>
+                    </button>
+                    <button type="button" id="btn-pass-flip" class="pass-action-btn pass-action-btn--primary">
+                      <span>↻ Flip 180°</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="specimen-card__footer">
+              <span style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">360×584px · radial-gradient(circle, transparent 3.5px, #000 4px) · alpha drop-shadow</span>
+              <button type="button" class="drawer-toggle-btn" data-drawer-target="drawer-spec03" aria-expanded="false">
+                <span>HTML / CSS</span>
+                <span class="drawer-caret">▾</span>
+              </button>
+            </div>
+            <div id="drawer-spec03" class="code-drawer">
+              <div class="code-drawer__bar">
+                <span>Perforated Ticket Mask + Alpha-Following Drop-Shadow CSS</span>
+                <button type="button" class="copy-snippet-btn" data-copy-target="code-spec03">Copy Snippet</button>
+              </div>
+              <pre><code id="code-spec03">.pass-3d-scene {
+  width: min(360px, 100%); perspective: 1400px;
+  filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.28)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.14));
+}
+.perforated-ticket-face {
+  background: var(--surface-card);
+  mask:
+    radial-gradient(circle at 6px 0, transparent 3.5px, #000 4px) top left / 12px 51% repeat-x,
+    radial-gradient(circle at 6px 100%, transparent 3.5px, #000 4px) bottom left / 12px 51% repeat-x;
+}
+.pass-3d-flipper.is-flipped { transform: rotateY(180deg); }</code></pre>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               SPECIMEN 04: /play SDF-Style Rounded Tiles (28px, 8% Ring, 4% Parallax)
+               ============================================================= -->
+          <article class="specimen-card" aria-labelledby="spec04-h3">
+            <div class="specimen-card__header">
+              <div class="specimen-card__title-group">
+                <h3 id="spec04-h3">04 · <code>/play</code> SDF-Style Rounded Media Tiles (<code>28px</code> Radius, <code>8%</code> Ink Ring &amp; <code>4%</code> Window Parallax)</h3>
+                <p>Move your pointer across the tiles (or focus via <code>Tab</code>) to inspect the <code>±12.8px</code> window parallax, shader-equivalent <code>8%</code> ink inner border on white UI cards, and 13-stop caption scrim.</p>
+              </div>
+              <button type="button" id="btn-pin-scrims" class="mini-seg-btn" aria-pressed="false" style="background:var(--palette-b10);box-shadow:var(--shadow-edge);">Pin Scrim Captions</button>
+            </div>
+
+            <div id="sdf-parallax-stage" class="specimen-card__canvas">
+              <div class="sdf-tiles-stage">
+                <!-- Tile A: Piece #1 "Loading" Dark Geometric Canvas -->
+                <button type="button" class="play-sdf-tile" aria-label="Open Loading (/play Piece #1)">
+                  <div class="play-sdf-tile__pic" data-parallax-plane>
+                    <canvas id="sdf-tile-loading-canvas" width="346" height="346" style="width:100%;height:100%;"></canvas>
+                  </div>
+                  <span class="play-sdf-tile__caption">
+                    <span>Loading</span>
+                    <span style="font-size:12px;opacity:0.75;">#1 · Canvas</span>
+                  </span>
+                </button>
+
+                <!-- Tile B: Piece #10 "Details always matter" White UI Card (proving 8% inner ink border) -->
+                <button type="button" class="play-sdf-tile" aria-label="Open Details always matter (/play Piece #10)">
+                  <div class="play-sdf-tile__pic" data-parallax-plane style="background:#FFFFFF;color:#111111;padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                      <div style="font-size:11.5px;color:#646464;margin-bottom:4px;">Annual savings</div>
+                      <div class="tabular-nums" style="font-size:28px;font-weight:600;letter-spacing:-0.03em;">€4.9k – €9.8k</div>
+                    </div>
+                    <div>
+                      <div style="display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#F3F3F3;font-size:11.5px;font-weight:500;margin-bottom:14px;">
+                        <span style="padding:3px 9px;border-radius:999px;background:#EFE9FE;color:#442A7B;">Money</span>
+                        <span style="padding:3px 9px;color:#646464;">Carbon</span>
+                      </div>
+                      <div style="height:5px;border-radius:999px;background:#ECECEC;position:relative;">
+                        <div style="position:absolute;left:22%;right:28%;top:0;bottom:0;border-radius:999px;background:#8800FF;"></div>
+                        <div style="position:absolute;left:22%;top:-5px;width:15px;height:15px;border-radius:999px;background:#FFF;box-shadow:0 0 0 2px #8800FF;"></div>
+                        <div style="position:absolute;right:28%;top:-5px;width:15px;height:15px;border-radius:999px;background:#FFF;box-shadow:0 0 0 2px #8800FF;"></div>
+                      </div>
+                      <div style="display:flex;justify-content:space-between;font-size:11px;color:#646464;margin-top:8px;">
+                        <span>€4.9k Low</span>
+                        <span>8% ink SDF border →</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="play-sdf-tile__caption">
+                    <span>Details always matter</span>
+                    <span style="font-size:12px;opacity:0.75;">#10 · Interface</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="specimen-card__footer">
+              <span style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">320×320px · radius: 28px · overscan: 1.08× (±12.8px) · :focus-visible 3px solid #000</span>
+              <button type="button" class="drawer-toggle-btn" data-drawer-target="drawer-spec04" aria-expanded="false">
+                <span>HTML / CSS</span>
+                <span class="drawer-caret">▾</span>
+              </button>
+            </div>
+            <div id="drawer-spec04" class="code-drawer">
+              <div class="code-drawer__bar">
+                <span>GLSL Rounded-Box SDF Shader &amp; DOM Fallback Tile CSS</span>
+                <button type="button" class="copy-snippet-btn" data-copy-target="code-spec04">Copy Snippet</button>
+              </div>
+              <pre><code id="code-spec04">/* Three.js GlWall Rounded-Box SDF Fragment Core */
+// vec2 q = abs(p) - side * 0.5 + corner;
+// float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;
+// colour = mix(colour, ink, 0.08 * smoothstep(-1.0 - edge, -1.0 + edge, d));
+
+.play-sdf-tile { width: 320px; aspect-ratio: 1; border-radius: 28px; overflow: hidden; }
+.play-sdf-tile::after {
+  content: ""; position: absolute; inset: 0; border-radius: 28px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--palette-b100) 8%, transparent);
+}
+.play-sdf-tile__pic { position: absolute; inset: -4%; width: 108%; height: 108%; }
+.play-sdf-tile__caption { padding: 42% 22px 20px; background: var(--scrim-13-stop); }</code></pre>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               SPECIMEN 05: Cheval @base-ui/react Buttons, Tabs, Switches & Icons
+               ============================================================= -->
+          <article class="specimen-card" aria-labelledby="spec05-h3">
+            <div class="specimen-card__header">
+              <div class="specimen-card__title-group">
+                <h3 id="spec05-h3">05 · Cheval <code>@base-ui/react</code> Buttons, Inchworm Gliding Tabs, Switches &amp; <code>14×14</code> Icons</h3>
+                <p>Headless Base UI data-attribute primitives styled with Cheval's <code>90ms/140ms</code> hover asymmetry, <code>160ms/220ms</code> inchworm tabs, refractive liquid glass, and <code>#1A1A1A</code> micro-tooltips.</p>
+              </div>
+              <span class="cheval-pill cheval-pill--purple">@base-ui/react</span>
+            </div>
+
+            <div class="specimen-card__canvas">
+              <div class="cheval-ui-grid">
+                <!-- Buttons Matrix -->
+                <div class="cheval-ui-box">
+                  <div class="cheval-ui-box__label">
+                    <span>CHEVAL BUTTON VARIANTS (e9ntuj70)</span>
+                    <span>90ms in / 140ms out</span>
+                  </div>
+                  <div class="cheval-btns-wrap">
+                    <button type="button" class="cheval-btn cheval-btn--secondary" data-base-ui-focusable="">Solid Secondary</button>
+                    <button type="button" class="cheval-btn cheval-btn--primary" data-base-ui-focusable="">Soft Primary</button>
+                    <button type="button" class="cheval-btn cheval-btn--surface" data-base-ui-focusable="">Card 0.5px</button>
+                    <button type="button" class="cheval-btn cheval-btn--glass" data-base-ui-focusable="">Liquid Glass</button>
+                    <button type="button" class="cheval-btn cheval-btn--intelligence" data-base-ui-focusable="">✦ Intelligence</button>
+                    <button type="button" class="cheval-btn cheval-btn--danger" data-base-ui-focusable="">Destructive</button>
+                  </div>
+                </div>
+
+                <!-- Inchworm Segmented Control + Search Input -->
+                <div class="cheval-ui-box">
+                  <div class="cheval-ui-box__label">
+                    <span>INCHWORM SEGMENTED TABS (160ms / 220ms)</span>
+                    <span>data-base-ui-click-trigger</span>
+                  </div>
+                  <div id="inchworm-tabs" class="inchworm-tabs" role="tablist" aria-label="Everytake Studio Views" data-dir="right">
+                    <span id="inchworm-thumb" class="inchworm-thumb" aria-hidden="true"></span>
+                    <button type="button" class="inchworm-tab" role="tab" aria-selected="true" data-base-ui-focusable="">Layers</button>
+                    <button type="button" class="inchworm-tab" role="tab" aria-selected="false" data-base-ui-focusable="">Studio</button>
+                    <button type="button" class="inchworm-tab" role="tab" aria-selected="false" data-base-ui-focusable="">Decisions</button>
+                    <button type="button" class="inchworm-tab" role="tab" aria-selected="false" data-base-ui-focusable="">MCP</button>
+                  </div>
+
+                  <div style="margin-top:14px;position:relative;">
+                    <input type="text" class="cheval-text-input" placeholder="Search 114 /play pieces or notes..." aria-label="Cheval Search Input" style="height:36px;font-size:13.5px;padding-right:48px;">
+                    <kbd style="position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:2px 6px;border-radius:5px;background:var(--surface-card);box-shadow:var(--shadow-edge);font-size:11px;color:var(--palette-b60);">⌘K</kbd>
+                  </div>
+                </div>
+
+                <!-- Base UI Tactile Switches -->
+                <div class="cheval-ui-box">
+                  <div class="cheval-ui-box__label">
+                    <span>BASE UI SWITCHES</span>
+                    <span>data-checked / data-unchecked</span>
+                  </div>
+                  <div class="switches-list">
+                    <div class="switch-row">
+                      <span>Pre-paint Visitor Ink (<code>data-ink</code>)</span>
+                      <button type="button" class="baseui-switch" role="switch" aria-checked="true" aria-label="Pre-paint Visitor Ink" data-checked="" data-base-ui-focusable="">
+                        <div class="baseui-switch__thumb"></div>
+                      </button>
+                    </div>
+                    <div class="switch-row">
+                      <span>Three.js SDF Antialiased Hairline</span>
+                      <button type="button" class="baseui-switch" role="switch" aria-checked="true" aria-label="Three.js SDF Antialiased Hairline" data-checked="" data-base-ui-focusable="">
+                        <div class="baseui-switch__thumb"></div>
+                      </button>
+                    </div>
+                    <div class="switch-row">
+                      <span>Pause Animations on Blur (<code>data-window-inactive</code>)</span>
+                      <button type="button" class="baseui-switch" role="switch" aria-checked="false" aria-label="Pause Animations on Blur" data-unchecked="" data-base-ui-focusable="">
+                        <div class="baseui-switch__thumb"></div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 14x14 Cheval Dual-Tone & 24x24 Hugeicons + #1A1A1A Tooltips -->
+                <div class="cheval-ui-box">
+                  <div class="cheval-ui-box__label">
+                    <span>14×14 CHEVAL DUAL-TONE &amp; 24×24 HUGEICONS</span>
+                    <span>Hover for #1A1A1A Tooltip</span>
+                  </div>
+                  <p style="margin:0;font-size:13px;color:var(--palette-b60);">Cheval's 214 custom icons pair a <code>1.0</code> primary stroke with a <code>0.6</code> alpha secondary depth layer.</p>
+                  <div class="icons-tooltip-row">
+                    <button type="button" class="cheval-icon-trigger" data-base-ui-tooltip-trigger="" aria-label="ArrowRightAnimated 14x14">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M2.2 7h9.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M7.6 3.2 11.4 7l-3.8 3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="cheval-tooltip" role="tooltip">Open Route <kbd>↵</kbd></span>
+                    </button>
+
+                    <button type="button" class="cheval-icon-trigger" data-base-ui-tooltip-trigger="" aria-label="AgentDone 14x14">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1.5" y="1.5" width="11" height="11" rx="3.2" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
+                        <path d="M4.3 7.2 6.1 9l3.6-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="cheval-tooltip" role="tooltip">Agent Done <kbd>⌘D</kbd></span>
+                    </button>
+
+                    <button type="button" class="cheval-icon-trigger" data-base-ui-tooltip-trigger="" aria-label="Pixel Sky Cube 14x14">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1.5" y="1.5" width="5" height="5" rx="1" fill="currentColor"/>
+                        <rect x="7.5" y="1.5" width="5" height="5" rx="1" fill="currentColor" opacity="0.6"/>
+                        <rect x="1.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity="0.6"/>
+                        <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity="0.3"/>
+                      </svg>
+                      <span class="cheval-tooltip" role="tooltip">Sort Grid <kbd>S</kbd></span>
+                    </button>
+
+                    <button type="button" class="cheval-icon-trigger" data-base-ui-tooltip-trigger="" aria-label="Hugeicons 24x24 Pass Ticket">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5v-2Z" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M9.5 5v14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.6"/>
+                      </svg>
+                      <span class="cheval-tooltip" role="tooltip">Visitor Pass <kbd>P</kbd></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="specimen-card__footer">
+              <span style="font-family:var(--font-code);font-size:11.5px;color:var(--palette-b60);">@andreaskruszakin/cheval + @base-ui/react · --glass-shadow · --tooltip-background: #1A1A1A</span>
+              <button type="button" class="drawer-toggle-btn" data-drawer-target="drawer-spec05" aria-expanded="false">
+                <span>HTML / CSS</span>
+                <span class="drawer-caret">▾</span>
+              </button>
+            </div>
+            <div id="drawer-spec05" class="code-drawer">
+              <div class="code-drawer__bar">
+                <span>Cheval 0.5px Button, Refractive Glass &amp; Inchworm Segmented Tab CSS</span>
+                <button type="button" class="copy-snippet-btn" data-copy-target="code-spec05">Copy Snippet</button>
+              </div>
+              <pre><code id="code-spec05">.cheval-btn {
+  height: 32px; padding: 0 13px; border-radius: 10px;
+  transition: background-color var(--hover-out, 140ms) ease-out, transform 90ms ease-out;
+}
+.cheval-btn:hover  { transition-duration: var(--hover-in, 90ms); }
+.cheval-btn:active { transform: scale(0.985); }
+.cheval-btn--glass {
+  box-shadow:
+    inset 1.5px 1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9),
+    inset -1.5px -1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9),
+    inset 0 0 2px 0.5px rgba(255, 255, 255, 0.75);
+}
+/* Inchworm Segmented Thumb: leading edge 160ms, trailing edge 220ms */
+.inchworm-thumb { transition: left 160ms cubic-bezier(0.22,1,0.36,1), right 220ms cubic-bezier(0.22,1,0.36,1); }</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer & Cross-Page Suite Navigation
+       ===================================================================== -->
+  <footer class="lab-footer">
+    <div class="lab-container lab-footer__inner">
+      <div>
+        <div class="lab-footer__sig">Andreas Kruszakin-Liboska — System 04</div>
+        <div style="font-size:13px;color:var(--palette-b60);margin-top:4px;">
+          <code>andreas-vision-precision</code> · Cheval Design System, 5-Tone <code>22px</code> Pixel Sky &amp; <code>/play</code> SDF Forensics
+        </div>
+      </div>
+
+      <nav class="lab-footer__links" aria-label="System 04 Showcase Pages">
+        <a href="../index.html" class="footer-pill-link">← All 4 Systems</a>
+        <a href="./inspiration-landing.html" class="footer-pill-link">02 · Editorial &amp; Pixel-Sky Stage →</a>
+        <a href="./inspiration-dashboard.html" class="footer-pill-link">03 · /play Spatial Wall &amp; Studio →</a>
+        <a href="./inspiration-gallery.html" class="footer-pill-link">04 · 20 Retina Captures →</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating Copy Feedback Toast -->
+  <div id="cheval-toast" class="cheval-toast" role="status" aria-live="polite">
+    <span class="cheval-toast__dot" aria-hidden="true"></span>
+    <span id="cheval-toast-text">Copied Cheval token</span>
+  </div>
+
+  <script src="./assets/kit.js"></script>
+</body>
+</html>
